@@ -1,0 +1,10 @@
+CONFIRMED     R1 timestamp race: the coach acknowledged rev1 (true), the client then committed rev2, but rev2 got updated_at EARLIER than imported_at and is HIDDEN from the coach list
+     {'ack': True, 'updated_at': '2026-12-17 21:36:22.423916+00:00', 'imported_at': '2026-12-17 21:36:22.728559+00:00', 'note': 'rev2', 'listed': False}
+CONFIRMED     R2 direct UPDATE bypass: a coach session can set imported_at directly (no seen-revision check), hiding v2
+     {'result': 'updated 1 row', 'listed': False}
+CONFIRMED     R2b ...and because imported_at was pushed a day ahead, the client's NEXT edit (v3) is hidden too
+     {'listed': False, 'row': ['2026-12-17 21:36:22.759731+00:00', '2026-12-18 21:36:22.753210+00:00', 'v3', '2026-12-17T21:36:22.759731+00:00']}
+CONFIRMED     R2c a coach session can also rewrite updated_at directly (not covered by the guard)
+     {'result': 'updated 1 row', 'before': '2026-12-17 21:36:22.769159+00:00', 'after': '2026-12-17 20:36:22.769159+00:00'}
+
+4 of 4 problems reproduced

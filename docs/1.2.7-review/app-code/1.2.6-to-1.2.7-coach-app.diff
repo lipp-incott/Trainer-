@@ -1,0 +1,124 @@
+--- /tmp/lib/Trainer-Log-Library-1.2.6/app/index.html	2026-12-17 16:05:03.000000000 +0000
++++ app/index.html	2026-12-17 21:27:07.880530633 +0000
+@@ -1391,8 +1391,8 @@
+ /* ===== client workouts: review and import ===== */
+ let CLG={list:[],map:{},at:0,busy:0,err:'',cur:-1};
+ async function clgFetch(quiet){if(window.claude||!sbOn()||CLG.busy)return;CLG.busy=1;const n0=CLG.list.length;try{const links=await(await sbReq('client_links?select=id,local_client_id,display_name,status')).json();CLG.map={};links.forEach(l=>CLG.map[l.id]=l);
+-const rows=await(await sbReq('workout_logs?select=client_id,id,prescription_key,prescription_version,log_date,status,data,source,finished_at,updated_at,imported_at&status=eq.finished&order=updated_at.desc&limit=200')).json();
+-CLG.list=rows.filter(r=>CLG.map[r.client_id]&&(!r.imported_at||r.updated_at>r.imported_at)).map(r=>({...r,again:!!r.imported_at}));CLG.list=CLG.list.filter(clgNew);CLG.err='';CLG.at=Date.now();await clgAuto();await clgSt();if(n0!=CLG.list.length&&view&&view.t=='hub'&&!SH.length)R();if(SH.length&&CLG.sh)shR()}
++const rows=await clgRows();
++CLG.list=rows.filter(r=>CLG.map[r.client_id]&&clgPend(r)).map(r=>({...r,again:!!r.imported_at}));CLG.list=CLG.list.filter(clgNew);CLG.err='';CLG.at=Date.now();await clgAuto();await clgSt();if(n0!=CLG.list.length&&view&&view.t=='hub'&&!SH.length)R();if(SH.length&&CLG.sh)shR()}
+ catch(e){CLG.err=e.message||'error'}CLG.busy=0}
+ const clgCl=r=>{const l=CLG.map[r.client_id];return l?db.clients.find(c=>c.id==l.local_client_id):null};
+ const clgNm=r=>{const c=clgCl(r),l=CLG.map[r.client_id];return c?c.name:(l?l.display_name:'Client')};
+@@ -1718,7 +1718,7 @@
+ <div class="fxft"><div class="fxr1"><button class="nav" aria-label="Previous exercise" ${j>0?'':'disabled'} onclick="exNav(-1)">${ic('back',22)}</button><button onclick="logAll('${id}',${j})">Log All</button><button class="p" onclick="logNext('${id}',${j})">${cur<0?'Done ✓':e.sl[cur].wu?'Log Warm-up':e.sl[cur].t=='d'?'Log Drop Set':'Log Set '+e.sl.slice(0,cur+1).filter(x=>!x.wu&&x.t!='d').length}</button><button class="nav" aria-label="Next exercise" ${j<N-1?'':'disabled'} onclick="exNav(1)">${ic('chev',22)}</button></div><div class="fxm"><button class="fxadd" onclick="exAdd()">${ic('plus',16)} Add exercise</button><span class="fxn">Exercise ${j+1} of ${N}</span></div></div>`}
+ const restOf=n=>({w:90,u:60,...((pref.rest||{})[n]||{})}),restE=e=>{if(rtIsOff(e.n))return{w:0,u:0};const r=restOf(e.n);return +e.rest>0?{...r,w:+e.rest}:r};const restLbl=v=>v>=60?Math.floor(v/60)+':'+String(v%60).padStart(2,'0'):v+'s';
+ const RV5=[...Array(21)].map((_,i)=>i*15);
+-function restBtn(id,j){const n=ES(id,j).n;sheet('Rest timer',()=>{const r=restE(ES(id,j));return`<div class="m" style="text-align:center">Rest after each set of <b>${esc(n)}</b> (saved for every client)</div><div class="whs">${['w','u'].map(k=>`<div class="whw"><div class="lb">${k=='w'?'Working sets':'Warm-up sets'}</div><div class="whx"><div class="wh" data-k="${k}" data-n="${esc(n)}" onscroll="whS(this)"><div class="wi"></div><div class="wi"></div>${RV5.map(v=>`<div class="wi ${v==r[k]?'on':''}">${v?restLbl(v):'Off'}</div>`).join('')}<div class="wi"></div><div class="wi"></div></div></div></div>`).join('')}</div><div class="row"><button class="p" style="flex:1" onclick="shClose();rt(restOf(${JSON.stringify(n).replace(/"/g,'&quot;')}).w,${JSON.stringify(n).replace(/"/g,'&quot;')})">Start rest now</button></div>`});setTimeout(()=>document.querySelectorAll('.wh').forEach(w=>{const v=restOf(n)[w.dataset.k],i=Math.max(0,RV5.indexOf(v));w.scrollTop=i*44}),60)}
++function restBtn(id,j){const n=ES(id,j).n;sheet('Rest timer',()=>{const r=restE(ES(id,j));return`<div class="m" style="text-align:center">Rest after each set of <b>${esc(n)}</b> (saved for every client)</div><div class="whs">${['w','u'].map(k=>`<div class="whw"><div class="lb">${k=='w'?'Working sets':'Warm-up sets'}</div><div class="whx"><div class="wh" data-k="${k}" data-n="${esc(n)}" onscroll="whS(this)" onpointerdown="whU(this)" ontouchstart="whU(this)" onwheel="whU(this)" onkeydown="whU(this)" tabindex="0"><div class="wi"></div><div class="wi"></div>${RV5.map(v=>`<div class="wi ${v==r[k]?'on':''}">${v?restLbl(v):'Off'}</div>`).join('')}<div class="wi"></div><div class="wi"></div></div></div></div>`).join('')}</div><div class="row"><button class="p" style="flex:1" onclick="shClose();rt(restOf(${JSON.stringify(n).replace(/"/g,'&quot;')}).w,${JSON.stringify(n).replace(/"/g,'&quot;')})">Start rest now</button></div>`});setTimeout(()=>document.querySelectorAll('.wh').forEach(w=>{const v=restOf(n)[w.dataset.k],i=Math.max(0,RV5.indexOf(v));w.scrollTop=i*44}),60)}
+ let WHT;function whS(w){clearTimeout(WHT);const i=Math.max(0,Math.min(RV5.length-1,Math.round(w.scrollTop/44)));w.querySelectorAll('.wi').forEach((x,k)=>x.classList.toggle('on',k==i+2));WHT=setTimeout(()=>{const n=w.dataset.n,R0={...(pref.rest||{})};R0[n]={...restOf(n),[w.dataset.k]:RV5[i]};pref.rest=R0;if(XS&&w.dataset.k=='w'){const q=S_(XS.id)&&S_(XS.id).ex[XS.j];if(q&&q.n==n)delete q.rest}try{localStorage.setItem('tlp',JSON.stringify(pref))}catch(e){}sv()},150)}
+ function restGo(e,x){const r=restE(e);rt(x&&x.wu?r.u:r.w,e.n)}
+ let SPX=null;
+@@ -2444,15 +2444,15 @@
+ /* ---- Library 1.2.4: an incoming workout is acknowledged in the cloud only after it is verified saved on this device ---- */
+ var CLGM=null;
+ /* Newest client revision (cloud updated_at) accepted for each workout. Kept on the client record, NOT inside the workout, so an identical re-import leaves the workout byte-for-byte unchanged. */
+-const imTs=v=>Date.parse(v)||0;
++const imTs=v=>imUs(v);
+ function imAccept(c,sid,ua){if(!ua)return;c.imu=c.imu||{};if(imTs(ua)>imTs(c.imu[sid]))c.imu[sid]=ua}
+-function imAcc(c,sid,o){const a=imTs(o&&o.cl&&o.cl.ua),b=imTs(c.imu&&c.imu[sid]);return a||b?new Date(Math.max(a,b)).toISOString():''}
++function imAcc(c,sid,o){const a=imTs(o&&o.cl&&o.cl.ua),b=imTs(c.imu&&c.imu[sid]);return a||b?(a>=b?o.cl.ua:c.imu[sid]):''}
+ /* The core of clgDo, now also reporting exactly what happened (CLGM) and recording which revision (updated_at) it came from. */
+ function clgDo(r){CLGM=null;const c=clgCl(r);if(!c)return false;clgIngest(r,c);const s=clgConv(r,c),i=c.sessions.findIndex(x=>x.id==s.id),inH=imCan(s,s.ex),ua=r.updated_at||'';s.cl=s.cl||{};s.cl.ih=inH;if(ua)s.cl.ua=ua;
+  const M=CLGM={cid:c.id,sid:s.id,ih:inH,ua,k:'ok'};
+  if(i<0)c.sessions.push(s);else{const o=c.sessions[i],oua=imAcc(c,s.id,o);
+   /* an older revision arriving after a newer one was accepted must never replace it */
+-  if(oua&&ua&&Date.parse(ua)<Date.parse(oua)){imConflict(c,s,'this is an older revision of the workout than the one already accepted','older',ua);M.k='conflict';return 'conflict'}
++  if(oua&&ua&&imTs(ua)<imTs(oua)){imConflict(c,s,'this is an older revision of the workout than the one already accepted','older',ua);M.k='conflict';return 'conflict'}
+   const m=imMerge(c,o,s,inH);if(m.r=='conflict'){imConflict(c,s,m.why,m.code,ua);M.k='conflict';return 'conflict'}
+   if(m.r=='same'){imAccept(c,s.id,ua);M.k='same';return true}}
+  imAccept(c,s.id,ua);c.sessions.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);return true}
+@@ -2489,7 +2489,7 @@
+   const k=await clgMark(r);if(k=='sql')sql++;if(o.m.k==='conflict')nc++;else if(o.m.k==='ok')ok++;CLG.list=CLG.list.filter(x=>!(x.id==r.id&&x.client_id==r.client_id))}
+  shClose();R();toast('Imported '+ok+' workout'+(ok==1?'':'s')+(nc?'. '+nc+' NOT imported: conflicts with your changes, waiting in “Updates needing review”.':'')+(kept?'. '+kept+' could not be saved on this device and were NOT marked as received; they are kept and will be tried again.':'')+(bad?'. '+bad+' skipped (client not in your app).':'')+(sql?' Run phase3_logs.sql so they are not listed again.':''),bad||sql||nc||kept?'err':'')}
+ /* ---- conflict resolution: revision order and verified persistence ---- */
+-function imNewer(c,x){if(!x.ua)return'';let m=0;const s=c.sessions.find(z=>z.id==x.sid);m=imTs(imAcc(c,x.sid,s));(c.imh||[]).forEach(h=>{if(h.sid===x.sid&&h.ua&&imTs(h.ua)>m)m=imTs(h.ua)});return m>imTs(x.ua)?new Date(m).toISOString():''}
++function imNewer(c,x){if(!x.ua)return'';const s=c.sessions.find(z=>z.id==x.sid);let ms=imAcc(c,x.sid,s),m=imTs(ms);(c.imh||[]).forEach(h=>{if(h.sid===x.sid&&h.ua&&imTs(h.ua)>m){m=imTs(h.ua);ms=h.ua}});return m>imTs(x.ua)?ms:''}
+ function imResolve(cid,id,how){const c=db.clients.find(z=>z.id===cid),x=c&&(c.imc||[]).find(z=>z.id===id&&!z.res);if(!x)return{ok:false,err:'That update is no longer waiting.'};
+  if(how!=='keep'&&how!=='client')return{ok:false,err:'Unknown choice.'};
+  if(how==='client'&&imNewer(c,x))return{ok:false,code:'older',err:'A newer update of this workout was already accepted or decided, so this older one cannot replace it. Dismiss it instead.'};
+@@ -2634,7 +2634,7 @@
+   extra++;if(o.m.k==='conflict'&&o.m.fresh)conf++;cur=res.row}
+  return{k:'err',row:cur,extra,conf}}
+ const clgNofnMsg='The database update that acknowledges workouts safely (lib126_mark_log_imported_revision_safe.sql) is not installed yet. The workouts are saved on this device, but NOT marked as received. They stay in the list; nothing is lost or duplicated. See docs/SQL_MIGRATION_1.2.6.md.';
+-async function clgAuto(){const L=CLG.list.filter(r=>clgCl(r));if(!L.length)return;snap('Before importing client workouts','sy');
++async function clgAuto126(){const L=CLG.list.filter(r=>clgCl(r));if(!L.length)return;snap('Before importing client workouts','sy');
+  const got=[];for(const r of L){const o=clgDo2(r);if(o.k)got.push({r,m:o.m})}if(!got.length)return;
+  if(!clgPersist(got.map(g=>g.m))){clgPFail(got.length);return}
+  CLG.pf=0;const nm={};let n=0,nc=0,un=0,nf=0;const done=[];
+@@ -2671,9 +2671,62 @@
+ function rtTog(n){const o={...(pref.rtOff||{})};if(o[n])delete o[n];else o[n]=1;pref.rtOff=o;prefSave();if(o[n]&&RT&&RT.lbl===n){clearInterval(ti);RT=null;if(RP)rtShow();else rtHide()}
+  shR();setTimeout(()=>document.querySelectorAll('.wh').forEach(w=>{const v=restOf(w.dataset.n)[w.dataset.k],i=Math.max(0,RV5.indexOf(v));w.scrollTop=i*44}),60);toast(o[n]?'Rest timer is off for '+n+'. Your times are kept.':'Rest timer is on for '+n+'.','info')}
+ function restBtn(id,j){const n=ES(id,j).n,q=JSON.stringify(n).replace(/"/g,'&quot;');sheet('Rest timer',()=>{const r=restOf(n),off=rtIsOff(n);
+- return`<div class="m" style="text-align:center">Rest after each set of <b>${esc(n)}</b> (saved for every client)</div>${off?`<div class="m" style="text-align:center;margin:6px 0"><b>The rest timer is off for this exercise.</b> Your times below are kept.</div>`:''}<div class="whs" style="${off?'opacity:.45;pointer-events:none':''}" ${off?'aria-disabled="true"':''}>${['w','u'].map(k=>`<div class="whw"><div class="lb">${k=='w'?'Working sets':'Warm-up sets'}</div><div class="whx"><div class="wh" data-k="${k}" data-n="${esc(n)}" onscroll="whS(this)"><div class="wi"></div><div class="wi"></div>${RV5.map(v=>`<div class="wi ${v==r[k]?'on':''}">${v?restLbl(v):'Off'}</div>`).join('')}<div class="wi"></div><div class="wi"></div></div></div></div>`).join('')}</div><div class="row">${off?'':`<button class="p" style="flex:1" onclick="shClose();rt(restOf(${q}).w,${q})">Start rest now</button>`}<button id="rtoff" class="${off?'p':''}" style="flex:1" onclick="rtTog(${q})">${off?'Turn timer back on':'Turn off timer'}</button></div>`});
++ return`<div class="m" style="text-align:center">Rest after each set of <b>${esc(n)}</b> (saved for every client)</div>${off?`<div class="m" style="text-align:center;margin:6px 0"><b>The rest timer is off for this exercise.</b> Your times below are kept.</div>`:''}<div class="whs" style="${off?'opacity:.45;pointer-events:none':''}" ${off?'aria-disabled="true"':''}>${['w','u'].map(k=>`<div class="whw"><div class="lb">${k=='w'?'Working sets':'Warm-up sets'}</div><div class="whx"><div class="wh" data-k="${k}" data-n="${esc(n)}" onscroll="whS(this)" onpointerdown="whU(this)" ontouchstart="whU(this)" onwheel="whU(this)" onkeydown="whU(this)" tabindex="0"><div class="wi"></div><div class="wi"></div>${RV5.map(v=>`<div class="wi ${v==r[k]?'on':''}">${v?restLbl(v):'Off'}</div>`).join('')}<div class="wi"></div><div class="wi"></div></div></div></div>`).join('')}</div><div class="row">${off?'':`<button class="p" style="flex:1" onclick="shClose();rt(restOf(${q}).w,${q})">Start rest now</button>`}<button id="rtoff" class="${off?'p':''}" style="flex:1" onclick="rtTog(${q})">${off?'Turn timer back on':'Turn off timer'}</button></div>`});
+  setTimeout(()=>document.querySelectorAll('.wh').forEach(w=>{const v=restOf(n)[w.dataset.k],i=Math.max(0,RV5.indexOf(v));w.scrollTop=i*44}),60)}
+ /* ---- Turn RPE prompts off / on (all exercises; ratings already logged are kept and still shown) ---- */
+ function rpeSet(off,fromMore){if(off)pref.rpeOff=1;else delete pref.rpeOff;prefSave();if(off){RP=null;if(RT)rbR();else rtHide()}if(fromMore)shR();toast(off?'RPE is off. Ratings already logged are kept. Turn it back on in More.':'RPE is on again. You will be asked after each logged set.','info')}
++/* Library 1.2.7 */
++/* ---- Library 1.2.7: exact revisions, integer revision acknowledgement, recovery of 1.2.5 verification entries, rest wheels change only on a real touch ---- */
++/* Exact cloud time in MICROSECONDS since 1970 (a whole Number, exact up to the year 2255). JavaScript Date keeps only milliseconds,
++   so two revisions saved in the same millisecond looked identical before 1.2.7. Accepts the server text as sent (trailing zeros trimmed,
++   "+00:00", "+00" or "Z") and older millisecond strings already stored on this device. */
++function imUs(v){if(!v)return 0;const s=String(v).trim().replace(' ','T'),m=/^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.(\d+))?(Z|[+-]\d\d(?::?\d\d)?)?$/i.exec(s);
++ if(!m){const t=Date.parse(s);return t?t*1000:0}
++ let z=(m[3]||'Z').toUpperCase();if(z!=='Z'){z=z.length===3?z+':00':z.indexOf(':')<0?z.slice(0,3)+':'+z.slice(3):z}
++ const b=Date.parse(m[1]+z);return isNaN(b)?0:b*1000+parseInt(((m[2]||'')+'000000').slice(0,6),10)}
++/* Which cloud rows are waiting. With the 1.2.7 database: the integer revision (rev) is newer than the acknowledged one (imported_rev).
++   Rows acknowledged before the upgrade, and databases without 1.2.7, use the timestamp rule, compared exactly. */
++function clgPend(r){if(r&&r.rev!=null&&r.imported_rev!=null)return +r.rev>+r.imported_rev;return !r.imported_at||imUs(r.updated_at)>imUs(r.imported_at)}
++const CLGNOREV=/rev\b.*does not exist|column .*rev|42703|PGRST204/i;
++const clgSel=()=>'client_id,id,prescription_key,prescription_version,log_date,status,data,source,finished_at,updated_at,imported_at'+(CLG.norev?'':',rev,imported_rev');
++async function clgRows(){const q=()=>sbReq('workout_logs?select='+clgSel()+'&status=eq.finished&order=updated_at.desc&limit=200');
++ try{return await(await q()).json()}catch(e){if(!CLG.norev&&CLGNOREV.test((e&&e.message)||'')){CLG.norev=1;return await(await q()).json()}throw e}}
++async function clgReread(r){const q=()=>sbReq('workout_logs?select='+clgSel()+'&client_id=eq.'+encodeURIComponent(r.client_id)+'&id=eq.'+encodeURIComponent(r.id));
++ try{let a;try{a=await(await q()).json()}catch(e){if(!CLG.norev&&CLGNOREV.test((e&&e.message)||'')){CLG.norev=1;a=await(await q()).json()}else throw e}
++  return Array.isArray(a)?(a[0]?{...a[0],again:true}:null):undefined}catch(e){return undefined}}
++/* Acknowledge exactly the revision this device saved. 1.2.7 database: compare-and-set on the integer revision.
++   Otherwise (database not upgraded yet, or rolled back): the 1.2.6 compare-and-set on the exact updated_at text. The legacy
++   two-argument function is never called. Nothing is acknowledged unless the server said true. */
++async function clgAck1(r){
++ if(r.rev!=null&&!CLG.norevfn){
++  try{const j=await(await sbReq('rpc/mark_log_imported_rev',{method:'POST',body:JSON.stringify({p_client_id:r.client_id,p_log_id:r.id,p_seen_rev:+r.rev})})).json();
++   if(j===true){CLG.nofn=0;return{k:'ok'}}
++   if(j===false){CLG.nofn=0;const n=await clgReread(r);return n?{k:'changed',row:n}:{k:'err'}}
++   return{k:'err'}}
++  catch(e){if(!CLGNOFN.test((e&&e.message)||''))return{k:'err'};CLG.norevfn=1}}
++ try{const j=await(await sbReq('rpc/mark_log_imported',{method:'POST',body:JSON.stringify({p_client_id:r.client_id,p_log_id:r.id,p_seen_updated_at:r.updated_at})})).json();
++  if(j===true){CLG.nofn=0;return{k:'ok'}}
++  if(j===false){CLG.nofn=0;const n=await clgReread(r);return n?{k:'changed',row:n}:{k:'err'}}
++  return{k:'err'}}
++ catch(e){if(CLGNOFN.test((e&&e.message)||'')){CLG.nofn=1;return{k:'nofn'}}return{k:'err'}}}
++/* Library 1.2.5 left "check again" entries in tl_clgver when it could not confirm that no newer revision was hidden. 1.2.6 stopped
++   reading them. 1.2.7 works through them first on every sync: an entry is removed only when the cloud row is gone, or is exactly the
++   revision this device already has, or a newer revision has been imported, saved on this device and acknowledged. */
++async function clgVerRun(){const q=clgVQ(),ks=Object.keys(q);if(!ks.length)return 0;let n=0;
++ for(const k of ks){const j=k.indexOf('/');if(j<1){delete q[k];continue}
++  const row=await clgReread({client_id:k.slice(0,j),id:k.slice(j+1)});if(row===undefined)continue;
++  if(row===null||imUs(row.updated_at)<=imUs(q[k])){delete q[k];continue}
++  if(!clgCl(row))continue;const o=clgDo2(row);if(!o.k)continue;if(!clgPersist([o.m])){clgPFail(1);continue}
++  const f=await clgFollow(row);if(f.k==='ok'){delete q[k];clgSetDone(f.row);n++;CLG.list=CLG.list.filter(x=>!(x.id==row.id&&x.client_id==row.client_id))}else q[k]=q[k]}
++ try{if(Object.keys(q).length)localStorage.setItem('tl_clgver',JSON.stringify(q));else localStorage.removeItem('tl_clgver')}catch(e){}return n}
++async function clgAuto(){try{const n=await clgVerRun();if(n)toast(n+' earlier client workout update'+(n==1?' was':'s were')+' checked again and imported.','info')}catch(e){}return clgAuto126()}
++/* ---- Rest wheels: a value is saved only after the person touches, drags, scrolls with a mouse or uses the keyboard on that wheel.
++   Scrolling done by the app itself (opening the sheet, turning the timer off or on) never saves anything and never removes the
++   prescribed rest of the exercise in the workout. While the timer is off nothing is saved. ---- */
++function whU(w){w._ug=1}
++function whS(w){clearTimeout(WHT);const i=Math.max(0,Math.min(RV5.length-1,Math.round(w.scrollTop/44)));w.querySelectorAll('.wi').forEach((x,k)=>x.classList.toggle('on',k==i+2));
++ if(!w._ug)return;WHT=setTimeout(()=>{const n=w.dataset.n,k=w.dataset.k;if(!w.isConnected||rtIsOff(n))return;const v=RV5[i];if(restOf(n)[k]===v)return;
++  const R0={...(pref.rest||{})};R0[n]={...restOf(n),[k]:v};pref.rest=R0;if(XS&&k=='w'){const q=S_(XS.id)&&S_(XS.id).ex[XS.j];if(q&&q.n==n)delete q.rest}
++  try{localStorage.setItem('tlp',JSON.stringify(pref))}catch(e){}sv()},150)}
+ sbBoot();applyAlias();tmB();R();window._sbNew?sbIn():initSync();bootChk();
+ </script></body></html>
+\ No newline at end of file
