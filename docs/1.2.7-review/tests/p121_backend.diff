@@ -1,5 +1,5 @@
 --- /tmp/lib/Trainer-Log-Library-1.2.6/tests/p121_backend.py	2026-12-17 15:58:51.000000000 +0000
-+++ tests/p121_backend.py	2026-12-17 21:28:45.721628762 +0000
++++ /tmp/w127/tests/p121_backend.py	2026-12-17 22:10:42.656289490 +0000
 @@ -4,8 +4,9 @@
  from playwright.sync_api import sync_playwright
  class Q(http.server.SimpleHTTPRequestHandler):
@@ -21,16 +21,18 @@
              cid=q.get('client_id',[None])[0];cid=cid[3:] if cid else None
              out=[]
              for (c,i),r in M.logs.items():
-@@ -56,7 +59,7 @@
+@@ -55,8 +58,9 @@
+                 if not visible(me,c):continue
                  if 'status' in q and r['status']!=q['status'][0][3:]:continue
                  if 'id' in q and r['id']!=q['id'][0][3:]:continue
++                if 'imported_rev' in q and str(r.get('imported_rev'))!=q['imported_rev'][0][3:]:continue
                  if getattr(M,'rrfail',0) and 'id' in q:return route.abort('connectionfailed')
 -                out.append(r)
 +                out.append({**r,'rev':r.get('rev',1),'imported_rev':r.get('imported_rev')} if getattr(M,'revdb',0) else {k:v for k,v in r.items() if k not in('rev','imported_rev')})
              return J(200,out)
          if m=='POST':
              if M.nolog:return route.abort('connectionfailed')
-@@ -67,8 +70,20 @@
+@@ -67,8 +71,20 @@
              for b in bb:
                  k=(b['client_id'],b['id']);old=M.logs.get(k);now=datetime.datetime.now(datetime.UTC).isoformat().replace('+00:00','Z')
                  r=dict(b);r['updated_at']=now;r['finished_at']=(old or {}).get('finished_at') or (now if b['status']=='finished' else None);r['imported_at']=(old or {}).get('imported_at')
@@ -51,12 +53,14 @@
      if p=='/rest/v1/rpc/mark_log_imported':
          b=json.loads(req.post_data);k=(b['p_client_id'],b['p_log_id'])
          if 'p_seen_updated_at' in b:
-@@ -79,7 +94,7 @@
+@@ -79,8 +95,9 @@
              race=getattr(M,'race',{}).pop(k[1],None)
              if race:race(M.logs[k])
              if k in M.logs and M.logs[k]['updated_at']==b['p_seen_updated_at']:
 -                M.logs[k]['imported_at']=datetime.datetime.now(datetime.UTC).isoformat().replace('+00:00','Z');return J(200,True)
 +                M.logs[k]['imported_at']=datetime.datetime.now(datetime.UTC).isoformat().replace('+00:00','Z');M.logs[k]['imported_rev']=M.logs[k].get('rev',1);return J(200,True)
              return J(200,False)
++        if getattr(M,'legdeny',0):M.legacy=getattr(M,'legacy',0)+1;return J(403,{'code':'42501','message':'permission denied for function mark_log_imported'})   # Library 1.2.7 database: retired
          M.marks.append(k);M.legacy=getattr(M,'legacy',0)+1   # the pre-1.2.6 two-argument function: Library 1.2.6 must never call it
          if getattr(M,'failmark',0):return J(500,{'message':'simulated cloud failure'})
+         race=getattr(M,'race',{}).pop(k[1],None)

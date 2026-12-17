@@ -8,6 +8,9 @@ do $$ declare r record; begin
   for r in select def from public.tl_schema_backup
            where name in ('guard_logs()','mark_log_imported(uuid,text)','mark_log_imported(uuid,text,timestamp with time zone)') loop
     execute r.def; end loop;
+  -- the legacy function's permission as it was before 1.2.7
+  if exists (select 1 from public.tl_schema_backup where name='grant:mark_log_imported(uuid,text)' and def='granted') then
+    execute 'grant execute on function public.mark_log_imported(uuid,text) to authenticated'; end if;
 end $$;
 drop function if exists public.mark_log_imported_rev(uuid,text,bigint);
 alter table public.workout_logs drop column if exists imported_rev;

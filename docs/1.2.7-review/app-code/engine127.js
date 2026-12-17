@@ -8,7 +8,8 @@ function imUs(v){if(!v)return 0;const s=String(v).trim().replace(' ','T'),m=/^(\
  const b=Date.parse(m[1]+z);return isNaN(b)?0:b*1000+parseInt(((m[2]||'')+'000000').slice(0,6),10)}
 /* Which cloud rows are waiting. With the 1.2.7 database: the integer revision (rev) is newer than the acknowledged one (imported_rev).
    Rows acknowledged before the upgrade, and databases without 1.2.7, use the timestamp rule, compared exactly. */
-function clgPend(r){if(r&&r.rev!=null&&r.imported_rev!=null)return +r.rev>+r.imported_rev;return !r.imported_at||imUs(r.updated_at)>imUs(r.imported_at)}
+function clgPend(r){if(r&&r.rev!=null){if(r.imported_rev==null)return true;if(+r.imported_rev===0)return false;return +r.rev>+r.imported_rev}
+ return !r.imported_at||imUs(r.updated_at)>imUs(r.imported_at)}
 const CLGNOREV=/rev\b.*does not exist|column .*rev|42703|PGRST204/i;
 const clgSel=()=>'client_id,id,prescription_key,prescription_version,log_date,status,data,source,finished_at,updated_at,imported_at'+(CLG.norev?'':',rev,imported_rev');
 async function clgRows(){const q=()=>sbReq('workout_logs?select='+clgSel()+'&status=eq.finished&order=updated_at.desc&limit=200');
@@ -32,21 +33,58 @@ async function clgAck1(r){
   return{k:'err'}}
  catch(e){if(CLGNOFN.test((e&&e.message)||'')){CLG.nofn=1;return{k:'nofn'}}return{k:'err'}}}
 /* Library 1.2.5 left "check again" entries in tl_clgver when it could not confirm that no newer revision was hidden. 1.2.6 stopped
-   reading them. 1.2.7 works through them first on every sync: an entry is removed only when the cloud row is gone, or is exactly the
-   revision this device already has, or a newer revision has been imported, saved on this device and acknowledged. */
-async function clgVerRun(){const q=clgVQ(),ks=Object.keys(q);if(!ks.length)return 0;let n=0;
- for(const k of ks){const j=k.indexOf('/');if(j<1){delete q[k];continue}
-  const row=await clgReread({client_id:k.slice(0,j),id:k.slice(j+1)});if(row===undefined)continue;
-  if(row===null||imUs(row.updated_at)<=imUs(q[k])){delete q[k];continue}
-  if(!clgCl(row))continue;const o=clgDo2(row);if(!o.k)continue;if(!clgPersist([o.m])){clgPFail(1);continue}
-  const f=await clgFollow(row);if(f.k==='ok'){delete q[k];clgSetDone(f.row);n++;CLG.list=CLG.list.filter(x=>!(x.id==row.id&&x.client_id==row.client_id))}else q[k]=q[k]}
- try{if(Object.keys(q).length)localStorage.setItem('tl_clgver',JSON.stringify(q));else localStorage.removeItem('tl_clgver')}catch(e){}return n}
-async function clgAuto(){try{const n=await clgVerRun();if(n)toast(n+' earlier client workout update'+(n==1?' was':'s were')+' checked again and imported.','info')}catch(e){}return clgAuto126()}
-/* ---- Rest wheels: a value is saved only after the person touches, drags, scrolls with a mouse or uses the keyboard on that wheel.
-   Scrolling done by the app itself (opening the sheet, turning the timer off or on) never saves anything and never removes the
-   prescribed rest of the exercise in the workout. While the timer is off nothing is saved. ---- */
-function whU(w){w._ug=1}
-function whS(w){clearTimeout(WHT);const i=Math.max(0,Math.min(RV5.length-1,Math.round(w.scrollTop/44)));w.querySelectorAll('.wi').forEach((x,k)=>x.classList.toggle('on',k==i+2));
- if(!w._ug)return;WHT=setTimeout(()=>{const n=w.dataset.n,k=w.dataset.k;if(!w.isConnected||rtIsOff(n))return;const v=RV5[i];if(restOf(n)[k]===v)return;
+   reading them. 1.2.7 works through them first on every sync. An entry is removed ONLY when one of these is confirmed:
+   - the cloud row is exactly the revision this device recorded (same microsecond time);
+   - a newer revision has been imported, saved on this device and acknowledged;
+   - the cloud row is gone AND this trainer can still see the client (so the empty answer is a real deletion, not missing access);
+   - the revision history is ambiguous (the cloud row is OLDER than the one recorded): the cloud revision is then held in
+     "Updates needing review" (saved and checked on this device) instead of being decided automatically.
+   Anything else (cloud unreadable, client not visible or not in this app, save failed) keeps the entry for the next sync. */
+async function clgVerRun(){const q=clgVQ(),ks=Object.keys(q);if(!ks.length)return 0;let n=0,kept=0;
+ for(const k of ks){const j=k.indexOf('/');if(j<1){kept++;continue}const cid=k.slice(0,j),id=k.slice(j+1);
+  const row=await clgReread({client_id:cid,id});if(row===undefined){kept++;continue}
+  if(row===null){if(CLG.map&&CLG.map[cid]&&clgCl({client_id:cid}))delete q[k];else kept++;continue}
+  const a=imUs(row.updated_at),b=imUs(q[k]);if(!b){kept++;continue}
+  if(a===b){delete q[k];continue}
+  if(!clgCl(row)){kept++;continue}
+  if(a<b){const c=clgCl(row),s=clgConv(row,c);s.cl=s.cl||{};s.cl.ih=imCan(s,s.ex);s.cl.ua=row.updated_at;const o=c.sessions.find(x=>x.id==s.id);
+   if(o&&o.cl&&o.cl.ih===s.cl.ih){delete q[k];continue}
+   imConflict(c,s,'the cloud copy of this workout is older than the one this device recorded, so it was not applied automatically','ambiguous',row.updated_at);
+   if(clgPersist([{cid:c.id,sid:s.id,ih:s.cl.ih,ua:row.updated_at,k:'conflict'}]))delete q[k];else{clgPFail(1);kept++}continue}
+  const o=clgDo2(row);if(!o.k){kept++;continue}if(!clgPersist([o.m])){clgPFail(1);kept++;continue}
+  const f=await clgFollow(row);if(f.k==='ok'){delete q[k];clgSetDone(f.row);n++;CLG.list=CLG.list.filter(x=>!(x.id==row.id&&x.client_id==row.client_id))}else kept++}
+ try{if(Object.keys(q).length)localStorage.setItem('tl_clgver',JSON.stringify(q));else localStorage.removeItem('tl_clgver')}catch(e){}
+ CLG.verKept=kept;return n}
+/* Reconciliation of acknowledgements made before Library 1.2.7 (database marks them imported_rev = 0, "not verified").
+   For each such row: if this device recorded exactly this revision, or holds exactly this content, it is acknowledged by its
+   revision number (nothing changes on the device). Otherwise the revision may never have reached this device: it is held in
+   "Updates needing review" (saved and checked first), never applied automatically and never used to bring back a workout
+   that was deleted here. Clients not in this app are left for later. */
+async function clgRecon(){if(CLG.norev||CLG.norevfn||CLG.recBusy)return 0;CLG.recBusy=1;let n=0,held=0;
+ try{let last=null;for(let pg=0;pg<20;pg++){
+  const qs='workout_logs?select='+clgSel()+'&status=eq.finished&imported_rev=eq.0&order=client_id.asc,id.asc&limit=200'+(last?'&or=(client_id.gt.'+encodeURIComponent(last.client_id)+',and(client_id.eq.'+encodeURIComponent(last.client_id)+',id.gt.'+encodeURIComponent(last.id)+'))':'');
+  let rows;try{rows=await(await sbReq(qs)).json()}catch(e){break}if(!Array.isArray(rows)||!rows.length)break;
+  for(const r of rows){const c=clgCl(r);if(!c)continue;const s=clgConv(r,c);s.cl=s.cl||{};s.cl.ih=imCan(s,s.ex);s.cl.ua=r.updated_at;
+   const o=c.sessions.find(x=>x.id==s.id),seen=c.imu&&c.imu[s.id]&&imUs(c.imu[s.id])===imUs(r.updated_at),same=o&&o.cl&&o.cl.ih===s.cl.ih,dis=c.imd&&c.imd[s.id]&&c.imd[s.id].ih===s.cl.ih;
+   if(!(seen||same||dis)){imConflict(c,s,'found while re-checking workouts acknowledged before Library 1.2.7: this version may never have reached this device','recheck',r.updated_at);
+    if(!clgPersist([{cid:c.id,sid:s.id,ih:s.cl.ih,ua:r.updated_at,k:'conflict'}])){clgPFail(1);continue}held++}
+   const a=await clgAck1(r);if(a.k==='ok')n++}
+  last=rows[rows.length-1];if(rows.length<200)break}}
+ finally{CLG.recBusy=0}
+ if(held)toast(held+' earlier client workout'+(held==1?'':'s')+' could not be confirmed as received and '+(held==1?'is':'are')+' waiting in “Updates needing review”.','err');
+ return n}
+async function clgAuto(){try{const n=await clgVerRun();if(n)toast(n+' earlier client workout update'+(n==1?' was':'s were')+' checked again and imported.','info')}catch(e){}
+ try{await clgRecon()}catch(e){}return clgAuto126()}
+/* ---- Rest wheels: each wheel has its own state and its own save timer. A value is saved only while a gesture of the person is
+   active on THAT wheel: from touch / pointer down until 1.5 s after the finger lifts (covers momentum scrolling), or 1.5 s after
+   a mouse-wheel or key step. After that the gesture is over and scrolling done by the app (opening the sheet, turning the timer
+   off or on) saves nothing. Nothing is saved while the timer is off, or if the value did not change. ---- */
+const WHG=1500;
+function whU(w,ev){const t=ev&&ev.type;if(t==='pointerdown'||t==='touchstart'){w._down=1;w._gEnd=0}else w._gEnd=Date.now()}
+function whE(w){if(w._down){w._down=0;w._gEnd=Date.now()}}
+const whLive=w=>!!w._down||(w._gEnd>0&&Date.now()-w._gEnd<WHG);
+function whS(w){const i=Math.max(0,Math.min(RV5.length-1,Math.round(w.scrollTop/44)));w.querySelectorAll('.wi').forEach((x,k)=>x.classList.toggle('on',k==i+2));
+ if(!whLive(w))return;clearTimeout(w._t);w._t=setTimeout(()=>{w._t=0;if(!w.isConnected)return;const n=w.dataset.n,k=w.dataset.k;if(rtIsOff(n))return;
+  const j=Math.max(0,Math.min(RV5.length-1,Math.round(w.scrollTop/44))),v=RV5[j];if(restOf(n)[k]===v)return;
   const R0={...(pref.rest||{})};R0[n]={...restOf(n),[k]:v};pref.rest=R0;if(XS&&k=='w'){const q=S_(XS.id)&&S_(XS.id).ex[XS.j];if(q&&q.n==n)delete q.rest}
   try{localStorage.setItem('tlp',JSON.stringify(pref))}catch(e){}sv()},150)}

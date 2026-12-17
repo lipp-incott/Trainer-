@@ -78,5 +78,10 @@ begin
   ok := (select count(*) from public.tl_schema_backup where name in ('guard_logs()','mark_log_imported(uuid,text)','mark_log_imported(uuid,text,timestamp with time zone)'))=3;
   rep := rep||case when ok then 'PASS' else 'FAIL' end||'  W11 the rollback backup holds the three previous definitions'||E'\n'; if ok then npass:=npass+1; else nfail:=nfail+1; end if;
 
+  ok := not has_function_privilege('authenticated','public.mark_log_imported(uuid,text)','execute');
+  rep := rep||case when ok then 'PASS' else 'FAIL' end||'  W12 the legacy two-argument acknowledgement is retired (signed-in users cannot call it)'||E'\n'; if ok then npass:=npass+1; else nfail:=nfail+1; end if;
+  ok := not exists(select 1 from public.workout_logs where imported_at is not null and updated_at<=imported_at and imported_rev is null and id not like 't%');
+  rep := rep||case when ok then 'PASS' else 'FAIL' end||'  W13 every row acknowledged before 1.2.7 is marked for re-check (imported_rev 0 or later verified); none left unmarked'||E'\n'; if ok then npass:=npass+1; else nfail:=nfail+1; end if;
+
   raise exception E'\n==== LIB127 STAGING CHECK ====\n%\nRESULT: % passed, % failed. %\n(This script ends with an error ON PURPOSE so that the database undoes all the test rows. Nothing was saved.)\n=============================', rep, npass, nfail, case when nfail=0 then 'ALL CHECKS PASSED' else 'DO NOT PUBLISH: at least one check FAILED' end;
 end $$;

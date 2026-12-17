@@ -8,17 +8,22 @@
 --       revision check in mark_log_imported entirely.
 -- WHAT IT CHANGES (additive or minimally invasive; no row data is changed except the two new columns)
 --   a. workout_logs gets two NEW columns: rev (revision number, starts at 1, +1 on every client write) and imported_rev
---      (the revision the coach acknowledged). Existing rows: rev=1; imported_rev=1 where the row is already acknowledged.
+--      (the revision the coach acknowledged). Existing rows: rev=1. imported_rev stays NULL for rows that are simply waiting,
+--      and is set to 0 ("acknowledged before 1.2.7, NOT verified") for every row that looks acknowledged. A pre-1.2.7
+--      acknowledgement cannot prove the coach saw that revision (race, legacy function, direct updates), so the 1.2.7 app
+--      re-checks every 0 row against what the device actually holds (docs/SQL_MIGRATION_1.2.7.md, "Reconciliation").
 --   b. guard_logs() is REPLACED by the same rules plus: rev is maintained by the server only; updated_at is now strictly
 --      increasing for each row and always later than imported_at (greatest of clock_timestamp(), previous updated_at + 1us,
 --      imported_at + 1us), so it no longer depends on transaction start time or on the clock never stepping back;
 --      a coach may change imported_at / imported_rev ONLY through the acknowledgement functions (direct UPDATE is refused).
 --   c. NEW function mark_log_imported_rev(client, log, seen_rev): compare-and-set on the integer revision. Used by 1.2.7.
---   d. mark_log_imported(client, log, seen_updated_at) (1.2.6) and the legacy mark_log_imported(client, log) are REPLACED
---      with identical behaviour, plus they set imported_rev and pass the new guard. The legacy one also records that it was
---      called (table tl_ack_calls; all three functions are counted there) so you can see whether any old app copy still uses it before you disable it.
+--   d. mark_log_imported(client, log, seen_updated_at) (1.2.6) is REPLACED with identical behaviour, plus it sets imported_rev
+--      and passes the new guard. The legacy mark_log_imported(client, log) is RETIRED: signed-in users can no longer call it
+--      (it cannot check the revision). Its body is replaced so that, if it is ever re-enabled, its acknowledgements are recorded
+--      as unverified (imported_rev 0). The previous permission is saved and restored by the rollback.
 --   e. NEW private tables tl_schema_backup (exact previous function definitions, for rollback) and tl_ack_calls
---      (which acknowledgement each trainer account used, and when), with its private helper tl_ack_note().
+--      (which acknowledgement each trainer account used, and when: 'seen_updated_at' = 1.2.5/1.2.6, 'rev' = 1.2.7,
+--      'legacy' only if it is ever re-enabled), with its private helper tl_ack_note().
 --      Row level security on, no grants: not reachable through the app's API.
 -- SAFE TO RE-RUN  yes. The first run's backup of the previous definitions is never overwritten.
 -- ROLLBACK       lib127_rollback.sql (restores the saved definitions, drops the new function, columns and tables).
@@ -71,7 +76,9 @@ begin
   if (new.client_id,new.id,new.prescription_key,new.prescription_version,new.source) is distinct from
      (old.client_id,old.id,old.prescription_key,old.prescription_version,old.source) then
     raise exception 'prescription link cannot be changed'; end if;
-  new.imported_at:=old.imported_at; new.imported_rev:=old.imported_rev;
+  new.imported_at:=old.imported_at;
+  -- a new client revision of a row acknowledged before 1.2.7 (0 = unverified) is simply a new, unacknowledged revision
+  new.imported_rev:=case when old.imported_rev=0 then null else old.imported_rev end;
   if new.status='finished' and old.status<>'finished' then new.finished_at:=now(); else new.finished_at:=old.finished_at; end if;
   new.rev:=old.rev+1;
   new.updated_at:=greatest(clock_timestamp(), old.updated_at+interval '1 microsecond',
@@ -80,10 +87,11 @@ begin
 end $$;
 revoke all on function public.guard_logs() from public, anon, authenticated;
 
--- a (cont.) existing rows already acknowledged and not edited since: imported_rev = rev (the trigger is bypassed for this one update)
+-- a (cont.) rows that look acknowledged were acknowledged by an older, unverifiable path: mark them 0 = "re-check" (the trigger is
+--   bypassed for this one update; no other column changes). Rows already marked by an earlier run of this script are not touched.
 do $$ begin
   perform set_config('app.moving','1',true);
-  update public.workout_logs set imported_rev=rev
+  update public.workout_logs set imported_rev=0
     where imported_rev is null and imported_at is not null and updated_at<=imported_at;
   perform set_config('app.moving','',true);
 end $$;
@@ -130,20 +138,24 @@ end $$;
 revoke all on function public.mark_log_imported(uuid,text,timestamptz) from public, anon;
 grant execute on function public.mark_log_imported(uuid,text,timestamptz) to authenticated;
 
--- d. legacy acknowledgement (Library 1.2.4 and older app copies), same behaviour, now counted. It cannot check the revision:
---    disable it with lib127_disable_legacy.sql once tl_ack_calls shows no 'legacy' calls (see docs/SQL_MIGRATION_1.2.7.md).
+-- d. legacy acknowledgement (Library 1.2.4 and older app copies) is RETIRED at release.
+--    Save whether signed-in users could call it, so the rollback can restore exactly that (first run only).
+insert into public.tl_schema_backup(name,def)
+  select 'grant:mark_log_imported(uuid,text)', case when has_function_privilege('authenticated','public.mark_log_imported(uuid,text)','execute') then 'granted' else 'revoked' end
+  where to_regprocedure('public.mark_log_imported(uuid,text)') is not null
+on conflict (name) do nothing;
 create or replace function public.mark_log_imported(p_client_id uuid, p_log_id text)
 returns void language plpgsql security definer set search_path=public as $$
 begin
   if auth.uid() is null or not public.is_coach_of(p_client_id) then raise exception 'not allowed'; end if;
   perform public.tl_ack_note('legacy');
   perform set_config('app.ack','1',true);
-  update public.workout_logs set imported_rev=rev, imported_at=greatest(now(),updated_at)
+  -- cannot check the revision: recorded as acknowledged but UNVERIFIED (0), so a 1.2.7 device re-checks it
+  update public.workout_logs set imported_rev=0, imported_at=greatest(now(),updated_at)
     where client_id=p_client_id and id=p_log_id and status='finished';
   if not found then perform set_config('app.ack','',true); raise exception 'log not found or not finished'; end if;
   perform set_config('app.ack','',true);
 end $$;
-revoke all on function public.mark_log_imported(uuid,text) from public, anon;
--- (the existing grant to authenticated is left exactly as it is: if you already disabled it, it stays disabled)
+revoke all on function public.mark_log_imported(uuid,text) from public, anon, authenticated;
 
 notify pgrst, 'reload schema';

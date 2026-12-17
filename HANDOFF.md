@@ -63,3 +63,20 @@ Copy this block for every milestone or transfer:
 - Dependencies / overlapping work: none with 1.2.7 or Phase 22. D2 waits for the 1.2.7 mus() fix and Phase 23.
 - Recommended next task: implement D1 on a branch with the test plan in audit section 10.
 - Review owner: product owner
+
+### 2026-12-17, Library 1.2.7 correction, review round 2 (main implementation thread)
+
+- Date/time: 2026-12-17, about 3:30 PM PT
+- Workstream / phase: Library 1.2.7 corrective update
+- Status: Ready for review (round 2). Not in staging, not in production, app not published.
+- Baseline branch + commit SHA: main 6f8299f (serves 1.2.6: index.html be8ca7ec…0c87, client/app.html c77f6598…f7af). Round 1 = PR #4 (docs/SQL only, merged). Round 2 = branch `claude/lib127-review-r2`.
+- Scope and acceptance criteria: ChatGPT round-1 findings 1–7: reconcile pre-migration acknowledgements, retire the legacy function at release, no silent discards in clgVerRun, independent bounded wheel gestures, tests, full regression and staging plan, coordination docs.
+- Completed changes: see "Review round 2" in docs/1.2.7-review/LIBRARY_127_CHANGES.md. App files are not committed; the diffs reproduce them (SHA-256 in that file: index 65e0827f…23bc9, client/app 0ad9798b…23dd).
+- Changed files: sql/migrations/lib127_revision_guard.sql, lib127_rollback.sql, lib127_legacy_emergency_reenable.sql (lib127_disable_legacy.sql removed); sql/staging/lib127_verify_in_staging.sql; sql/sandbox127/test_migration_127.py; docs/SQL_MIGRATION_1.2.7.md; docs/1.2.7-review/*; PROJECT_STATUS.md, CHANGELOG.md, DECISIONS.md (D-005), HANDOFF.md.
+- Tests executed (Linux container; PostgreSQL 16.15 with Supabase stand-ins; Playwright 1.63/Chromium 158, mocked Supabase): DB 49/49; staging scripts on local DB 13/13 and 10/10; app suite lib127_test 47/47 (27 of them fail on 1.2.6, as expected); full regression `python tests/run_all.py` 1,520 passed, 0 failed, 42 runs, 0 unmocked requests. Raw output: docs/1.2.7-review/raw/.
+- Tests not executed and why: real Supabase staging/production (no access; owner runs the staging plan); iPhone/Safari touch and momentum (no device); Windows run-tests.ps1 (no Windows); two real devices end to end.
+- Risks, migration and rollback: migration is additive except replacing guard_logs and the acknowledgement functions and revoking the legacy function; first-run backup of exact previous definitions and permission; rollback restores them and drops the new objects. The re-check may hold some old workouts in "Updates needing review" on the first 1.2.7 sync (by design; count measured in staging plan step 4).
+- Open questions / approval needed: independent re-review; owner approval to run the staging plan; later, owner approval for production and publication.
+- Dependencies / overlapping work: Phase 22 build waits for 1.2.7 (D-002). Exercise audit D1/D2 mention a 1.2.7 `mus()` fix: it is NOT in this candidate; decide whether it joins 1.2.7 or ships separately.
+- Recommended next task: ChatGPT re-review of the round-2 PR; then staging plan in docs/SQL_MIGRATION_1.2.7.md.
+- Review owner: ChatGPT technical lead, then product owner

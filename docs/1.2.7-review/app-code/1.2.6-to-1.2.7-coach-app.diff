@@ -1,5 +1,5 @@
 --- /tmp/lib/Trainer-Log-Library-1.2.6/app/index.html	2026-12-17 16:05:03.000000000 +0000
-+++ app/index.html	2026-12-17 21:27:07.880530633 +0000
++++ /tmp/w127/app/index.html	2026-12-17 22:10:20.540623354 +0000
 @@ -1391,8 +1391,8 @@
  /* ===== client workouts: review and import ===== */
  let CLG={list:[],map:{},at:0,busy:0,err:'',cur:-1};
@@ -16,11 +16,11 @@
  const restOf=n=>({w:90,u:60,...((pref.rest||{})[n]||{})}),restE=e=>{if(rtIsOff(e.n))return{w:0,u:0};const r=restOf(e.n);return +e.rest>0?{...r,w:+e.rest}:r};const restLbl=v=>v>=60?Math.floor(v/60)+':'+String(v%60).padStart(2,'0'):v+'s';
  const RV5=[...Array(21)].map((_,i)=>i*15);
 -function restBtn(id,j){const n=ES(id,j).n;sheet('Rest timer',()=>{const r=restE(ES(id,j));return`<div class="m" style="text-align:center">Rest after each set of <b>${esc(n)}</b> (saved for every client)</div><div class="whs">${['w','u'].map(k=>`<div class="whw"><div class="lb">${k=='w'?'Working sets':'Warm-up sets'}</div><div class="whx"><div class="wh" data-k="${k}" data-n="${esc(n)}" onscroll="whS(this)"><div class="wi"></div><div class="wi"></div>${RV5.map(v=>`<div class="wi ${v==r[k]?'on':''}">${v?restLbl(v):'Off'}</div>`).join('')}<div class="wi"></div><div class="wi"></div></div></div></div>`).join('')}</div><div class="row"><button class="p" style="flex:1" onclick="shClose();rt(restOf(${JSON.stringify(n).replace(/"/g,'&quot;')}).w,${JSON.stringify(n).replace(/"/g,'&quot;')})">Start rest now</button></div>`});setTimeout(()=>document.querySelectorAll('.wh').forEach(w=>{const v=restOf(n)[w.dataset.k],i=Math.max(0,RV5.indexOf(v));w.scrollTop=i*44}),60)}
-+function restBtn(id,j){const n=ES(id,j).n;sheet('Rest timer',()=>{const r=restE(ES(id,j));return`<div class="m" style="text-align:center">Rest after each set of <b>${esc(n)}</b> (saved for every client)</div><div class="whs">${['w','u'].map(k=>`<div class="whw"><div class="lb">${k=='w'?'Working sets':'Warm-up sets'}</div><div class="whx"><div class="wh" data-k="${k}" data-n="${esc(n)}" onscroll="whS(this)" onpointerdown="whU(this)" ontouchstart="whU(this)" onwheel="whU(this)" onkeydown="whU(this)" tabindex="0"><div class="wi"></div><div class="wi"></div>${RV5.map(v=>`<div class="wi ${v==r[k]?'on':''}">${v?restLbl(v):'Off'}</div>`).join('')}<div class="wi"></div><div class="wi"></div></div></div></div>`).join('')}</div><div class="row"><button class="p" style="flex:1" onclick="shClose();rt(restOf(${JSON.stringify(n).replace(/"/g,'&quot;')}).w,${JSON.stringify(n).replace(/"/g,'&quot;')})">Start rest now</button></div>`});setTimeout(()=>document.querySelectorAll('.wh').forEach(w=>{const v=restOf(n)[w.dataset.k],i=Math.max(0,RV5.indexOf(v));w.scrollTop=i*44}),60)}
++function restBtn(id,j){const n=ES(id,j).n;sheet('Rest timer',()=>{const r=restE(ES(id,j));return`<div class="m" style="text-align:center">Rest after each set of <b>${esc(n)}</b> (saved for every client)</div><div class="whs">${['w','u'].map(k=>`<div class="whw"><div class="lb">${k=='w'?'Working sets':'Warm-up sets'}</div><div class="whx"><div class="wh" data-k="${k}" data-n="${esc(n)}" onscroll="whS(this)" onpointerdown="whU(this,event)" ontouchstart="whU(this,event)" onwheel="whU(this,event)" onkeydown="whU(this,event)" onpointerup="whE(this)" onpointercancel="whE(this)" ontouchend="whE(this)" ontouchcancel="whE(this)" tabindex="0"><div class="wi"></div><div class="wi"></div>${RV5.map(v=>`<div class="wi ${v==r[k]?'on':''}">${v?restLbl(v):'Off'}</div>`).join('')}<div class="wi"></div><div class="wi"></div></div></div></div>`).join('')}</div><div class="row"><button class="p" style="flex:1" onclick="shClose();rt(restOf(${JSON.stringify(n).replace(/"/g,'&quot;')}).w,${JSON.stringify(n).replace(/"/g,'&quot;')})">Start rest now</button></div>`});setTimeout(()=>document.querySelectorAll('.wh').forEach(w=>{const v=restOf(n)[w.dataset.k],i=Math.max(0,RV5.indexOf(v));w.scrollTop=i*44}),60)}
  let WHT;function whS(w){clearTimeout(WHT);const i=Math.max(0,Math.min(RV5.length-1,Math.round(w.scrollTop/44)));w.querySelectorAll('.wi').forEach((x,k)=>x.classList.toggle('on',k==i+2));WHT=setTimeout(()=>{const n=w.dataset.n,R0={...(pref.rest||{})};R0[n]={...restOf(n),[w.dataset.k]:RV5[i]};pref.rest=R0;if(XS&&w.dataset.k=='w'){const q=S_(XS.id)&&S_(XS.id).ex[XS.j];if(q&&q.n==n)delete q.rest}try{localStorage.setItem('tlp',JSON.stringify(pref))}catch(e){}sv()},150)}
  function restGo(e,x){const r=restE(e);rt(x&&x.wu?r.u:r.w,e.n)}
  let SPX=null;
-@@ -2444,15 +2444,15 @@
+@@ -2444,21 +2444,21 @@
  /* ---- Library 1.2.4: an incoming workout is acknowledged in the cloud only after it is verified saved on this device ---- */
  var CLGM=null;
  /* Newest client revision (cloud updated_at) accepted for each workout. Kept on the client record, NOT inside the workout, so an identical re-import leaves the workout byte-for-byte unchanged. */
@@ -39,6 +39,13 @@
    const m=imMerge(c,o,s,inH);if(m.r=='conflict'){imConflict(c,s,m.why,m.code,ua);M.k='conflict';return 'conflict'}
    if(m.r=='same'){imAccept(c,s.id,ua);M.k='same';return true}}
   imAccept(c,s.id,ua);c.sessions.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);return true}
+ function clgDo2(r){const k=clgDo(r),M=CLGM;return {k:k||false,m:k?M:null}}
+ function imConflict(c,s,why,code,ua){const id='cf_'+s.id+'_'+((s.cl&&s.cl.ih)||'');c.imc=c.imc||[];ua=ua||(s.cl&&s.cl.ua)||'';
+- const e=c.imc.find(x=>x.id===id&&!x.res);if(e){if(ua&&(!e.ua||Date.parse(ua)>Date.parse(e.ua)))e.ua=ua;return e}
++ const e=c.imc.find(x=>x.id===id&&!x.res);if(e){if(ua&&(!e.ua||imTs(ua)>imTs(e.ua)))e.ua=ua;return e}
+  const x={id,sid:s.id,at:td(),ts:Date.now(),ua,why,code:code||'other',s:JSON.parse(JSON.stringify(s))};c.imc.push(x);
+  try{toast('Not imported: '+c.name+'’s workout conflicts with changes you made. It is waiting in “Updates needing review”.','err')}catch(e){}return x}
+ /* Verified persistence: the save must succeed AND reading it back from storage must show every incoming workout (or its held conflict). */
 @@ -2489,7 +2489,7 @@
    const k=await clgMark(r);if(k=='sql')sql++;if(o.m.k==='conflict')nc++;else if(o.m.k==='ok')ok++;CLG.list=CLG.list.filter(x=>!(x.id==r.id&&x.client_id==r.client_id))}
   shClose();R();toast('Imported '+ok+' workout'+(ok==1?'':'s')+(nc?'. '+nc+' NOT imported: conflicts with your changes, waiting in “Updates needing review”.':'')+(kept?'. '+kept+' could not be saved on this device and were NOT marked as received; they are kept and will be tried again.':'')+(bad?'. '+bad+' skipped (client not in your app).':'')+(sql?' Run phase3_logs.sql so they are not listed again.':''),bad||sql||nc||kept?'err':'')}
@@ -57,12 +64,12 @@
   const got=[];for(const r of L){const o=clgDo2(r);if(o.k)got.push({r,m:o.m})}if(!got.length)return;
   if(!clgPersist(got.map(g=>g.m))){clgPFail(got.length);return}
   CLG.pf=0;const nm={};let n=0,nc=0,un=0,nf=0;const done=[];
-@@ -2671,9 +2671,62 @@
+@@ -2671,9 +2671,100 @@
  function rtTog(n){const o={...(pref.rtOff||{})};if(o[n])delete o[n];else o[n]=1;pref.rtOff=o;prefSave();if(o[n]&&RT&&RT.lbl===n){clearInterval(ti);RT=null;if(RP)rtShow();else rtHide()}
   shR();setTimeout(()=>document.querySelectorAll('.wh').forEach(w=>{const v=restOf(w.dataset.n)[w.dataset.k],i=Math.max(0,RV5.indexOf(v));w.scrollTop=i*44}),60);toast(o[n]?'Rest timer is off for '+n+'. Your times are kept.':'Rest timer is on for '+n+'.','info')}
  function restBtn(id,j){const n=ES(id,j).n,q=JSON.stringify(n).replace(/"/g,'&quot;');sheet('Rest timer',()=>{const r=restOf(n),off=rtIsOff(n);
 - return`<div class="m" style="text-align:center">Rest after each set of <b>${esc(n)}</b> (saved for every client)</div>${off?`<div class="m" style="text-align:center;margin:6px 0"><b>The rest timer is off for this exercise.</b> Your times below are kept.</div>`:''}<div class="whs" style="${off?'opacity:.45;pointer-events:none':''}" ${off?'aria-disabled="true"':''}>${['w','u'].map(k=>`<div class="whw"><div class="lb">${k=='w'?'Working sets':'Warm-up sets'}</div><div class="whx"><div class="wh" data-k="${k}" data-n="${esc(n)}" onscroll="whS(this)"><div class="wi"></div><div class="wi"></div>${RV5.map(v=>`<div class="wi ${v==r[k]?'on':''}">${v?restLbl(v):'Off'}</div>`).join('')}<div class="wi"></div><div class="wi"></div></div></div></div>`).join('')}</div><div class="row">${off?'':`<button class="p" style="flex:1" onclick="shClose();rt(restOf(${q}).w,${q})">Start rest now</button>`}<button id="rtoff" class="${off?'p':''}" style="flex:1" onclick="rtTog(${q})">${off?'Turn timer back on':'Turn off timer'}</button></div>`});
-+ return`<div class="m" style="text-align:center">Rest after each set of <b>${esc(n)}</b> (saved for every client)</div>${off?`<div class="m" style="text-align:center;margin:6px 0"><b>The rest timer is off for this exercise.</b> Your times below are kept.</div>`:''}<div class="whs" style="${off?'opacity:.45;pointer-events:none':''}" ${off?'aria-disabled="true"':''}>${['w','u'].map(k=>`<div class="whw"><div class="lb">${k=='w'?'Working sets':'Warm-up sets'}</div><div class="whx"><div class="wh" data-k="${k}" data-n="${esc(n)}" onscroll="whS(this)" onpointerdown="whU(this)" ontouchstart="whU(this)" onwheel="whU(this)" onkeydown="whU(this)" tabindex="0"><div class="wi"></div><div class="wi"></div>${RV5.map(v=>`<div class="wi ${v==r[k]?'on':''}">${v?restLbl(v):'Off'}</div>`).join('')}<div class="wi"></div><div class="wi"></div></div></div></div>`).join('')}</div><div class="row">${off?'':`<button class="p" style="flex:1" onclick="shClose();rt(restOf(${q}).w,${q})">Start rest now</button>`}<button id="rtoff" class="${off?'p':''}" style="flex:1" onclick="rtTog(${q})">${off?'Turn timer back on':'Turn off timer'}</button></div>`});
++ return`<div class="m" style="text-align:center">Rest after each set of <b>${esc(n)}</b> (saved for every client)</div>${off?`<div class="m" style="text-align:center;margin:6px 0"><b>The rest timer is off for this exercise.</b> Your times below are kept.</div>`:''}<div class="whs" style="${off?'opacity:.45;pointer-events:none':''}" ${off?'aria-disabled="true"':''}>${['w','u'].map(k=>`<div class="whw"><div class="lb">${k=='w'?'Working sets':'Warm-up sets'}</div><div class="whx"><div class="wh" data-k="${k}" data-n="${esc(n)}" onscroll="whS(this)" onpointerdown="whU(this,event)" ontouchstart="whU(this,event)" onwheel="whU(this,event)" onkeydown="whU(this,event)" onpointerup="whE(this)" onpointercancel="whE(this)" ontouchend="whE(this)" ontouchcancel="whE(this)" tabindex="0"><div class="wi"></div><div class="wi"></div>${RV5.map(v=>`<div class="wi ${v==r[k]?'on':''}">${v?restLbl(v):'Off'}</div>`).join('')}<div class="wi"></div><div class="wi"></div></div></div></div>`).join('')}</div><div class="row">${off?'':`<button class="p" style="flex:1" onclick="shClose();rt(restOf(${q}).w,${q})">Start rest now</button>`}<button id="rtoff" class="${off?'p':''}" style="flex:1" onclick="rtTog(${q})">${off?'Turn timer back on':'Turn off timer'}</button></div>`});
   setTimeout(()=>document.querySelectorAll('.wh').forEach(w=>{const v=restOf(n)[w.dataset.k],i=Math.max(0,RV5.indexOf(v));w.scrollTop=i*44}),60)}
  /* ---- Turn RPE prompts off / on (all exercises; ratings already logged are kept and still shown) ---- */
  function rpeSet(off,fromMore){if(off)pref.rpeOff=1;else delete pref.rpeOff;prefSave();if(off){RP=null;if(RT)rbR();else rtHide()}if(fromMore)shR();toast(off?'RPE is off. Ratings already logged are kept. Turn it back on in More.':'RPE is on again. You will be asked after each logged set.','info')}
@@ -77,7 +84,8 @@
 + const b=Date.parse(m[1]+z);return isNaN(b)?0:b*1000+parseInt(((m[2]||'')+'000000').slice(0,6),10)}
 +/* Which cloud rows are waiting. With the 1.2.7 database: the integer revision (rev) is newer than the acknowledged one (imported_rev).
 +   Rows acknowledged before the upgrade, and databases without 1.2.7, use the timestamp rule, compared exactly. */
-+function clgPend(r){if(r&&r.rev!=null&&r.imported_rev!=null)return +r.rev>+r.imported_rev;return !r.imported_at||imUs(r.updated_at)>imUs(r.imported_at)}
++function clgPend(r){if(r&&r.rev!=null){if(r.imported_rev==null)return true;if(+r.imported_rev===0)return false;return +r.rev>+r.imported_rev}
++ return !r.imported_at||imUs(r.updated_at)>imUs(r.imported_at)}
 +const CLGNOREV=/rev\b.*does not exist|column .*rev|42703|PGRST204/i;
 +const clgSel=()=>'client_id,id,prescription_key,prescription_version,log_date,status,data,source,finished_at,updated_at,imported_at'+(CLG.norev?'':',rev,imported_rev');
 +async function clgRows(){const q=()=>sbReq('workout_logs?select='+clgSel()+'&status=eq.finished&order=updated_at.desc&limit=200');
@@ -101,22 +109,59 @@
 +  return{k:'err'}}
 + catch(e){if(CLGNOFN.test((e&&e.message)||'')){CLG.nofn=1;return{k:'nofn'}}return{k:'err'}}}
 +/* Library 1.2.5 left "check again" entries in tl_clgver when it could not confirm that no newer revision was hidden. 1.2.6 stopped
-+   reading them. 1.2.7 works through them first on every sync: an entry is removed only when the cloud row is gone, or is exactly the
-+   revision this device already has, or a newer revision has been imported, saved on this device and acknowledged. */
-+async function clgVerRun(){const q=clgVQ(),ks=Object.keys(q);if(!ks.length)return 0;let n=0;
-+ for(const k of ks){const j=k.indexOf('/');if(j<1){delete q[k];continue}
-+  const row=await clgReread({client_id:k.slice(0,j),id:k.slice(j+1)});if(row===undefined)continue;
-+  if(row===null||imUs(row.updated_at)<=imUs(q[k])){delete q[k];continue}
-+  if(!clgCl(row))continue;const o=clgDo2(row);if(!o.k)continue;if(!clgPersist([o.m])){clgPFail(1);continue}
-+  const f=await clgFollow(row);if(f.k==='ok'){delete q[k];clgSetDone(f.row);n++;CLG.list=CLG.list.filter(x=>!(x.id==row.id&&x.client_id==row.client_id))}else q[k]=q[k]}
-+ try{if(Object.keys(q).length)localStorage.setItem('tl_clgver',JSON.stringify(q));else localStorage.removeItem('tl_clgver')}catch(e){}return n}
-+async function clgAuto(){try{const n=await clgVerRun();if(n)toast(n+' earlier client workout update'+(n==1?' was':'s were')+' checked again and imported.','info')}catch(e){}return clgAuto126()}
-+/* ---- Rest wheels: a value is saved only after the person touches, drags, scrolls with a mouse or uses the keyboard on that wheel.
-+   Scrolling done by the app itself (opening the sheet, turning the timer off or on) never saves anything and never removes the
-+   prescribed rest of the exercise in the workout. While the timer is off nothing is saved. ---- */
-+function whU(w){w._ug=1}
-+function whS(w){clearTimeout(WHT);const i=Math.max(0,Math.min(RV5.length-1,Math.round(w.scrollTop/44)));w.querySelectorAll('.wi').forEach((x,k)=>x.classList.toggle('on',k==i+2));
-+ if(!w._ug)return;WHT=setTimeout(()=>{const n=w.dataset.n,k=w.dataset.k;if(!w.isConnected||rtIsOff(n))return;const v=RV5[i];if(restOf(n)[k]===v)return;
++   reading them. 1.2.7 works through them first on every sync. An entry is removed ONLY when one of these is confirmed:
++   - the cloud row is exactly the revision this device recorded (same microsecond time);
++   - a newer revision has been imported, saved on this device and acknowledged;
++   - the cloud row is gone AND this trainer can still see the client (so the empty answer is a real deletion, not missing access);
++   - the revision history is ambiguous (the cloud row is OLDER than the one recorded): the cloud revision is then held in
++     "Updates needing review" (saved and checked on this device) instead of being decided automatically.
++   Anything else (cloud unreadable, client not visible or not in this app, save failed) keeps the entry for the next sync. */
++async function clgVerRun(){const q=clgVQ(),ks=Object.keys(q);if(!ks.length)return 0;let n=0,kept=0;
++ for(const k of ks){const j=k.indexOf('/');if(j<1){kept++;continue}const cid=k.slice(0,j),id=k.slice(j+1);
++  const row=await clgReread({client_id:cid,id});if(row===undefined){kept++;continue}
++  if(row===null){if(CLG.map&&CLG.map[cid]&&clgCl({client_id:cid}))delete q[k];else kept++;continue}
++  const a=imUs(row.updated_at),b=imUs(q[k]);if(!b){kept++;continue}
++  if(a===b){delete q[k];continue}
++  if(!clgCl(row)){kept++;continue}
++  if(a<b){const c=clgCl(row),s=clgConv(row,c);s.cl=s.cl||{};s.cl.ih=imCan(s,s.ex);s.cl.ua=row.updated_at;const o=c.sessions.find(x=>x.id==s.id);
++   if(o&&o.cl&&o.cl.ih===s.cl.ih){delete q[k];continue}
++   imConflict(c,s,'the cloud copy of this workout is older than the one this device recorded, so it was not applied automatically','ambiguous',row.updated_at);
++   if(clgPersist([{cid:c.id,sid:s.id,ih:s.cl.ih,ua:row.updated_at,k:'conflict'}]))delete q[k];else{clgPFail(1);kept++}continue}
++  const o=clgDo2(row);if(!o.k){kept++;continue}if(!clgPersist([o.m])){clgPFail(1);kept++;continue}
++  const f=await clgFollow(row);if(f.k==='ok'){delete q[k];clgSetDone(f.row);n++;CLG.list=CLG.list.filter(x=>!(x.id==row.id&&x.client_id==row.client_id))}else kept++}
++ try{if(Object.keys(q).length)localStorage.setItem('tl_clgver',JSON.stringify(q));else localStorage.removeItem('tl_clgver')}catch(e){}
++ CLG.verKept=kept;return n}
++/* Reconciliation of acknowledgements made before Library 1.2.7 (database marks them imported_rev = 0, "not verified").
++   For each such row: if this device recorded exactly this revision, or holds exactly this content, it is acknowledged by its
++   revision number (nothing changes on the device). Otherwise the revision may never have reached this device: it is held in
++   "Updates needing review" (saved and checked first), never applied automatically and never used to bring back a workout
++   that was deleted here. Clients not in this app are left for later. */
++async function clgRecon(){if(CLG.norev||CLG.norevfn||CLG.recBusy)return 0;CLG.recBusy=1;let n=0,held=0;
++ try{let last=null;for(let pg=0;pg<20;pg++){
++  const qs='workout_logs?select='+clgSel()+'&status=eq.finished&imported_rev=eq.0&order=client_id.asc,id.asc&limit=200'+(last?'&or=(client_id.gt.'+encodeURIComponent(last.client_id)+',and(client_id.eq.'+encodeURIComponent(last.client_id)+',id.gt.'+encodeURIComponent(last.id)+'))':'');
++  let rows;try{rows=await(await sbReq(qs)).json()}catch(e){break}if(!Array.isArray(rows)||!rows.length)break;
++  for(const r of rows){const c=clgCl(r);if(!c)continue;const s=clgConv(r,c);s.cl=s.cl||{};s.cl.ih=imCan(s,s.ex);s.cl.ua=r.updated_at;
++   const o=c.sessions.find(x=>x.id==s.id),seen=c.imu&&c.imu[s.id]&&imUs(c.imu[s.id])===imUs(r.updated_at),same=o&&o.cl&&o.cl.ih===s.cl.ih,dis=c.imd&&c.imd[s.id]&&c.imd[s.id].ih===s.cl.ih;
++   if(!(seen||same||dis)){imConflict(c,s,'found while re-checking workouts acknowledged before Library 1.2.7: this version may never have reached this device','recheck',r.updated_at);
++    if(!clgPersist([{cid:c.id,sid:s.id,ih:s.cl.ih,ua:r.updated_at,k:'conflict'}])){clgPFail(1);continue}held++}
++   const a=await clgAck1(r);if(a.k==='ok')n++}
++  last=rows[rows.length-1];if(rows.length<200)break}}
++ finally{CLG.recBusy=0}
++ if(held)toast(held+' earlier client workout'+(held==1?'':'s')+' could not be confirmed as received and '+(held==1?'is':'are')+' waiting in “Updates needing review”.','err');
++ return n}
++async function clgAuto(){try{const n=await clgVerRun();if(n)toast(n+' earlier client workout update'+(n==1?' was':'s were')+' checked again and imported.','info')}catch(e){}
++ try{await clgRecon()}catch(e){}return clgAuto126()}
++/* ---- Rest wheels: each wheel has its own state and its own save timer. A value is saved only while a gesture of the person is
++   active on THAT wheel: from touch / pointer down until 1.5 s after the finger lifts (covers momentum scrolling), or 1.5 s after
++   a mouse-wheel or key step. After that the gesture is over and scrolling done by the app (opening the sheet, turning the timer
++   off or on) saves nothing. Nothing is saved while the timer is off, or if the value did not change. ---- */
++const WHG=1500;
++function whU(w,ev){const t=ev&&ev.type;if(t==='pointerdown'||t==='touchstart'){w._down=1;w._gEnd=0}else w._gEnd=Date.now()}
++function whE(w){if(w._down){w._down=0;w._gEnd=Date.now()}}
++const whLive=w=>!!w._down||(w._gEnd>0&&Date.now()-w._gEnd<WHG);
++function whS(w){const i=Math.max(0,Math.min(RV5.length-1,Math.round(w.scrollTop/44)));w.querySelectorAll('.wi').forEach((x,k)=>x.classList.toggle('on',k==i+2));
++ if(!whLive(w))return;clearTimeout(w._t);w._t=setTimeout(()=>{w._t=0;if(!w.isConnected)return;const n=w.dataset.n,k=w.dataset.k;if(rtIsOff(n))return;
++  const j=Math.max(0,Math.min(RV5.length-1,Math.round(w.scrollTop/44))),v=RV5[j];if(restOf(n)[k]===v)return;
 +  const R0={...(pref.rest||{})};R0[n]={...restOf(n),[k]:v};pref.rest=R0;if(XS&&k=='w'){const q=S_(XS.id)&&S_(XS.id).ex[XS.j];if(q&&q.n==n)delete q.rest}
 +  try{localStorage.setItem('tlp',JSON.stringify(pref))}catch(e){}sv()},150)}
  sbBoot();applyAlias();tmB();R();window._sbNew?sbIn():initSync();bootChk();
