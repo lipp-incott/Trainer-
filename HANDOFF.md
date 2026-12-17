@@ -63,3 +63,20 @@ Copy this block for every milestone or transfer:
 - Dependencies / overlapping work: none with 1.2.7 or Phase 22. D2 waits for the 1.2.7 mus() fix and Phase 23.
 - Recommended next task: implement D1 on a branch with the test plan in audit section 10.
 - Review owner: product owner
+
+### 2026-12-17, Phase 22 implementation prep (Thread 2)
+
+- Date/time: 2026-12-17, 3:10 PM PT
+- Workstream / phase: Phase 22 mobile UX
+- Status: Ready for review (plan). Prototype approved by independent review. Implementation not started.
+- Baseline branch + commit SHA: plan checked against the 1.2.7 candidate = main 1.2.6 (be8ca7ec…) + PR 7 diffs, reproducing index.html 65e0827f…3bc9 and client/app.html 0ad9798b…23dd. Branch claude/project-thread-31geaw (PR 6).
+- Scope and acceptance criteria: prototype/phase22/IMPLEMENTATION-PLAN.md (code map, four build slices, automated test plan); acceptance criteria in Phase22-proposal.txt.
+- Completed changes: prototype revision 2; implementation plan; coordination-file updates.
+- Changed files / proposed files: only prototype/phase22/* and the four coordination files. Future build: index.html (regenerating client/app.html), viewport line of client/index.html.
+- Tests executed: prototype only, headless Chromium + Playwright: 24/24 regression and 49/49 review-fix checks, 0 script errors (prototype/phase22/tests/). Code map verified by reproducing the 1.2.7 candidate and diffing function lists against 1.2.6.
+- Tests not executed and why: no app tests (no app change). Real-device swipe feel, Wake Lock and VoiceOver can't be automated.
+- Risks, migration and rollback: no database or stored-data change; rollback = previous app files. Gestures behind a Settings switch.
+- Open questions / approval needed: D-010 (P22-D1–D4), sent to coordinator.
+- Dependencies / overlapping work: waits for PR 7 (1.2.7) live; rebase on PR 5 (1.2.8 D1) if it lands first. Never edits clg*/im*/sb* sync code or the 1.2.7 rest wheels.
+- Recommended next task: once 1.2.7 is live, re-check the code map on the live commit, then build slice P22-1.
+- Review owner: ChatGPT technical lead, then product owner

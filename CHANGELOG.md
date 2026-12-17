@@ -2,6 +2,11 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## Unreleased — Phase 22 (planning only, no app change)
+
+- 2026-12-17: interactive prototype of the approved Phase 22 design (PR 6, `prototype/phase22/`); revision 2 fixes six review findings, 49 + 24 automated checks pass; approved by independent review.
+- 2026-12-17: implementation and test plan against the 1.2.7 candidate (`prototype/phase22/IMPLEMENTATION-PLAN.md`). No app files changed.
+
 ## Unreleased — Library 1.2.7
 
 - Proposed corrective release: investigate outstanding workout synchronization correctness findings.
