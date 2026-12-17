@@ -1,0 +1,26 @@
+# Trainer Log — Coordination changelog
+
+This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
+
+## Unreleased — Library 1.2.7
+
+- Proposed corrective release: investigate outstanding workout synchronization correctness findings.
+- Evaluate revision semantics and legacy-function retirement.
+- No completed code, tests, deployment or migration is claimed here.
+
+## Library 1.2.6 — reviewed release candidate
+
+From the supplied review package, `docs/LIBRARY_126_CHANGES.md`:
+- Required revision-checked acknowledgement path; coach app does not call the old two-argument fallback.
+- Safe pending state when the acknowledgement function is unavailable; idempotent import and retry handling.
+- Rest timer off/on control and RPE preference controls.
+- Exercise catalog (924 definitions), variation tracking and media reported unchanged from 1.2.5.
+- Reported regression result: 1,473 checks across 41 runs, no failures; isolated PostgreSQL: 23 checks, no failures.
+- Reported release limitations: real Supabase, Windows, real-device and GitHub deployment verification outstanding in the package.
+- Subsequent review raised an additional synchronization finding; see PROJECT_STATUS.md.
+
+Deployment status and actual release date: not independently confirmed.
+
+## Changelog practice
+
+For each accepted change, record date, version/phase, commit or PR, user-visible change, migration/compatibility effects, test evidence and release status. Keep unreleased changes distinct from deployed releases.
