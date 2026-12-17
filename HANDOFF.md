@@ -44,3 +44,22 @@ Copy this block for every milestone or transfer:
 - No real client data, API secrets, private keys or production credentials in handoffs.
 - Do not deploy, run live database migrations, or merge unreviewed changes without explicit owner approval.
 - If documentation conflicts with actual code or Git history, flag the discrepancy and confirm the latest evidence rather than guessing.
+
+## Handoff log
+
+### 2026-12-17, exercise library audit (Thread 3)
+
+- Date/time: 2026-12-17, 2:15 PM PT
+- Workstream / phase: Exercise catalog research
+- Status: Ready for review. Read-only; nothing implemented.
+- Baseline branch + commit SHA: main 2cd693b (index.html be8ca7ec…0c87, client/app.html c77f6598…f7af, matching the 1.2.6 release hashes)
+- Scope and acceptance criteria: audit the 924 definitions and the 1.2 catalog overlay; propose identity-safe fixes; no code, data or schema change.
+- Completed changes: audit document (Claude Doc "Trainer Log — Exercise library audit (Thread 3)", https://claude.ai/artifact/6Zoqnha6nWCtnkC2jNuDhQ); decisions D1–D12 settled at the owner's request (DECISIONS.md D-009); D1 change spec (audit section 10).
+- Changed files / proposed files: this branch changes only PROJECT_STATUS.md, DECISIONS.md, HANDOFF.md. D1, when approved, changes the XM block in index.html and regenerates client/app.html via tests/build_client_app.py.
+- Tests executed: Node extraction of LX/XM/EXCAT/GM from index.html at 2cd693b, rerunning lxFind with the catalog override and hidden-picture redirect: 924 definitions (876 base + 48 additions), 186 XM keys, 141 GM keys; all 17 D1 rows confirmed (current vs target, equipment, weight step, barbell flag). XM/GM/EXCAT blocks identical in index.html and client/app.html.
+- Tests not executed and why: tests/run_all.py and Windows quick run not run, because no app file changed and tests/ is not in the GitHub repo.
+- Risks, migration and rollback: D1 changes how-to, muscles (past charts recalculate), weight step for 3 names and the hero picture for 7 names that today show the owner's gv picture. No stored data changes; rollback = previous index.html.
+- Open questions / approval needed: owner go-ahead to implement D1 after 1.2.7; owner may overrule D4–D7 and D9 from gym knowledge.
+- Dependencies / overlapping work: none with 1.2.7 or Phase 22. D2 waits for the 1.2.7 mus() fix and Phase 23.
+- Recommended next task: implement D1 on a branch with the test plan in audit section 10.
+- Review owner: product owner
