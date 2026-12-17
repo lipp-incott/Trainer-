@@ -13,7 +13,7 @@ from pathlib import Path
 
 # logged name (lower case, as stored in XM) -> definition name. Audit doc sections 9-10.
 D1={
- 'split squat':'Split Squat with Dumbbells',              # A1 was Split Squats (a stretch)
+ 'split squat':'Split Squat with Dumbbells',              # A1 owner: Bulgarian split squat (this definition is rear-foot-elevated). Was Split Squats (a stretch)
  'barbell split squat':'Barbell Split Squat (Stationary)',# A2 was Split Squats (a stretch)
  'reverse lunge':'Dumbbell Rear Lunge',                   # A3 was Crossover Reverse Lunge (a stretch)
  'single leg press':'Single-Leg Leg Press',               # A4 was Leg Press (two legs)
@@ -27,7 +27,7 @@ D1={
  'jump squat':'Freehand Jump Squat',
  'clap push up':'Plyo Push-up',
  'low cable fly':'Low Cable Crossover',
- 'lateral cable raise':'Cable Seated Lateral Raise',
+ 'lateral cable raise':'Standing Low-Pulley Deltoid Raise',  # owner 2026-12-17: standing cable lateral raise (Cable Seated Lateral Raise is a seated bent-over rear-delt raise)
  'cable bench press':'Cable Chest Press',                 # D9
  'assisted pull up':'Band Assisted Pull-Up',              # D9
 }

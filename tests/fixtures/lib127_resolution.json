@@ -1,5 +1,5 @@
 {
-"note": "Library 1.2.6 as the app resolves it (lxFind in the running 1.2.6 coach app): logged name -> definition name, for every XM and picture-map name",
+"note": "Library 1.2.7 candidate round 2 (PR 7, commit 0151ce4, app/index.html 65e0827f...) as the running coach app resolves it: logged name -> definition name, every XM and picture-map name. Identical to 1.2.6.",
 "resolve": {
 "ab roller": "Ab Roller",
 "ab wheel": "Ab Roller",

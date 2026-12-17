@@ -28,6 +28,7 @@ Source: [Phase 22 mobile UX audit and implementation proposal](https://claude.ai
 | D-008.6 | Offline launch (O6) | Not in Phase 22. Revisit with a version check once 1.2.7 is stable. | Avoids stale cached versions on phones. |
 | D-008.7 | Older workout screen in client/index.html | Treat as still reachable. Phase 22 leaves it unchanged. | Removing it is a separate cleanup that needs owner approval. |
 | D-008.8 | Gesture decisions 3–5 (1.2.6 closeout doc) | Phone back = in-app Back; tab swipes yes, header strip only on a live Workout tab; exercise swipes from the exercise header only, never over set rows. | Every gesture keeps its existing button; Settings kill switch. |
+| D-010 | Approved by owner (2026-12-17) | D1 mapping clarifications: split squat = Bulgarian split squat (Split Squat with Dumbbells, rear foot elevated); cable bench press = Cable Chest Press; assisted pull up = Band Assisted Pull-Up; clap push up shares Plyo Push-up; lateral cable raise = standing cable lateral raise (Standing Low-Pulley Deltoid Raise), not the seated bent-over Cable Seated Lateral Raise. | No new catalog entry needed. Logged names, history and device mappings preserved. |
 
 ## How to record decisions
 

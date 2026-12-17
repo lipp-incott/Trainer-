@@ -73,3 +73,10 @@ Copy this block for every milestone or transfer:
 - Not run: Windows quick run, real phone, live Supabase (not touched).
 - Rollback: restore previous index.html and client/app.html. No data to undo.
 - Next: owner checks a few of the 17 names on a phone; after 1.2.7 ships, rerun the patch script on the 1.2.7 index.html, rebuild the client app, run the suite, then publish with approval.
+
+### 2026-12-17 (update), D1 corrections on the 1.2.7 candidate
+
+- Owner corrections applied (D-010): lateral cable raise → Standing Low-Pulley Deltoid Raise; others confirmed.
+- App files removed from the PR: apply with tools/lib128_d1_patch.py on the approved 1.2.7 files, then rebuild the client app.
+- Baseline: 1.2.7 candidate r2 (PR 7, 0151ce4; index.html 65e0827f…). Full run_all incl. lib127_test: 1,530 passed, 0 failed, 43 runs; lib128_test 10/10 after adding D10.
+- Next: when 1.2.7 is approved, re-run the patch + full suite on the approved files; then owner approval to publish.

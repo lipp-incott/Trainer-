@@ -10,8 +10,8 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 
 ## Unreleased — Library 1.2.8 data (exercise D1)
 
-- 17 logged exercise names point at the right library definition (for example split squat no longer shows a hamstring stretch). Only the name → definition table changes; no stored data, names, history or PRs change.
-- Built 2026-12-17 on its own branch; ships after 1.2.7. Details and test evidence: docs/LIBRARY_128_D1.md.
+- 17 logged exercise names point at the right library definition (for example split squat now shows the rear-foot-elevated (Bulgarian) split squat instead of a hamstring stretch; lateral cable raise shows a standing cable lateral raise). Only the name → definition table changes; no stored data, names, history or PRs change.
+- 2026-12-17: owner confirmed split squat, cable bench press, assisted pull up (bands), clap push up; lateral cable raise corrected. Tested on the 1.2.7 candidate round 2: 1,530 passed, 0 failed. Ships after 1.2.7. Details: docs/LIBRARY_128_D1.md.
 
 ## Library 1.2.6 — reviewed release candidate
 
