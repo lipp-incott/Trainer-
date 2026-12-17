@@ -80,3 +80,11 @@ Copy this block for every milestone or transfer:
 - App files removed from the PR: apply with tools/lib128_d1_patch.py on the approved 1.2.7 files, then rebuild the client app.
 - Baseline: 1.2.7 candidate r2 (PR 7, 0151ce4; index.html 65e0827f…). Full run_all incl. lib127_test: 1,530 passed, 0 failed, 43 runs; lib128_test 10/10 after adding D10.
 - Next: when 1.2.7 is approved, re-run the patch + full suite on the approved files; then owner approval to publish.
+
+### 2026-12-17, mus() custom-exercise muscle fix (exercise research thread)
+
+- Status: Ready for review, not published. Independent of D1 (tools/lib128_mus_patch.py).
+- Bug: custom exercises store app muscle keys; musD() read them via the library-word table, dropping 8 of 13. Reproduced on 1.2.7 r2 (quads+hams main scored glutes 0.5 only).
+- Tests: lib128_mus_test 7/7 (4/7 fail on unfixed code). Full run_all on 1.2.7 r2 + D1 + fix: 1,538 passed, 0 failed, 44 runs, 0 unmocked Supabase requests. All 924 built-in definitions give identical muscles.
+- Not run: Windows quick run, real phone. Rollback: previous index.html and client/app.html.
+- Release order: approved 1.2.7 -> lib128_d1_patch.py -> lib128_mus_patch.py -> build_client_app.py -> full suite -> owner approval.

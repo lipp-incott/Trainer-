@@ -29,6 +29,7 @@ Source: [Phase 22 mobile UX audit and implementation proposal](https://claude.ai
 | D-008.7 | Older workout screen in client/index.html | Treat as still reachable. Phase 22 leaves it unchanged. | Removing it is a separate cleanup that needs owner approval. |
 | D-008.8 | Gesture decisions 3–5 (1.2.6 closeout doc) | Phone back = in-app Back; tab swipes yes, header strip only on a live Workout tab; exercise swipes from the exercise header only, never over set rows. | Every gesture keeps its existing button; Settings kill switch. |
 | D-010 | Approved by owner (2026-12-17) | D1 mapping clarifications: split squat = Bulgarian split squat (Split Squat with Dumbbells, rear foot elevated); cable bench press = Cable Chest Press; assisted pull up = Band Assisted Pull-Up; clap push up shares Plyo Push-up; lateral cable raise = standing cable lateral raise (Standing Low-Pulley Deltoid Raise), not the seated bent-over Cable Seated Lateral Raise. | No new catalog entry needed. Logged names, history and device mappings preserved. |
+| D-011 | Proposed (2026-12-17, exercise research thread); assigned by coordinator, needs owner approval to release | Fix mus() so custom-exercise muscles are counted (8 of 13 app muscle keys were dropped). One expression in musD(); built-in definitions unchanged (all 924 checked). Ships as tools/lib128_mus_patch.py, independent of D1. | Changes muscle analytics for custom exercises only (corrects them). No stored data change. docs/LIBRARY_128_MUS.md |
 
 ## How to record decisions
 

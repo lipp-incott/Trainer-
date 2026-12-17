@@ -1,0 +1,33 @@
+# Library 1.2.8 — custom-exercise muscles are counted (mus() fix)
+
+Status: ready for review. **Not published.** No app files in the PR. Independent of D1: apply either or both.
+
+## The bug (reproduced on 1.2.7 candidate r2)
+
+Custom exercises save their muscles with the app's own keys (chest, delts, tri, bi, fore, lats, traps, lback,
+abs, quads, hams, glutes, calves). `musD()` reads every definition through `LXM`, the table for the built-in
+library's words (quadriceps, hamstrings, shoulders...). Only the 5 keys that happen to be the same word (chest,
+lats, traps, glutes, calves) survived. The other 8 were dropped and the app fell back to guessing from the name.
+
+Example: a custom exercise with main muscles quads and hamstrings, secondary shoulders, triceps and glutes
+scored `{glutes: 0.5}` on 1.2.7 r2. With the fix: `{quads: 1, hams: 1, delts: 0.5, tri: 0.5, glutes: 0.5}`.
+
+Effect: muscle chips, muscle-volume charts and the muscle map were wrong for every custom exercise using those 8.
+
+## The fix
+
+One expression in `musD()`: a muscle that is not a library word is accepted when it is one of the app's 13 keys
+(`LXM[x]||(MORD.includes(x)?x:'')`). Built-in and catalog definitions only use library words, so their result is
+unchanged (checked for all 924). A trainer's own muscle setting (`pref.mus`) still wins. No stored data changes;
+past charts for custom exercises recalculate.
+
+    python tools/lib128_mus_patch.py app/index.html     # refuses unless the exact 1.2.7 musD code is found once
+    python tests/build_client_app.py
+
+## Tests (baseline: 1.2.7 candidate r2, PR 7, 0151ce4)
+
+- New `lib128_mus_test` (7 checks). On unfixed 1.2.7 r2: 3 passed, 4 failed (M1, M2, M5, M6), as expected.
+- Full `run_all.py` on 1.2.7 r2 + D1 + this fix (Linux, Chromium, mocked Supabase): **1,538 passed, 0 failed, 44 runs, 0 unmocked Supabase requests** (`docs/lib128-raw/full_suite_127r2_d1_mus.txt`). `lib128_mus_test` 7/7.
+- Fixture `tests/fixtures/lib127_library_mus.json`: mus() of all 924 definitions on unfixed 1.2.7 r2.
+
+Not run: Windows quick run, real phone. Rollback: previous index.html and client/app.html.

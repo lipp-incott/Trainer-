@@ -13,6 +13,11 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 - 17 logged exercise names point at the right library definition (for example split squat now shows the rear-foot-elevated (Bulgarian) split squat instead of a hamstring stretch; lateral cable raise shows a standing cable lateral raise). Only the name → definition table changes; no stored data, names, history or PRs change.
 - 2026-12-17: owner confirmed split squat, cable bench press, assisted pull up (bands), clap push up; lateral cable raise corrected. Tested on the 1.2.7 candidate round 2: 1,530 passed, 0 failed. Ships after 1.2.7. Details: docs/LIBRARY_128_D1.md.
 
+## Unreleased — Library 1.2.8 custom-exercise muscles
+
+- Muscle chips, charts and the muscle map now count all muscles picked for a custom exercise (before, 8 of 13 choices were dropped, for example quads and hamstrings). Built-in exercises unchanged.
+- Built 2026-12-17; tested on 1.2.7 candidate r2 + D1: 1,538 passed, 0 failed. Not published. Details: docs/LIBRARY_128_MUS.md.
+
 ## Library 1.2.6 — reviewed release candidate
 
 From the supplied review package, `docs/LIBRARY_126_CHANGES.md`:
