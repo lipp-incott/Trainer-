@@ -1,0 +1,464 @@
+Trainer Log — Phase 22 mobile UX audit and implementation proposal
+ · 
+Phase 22 should fix 18 essential mobile issues, 7 of them high priority, before adding swipe gestures. The two biggest: the rest/RIR card hides the set rows after every logged set, and the client profile card fills half the screen on every client tab. No code, schema, exercise data, sync logic or production files were changed. Implementation waits for your approval and the verified 1.2.7 baseline.
+Baseline and scope
+The audit read commit 2cd693b (main, lipp-incott/Trainer-, 17 Dec 2026). That is the 1.2.6 baseline. The coach app (index.html) and the personal/client app (client/app.html) share one engine and byte-identical CSS, so most fixes land in both files the same way. The sign-in gate (client/index.html) was audited separately.
+How it was checked
+Code reading of about 560 KB of app script and 80 KB of CSS. The 680 KB embedded exercise list was skipped.
+
+Headless Chrome with touch emulation and the network blocked. Viewports: 320×568 (iPhone SE 1st gen), 375×667 (SE 3rd gen), 390×844 (iPhone 14), 360×780 (Android), 844×390 (phone landscape), 820×1180 (iPad).
+
+A test client was created through the UI, and a real workout was logged on it: 3 exercises added, 2 sets logged with RIR, then finished. Nine screens were swept at every viewport. Each sweep checked for sideways overflow, tap targets under 40 px, text under 12 px, and controls a keyboard or screen reader can’t reach.
+
+The client app was loaded in a test harness with a fake session, so its four tabs could be checked offline. No Supabase calls were made.
+
+Boundary with the 1.2.7 investigation. This audit doesn’t touch muscle mapping, the custom-exercise editor, exercise definitions, variations, exercise media or picker filter contents. Where a mobile issue sits on one of those screens, Phase 22 changes only layout or markup, and the item is marked coordinate with 1.2.7.
+Relationship to the existing gesture plan. The 22.1–22.7 gesture plan in the 1.2.6 closeout doc stays as it is. It becomes track C below and runs after the essential fixes. Its decisions 3–5 are still open.
+Findings
+24 issues, sorted by priority. P1 blocks smooth use on a phone. P2 is an accessibility or reliability gap. P3 is polish. There was no sideways overflow at any viewport. Safe areas, Reduce Motion, the keyboard viewport fix and the 44 px logging controls already work well.
+ID
+ | Area
+ | Issue
+ | Evidence
+ | Priority
+ | Type
+ | 
+M1
+ | Exercise logging
+ | Rest/RIR card covers the toolbar and all remaining set rows after every logged set
+ | 390×844 capture: sets 2–3 hidden until ✕ or a rating; card grows after rating
+ | P1
+ | Essential
+ | 
+M2
+ | Client tabs
+ | Full profile card repeats on all 5 client tabs
+ | Tab content starts near y=420 of 844 on iPhone 14, below the fold on SE
+ | P1
+ | Essential
+ | 
+M3
+ | Landscape
+ | Sticky header (~120 pt) and floating nav (~70 pt) take half of a 390 pt screen
+ | 844×390: no workout content visible
+ | P1
+ | Essential
+ | 
+M4
+ | Navigation
+ | Phone back gesture or button leaves the app
+ | Gesture plan 22.6
+ | P1
+ | Essential
+ | 
+M5
+ | Finish workout
+ | Finishes instantly with exercises still empty
+ | Finished with 2 of 3 exercises at 0 sets, no prompt (finS)
+ | P1
+ | Essential
+ | 
+M6
+ | Whole app
+ | maximum-scale=1 blocks pinch zoom on Android
+ | Viewport tag in all 3 files
+ | P1
+ | Essential
+ | 
+M7
+ | Logging, lists
+ | Suggested next-set values and secondary text are too faint
+ | --m2 #5c5e6b: 2.2–3.0:1 contrast (4.5:1 needed)
+ | P1
+ | Essential
+ | 
+M8
+ | Navigation, lists
+ | Bottom tabs and about 56 tap areas can’t be reached by keyboard or Switch Control
+ | Tabs are links with no href; rows, calendar days and Add exercise are divs; no aria-current
+ | P2
+ | Essential
+ | 
+M9
+ | Sheets (59 kinds)
+ | Sheets aren’t announced as dialogs; focus isn’t moved in or returned
+ | No role="dialog"; header ✕ has no label
+ | P2
+ | Essential
+ | 
+M10
+ | Set inputs
+ | Screen reader reads the ghost value (“8”, “135”) as the field name
+ | Placeholder is the only name on rows 2+
+ | P2
+ | Essential
+ | 
+M11
+ | Workout list
+ | Reordering needs a 380 ms long-press drag
+ | A ▲▼ reorder mode exists but is switched off (roBar)
+ | P2
+ | Essential
+ | 
+M12
+ | RIR prompt
+ | “Turn off RPE” sits in every prompt; one tap turns it off everywhere. The prompt asks RIR, the button says RPE
+ | Rendered in rbR
+ | P2
+ | Essential
+ | 
+M13
+ | Live workout
+ | Phone can sleep during rest
+ | No Screen Wake Lock
+ | P2
+ | Essential
+ | 
+M14
+ | Text size
+ | Some labels are too small and nothing follows the phone’s text size
+ | 75 CSS rules under 13 px; up to 54 items under 12 px on Progress; all sizes fixed px
+ | P3
+ | Essential
+ | 
+M15
+ | Header at 320 pt
+ | Sync pill wraps onto its own line
+ | +45 pt on iPhone SE 1st gen
+ | P3
+ | Essential
+ | 
+M16
+ | Toasts
+ | Toasts cover content above the nav; errors vanish after 3.6 s
+ | Toast covered Add exercise after adding a workout
+ | P3
+ | Essential
+ | 
+M17
+ | Exercise names
+ | Names cut mid-word, hiding the variant
+ | “Barbell Bench Press - M…” in list and picker. Coordinate with 1.2.7
+ | P3
+ | Essential
+ | 
+M18
+ | Workout progress
+ | Progress counts only exercises with planned sets
+ | “Workout 2/3 · 67%” with 2 exercises not started
+ | P3
+ | Essential
+ | 
+M19
+ | Thumbnails
+ | Loading placeholder is a white square on the dark theme
+ | Bench and Row tiles. Media itself is 1.2.7/library scope
+ | P3
+ | Optional
+ | 
+M20
+ | Exercise rows
+ | Row options only by long-press (“hold for options”)
+ | No visible ⋯ on the row
+ | P3
+ | Optional
+ | 
+M21
+ | Exercise picker
+ | No recent or frequent exercises for this client; search every time
+ | Picker shows All, Favorites, Push/Pull/Legs/Core
+ | P3
+ | Optional
+ | 
+M22
+ | Home-screen app
+ | No web manifest, theme colour, touch icon or status-bar style
+ | &lt;head&gt; of all 3 files
+ | P3
+ | Optional
+ | 
+M23
+ | Offline launch
+ | Opening the app needs a connection; the font comes from Google Fonts
+ | No service worker
+ | P3
+ | Needs decision
+ | 
+M24
+ | Client sign-in page
+ | client/index.html still holds an older workout screen
+ | Who reaches it wasn’t verified
+ | P3
+ | Needs decision
+ | 
+Essential improvements, in build order
+There are three tracks. A fixes the workout screen, B fixes layout and accessibility, and C is the existing gesture plan. Each package ships in both builds, changes no stored data and keeps every current button where it is. A and B come before C, because C builds on B’s changes to sheets and navigation.
+Track A — Workout screen
+A1 Rest/RIR card stops covering the sets (M1). It becomes a compact bar docked in the empty space under Log Set: timer, −10 / Pause / +10 / Skip on one row. The RIR buttons show as one row above it and fold away once a rating is tapped. Set rows 2+ stay visible and editable during rest. Exercise toolbar stays visible.
+
+A2 Finish check (M5). If any exercise has unfinished planned sets, Finish opens a short sheet: “2 exercises have no completed sets” with Keep logging, Remove empty exercises and Finish anyway. With all sets done it finishes in one tap, as today.
+
+A3 RIR prompt wording and toggle (M12). The prompt and settings use one term, RIR, after your decision 5 below. “Turn off” moves out of the per-set prompt into the exercise More menu and Settings, where it already exists. Ratings already logged are kept. Coordinate with 1.2.7 if that thread changes the RIR/rest preferences.
+
+A4 Honest workout progress (M18). Workout progress shows exercises done as well as sets (“1 of 3 exercises · 2 of 3 sets”), so empty exercises don’t inflate the percentage. Display only, no change to how sets are counted for analytics.
+
+A5 Keep the screen on (M13). While a workout is open on screen, the app asks the phone to stay awake, where the browser supports it. It releases on finish, close or backgrounding. Settings gets a switch, on by default.
+
+Track B — Layout and accessibility
+B1 Compact client header (M2). The full profile card shows on Overview only. Workout, Progress, Targets and Log get a single 56 pt row: avatar, name, status dot and ⋯. Tapping the name opens Overview. In the personal app, Home keeps its greeting and the other tabs get the compact row.
+
+B2 Landscape and short screens (M3, M15). On screens under 500 pt tall, the header stops being sticky, the search bar collapses to an icon button, and the tab bar shrinks to icons with labels underneath at a smaller height. Under 360 pt wide, the sync pill becomes a dot with an accessible label.
+
+B3 Zoom and contrast (M6, M7). Remove maximum-scale=1 from all three files. Add touch-action: manipulation on controls so double-tap doesn’t zoom, and raise the picker selects from 15 px to 16 px so iOS doesn’t zoom on focus. Text that carries data (ghost next-set values, sub-labels) moves from --m2 to a colour with at least 4.5:1 contrast; --m2 stays for borders and decoration only.
+
+B4 Minimum text size (M14). No text under 12 px. The 75 rules under 13 px are reviewed; data labels go to 12–13 px. Layout is checked at 320 pt after the change.
+
+B5 Real buttons and names (M8, M10). Bottom tabs, exercise rows, calendar days and the Add exercise row become buttons or get role="button", tabindex and Enter/Space handling. Active tab gets aria-current="page". Set inputs get names like “Set 2 reps” and “Set 2 weight”. Long-press on rows is kept.
+
+B6 Sheets as dialogs (M9). One change in sheet() covers all 59 sheets: role="dialog", aria-modal, the title as the label, focus moved to the sheet on open and back to the trigger on close, and a label on the header ✕.
+
+B7 Reorder without dragging (M11). Re-enable the existing ▲▼ reorder mode and reach it from the workout’s ⋯ menu as “Reorder exercises”. Long-press drag stays.
+
+B8 Toasts and names (M16, M17). Toasts sit above the tab bar with a gap and never cover the primary button. Error toasts stay until dismissed. Exercise names wrap to two lines in lists and the picker instead of cutting mid-name. Coordinate with 1.2.7: picker markup only, no filter or data changes.
+
+Track C — Gestures (existing plan, unchanged)
+Build 22.1–22.7 from the 1.2.6 closeout doc: gesture engine and Settings switch, swipe down to close sheets, tab swipes, period swipes, exercise swipes in the logging screen, phone back = in-app Back (M4), and consistent transitions. Two additions from this audit:
+The gesture engine must treat A1’s docked rest bar and B7’s reorder mode as protected zones.
+
+22.6 history integration must work with B6’s focus handling: Back closes the top sheet and returns focus to what opened it.
+
+Optional enhancements
+These are worth doing but aren’t needed for Phase 22 to succeed. Each can ship later on its own.
+ID
+ | Enhancement
+ | Value
+ | Cost and risk
+ | 
+O1 (M21)
+ | “Recent for this client” row at the top of the exercise picker: their last 8 exercises
+ | Saves a search for most adds
+ | Small. Touches picker markup, so do it after 1.2.7
+ | 
+O2 (M20)
+ | Visible ⋯ button on each exercise row, next to the progress ring
+ | Makes row options discoverable without long-press
+ | Takes about 36 px of row width; long names wrap sooner
+ | 
+O3 (M22)
+ | Web manifest, theme colour, touch icon and dark status bar
+ | Proper home-screen app on Android; matching status bar on iPhone
+ | Small. Needs an icon image; no behaviour change
+ | 
+O4 (M14)
+ | Text size setting (Standard / Large / Larger)
+ | Readable at arm’s length in the gym
+ | Medium. Every screen needs a check at the largest size
+ | 
+O5 (M19)
+ | Dark loading placeholder for exercise thumbnails
+ | Removes white flashes in lists
+ | Tiny CSS change. Coordinate with library media work
+ | 
+O6 (M23)
+ | Offline launch: cache the app and bundle the Inter font
+ | App opens with no signal
+ | Medium. Caching risks phones running an old version, the problem 1.2.6 already hit. Needs a version check and your decision
+ | 
+Affected files and dependencies
+Phase 22 touches 3 files and no database, sync or exercise data. Function names are from the 1.2.6 code and must be rechecked against 1.2.7.
+Package
+ | index.html and client/app.html (same engine, same CSS)
+ | client/index.html
+ | 
+A1 Docked rest bar
+ | rbR, rtShow/rtHide, afterLog; rest-bar CSS
+ | —
+ | 
+A2 Finish check
+ | finS (new sheet before sumS)
+ | —
+ | 
+A3 RIR wording
+ | rbR, rpeSet, More menu, Settings
+ | —
+ | 
+A4 Workout progress
+ | tWork and the logging-sheet progress line
+ | —
+ | 
+A5 Wake lock
+ | New small helper started by the workout and logging screens; Settings row
+ | —
+ | 
+B1 Compact header
+ | pfHead and the tab renderers
+ | —
+ | 
+B2 Short screens
+ | Header and nav CSS; new height and width media queries
+ | —
+ | 
+B3 Zoom, contrast
+ | Viewport tag; --m2 uses; .pksel select
+ | Viewport tag
+ | 
+B4 Text floor
+ | About 75 CSS rules and about 30 inline sizes in templates
+ | Check only
+ | 
+B5 Buttons, names
+ | navH, xrow/gpRows, calendar cells, set-input template
+ | —
+ | 
+B6 Sheets
+ | sheet, shClose, goBack
+ | —
+ | 
+B7 Reorder
+ | roBar (currently switched off), roT, mvX, workout ⋯ menu
+ | —
+ | 
+B8 Toasts, names
+ | toast; .xn and picker row CSS
+ | —
+ | 
+Track C
+ | New gesture block plus hooks in sheet, go/goBack, setTab, calendar and progress period controls, logging-sheet header (per the gesture plan)
+ | —
+ | 
+Dependencies
+1.2.7 baseline. Implementation starts from the verified 1.2.7 commit, not 2cd693b. Before building, rerun the screen sweep and code search on that commit and update this table. Expect overlap in index.html and client/app.html around the picker, the custom-exercise editor and muscle mapping. Phase 22 will not touch those functions beyond B8’s CSS.
+
+1.2.6 closeout. The open 1.2.6 items (migration check, independent review, two-device sync test) don’t block Phase 22 code, since nothing here touches sync. They should be closed before the Phase 22 release goes live, so one release isn’t stacked on an unverified one.
+
+New preferences. Swipe gestures (from the gesture plan) and Keep screen on are stored per device, like the existing device settings. Before building, I’ll confirm they stay out of the synced data.
+
+Browser support. Screen Wake Lock needs a recent iOS Safari; where it’s missing, A5 does nothing and the Settings row is hidden. Everything else uses standard HTML and CSS.
+
+Acceptance criteria
+Every package must also meet the shared criteria: identical stored data before and after a scripted workout, no script errors, both builds behave the same, and every existing button still works where it is.
+Package
+ | Done when
+ | 
+A1
+ | During rest at 390×844 and 375×667, the next set row and its reps/weight fields are fully visible and editable. The timer stays visible. One tap on a rating folds the RIR row. No rest control is under 44 px
+ | 
+A2
+ | Finish with any unfinished planned sets shows the check sheet; each of its three choices does what it says. Finish with all sets done takes one tap, as today
+ | 
+A3
+ | One term appears in prompt, More menu and Settings. The per-set prompt has no off switch. Logged ratings are unchanged
+ | 
+A4
+ | A workout with 1 of 3 exercises done never shows more than 33% exercise progress
+ | 
+A5
+ | Screen stays on for 5 minutes idle on the workout screen (iPhone, real device). It sleeps normally after Finish or leaving the workout. Switch off = today’s behaviour
+ | 
+B1
+ | On Workout, Progress, Targets and Log, tab content starts within the top 25% of the screen at 390×844 and the top 35% at 320×568
+ | 
+B2
+ | At 844×390, at least the first exercise row of a live workout is visible without scrolling. At 320 pt wide, the header is a single line
+ | 
+B3
+ | Pinch zoom works on Android Chrome. Focusing any field doesn’t zoom on iPhone. All text that carries data reaches 4.5:1 contrast (3:1 for 18 px bold and up)
+ | 
+B4
+ | Automated sweep finds no visible text under 12 px on any audited screen, and no sideways overflow at 320 pt
+ | 
+B5
+ | Every control in the sweep can be reached with Tab and used with Enter or Space. VoiceOver reads tabs as “selected” and set fields as “Set 2 reps”
+ | 
+B6
+ | Opening any sheet moves focus inside it and VoiceOver announces its title. Closing returns focus to the button that opened it. Every ✕ has a label
+ | 
+B7
+ | Exercises can be reordered with ▲▼ only, no drag. Long-press drag still works
+ | 
+B8
+ | No toast covers the primary button on any audited screen. Error toasts stay until tapped. Every exercise name in the sweep shows in full (two lines max)
+ | 
+Track C
+ | As in the gesture plan’s checks, plus: swipes never start on A1’s rest bar or in B7’s reorder mode
+ | 
+Testing and rollback
+Each package is tested before the next one starts. In every report I’ll list which tests actually ran, which couldn’t, and why. Nothing is pushed to GitHub or published until you approve the release.
+Automated, in this workspace (headless Chrome, touch on, network blocked)
+Rerun this audit’s sweep on both builds at all six viewports, before and after each package. Compare overflow, targets under 40 px, text under 12 px, and controls that can’t be reached by keyboard against today’s numbers.
+
+Scripted workout on a test client: add 3 exercises, log sets with and without RIR, rest timer −10/+10/Skip, reorder with ▲▼, superset, finish with and without empty exercises.
+
+Fingerprint all stored data before and after step 2. Only the workout itself may differ.
+
+Keyboard pass: Tab through every audited screen and sheet; check focus order, focus return after closing, and visible focus.
+
+Contrast check of every colour pair used for data text.
+
+Screenshots of each changed screen at 390×844, 320×568 and 844×390, before and after, attached to the release report.
+
+Personal app checked in the same test harness used here (fake session, no network).
+
+Manual, on your devices
+iPhone Safari and the home-screen app: log a full workout; check the rest bar leaves the sets visible, the screen stays on during rest, and nothing zooms when a field is focused.
+
+iPhone with VoiceOver on: open a client, log one set, close a sheet.
+
+iPhone sideways on a stand: log a set.
+
+Android Chrome, if you have one: pinch zoom and the back button.
+
+One coached client test account on the real backend: confirm the client app looks and logs the same.
+
+What can’t be tested here: real iPhone keyboard behaviour, Wake Lock, VoiceOver, and anything against Supabase. Those stay in the manual list.
+Rollback. Every package is display-only, so rolling back is re-uploading the previous index.html and client/app.html (and client/index.html if B3 changed it). No data is migrated. The new device settings are simply ignored by the older build.
+Decisions and limits of this audit
+All 8 decisions were settled on 17 Dec 2026. The owner handed them to Claude’s judgment, and each follows the recommendation below. They are also recorded in DECISIONS.md. Nothing is built until Library 1.2.7 is verified and live.
+#
+ | Decision
+ | Decided
+ | 
+1
+ | Approve tracks A and B as Phase 22’s essential scope, built before the gesture track C
+ | Yes. Tracks A and B first, then gesture track C. Gestures help most once the screens underneath are fixed
+ | 
+2
+ | Compact client header on every tab except Overview (B1)
+ | Yes. Full profile card stays on Overview; other tabs get a one-line header that opens it
+ | 
+3
+ | Finish check offers Keep logging, Remove empty exercises and Finish anyway (A2)
+ | Yes. Keep logging is the default button; Remove empty exercises never touches sets with data
+ | 
+4
+ | Keep screen on during workouts, on by default (A5)
+ | Yes, on by default with a Settings switch, stored per device. Fails silently where the phone doesn’t support it
+ | 
+5
+ | Which term the app uses: RIR (“reps in reserve”, what the prompt asks) or RPE (what the buttons and settings say)
+ | RIR everywhere in visible text only. Stored data and settings keys (such as pref.rpeOff) keep their names, so saved logs, backups and restores are unaffected
+ | 
+6
+ | Include offline launch (O6) in Phase 22 or later
+ | Later. Not in Phase 22; revisit with a version check once 1.2.7 is stable
+ | 
+7
+ | Is the older workout screen inside client/index.html still meant to be reachable?
+ | Treat it as still reachable. Phase 22 leaves it unchanged; removing it would be a separate cleanup that needs the owner’s approval
+ | 
+8
+ | Gesture plan decisions 3–5 (phone back, tab swipes on a live workout, exercise swipes)
+ | As recommended in the 1.2.6 closeout doc: phone back = in-app Back; tab swipes yes, but only the header strip on a live Workout tab; exercise swipes from the exercise header only, never over set rows
+ | 
+Not verified in this audit
+Real-device behaviour: iPhone keyboard over the logging screen, VoiceOver, Wake Lock, Android back and zoom. All findings come from headless Chrome emulation and code reading.
+
+Screens with large data sets. The test client had one workout, so Progress, Log and Calendar weren’t checked with years of history.
+
+The client app was run with a fake session and no network, so sign-in, linking and sync states weren’t seen.
+
+Exercise picker contents, thumbnails and muscle data were left to the 1.2.7 investigation.
+
+Everything here is against 2cd693b. Findings and function names must be rechecked on the verified 1.2.7 commit before building.
+
+
