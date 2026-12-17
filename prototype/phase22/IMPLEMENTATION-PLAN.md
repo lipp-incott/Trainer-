@@ -1,6 +1,6 @@
 # Phase 22: implementation and test plan (against the Library 1.2.7 candidate)
 
-Status: **ready to start when 1.2.7 is verified and live. No app files have been changed.**
+Status: **Complete. Awaiting the owner's authorization to begin Phase 22.** Before the first edit, the plan is re-checked against the final released 1.2.7 code (§8). No app files have been changed.
 Prepared 2026-12-17. The design is the approved prototype in this folder (`prototype.html`, revision 2, approved by the independent review). Implementation must match it. Any change to the design goes back for approval.
 
 ## 1. Baseline and order
@@ -19,7 +19,7 @@ This plan was checked against the 1.2.7 candidate. It was rebuilt from `main` (1
 - The 1.2.7 rest-time wheels: `restBtn` and `whS`/`whU`/`whE` as redefined at the end of the 1.2.7 file. A1 changes the rest **bar** only, never the wheels sheet.
 - Exercise data, definitions, muscle mapping, the picker's contents, media (`ex/`, `gv/`).
 - Stored data shapes, localStorage keys, backup/restore, workout calculations. New preferences go in the existing `pref` object as new keys (`pref.wakeOff`, `pref.swipeOff`). They are device-only, like `rtOff`/`rpeOff`, and older builds ignore them.
-- `client/index.html`'s older workout screen (D-008.7).
+- `client/index.html`'s older workout screen (D-011.7).
 - `client/app.html` is never edited by hand. It is regenerated with `tests/build_client_app.py`.
 
 ## 3. Code map (line numbers from the 1.2.7 candidate `index.html`)
@@ -41,7 +41,7 @@ This plan was checked against the 1.2.7 candidate. It was rebuilt from `main` (1
 | B8 Toasts, names | `toast` 745, `.xn` CSS | Toast layer above the nav. `err` toasts stay until tapped. This includes 1.2.7's new sync toasts, which is intended |
 | Review fix 1 | set inputs in the logging sheet | Logged sets stay editable and save on input. A blank keeps the logged value. A "Saved" tick appears. Same stored fields as today |
 | Review fix 3 | `R()` (143 call sites), `toast` | Add `Rsoft()`: if a logging input has focus, defer the render to `focusout`. Timer expiry, sync (`clgAuto` path) and toast timeouts call `Rsoft()`. User actions still call `R()`. `R()` restores focus and caret by id |
-| Track C | new gesture block; hooks in `sheet`, `go`/`goBack`, `setTab` 1443, calendar, progress period, logging header | Prototype rules: 2:1 horizontal, 24 px edge zones left to iOS, never on inputs, rest bar or reorder mode, Settings switch. 22.6: `pushState` per sheet/screen, `popstate` → `goBack()` |
+| Track C (gestures off by default, D-010.3) | new gesture block; hooks in `sheet`, `go`/`goBack`, `setTab` 1443, calendar, progress period, logging header | Prototype rules: 2:1 horizontal, 24 px edge zones left to iOS, never on inputs, rest bar or reorder mode, Settings switch. 22.6: `pushState` per sheet/screen, `popstate` → `goBack()` |
 
 ## 4. Build slices (one PR each, each independently revertable)
 
@@ -71,8 +71,37 @@ All tests run in this workspace: Python and Playwright with mocked Supabase (`te
 | Track C | Positive and negative swipe cases, vertical scroll, edge zones, inputs, rest bar, reorder, switch off | CDP touch events (from the prototype suite) |
 | 22.6 | Back closes the top sheet, then the screen. The Supabase sign-in link still works | `history.back()` script, plus the existing auth-link test |
 | Sync untouched | All 1.2.7 sync tests still pass, and Phase 22 changes no sync function | The 1.2.7 suite, plus a hash check that the `clg*`/`im*` function bodies are byte-identical to 1.2.7 |
+| Deferred rendering vs sync | Sync and acknowledgement are byte-for-byte identical to 1.2.7 with and without typing, and an update to the open workout renders at once | See §5a |
 
-**Cannot be automated:** how swipes feel on a real iPhone or Android, real Wake Lock behaviour, and VoiceOver/TalkBack. These are reported as "not verified" and never as passed (see decision P22-D3).
+### What cannot be verified automatically
+
+These items will be listed as **not verified** in every report and never as passed. Mitigations are noted.
+
+| Item | Why it can't be automated here | Mitigation |
+| --- | --- | --- |
+| How swipes feel on a real iPhone/Android, and conflicts with Safari's own edge-swipe back in the browser and the home-screen app | Emulated touch is not the real gesture recogniser | Gestures off by default (D-010.3); 24 px edge zones; every swipe also has a button |
+| Screen Wake Lock on real devices (iOS 16.4+, Android Chrome) | Headless Chromium has no real screen to keep awake | Instrumented request/release sequence is tested; it fails silently where unsupported; Settings switch |
+| VoiceOver / TalkBack reading order and announcements | No screen reader in the test environment | axe-core rules, roles, names and focus order are tested |
+| Real on-screen keyboard over the docked rest bar (iOS viewport resize) | Emulation has no software keyboard | Layout is tested at reduced viewport heights down to 390 px tall |
+| Performance on old phones | No real hardware | No new heavy work; rendering stays the app's existing `R()` |
+| Live Supabase | Out of scope: Phase 22 makes no database or sync change | 1.2.7's sync tests run unchanged against mocked Supabase |
+
+## 5a. Deferred rendering and synchronization (review fix 3)
+
+Rule: **deferral changes only when the screen is redrawn, never what is saved, acknowledged or sent.**
+
+1. **Sync code is not edited.** No `clg*`, `im*` or `sb*` function changes, and no call is moved, delayed or reordered. Sync still saves to the device (`clgPersist`, localStorage) and acknowledges the server exactly as in 1.2.7, and only then calls `R()`, as today.
+2. **The deferral lives inside `R()` only.** `R()` skips the redraw and sets a "pending" flag only when all of these are true: (a) a set input in the open logging sheet has focus; (b) the call didn't come from the person's own tap or keypress (a capture-phase listener marks user turns); (c) the workout open in the logging sheet is unchanged by the update (its stored JSON fingerprint is compared before and after).
+3. **If the update changed the workout being edited, `R()` redraws at once, as 1.2.7 does.** The person never types into a stale copy, and conflict handling (`imConflict`, "Updates needing review") stays exactly as in 1.2.7.
+4. **The pending redraw runs on `focusout`, or after 10 s at most**, so sync banners and counts can't stay stale for long.
+5. **Typed values are saved on every keystroke, as today**, so a deferred redraw never holds unsaved data.
+6. **Toasts don't call `R()`.** Error toasts (including 1.2.7's sync messages) stay until tapped (B8).
+
+Tests (mocked Supabase, both builds):
+- A client workout arrives for another client while the coach types → focus and caret are kept, the import is in localStorage immediately, the acknowledgement RPC payloads match a 1.2.7 run byte for byte, and the screen updates on blur.
+- A newer revision of the workout being edited arrives → the screen redraws at once and the result equals 1.2.7's (conflict entry or import, the same in both).
+- The function bodies of `clg*`, `im*` and `sb*` hash identical to the released 1.2.7.
+- The full 1.2.7 sync suite (`tests/run_all.py`, lib127 tests) passes unchanged.
 
 ## 6. Release and rollback
 
@@ -80,11 +109,21 @@ All tests run in this workspace: Python and Playwright with mocked Supabase (`te
 - No database or Supabase changes. Rollback is re-uploading the previous `index.html` and `client/app.html` (and `client/index.html` if B3's viewport change is shipped). New `pref` keys are ignored by older builds.
 - Gestures have a Settings kill switch.
 
-## 7. Decisions needed (sent to the coordinator to batch)
+## 7. Decisions (approved by the owner 2026-12-17, DECISIONS.md D-010)
 
-| ID | Question | Recommendation |
-| --- | --- | --- |
-| P22-D1 | Release vehicle: one Phase 22 release, or two (A+B, then C gestures)? | Two releases. Gestures carry the most device-specific risk |
-| P22-D2 | Release order relative to 1.2.8 D1 (exercise names) | 1.2.7 → 1.2.8 D1 → Phase 22. Phase 22 rebases on whatever is live |
-| P22-D3 | With no manual phone testing, should swipe gestures ship **off by default** until a real-device check happens? (D-008.8 assumed on) | Ship gestures off by default, with a one-line "Try swipe gestures" switch in Settings. Turn them on by default after one short phone check, or after a period with no issues |
-| P22-D4 | The deeper red for white-text buttons applies app-wide, not only on Phase 22 screens | Yes. It's a contrast fix and was approved in the prototype |
+| ID | Decision |
+| --- | --- |
+| D-010.1 | Two releases: A+B first, then gestures (track C) |
+| D-010.2 | Order: 1.2.7 → 1.2.8 D1 → Phase 22 |
+| D-010.3 | Swipe gestures ship off by default with a Settings switch until a real-device check (supersedes the default in D-011.8). Phone Back = in-app Back stays on |
+| D-010.4 | Deeper red for all white-text buttons, app-wide |
+
+Design decisions: D-011.1–.8 (renumbered from a duplicate D-008).
+
+## 8. Before the first edit: recheck against the released 1.2.7
+
+Pending until 1.2.7 is released.
+1. Confirm the live `index.html` and `client/app.html` hashes match the released 1.2.7 (and 1.2.8 D1 if it ships first).
+2. Re-run the function-list diff and update the line numbers in §3.
+3. Confirm the 1.2.7 functions in §2 are still the only sync and rest-wheel changes, and record any new overlap.
+4. Record the result in HANDOFF.md, then start slice P22-1 only after the owner authorizes Phase 22.

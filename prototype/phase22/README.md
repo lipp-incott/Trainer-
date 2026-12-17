@@ -8,7 +8,7 @@ It is **not** production code. The real app is `index.html` (single file; Librar
 ## Files
 - `prototype.html` — the prototype (plain HTML/CSS/JS, one file).
 - `Phase22-proposal.txt` — text export of the audit + implementation proposal (findings M1–M24, packages A1–A5, B1–B8, track C, acceptance criteria, test plan).
-- `DECISIONS.md` — copy of the decision register; D-008.1–.8 are the Phase 22 decisions (owner delegated them to Claude on 2026-12-17).
+- `DECISIONS.md` — copy of the decision register; D-011.1–.8 (formerly numbered D-008) are the Phase 22 design decisions and D-010 the build decisions; the canonical register is the repository-root DECISIONS.md (owner delegated them to Claude on 2026-12-17).
 
 ## What the prototype covers
 | ID | Change |
@@ -30,7 +30,7 @@ It is **not** production code. The real app is `index.html` (single file; Librar
 | 22.6 | Phone Back closes the top sheet, then the logging screen (History API) |
 | 22.7 | Direction-aware slide transitions; off under Reduce Motion |
 
-Out of scope (placeholders): Progress/Targets/Log tab content, exercise picker, sync, offline launch (deferred, D-008.6).
+Out of scope (placeholders): Progress/Targets/Log tab content, exercise picker, sync, offline launch (deferred, D-011.6).
 
 ## Testing done
 Headless Chromium (Playwright) at 390×844, 320×568 and 844×390: 24 scripted checks passed, 0 script errors. Covered: logging flow, set rows visible during rest, RIR fold, exercise swipe, tab-strip swipe vs. ignored main-area swipe, sheet focus and return, Back, Esc, reorder, drag-to-close, finish flows, no horizontal overflow, no text under 12 px.

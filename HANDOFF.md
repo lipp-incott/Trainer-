@@ -80,3 +80,17 @@ Copy this block for every milestone or transfer:
 - Dependencies / overlapping work: waits for PR 7 (1.2.7) live; rebase on PR 5 (1.2.8 D1) if it lands first. Never edits clg*/im*/sb* sync code or the 1.2.7 rest wheels.
 - Recommended next task: once 1.2.7 is live, re-check the code map on the live commit, then build slice P22-1.
 - Review owner: ChatGPT technical lead, then product owner
+
+### 2026-12-17, Phase 22 Thread 2 complete (awaiting authorization)
+
+- Date/time: 2026-12-17, 3:15 PM PT
+- Workstream / phase: Phase 22 mobile UX
+- Status: Complete — awaiting the owner's authorization to begin Phase 22. Nothing implemented in the app.
+- Baseline branch + commit SHA: branch claude/project-thread-31geaw (draft PR 6, keep as draft; do not merge or publish the prototype).
+- Completed changes: D-010.1–.4 recorded as approved; duplicate D-008 resolved by renumbering the Phase 22 design decisions to D-011 (with a note in DECISIONS.md); IMPLEMENTATION-PLAN.md §5a (deferred rendering never changes sync: sync code untouched, deferral only inside R(), immediate redraw if the open workout changed), expanded "cannot be verified" table, §8 recheck steps.
+- Tests executed: none new (documentation only). Prototype evidence unchanged: 24/24 and 49/49.
+- Tests not executed and why: recheck against the released 1.2.7 waits for its release (plan §8).
+- Open questions / approval needed: owner authorization to start Phase 22, after 1.2.7 (and 1.2.8 D1) are live.
+- Dependencies / overlapping work: 1.2.7 (PR 7) has priority. Phase 22 never edits sync code or the 1.2.7 rest wheels.
+- Recommended next task: when 1.2.7 is released, run plan §8, then wait for authorization before slice P22-1.
+- Review owner: product owner
