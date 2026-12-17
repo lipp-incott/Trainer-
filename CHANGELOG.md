@@ -8,6 +8,11 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 - Evaluate revision semantics and legacy-function retirement.
 - No completed code, tests, deployment or migration is claimed here.
 
+## Unreleased — Library 1.2.8 data (exercise D1)
+
+- 17 logged exercise names point at the right library definition (for example split squat no longer shows a hamstring stretch). Only the name → definition table changes; no stored data, names, history or PRs change.
+- Built 2026-12-17 on its own branch; ships after 1.2.7. Details and test evidence: docs/LIBRARY_128_D1.md.
+
 ## Library 1.2.6 — reviewed release candidate
 
 From the supplied review package, `docs/LIBRARY_126_CHANGES.md`:

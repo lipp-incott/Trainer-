@@ -63,3 +63,13 @@ Copy this block for every milestone or transfer:
 - Dependencies / overlapping work: none with 1.2.7 or Phase 22. D2 waits for the 1.2.7 mus() fix and Phase 23.
 - Recommended next task: implement D1 on a branch with the test plan in audit section 10.
 - Review owner: product owner
+
+### 2026-12-17, Library 1.2.8 data, decision D1 (exercise research thread)
+
+- Status: Ready for review. Not published. Owner approved D1 ("go").
+- Baseline: main 6f8299f; index.html = 1.2.6 release (be8ca7ec…). D1 also applies cleanly after the 1.2.7 coach-app diff (checked).
+- Changed files: index.html and client/app.html (XM table only; client rebuilt by tests/build_client_app.py); tools/lib128_d1_patch.py; tests/lib128_test.py, tests/fixtures/lib126_resolution.json, tests/lib11_regress_test.py (D1 exemption), tests/run_all.py, tests/expected_counts.json; docs/LIBRARY_128_D1.md.
+- Tests: full run_all on the 1.2.6 package with D1: 1,469 passed, 4 failed (all lib11_regress_test G1, D1 names only, intended). After the exemption: lib11_regress_test 18/18, lib128_test 9/9, isolation_audit 7/7. 0 unmocked Supabase requests.
+- Not run: Windows quick run, real phone, live Supabase (not touched).
+- Rollback: restore previous index.html and client/app.html. No data to undo.
+- Next: owner checks a few of the 17 names on a phone; after 1.2.7 ships, rerun the patch script on the 1.2.7 index.html, rebuild the client app, run the suite, then publish with approval.
