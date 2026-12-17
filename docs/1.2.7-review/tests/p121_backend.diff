@@ -1,0 +1,62 @@
+--- /tmp/lib/Trainer-Log-Library-1.2.6/tests/p121_backend.py	2026-12-17 15:58:51.000000000 +0000
++++ tests/p121_backend.py	2026-12-17 21:28:45.721628762 +0000
+@@ -4,8 +4,9 @@
+ from playwright.sync_api import sync_playwright
+ class Q(http.server.SimpleHTTPRequestHandler):
+     def log_message(self,*a):pass
+-srv=http.server.ThreadingHTTPServer(('127.0.0.1',8791),functools.partial(Q,directory=str(ROOT)));threading.Thread(target=srv.serve_forever,daemon=True).start()
+-B='http://127.0.0.1:8791/'
++import os as _os;_P=int(_os.environ.get('TL_PORT','8791'))
++srv=http.server.ThreadingHTTPServer(('127.0.0.1',_P),functools.partial(Q,directory=str(ROOT)));threading.Thread(target=srv.serve_forever,daemon=True).start()
++B='http://127.0.0.1:%d/'%_P
+ def b64(d):return base64.urlsafe_b64encode(json.dumps(d).encode()).decode().rstrip('=')
+ class M:
+     users={};pws={};coach=set();links={};store={};progs=[];rows=[];calls=[];norpc=False;logs={};marks=[];lock=set();nolog=False;mw={};toks={};n=0;solo_calls=0;cs={}
+@@ -48,6 +49,8 @@
+         return J(200,[x for x in M.rows if x['client_id']==cid and not x['superseded']])
+     if p=='/rest/v1/workout_logs':
+         if m=='GET':
++            # Library 1.2.7: the revision columns exist only when a test sets M.revdb (simulates lib127_revision_guard.sql applied)
++            if 'rev' in q.get('select',[''])[0].split(',') and not getattr(M,'revdb',0):return J(400,{'code':'42703','message':'column workout_logs.rev does not exist'})
+             cid=q.get('client_id',[None])[0];cid=cid[3:] if cid else None
+             out=[]
+             for (c,i),r in M.logs.items():
+@@ -56,7 +59,7 @@
+                 if 'status' in q and r['status']!=q['status'][0][3:]:continue
+                 if 'id' in q and r['id']!=q['id'][0][3:]:continue
+                 if getattr(M,'rrfail',0) and 'id' in q:return route.abort('connectionfailed')
+-                out.append(r)
++                out.append({**r,'rev':r.get('rev',1),'imported_rev':r.get('imported_rev')} if getattr(M,'revdb',0) else {k:v for k,v in r.items() if k not in('rev','imported_rev')})
+             return J(200,out)
+         if m=='POST':
+             if M.nolog:return route.abort('connectionfailed')
+@@ -67,8 +70,20 @@
+             for b in bb:
+                 k=(b['client_id'],b['id']);old=M.logs.get(k);now=datetime.datetime.now(datetime.UTC).isoformat().replace('+00:00','Z')
+                 r=dict(b);r['updated_at']=now;r['finished_at']=(old or {}).get('finished_at') or (now if b['status']=='finished' else None);r['imported_at']=(old or {}).get('imported_at')
++                r['rev']=((old or {}).get('rev',0))+1;r['imported_rev']=(old or {}).get('imported_rev')
+                 M.logs[k]=r
+             return route.fulfill(status=201,headers=CORS,body='')
++    if p=='/rest/v1/rpc/mark_log_imported_rev':
++        # Library 1.2.7 integer compare-and-set; exists only when M.revdb is set and M.norevfn is not
++        if not getattr(M,'revdb',0) or getattr(M,'norevfn',0):return J(404,{'code':'PGRST202','message':'Could not find the function public.mark_log_imported_rev(p_client_id, p_log_id, p_seen_rev) in the schema cache'})
++        b=json.loads(req.post_data);k=(b['p_client_id'],b['p_log_id']);M.marks.append(k);M.bodies=getattr(M,'bodies',[]);M.bodies.append(b);M.revcalls=getattr(M,'revcalls',0)+1
++        if getattr(M,'failmark',0):return J(500,{'message':'simulated cloud failure'})
++        race=getattr(M,'race',{}).pop(k[1],None)
++        if race:race(M.logs[k])
++        if k not in M.logs or M.logs[k]['status']!='finished':return J(400,{'message':'log not found or not finished'})
++        if M.logs[k].get('rev',1)==b['p_seen_rev']:
++            M.logs[k]['imported_rev']=M.logs[k].get('rev',1);M.logs[k]['imported_at']=datetime.datetime.now(datetime.UTC).isoformat().replace('+00:00','Z');return J(200,True)
++        return J(200,False)
+     if p=='/rest/v1/rpc/mark_log_imported':
+         b=json.loads(req.post_data);k=(b['p_client_id'],b['p_log_id'])
+         if 'p_seen_updated_at' in b:
+@@ -79,7 +94,7 @@
+             race=getattr(M,'race',{}).pop(k[1],None)
+             if race:race(M.logs[k])
+             if k in M.logs and M.logs[k]['updated_at']==b['p_seen_updated_at']:
+-                M.logs[k]['imported_at']=datetime.datetime.now(datetime.UTC).isoformat().replace('+00:00','Z');return J(200,True)
++                M.logs[k]['imported_at']=datetime.datetime.now(datetime.UTC).isoformat().replace('+00:00','Z');M.logs[k]['imported_rev']=M.logs[k].get('rev',1);return J(200,True)
+             return J(200,False)
+         M.marks.append(k);M.legacy=getattr(M,'legacy',0)+1   # the pre-1.2.6 two-argument function: Library 1.2.6 must never call it
+         if getattr(M,'failmark',0):return J(500,{'message':'simulated cloud failure'})

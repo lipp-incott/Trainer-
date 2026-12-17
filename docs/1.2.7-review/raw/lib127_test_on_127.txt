@@ -1,0 +1,31 @@
+App under test: /tmp/w127/app (Library 1.2.7 code present)
+PASS P1 imUs reads every server time format exactly to the microsecond (trimmed zeros, Z, +00, +00:00, -08:00, old millisecond strings)
+PASS P2 two revisions saved in the same millisecond (…345100 vs …345900) are ordered correctly, not treated as equal
+PASS P3 imAcc returns the newer ORIGINAL server text unchanged (no millisecond rebuild)
+PASS P4 the coach list rule: newer-by-microseconds is waiting, older/equal is not; with revision numbers the numbers decide
+PASS P5 an older revision from the same millisecond is held for review ("older"), the newer 120 lb workout is kept
+PASS R1 database NOT upgraded: the app notices the missing revision columns, reads the list without them and acknowledges with the 1.2.6 seen-updated_at function; legacy never called
+PASS R2 database upgraded: acknowledged with mark_log_imported_rev naming exactly the revision imported (p_seen_rev=1); no timestamp or legacy call
+PASS R3 RACE: the client saves revision 2 while revision 1 is being acknowledged: the server refuses rev 1, the app reads rev 2, imports it (125 lb) and acknowledges rev 2; one copy
+PASS R4 revision columns present but the new function missing (partial install): falls back to the 1.2.6 function, acknowledged once, no legacy call
+PASS R5 FAILED acknowledgement: saved on the device once, nothing marked, kept in the list; acknowledged on the next sync, still one copy
+PASS R6 a client edit after acknowledgement (rev 2 > acknowledged 1) is listed, imported (140 lb) and acknowledged
+PASS R7 rows acknowledged before the upgrade (no imported_rev yet) are not offered again; a row edited after its old acknowledgement is
+PASS V1 UPGRADE RECOVERY: a 1.2.5 entry whose newer revision had been hidden is checked: the newer workout (130 lb) is imported, acknowledged again, and the entry is removed
+PASS V2 an entry for the revision the device already has is simply removed (nothing re-imported or re-acknowledged)
+PASS V3 an entry for a workout that no longer exists in the cloud is removed
+PASS V4 when the cloud cannot be read the entry is KEPT (nothing lost); it is processed on the next sync (135 lb imported, entry removed)
+PASS V5 the same recovery works on the upgraded database (acknowledged by revision number)
+PASS V6 an entry for a client that is not in this app is kept, not silently dropped
+PASS T1 opening the Rest timer window during a workout changes nothing: saved times 2:00/0:45 kept and the prescribed 2:30 rest for this exercise is NOT removed
+PASS T2 turning the timer off (the app re-scrolls the wheels) changes no saved time and keeps the prescribed rest
+PASS T3 turning it back on changes nothing either
+PASS T4 opening and closing the window while the timer is off, then turning it on from elsewhere: nothing changed
+PASS T5 the person moving the wheel still works as before: working rest saved as 3:00 for every client, and (as before) the prescribed override for this workout gives way to it
+PASS T6 while the timer is off even a wheel event cannot change the saved times
+PASS T7 a saved time that is not on the wheel (1:40) survives opening the window
+PASS T8 the client application is built from the same code (same rest-wheel rule)
+PASS Z1 the legacy two-argument function was never called in any scenario of this suite
+PASS Z0 no page errors
+28 checks, 0 failed
+ALL PASS

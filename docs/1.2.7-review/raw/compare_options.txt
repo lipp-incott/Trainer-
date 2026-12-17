@@ -1,0 +1,4 @@
+S1 race: newer revision hidden                             A(1.2.6)=True     B(clock_timestamp only)=False    C(1.2.7)=False
+S2 stress: unseen revision hidden (count of 120 rounds)    A(1.2.6)=13       B(clock_timestamp only)=0        C(1.2.7)=0
+S3 clock stepped back: next client edit hidden             A(1.2.6)=True     B(clock_timestamp only)=True     C(1.2.7)=False
+S4 direct coach UPDATE of imported_at                      A(1.2.6)=allowed  B(clock_timestamp only)=allowed  C(1.2.7)=refused
