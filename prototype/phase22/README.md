@@ -36,6 +36,22 @@ Out of scope (placeholders): Progress/Targets/Log tab content, exercise picker, 
 Headless Chromium (Playwright) at 390×844, 320×568 and 844×390: 24 scripted checks passed, 0 script errors. Covered: logging flow, set rows visible during rest, RIR fold, exercise swipe, tab-strip swipe vs. ignored main-area swipe, sheet focus and return, Back, Esc, reorder, drag-to-close, finish flows, no horizontal overflow, no text under 12 px.
 Not tested: real touch feel on iPhone/Android, Wake Lock on a device, VoiceOver/TalkBack.
 
+## Revision 2 (2026-12-17): fixes for the first independent review
+The first review approved the direction and raised six findings. All six are fixed in `prototype.html`:
+
+| # | Finding | Fix | Evidence (tests/review-fixes-results.txt) |
+|---|---|---|---|
+| 1 | Editing logged sets | Logged sets stay editable and save as you type. A "Saved" tick confirms, and clearing a field restores the logged value instead of saving a blank | 5 checks |
+| 2 | Rest timer + next set visible | After Log Set the screen scrolls just enough to show the rest controls without hiding the next set. A small timer also sits in the top bar while resting. New 375×667 size option | 16 checks at 390×844, 375×667, 320×568, 844×390; screenshots in `screenshots/` |
+| 3 | No interruptions while typing | Messages render in their own layer. Timer expiry and background updates never rebuild the screen while a field is focused; they wait until you leave the field | 5 checks (same input keeps focus and typing continues through timer expiry and message hide) |
+| 4 | Pink button contrast | Filled buttons with white text use a slightly deeper red (#d0404e→#c43846, ≥4.6:1). The RIR "2" button uses dark text. The accent colour elsewhere is unchanged | axe-core colour-contrast: 0 violations on 4 screens |
+| 5 | Wake lock scope | Held only on the live Workout tab or the logging screen, while the page is visible. Released on other tabs, after finishing, or when switched off. Re-acquired when the page is visible again. One request at a time | 9 checks with an instrumented Wake Lock |
+| 6 | Gesture interference | Swipes need a clearly horizontal movement (2:1). They are ignored when they start within 24 px of the screen edge (left to iOS back), on inputs, on rest controls or in reorder mode. They are all off when the Settings switch is off | 9 checks using real touch events (CDP), including positive controls |
+
+Totals: 49/49 new checks and 24/24 original checks pass, with 0 script errors (headless Chromium via Playwright, touch emulation). Still not verified: feel on a real iPhone/Android, real Wake Lock behaviour on a device, and VoiceOver/TalkBack.
+
+To re-run: serve this folder at `http://localhost:8766/` as `index.html` (for example, copy `prototype.html` to `index.html` and run `python3 -m http.server 8766`), then `node tests/regression.js` and `node tests/review-fixes.js` (these need `playwright` and `axe-core`). `window.__proto` is a test hook in the prototype only.
+
 ## What to review
 1. Does each change match the proposal and decisions, with no scope creep or redesign?
 2. Usability of the workout logging flow on a phone (especially the A1 docked rest bar).
