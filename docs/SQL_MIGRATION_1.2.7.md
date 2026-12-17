@@ -28,6 +28,7 @@ Policies, other triggers, other functions and all grants are unchanged (checked:
    The 1.2.6 app keeps working before and after the migration, and the 1.2.7 app works before and after it (it falls back to the 1.2.6 acknowledgement automatically), so the order is forgiving. Database first is still recommended: it closes the race for the 1.2.6 app copies that are still open.
 
 ## Staging verification plan (in this order; record each result in PROJECT_STATUS.md)
+**Automated since round 2:** steps 4, 5 and 7 and the first real-device check below are covered by `sql/e2e127/run_e2e.py` (real PostgREST, the real apps, simulated coach and client accounts; 44/44, see `docs/1.2.7-review/LIBRARY_127_CHANGES.md`). What still needs the real staging project is the SQL on Supabase itself: steps 1-3 (three SQL editor pastes and two read-only queries, no phones). Whether that remains a release gate is the owner's decision; the project rule today is "test database changes on staging first".
 1. Read-only, staging and production: `select count(*) filter (where imported_at is not null and updated_at<=imported_at) as acked, count(*) filter (where imported_at is null or updated_at>imported_at) as waiting from public.workout_logs where status='finished';` (tells how many rows the re-check will cover).
 2. Staging: migration twice → `lib127_verify_in_staging.sql` (13/13) → `lib126_verify_in_staging.sql` (10/10).
 3. Staging, read-only: `select imported_rev, count(*) from public.workout_logs group by 1;` → the `0` count equals `acked` from step 1.

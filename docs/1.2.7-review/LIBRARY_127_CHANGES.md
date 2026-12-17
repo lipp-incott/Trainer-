@@ -69,12 +69,18 @@ f8ad3dcac4ce28b0abd3c49537e98cf4f86e9e56fdbf31d01917e537be5b2474  app/client/ind
 | Full regression, 1.2.6 baseline here | 1,473 passed, 0 failed, 41 runs (`full_suite_126_here.txt`) |
 | Full regression, 1.2.7 round 1 | 1,501 passed, 0 failed, 42 runs (`full_suite_127_round1.txt`) |
 | **Full regression, 1.2.7 round 2** | **1,520 passed, 0 failed, 42 runs; 0 unmocked Supabase requests** (`full_suite_127_round2.txt`) |
+| **End-to-end, real PostgREST + real apps** (`sql/e2e127/run_e2e.py`, added after round 2) | **44 passed, 0 failed** (`e2e_run2_44of44.txt`). The first run was 43/44: E35 compared permission lists as ordered text and PostgreSQL listed the same grants in another order after rollback; the check now compares them as sets (`e2e_run1_43of44_test_bug.txt`, unedited). No app, SQL migration or test-suite file changed between the runs. |
+| PostgREST error codes the 1.2.7 fallback relies on (real PostgREST 12.2.3, 1.2.6 database) | missing column `42703` (HTTP 400), missing function `PGRST202` (HTTP 404) (`postgrest_error_codes.txt`) |
+
+## End-to-end run (added after round 2; replaces the manual staging device checks)
+`sql/e2e127/` runs the unmodified apps in Chromium against real PostgreSQL 16 + real PostgREST 12.2.3, with all SQL run by a non-superuser owner and Supabase's default grants reproduced. Simulated accounts: two coaches, two clients. It covers staging-plan steps 4, 5 and 7 and the first real-device check: sign-in, invite, publish, client workouts and edits, coach import and acknowledgement on 1.2.6; the migration (no data or time changed; acknowledged rows marked 0); 1.2.4/1.2.5/1.2.6 copies on the 1.2.7 database; the 1.2.7 apps on the same devices (1.2.5 entry resolved, identical rows confirmed silently, the hidden revision held for review); a real race through the apps; API security with real tokens (coach direct updates refused, client cannot set revisions or acknowledge, legacy refused, private tables and counter function unreachable, clients isolated, anonymous reads nothing, private notes never reach the client); rest-timer settings across two devices; rollback (data unchanged, exact 1.2.6 functions and permissions back, the 1.2.7 app falls back, 1.2.6 works); re-apply (no new review items, every workout exactly once). Result: 44/44.
 
 ## Not verified (needs the owner)
-- Real Supabase staging (the staging plan in `SQL_MIGRATION_1.2.7.md`), and production read-only checks. Supabase differs from the stand-ins (auth triggers, PostgREST version).
+- Real Supabase itself: the SQL steps of the staging plan in `SQL_MIGRATION_1.2.7.md` and the production read-only count. What the end-to-end run cannot reproduce: Supabase Auth (GoTrue) and its triggers on `auth.users`, the exact PostgREST version and settings the project runs, the real `tl_docs` definition, Supabase's own event triggers and role setup, and the real data.
 - Real iPhone / Safari (wheel momentum scrolling, Home Screen app), Windows test run, two real devices end to end.
 - Whether any 1.2.5 device actually has `tl_clgver` entries (only that device's storage can tell; the 1.2.7 app will process them).
 - The reconciliation on real data: how many rows will be held for review depends on what each coach device holds; staging plan step 4 measures it.
 - Real iOS touch/momentum for the rest wheels (Chromium events are simulated).
 - The custom-exercise muscle mapping (`mus()`) fix is NOT in this candidate.
-- PostgREST's handling of the new column error (`42703`) is assumed from its documented behaviour; the app falls back on either that code or the message.
+- (Resolved after round 2) PostgREST's error for the missing column is `42703` and for the missing function `PGRST202`, measured on PostgREST 12.2.3; the end-to-end rollback checks (E36) show the app falling back. The version Supabase runs may differ.
+- Safari/WebKit: not run. Only Chromium is installed in this test environment.
