@@ -51,7 +51,7 @@ Supabase, the 924 definitions themselves, media files, calculations. A trainer's
 
     python tools/lib128_d1_patch.py app/index.html --check   # report only
     python tools/lib128_d1_patch.py app/index.html           # patch, keeps index.html.bak-d1
-    python tests/build_client_app.py
+    python testkit/tests/build_client_app.py
 
 Targets are given by name; the script computes indexes from the file being patched and refuses to run if a target
 is missing or ambiguous, or if any other XM key would change. Idempotent.
@@ -69,7 +69,7 @@ With D1 applied: index.html e84378f9…3320, client/app.html 4436dbe2…4694.
   **1,530 passed, 0 failed, 43 runs, 0 unmocked Supabase requests** (`docs/lib128-raw/full_suite_127r2_plus_d1.txt`).
 - `lib128_test` then gained D10 (device re-match still wins): 10/10 (`docs/lib128-raw/lib128_test.txt`).
 - `lib128_test` checks: the 17 names resolve to the D1 definitions; all 165 other mapped or pictured names resolve
-  exactly as the running 1.2.7 candidate did (fixture `tests/fixtures/lib127_resolution.json`, captured in a browser;
+  exactly as the running 1.2.7 candidate did (fixture `testkit/tests/fixtures/lib127_resolution.json`, captured in a browser;
   identical to 1.2.6); stored names, sets and weights unchanged; history found by name; client app carries the same
   table; device re-match wins; no page errors.
 - Test change (same pattern as Library 1.2): `lib11_regress_test` exempts the 17 D1 names from "unchanged since

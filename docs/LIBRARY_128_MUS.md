@@ -22,13 +22,13 @@ unchanged (checked for all 924). A trainer's own muscle setting (`pref.mus`) sti
 past charts for custom exercises recalculate.
 
     python tools/lib128_mus_patch.py app/index.html     # refuses unless the exact 1.2.7 musD code is found once
-    python tests/build_client_app.py
+    python testkit/tests/build_client_app.py
 
 ## Tests (baseline: 1.2.7 candidate r2, PR 7, 0151ce4)
 
 - New `lib128_mus_test` (7 checks). On unfixed 1.2.7 r2: 3 passed, 4 failed (M1, M2, M5, M6), as expected.
 - Full `run_all.py` on 1.2.7 r2 + D1 + this fix (Linux, Chromium, mocked Supabase): **1,538 passed, 0 failed, 44 runs, 0 unmocked Supabase requests** (`docs/lib128-raw/full_suite_127r2_d1_mus.txt`). `lib128_mus_test` 7/7.
-- Fixture `tests/fixtures/lib127_library_mus.json`: mus() of all 924 definitions on unfixed 1.2.7 r2.
+- Fixture `testkit/tests/fixtures/lib127_library_mus.json`: mus() of all 924 definitions on unfixed 1.2.7 r2.
 
 Not run: Windows quick run, real phone. Rollback: previous index.html and client/app.html.
 

@@ -188,3 +188,12 @@ Copy this block for every milestone or transfer:
 - For other threads: run `python testkit/tests/run_all.py` before asking for review; add new suites + expected counts with the feature.
 - Recommended next task: point `sql/e2e127` at the repository app as the 1.2.8 target; merge PRs #5/#6 once retargeted and reviewed.
 - Review owner: ChatGPT technical lead, then product owner
+
+### 2026-12-18, Library 1.2.8 Thread 3: D1 + muscle fix on released 1.2.7, Phase 23A foundation
+
+- Status: Ready for review on PR 5 (base release/1.2.8). Not published.
+- App files on the branch: index.html = 1.2.7 release + tools/lib128_d1_patch.py + tools/lib128_mus_patch.py + tools/lib128_media_patch.py; client/app.html rebuilt by testkit/tests/build_client_app.py.
+- Tests moved into testkit/tests (one suite, one runner): lib128_test 10, lib128_mus_test 7, lib128_media_test 15, media_manifest_test 7; lib11_regress_test 18 (D1 exemption). Expected total 1,564.
+- Evidence: D1 + muscle fix on 1.2.7 release: 1,542/1,542; end-to-end (real Postgres + PostgREST) with the 1.2.8 apps 44/44; with 23A: 1,563 passed + audit fix re-run 121/121.
+- Phase 23: docs/PHASE_23_REQUIREMENTS.md (draft), docs/PHASE_23A_FOUNDATION.md (built). Waiting on ChatGPT's asset-format answers before 23B/23C. Questions and owner decisions: /mnt/project-files/phase23/asset-questions-and-owner-decisions.md.
+- Coordination: the workout row thumbnail (xth) and the library detail hero still use 1.2.7 pictures; wiring them touches Phase 22 screens, so it waits for Claude 2's changes.

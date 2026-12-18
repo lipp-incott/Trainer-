@@ -6,7 +6,7 @@ library's words (quadriceps, hamstrings, shoulders...). Keys that are not librar
 exercise lost 8 of the 13 possible muscles and fell back to guessing from its name. The fix accepts an app key
 when it is not a library word. Built-in definitions give exactly the same result as before.
 
-  python tools/lib128_mus_patch.py path/to/index.html [--check]     then  python tests/build_client_app.py"""
+  python tools/lib128_mus_patch.py path/to/index.html [--check]     then  python testkit/tests/build_client_app.py"""
 import sys,shutil
 from pathlib import Path
 OLD="LX[i][1].forEach(x=>a(LXM[x],1));LX[i][2].forEach(x=>a(LXM[x],.5));"

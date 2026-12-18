@@ -55,7 +55,7 @@ Requirements
    replaced it.
 6. **Coverage report** (`tools/media_coverage.py`): for every logged name and definition, which asset it gets and from
    which source. This is the shared worklist with ChatGPT.
-7. **Manifest validator** (`tests/media_manifest_test.py`): schema, every file exists, bytes and sha256 match, every
+7. **Manifest validator** (`testkit/tests/media_manifest_test.py`): schema, every file exists, bytes and sha256 match, every
    mapped exercise ID exists, no orphan assets, size budgets met, alt text present.
 
 Acceptance tests (automated, mocked Supabase)
@@ -145,6 +145,10 @@ Acceptance tests
 Everything else is decided by ChatGPT (visual and movement) or by the threads (technical), and recorded in DECISIONS.md.
 
 ## Can start now (format-independent)
+
+Update 2026-12-18: confirmed by the coordinator and built: ID freeze, manifest + validator, resolver with fallback,
+coverage report. See `docs/PHASE_23A_FOUNDATION.md`.
+
 
 - 23A items 1, 3–7: ID freeze file and test, manifest schema and validator, resolver with legacy adapters (empty manifest = identical behaviour), coverage report.
 - Test harness with generated placeholder clips in each candidate format (test files only, never shipped).
