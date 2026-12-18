@@ -20,6 +20,14 @@ PASS ACC/A A2 Keep logging goes back and changes nothing
 PASS ACC/A A2 Remove empty exercises drops only exercises with no logged set, then finishes
 PASS ACC/A A2 Finish anyway keeps every exercise and finishes
 PASS ACC/A A2 with every exercise empty, Remove empty is disabled (it would leave an empty workout)
+PASS ACC/A A2 only warm-ups done everywhere: Finish asks first (says warm-ups only) and nothing is finished
+PASS ACC/A A2 warm-up-only exercises are not "empty": Remove empty is disabled
+PASS ACC/A A2 Finish anyway with warm-ups only keeps every exercise and every warm-up
+PASS ACC/A A2 mixed: Remove empty drops only the exercise with nothing logged; the warm-up-only one and its warm-up are kept
+PASS ACC/A A2 an exercise with no sets at all counts as empty: Finish asks first
+PASS ACC/A A2 Remove empty drops the set-less exercise and keeps the logged one
+PASS ACC/A A2 everything done (warm-ups too): no question, the workout finishes as in 1.2.7
+PASS ACC/A A2 a warm-up-only exercise with a warm-up left: Finish asks first
 PASS ACC/A A1 at 390x844 after Log Set the RIR buttons are on screen and uncovered
 PASS ACC/A A1 at 390x844 after Log Set + RIR: next set, rest time, Skip and Log Set all visible
 PASS ACC/A A1 at 390x844 the top-bar mini timer shows the rest time

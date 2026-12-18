@@ -147,6 +147,31 @@ with sync_playwright() as p:
         if choice=='fq-any':chk('ACC','A','A2 Finish anyway keeps every exercise and finishes',r.get('fin') is True and len(names)==3,(r.get('fin'),names))
     F=page();F.locator('button',has_text='Finish workout').first.click();F.wait_for_timeout(400)
     chk('ACC','A','A2 with every exercise empty, Remove empty is disabled (it would leave an empty workout)',F.evaluate("!!(g('fq-rm')&&g('fq-rm').disabled)"))
+    # A2 edge cases (ChatGPT review of 22A): warm-up-only and empty-set exercises
+    def wsess(ex):
+        d=seed();d['clients'][0]['sessions'][0]['ex']=ex;return d
+    WU=lambda d:{'r':'5','w':'45','d':d,'wu':True}
+    WK=lambda d:{'r':'8','w':'135','d':d}
+    def fin_open(d):
+        F=page(db=d);F.locator('button',has_text='Finish workout').first.click();F.wait_for_timeout(400);return F
+    def stored(F):return F.evaluate("JSON.parse(localStorage.getItem('trainerlog1')).clients[0].sessions[0]")
+    F=fin_open(wsess([{'n':n,'s':'3','r':'8','w':w,'sl':[WU(True),WK(False),WK(False)]} for n,w in EX]))
+    txt=F.evaluate("(SH.at(-1)||{innerText:''}).innerText")
+    chk('ACC','A','A2 only warm-ups done everywhere: Finish asks first (says warm-ups only) and nothing is finished',F.evaluate("SH.length")==1 and 'warm-up' in txt and not stored(F).get('fin'),txt[:200])
+    chk('ACC','A','A2 warm-up-only exercises are not "empty": Remove empty is disabled',F.evaluate("!!(g('fq-rm')&&g('fq-rm').disabled)"))
+    F.click('#fq-any');F.wait_for_timeout(500);r=stored(F)
+    chk('ACC','A','A2 Finish anyway with warm-ups only keeps every exercise and every warm-up',r.get('fin') is True and len(r['ex'])==3 and all(e['sl'][0].get('d') is True and e['sl'][0].get('wu') is True for e in r['ex']),r['ex'][0]['sl'])
+    F=fin_open(wsess([{'n':EX[0][0],'s':'2','r':'8','w':'135','sl':[WU(True),WK(False),WK(False)]},{'n':EX[1][0],'s':'2','r':'8','w':'115','sl':[WU(False),WK(False)]},{'n':EX[2][0],'s':'1','r':'8','w':'50','sl':[WK(True)]}]))
+    F.click('#fq-rm');F.wait_for_timeout(500);r=stored(F)
+    chk('ACC','A','A2 mixed: Remove empty drops only the exercise with nothing logged; the warm-up-only one and its warm-up are kept',r.get('fin') is True and [e['n'] for e in r['ex']]==[EX[0][0],EX[2][0]] and r['ex'][0]['sl'][0].get('d') is True,[e['n'] for e in r['ex']])
+    F=fin_open(wsess([{'n':EX[0][0],'s':'1','r':'8','w':'135','sl':[WK(True)]},{'n':EX[1][0],'s':'0','r':'8','w':'115','sl':[]}]))
+    chk('ACC','A','A2 an exercise with no sets at all counts as empty: Finish asks first',F.evaluate("SH.length")==1 and F.evaluate("!g('fq-rm').disabled") and not stored(F).get('fin'))
+    F.click('#fq-rm');F.wait_for_timeout(500);r=stored(F)
+    chk('ACC','A','A2 Remove empty drops the set-less exercise and keeps the logged one',r.get('fin') is True and [e['n'] for e in r['ex']]==[EX[0][0]],[e['n'] for e in r['ex']])
+    F=fin_open(wsess([{'n':n,'s':'1','r':'8','w':w,'sl':[WU(True),WK(True)]} for n,w in EX]))
+    chk('ACC','A','A2 everything done (warm-ups too): no question, the workout finishes as in 1.2.7',stored(F).get('fin') is True)
+    F=fin_open(wsess([{'n':EX[0][0],'s':'1','r':'8','w':'135','sl':[WK(True)]},{'n':EX[1][0],'s':'0','r':'8','w':'115','sl':[WU(True),WU(False)]}]))
+    chk('ACC','A','A2 a warm-up-only exercise with a warm-up left: Finish asks first',F.evaluate("SH.length")==1 and not stored(F).get('fin'))
     # A1 at the plan's screen sizes: after Log Set the next set, the time and Skip are all on screen and uncovered
     COV="""s=>{const e=document.querySelector(s);if(!e)return 'missing';const a=e.getBoundingClientRect();if(!(a.width>0&&a.top>=0&&a.bottom<=innerHeight))return 'offscreen '+Math.round(a.top)+'..'+Math.round(a.bottom);const t=document.elementFromPoint(a.left+a.width/2,a.top+a.height/2);return t&&(t===e||e.contains(t))?'ok':'covered by '+(t&&(t.className||t.tagName))}"""
     for w,h in [(390,844),(375,667),(320,568),(844,390)]:

@@ -8,7 +8,7 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 
 Built from the approved prototype (ChatGPT-approved rev 2) on the released 1.2.7 files. Not published; ships only with the combined 1.2.8 release (D-013).
 - Rest timer docked in the logging sheet under the sets, so the next set, the time, Skip and Log Set are visible together (checked at 390×844, 375×667, 320×568 and 844×390; landscape uses a right-hand column). A mini timer in the sheet's top bar shows the time and jumps to the controls. Outside the logging sheet the 1.2.7 floating bar is unchanged.
-- Finish workout asks first when sets are left: Keep logging (default), Remove empty exercises (only exercises with no logged set), Finish anyway.
+- Finish workout asks first when sets are left, including when only warm-up sets are done: Keep logging (default), Remove empty exercises (only exercises with no logged set, warm-ups included, or no sets at all), Finish anyway.
 - The per-set question says RIR ("reps in reserve") and no longer carries its own off button; the switch stays in More and is also in a new Settings "Workout" group. Same `pref.rpeOff` key.
 - Workout tab shows "x of y exercises · a of b sets".
 - Keep screen on while the live workout is on screen (Screen Wake Lock, Settings switch, device-only `pref.wakeOff`; silently does nothing where unsupported).
