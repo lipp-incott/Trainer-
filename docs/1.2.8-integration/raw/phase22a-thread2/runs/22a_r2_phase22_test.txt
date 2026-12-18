@@ -1,0 +1,67 @@
+PASS INV sync code (84 clg*/im*/sb* definitions) is byte-identical to the pinned 1.2.7 fingerprint
+PASS INV stored data after the scripted workout (3 exercises x 3 sets, edits, RIR) equals the pinned 1.2.7 result
+PASS INV the scripted workout really happened (9 sets done, finished)
+PASS ACC/A A1 rest bar is docked inside the logging sheet (not a fixed overlay)
+PASS ACC/A A1 during rest the next set reps+weight are visible and not covered
+PASS ACC/A A3 the per-set prompt says RIR and has no off switch
+PASS ACC/A review fix 1: editing a logged set saves it (stored value updated)
+PASS ACC/A review fix 3: a background render does not take focus from the set being typed
+PASS ACC/A A4 workout progress shows exercises and sets separately
+PASS ACC/A A2 Finish with unfinished exercises offers Keep logging / Remove empty exercises / Finish anyway
+PASS ACC/A A2 the workout is not finished until a choice is made
+PASS ACC/A A5 keep-screen-on is held on the live Workout tab
+PASS ACC/A A5 released on another tab
+PASS ACC/A A5 released when the app is hidden and asked for again on return
+PASS ACC/A A5 a lock dropped by the system is asked for again at the next redraw
+PASS ACC/A A5 repeated redraws never ask twice while held
+PASS ACC/A A5 the Settings switch turns it off (saved on the device, nothing requested)
+PASS ACC/A A5 released once the workout is finished
+PASS ACC/A A2 Keep logging goes back and changes nothing
+PASS ACC/A A2 Remove empty exercises drops only exercises with no logged set, then finishes
+PASS ACC/A A2 Finish anyway keeps every exercise and finishes
+PASS ACC/A A2 with every exercise empty, Remove empty is disabled (it would leave an empty workout)
+PASS ACC/A A2 only warm-ups done everywhere: Finish asks first (says warm-ups only) and nothing is finished
+PASS ACC/A A2 warm-up-only exercises are not "empty": Remove empty is disabled
+PASS ACC/A A2 Finish anyway with warm-ups only keeps every exercise and every warm-up
+PASS ACC/A A2 mixed: Remove empty drops only the exercise with nothing logged; the warm-up-only one and its warm-up are kept
+PASS ACC/A A2 an exercise with no sets at all counts as empty: Finish asks first
+PASS ACC/A A2 Remove empty drops the set-less exercise and keeps the logged one
+PASS ACC/A A2 everything done (warm-ups too): no question, the workout finishes as in 1.2.7
+PASS ACC/A A2 a warm-up-only exercise with a warm-up left: Finish asks first
+PASS ACC/A A1 at 390x844 after Log Set the RIR buttons are on screen and uncovered
+PASS ACC/A A1 at 390x844 after Log Set + RIR: next set, rest time, Skip and Log Set all visible
+PASS ACC/A A1 at 390x844 the top-bar mini timer shows the rest time
+PASS ACC/A A1 at 375x667 after Log Set the RIR buttons are on screen and uncovered
+PASS ACC/A A1 at 375x667 after Log Set + RIR: next set, rest time, Skip and Log Set all visible
+PASS ACC/A A1 at 375x667 the top-bar mini timer shows the rest time
+PASS ACC/A A1 at 320x568 after Log Set the RIR buttons are on screen and uncovered
+PASS ACC/A A1 at 320x568 after Log Set + RIR: next set, rest time, Skip and Log Set all visible
+PASS ACC/A A1 at 320x568 the top-bar mini timer shows the rest time
+PASS ACC/A A1 at 844x390 after Log Set the RIR buttons are on screen and uncovered
+PASS ACC/A A1 at 844x390 after Log Set + RIR: next set, rest time, Skip and Log Set all visible
+PASS ACC/A A1 at 844x390 the top-bar mini timer shows the rest time
+PASS ACC/A A1 the rest bar stays docked after moving to the next exercise
+PASS ACC/A A1 closing the logging sheet during rest keeps the timer as the 1.2.7 floating bar
+PASS ACC/A review fix 3: a background shR()+R() keeps the field, the keyboard and the typed text
+PASS ACC/A review fix 3: the waiting redraw runs when the field is left
+PASS ACC/A review fix 3: if the open workout itself changed, the sheet redraws at once (no stale copy)
+PASS ACC/A A3/A5 Settings has a Workout group with Keep screen on and RIR question switches
+PASS ACC/A A3 the Settings RIR switch uses the existing pref.rpeOff key
+PASS ACC/A A3 More still has the RIR on/off switch
+PASS ACC/A client app: A4 progress shows exercises and sets separately
+PASS ACC/A client app: A5 keep-screen-on is held on the live Training tab
+PASS ACC/A client app: A1 rest bar docked in the logging sheet
+PASS ACC/A client app: A3 the prompt says RIR and has no off switch
+PASS ACC/A client app: A1 next set, rest time and Skip visible after Log Set
+PASS ACC/A client app: A2 Finish asks first and the workout is not finished yet
+PENDING ACC/B B3 pinch zoom allowed (no maximum-scale) in all 3 files  -> ['<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">', '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">', '<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">']
+PENDING ACC/B B1 Workout tab content starts in the top 25% of the screen at 390x844 (now 50%)  -> 
+PENDING ACC/B B5 bottom tabs are buttons and the active one has aria-current  -> [['A', None], ['A', None], ['A', None], ['A', None], ['A', None]]
+PENDING ACC/B B5 set inputs are named like "Set 2 reps"  -> ['', '', '', '']
+PENDING ACC/B B6 sheets are modal dialogs and take focus  -> [None, None, False]
+PENDING ACC/B B4 no visible text under 12 px (logging sheet; now 19 elements)  -> 
+PENDING ACC/B B8 error toasts stay until dismissed (still visible after 5 s)  -> 
+PASS ACC/C C0 swipe gestures are off by default (no gesture setting on in pref)
+PENDING ACC/C C6 phone Back closes the top sheet and stays in the app  -> [1, None, 'about:blank']
+PASS INV no page errors in any run
+66 checks: 0 failed, 8 pending (tracks built: A; app: index.html)

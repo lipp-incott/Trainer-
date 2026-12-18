@@ -1,0 +1,11 @@
+  core_test                  PASS     20 passed   0 failed  (expected 20)  18s
+  workflow_test              PASS     23 passed   0 failed  (expected 23)  21s
+  coachnav_test              PASS     17 passed   0 failed  (expected 17)  8s
+  navv2_test                 PASS     17 passed   0 failed  (expected 17)  11s
+
+
+TOTAL: 77 checks passed, 0 failed across 4 runs; 0 suite(s) not passing
+Requests to Supabase that were not mocked: 0 (must be 0)
+Other external requests blocked by the guard: 18 (fonts etc., harmless)
+RESULT: ALL PASSED
+Results written to /tmp/w22/results
