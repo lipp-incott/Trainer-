@@ -64,6 +64,30 @@ Copy this block for every milestone or transfer:
 - Recommended next task: implement D1 on a branch with the test plan in audit section 10.
 - Review owner: product owner
 
+### 2026-12-17, Library 1.2.8 data, decision D1 (exercise research thread)
+
+- Status: Ready for review. Not published. Owner approved D1 ("go").
+- Baseline: main 6f8299f; index.html = 1.2.6 release (be8ca7ec…). D1 also applies cleanly after the 1.2.7 coach-app diff (checked).
+- Changed files: index.html and client/app.html (XM table only; client rebuilt by tests/build_client_app.py); tools/lib128_d1_patch.py; tests/lib128_test.py, tests/fixtures/lib126_resolution.json, tests/lib11_regress_test.py (D1 exemption), tests/run_all.py, tests/expected_counts.json; docs/LIBRARY_128_D1.md.
+- Tests: full run_all on the 1.2.6 package with D1: 1,469 passed, 4 failed (all lib11_regress_test G1, D1 names only, intended). After the exemption: lib11_regress_test 18/18, lib128_test 9/9, isolation_audit 7/7. 0 unmocked Supabase requests.
+- Not run: Windows quick run, real phone, live Supabase (not touched).
+- Rollback: restore previous index.html and client/app.html. No data to undo.
+- Next: owner checks a few of the 17 names on a phone; after 1.2.7 ships, rerun the patch script on the 1.2.7 index.html, rebuild the client app, run the suite, then publish with approval.
+
+### 2026-12-17 (update), D1 corrections on the 1.2.7 candidate
+
+- Owner corrections applied (D-010): lateral cable raise → Standing Low-Pulley Deltoid Raise; others confirmed.
+- App files removed from the PR: apply with tools/lib128_d1_patch.py on the approved 1.2.7 files, then rebuild the client app.
+- Baseline: 1.2.7 candidate r2 (PR 7, 0151ce4; index.html 65e0827f…). Full run_all incl. lib127_test: 1,530 passed, 0 failed, 43 runs; lib128_test 10/10 after adding D10.
+- Next: when 1.2.7 is approved, re-run the patch + full suite on the approved files; then owner approval to publish.
+
+### 2026-12-17, mus() custom-exercise muscle fix (exercise research thread)
+
+- Status: Ready for review, not published. Independent of D1 (tools/lib128_mus_patch.py).
+- Bug: custom exercises store app muscle keys; musD() read them via the library-word table, dropping 8 of 13. Reproduced on 1.2.7 r2 (quads+hams main scored glutes 0.5 only).
+- Tests: lib128_mus_test 7/7 (4/7 fail on unfixed code). Full run_all on 1.2.7 r2 + D1 + fix: 1,538 passed, 0 failed, 44 runs, 0 unmocked Supabase requests. All 924 built-in definitions give identical muscles.
+- Not run: Windows quick run, real phone. Rollback: previous index.html and client/app.html.
+- Release order: approved 1.2.7 -> lib128_d1_patch.py -> lib128_mus_patch.py -> build_client_app.py -> full suite -> owner approval.
 ### 2026-12-17, Library 1.2.7 correction, review round 2 (main implementation thread)
 
 - Date/time: 2026-12-17, about 3:30 PM PT
@@ -164,3 +188,12 @@ Copy this block for every milestone or transfer:
 - For other threads: run `python testkit/tests/run_all.py` before asking for review; add new suites + expected counts with the feature.
 - Recommended next task: point `sql/e2e127` at the repository app as the 1.2.8 target; merge PRs #5/#6 once retargeted and reviewed.
 - Review owner: ChatGPT technical lead, then product owner
+
+### 2026-12-18, Library 1.2.8 Thread 3: D1 + muscle fix on released 1.2.7, Phase 23A foundation
+
+- Status: Ready for review on PR 5 (base release/1.2.8). Not published.
+- App files on the branch: index.html = 1.2.7 release + tools/lib128_d1_patch.py + tools/lib128_mus_patch.py + tools/lib128_media_patch.py; client/app.html rebuilt by testkit/tests/build_client_app.py.
+- Tests moved into testkit/tests (one suite, one runner): lib128_test 10, lib128_mus_test 7, lib128_media_test 15, media_manifest_test 7; lib11_regress_test 18 (D1 exemption). Expected total 1,564.
+- Evidence: D1 + muscle fix on 1.2.7 release: 1,542/1,542; end-to-end (real Postgres + PostgREST) with the 1.2.8 apps 44/44; with 23A: 1,563 passed + audit fix re-run 121/121.
+- Phase 23: docs/PHASE_23_REQUIREMENTS.md (draft), docs/PHASE_23A_FOUNDATION.md (built). Waiting on ChatGPT's asset-format answers before 23B/23C. Questions and owner decisions: /mnt/project-files/phase23/asset-questions-and-owner-decisions.md.
+- Coordination: the workout row thumbnail (xth) and the library detail hero still use 1.2.7 pictures; wiring them touches Phase 22 screens, so it waits for Claude 2's changes.

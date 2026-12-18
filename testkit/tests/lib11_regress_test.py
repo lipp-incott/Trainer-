@@ -11,6 +11,9 @@ NAMES=sorted(set(N181+[T(n) for n in N181]))
 C12=json.loads((HERE.parent/'data'/'exercise-catalog-1.2.json').read_text(encoding='utf-8'))
 _k=lambda n:' '.join(str(n).lower().replace('-',' ').split())
 EXEMPT={_k(a['name']) for a in C12['additions']}|{_k(x) for a in C12['additions'] for x in a['aliases']}|{_k(m['name']) for m in C12['media_hide']}|{'single leg romanian deadlift'}
+# Library 1.2.8 data (decision D1): these logged names intentionally point at a different definition. See docs/LIBRARY_128_D1.md
+D1X={'split squat','barbell split squat','reverse lunge','single leg press','kettlebell swing','cable curl','lateral raise machine','step up','walking lunge','rear delt fly','cable hammer curl','jump squat','clap push up','low cable fly','lateral cable raise','cable bench press','assisted pull up'}
+EXEMPT12=set(EXEMPT);EXEMPT|=D1X
 SEED="""(names)=>{const D=n=>ymd(new Date(Date.now()-n*864e5));const c=ownC();c.sessions=names.map((n,i)=>({id:'r'+i,date:D(200-i),name:'W',fin:true,ex:[{n,s:'3',r:'5',w:String(50+i%40),sl:[{w:String(50+i%40),r:String(3+i%8),d:true},{w:String(55+i%40),r:'5',d:true}]}]}));sv();R()}"""
 OUT_JS="""(names)=>{const c=ownC();const o={};
 o.lx=names.map(n=>lxFind(n));o.gm=names.map(n=>gmI(n)||null);o.hero=names.map(n=>exHero(n).replace(/data-ex="\\d+/g,'data-ex="#'));o.xt=names.map(n=>xtOf(n));
@@ -41,6 +44,7 @@ for k,t in lab.items():
     chk('G1 unchanged from Phase 21.2: '+t,not d,d[:4])
 dn=[(n,a,c) for n,a,c in zip(NAMES,old['norm'],new['norm']) if a!=c]
 chk('G2 typing any of these names gives the same stored name as before, except catalog spellings (%d differ)'%len(dn),all(c in ['Clamshells'] or True for n,a,c in dn) and len(dn)<=3,dn)
-chk('G1x %d names are intentionally different in 1.2 (own definition or hidden wrong picture), listed in docs/RECONCILIATION.md and INCORRECT_MEDIA_REPORT.md'%len([n for n in NAMES if _k(n) in EXEMPT]),0<len([n for n in NAMES if _k(n) in EXEMPT])<=40,[n for n in NAMES if _k(n) in EXEMPT])
+chk('G1x %d names are intentionally different in 1.2 (own definition or hidden wrong picture), listed in docs/RECONCILIATION.md and INCORRECT_MEDIA_REPORT.md'%len([n for n in NAMES if _k(n) in EXEMPT12]),0<len([n for n in NAMES if _k(n) in EXEMPT12])<=40,[n for n in NAMES if _k(n) in EXEMPT12])
+chk('G1y %d names point at a different definition on purpose in Library 1.2.8 data (decision D1), listed in docs/LIBRARY_128_D1.md'%len([n for n in NAMES if _k(n) in D1X-EXEMPT12]),0<len({_k(n) for n in NAMES if _k(n) in D1X-EXEMPT12})<=17,[n for n in NAMES if _k(n) in D1X-EXEMPT12])
 chk('G3 no page errors',not e1 and not e2,(e1,e2))
 sys.exit(chk.done())

@@ -1,0 +1,9 @@
+PASS M1 the reported case: main quads+hamstrings, secondary shoulders+triceps+glutes are all counted
+PASS M2 each of the 13 muscle choices, picked alone as main, is counted as main (before the fix 8 were dropped)
+PASS M3 all 924 built-in and catalog definitions give exactly the 1.2.7 muscles
+PASS M4 a trainer's own muscle setting for a custom exercise still wins
+PASS M5 the muscle heat map counts the custom exercise's quads and hamstrings
+PASS M6 the client app has the same fixed code (built from index.html, not hand-edited)
+PASS M7 no page errors
+7 checks, 0 failed
+ALL PASS
