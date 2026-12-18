@@ -29,7 +29,7 @@
   "lib128_test": 10,
   "lib12_diff_test": 19,
   "lib12_test": 73,
-  "media_manifest_test": 16,
+  "media_manifest_test": 16, "lib129_recovery_test": 18,
   "navv2_test": 17,
   "p20_regress_test": 10,
   "p20_ux_test": 68,
@@ -50,5 +50,5 @@
   "scenario_check": 50,
   "workflow_test": 23
  },
- "total": 1703
+ "total": 1721
 }
