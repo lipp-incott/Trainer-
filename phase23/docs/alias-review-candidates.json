@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "status": "review_only_not_runtime",
+  "purpose": "Generic exercise-language suggestions and exact variation checks for Claude. No mappings were applied, no individual usage totals or workout records are included. Verify current catalog and D-007 gate before display.",
+  "candidates": [
+    {
+      "proposed_label": "Abductor Machine",
+      "candidate_definition_ids": [
+        "fedb:thigh-abductor"
+      ],
+      "disposition": "proposed",
+      "required_confirmation": "Seated hip-abduction machine; verify not adduction or lateral cable."
+    },
+    {
+      "proposed_label": "Adductor Machine",
+      "candidate_definition_ids": [
+        "fedb:thigh-adductor"
+      ],
+      "disposition": "proposed",
+      "required_confirmation": "Seated hip-adduction machine; verify the movement presses inward."
+    },
+    {
+      "proposed_label": "Back Extensions",
+      "candidate_definition_ids": [
+        "fedb:hyperextensions-back-extensions"
+      ],
+      "disposition": "conditional",
+      "required_confirmation": "Bench-supported hyperextension; do not use for floor, GHD-specific, reverse hyper or machine variants."
+    },
+    {
+      "proposed_label": "Seated Dumbbell Shoulder Press",
+      "candidate_definition_ids": [
+        "fedb:seated-dumbbell-press",
+        "fedb:dumbbell-shoulder-press"
+      ],
+      "disposition": "ambiguous",
+      "required_confirmation": "Both seated definitions have separate IDs. Claude must resolve canonical intent; distinguish back support and press path, not blanket merge."
+    },
+    {
+      "proposed_label": "Glute Bridge",
+      "candidate_definition_ids": [
+        "fedb:butt-lift-bridge"
+      ],
+      "disposition": "conditional",
+      "required_confirmation": "Unloaded bilateral floor bridge only; barbell, single-leg or bench hip thrust are separate."
+    },
+    {
+      "proposed_label": "Ball Slams",
+      "candidate_definition_ids": [
+        "fedb:overhead-slam"
+      ],
+      "disposition": "conditional",
+      "required_confirmation": "Overhead two-hand medicine-ball slam only; side/rotational, one-arm or wall throw differ."
+    },
+    {
+      "proposed_label": "Clam Shells",
+      "candidate_definition_ids": [
+        "tl:clamshells"
+      ],
+      "disposition": "conditional",
+      "required_confirmation": "Bodyweight side-lying clamshell only; band variant needs verified resistance intent."
+    },
+    {
+      "proposed_label": "Donkey Kicks",
+      "candidate_definition_ids": [
+        "fedb:glute-kickback"
+      ],
+      "disposition": "conditional",
+      "required_confirmation": "Quadruped bodyweight bent-knee glute kickback only."
+    },
+    {
+      "proposed_label": "Zercher Squat",
+      "candidate_definition_ids": [
+        "fedb:zercher-squats"
+      ],
+      "disposition": "proposed",
+      "required_confirmation": "Singular/plural match with bar held in elbow crooks."
+    },
+    {
+      "proposed_label": "Cross Body Crunches",
+      "candidate_definition_ids": [
+        "fedb:cross-body-crunch"
+      ],
+      "disposition": "proposed",
+      "required_confirmation": "Alternating opposite shoulder/elbow and moving knee; not bicycle or oblique floor crunch."
+    },
+    {
+      "proposed_label": "Dumbbell Snatches",
+      "candidate_definition_ids": [
+        "tl:dumbbell-snatch"
+      ],
+      "disposition": "conditional",
+      "required_confirmation": "One arm from floor only; hang and two-dumbbell variations differ. Respect candidate status."
+    },
+    {
+      "proposed_label": "Kettlebell Swings",
+      "candidate_definition_ids": [
+        "tl:two-hand-kettlebell-swing"
+      ],
+      "disposition": "conditional",
+      "required_confirmation": "Two-hand kettlebell swing only; single-arm and overhead style not implied."
+    },
+    {
+      "proposed_label": "Skull Crushers",
+      "candidate_definition_ids": [
+        "fedb:ez-bar-skullcrusher"
+      ],
+      "disposition": "conditional",
+      "required_confirmation": "EZ bar only; straight bar/dumbbell/cable variants are distinct."
+    },
+    {
+      "proposed_label": "Lateral Walks",
+      "candidate_definition_ids": [
+        "tl:banded-lateral-walk"
+      ],
+      "disposition": "conditional",
+      "required_confirmation": "Banded lateral walk with matching band placement; unresisted walk differs."
+    },
+    {
+      "proposed_label": "Low Row",
+      "candidate_definition_ids": [
+        "fedb:seated-cable-rows",
+        "fedb:leverage-iso-row"
+      ],
+      "disposition": "ambiguous",
+      "required_confirmation": "Determine cable vs plate-loaded or selectorized leverage and seating/handle."
+    },
+    {
+      "proposed_label": "Calf Extensions",
+      "candidate_definition_ids": [
+        "fedb:standing-calf-raises",
+        "fedb:seated-calf-raise",
+        "fedb:standing-dumbbell-calf-raise"
+      ],
+      "disposition": "ambiguous",
+      "required_confirmation": "Determine knee position, platform and loading mechanism."
+    },
+    {
+      "proposed_label": "TRX",
+      "candidate_definition_ids": [],
+      "disposition": "unresolved",
+      "required_confirmation": "Generic suspension equipment name does not specify movement; do not map to ring or inverted row."
+    },
+    {
+      "proposed_label": "TRX Row",
+      "candidate_definition_ids": [
+        "fedb:inverted-row",
+        "tl:ring-row"
+      ],
+      "disposition": "unresolved",
+      "required_confirmation": "Strap-specific row is not identical to ring or fixed bar; verify definition/asset intent first."
+    },
+    {
+      "proposed_label": "Bird Dog Row",
+      "candidate_definition_ids": [],
+      "disposition": "unresolved",
+      "required_confirmation": "Do not substitute unloaded bird dog or renegade row; exact supported row variant needed."
+    },
+    {
+      "proposed_label": "Wall Sit",
+      "candidate_definition_ids": [],
+      "disposition": "unresolved",
+      "required_confirmation": "Do not substitute squat repetition; requires wall support and hold."
+    },
+    {
+      "proposed_label": "Pit Shark Squat",
+      "candidate_definition_ids": [],
+      "disposition": "unresolved",
+      "required_confirmation": "Equipment-specific belt squat; require exact configuration rather than generic squat."
+    },
+    {
+      "proposed_label": "Cable Step Down",
+      "candidate_definition_ids": [],
+      "disposition": "unresolved",
+      "required_confirmation": "Confirm pulley direction, resistance and step direction before animation."
+    },
+    {
+      "proposed_label": "Ball Throw",
+      "candidate_definition_ids": [],
+      "disposition": "unresolved",
+      "required_confirmation": "Confirm chest pass, scoop toss, wall ball or another throw; no generic substitution."
+    }
+  ]
+}

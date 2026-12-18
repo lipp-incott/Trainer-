@@ -1,0 +1,54 @@
+{
+  "halo2": {
+    "joint_solutions": 240,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "haloext2": {
+    "joint_solutions": 288,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "pclean2": {
+    "joint_solutions": 576,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "psnatch2": {
+    "joint_solutions": 576,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "boxjump3": {
+    "joint_solutions": 288,
+    "max_endpoint_reach_excess_px": 0.3818
+  },
+  "tuckjump2": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "clam3": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "cossack3": {
+    "joint_solutions": 240,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "landmine2": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "pushpress2": {
+    "joint_solutions": 384,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "cleanpull2": {
+    "joint_solutions": 384,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "snatchpull2": {
+    "joint_solutions": 384,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "tke2": {
+    "joint_solutions": 96,
+    "max_endpoint_reach_excess_px": 0
+  }
+}

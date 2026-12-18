@@ -1,0 +1,98 @@
+{
+  "wedgesquat": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "slthrust": {
+    "joint_solutions": 96,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "dbthrust": {
+    "joint_solutions": 288,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "neutralpull": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "negativepull": {
+    "joint_solutions": 576,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "sarope": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "ringrow": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "toesbar": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "chairraise": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "slpress": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "barsplit": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "pendlay": {
+    "joint_solutions": 288,
+    "max_endpoint_reach_excess_px": 0.3588
+  },
+  "assistdip": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "latpullover": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "altcurl": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "inclinecurl": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "onepreacher": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "cablecurl": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "vpush": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "ropeoh": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "machcalf": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "pecdeck": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "inclinerow": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "dblunge": {
+    "joint_solutions": 240,
+    "max_endpoint_reach_excess_px": 0
+  }
+}

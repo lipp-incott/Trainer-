@@ -1,0 +1,114 @@
+{
+  "isorow": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "dbohtri": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "dbshoulder": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "benchleg": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "planksetup": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "skierg": {
+    "joint_solutions": 96,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "situp": {
+    "joint_solutions": 96,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "seatcablepress": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "crossfront": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "inclmachpress": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "boxsquat": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "standdbpress": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "machshoulder": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "rear cable fly": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "machbench": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "kneehip": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "revhyper": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "arnold": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "sumodead": {
+    "joint_solutions": 384,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "renegade": {
+    "joint_solutions": 240,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "abroller": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0.1403
+  },
+  "pallofrot": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "cablecrunch": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "bosucrunch": {
+    "joint_solutions": 96,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "pliesquat": {
+    "joint_solutions": 384,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "barlunge": {
+    "joint_solutions": 240,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "battlerope": {
+    "joint_solutions": 96,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "chinup": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  }
+}
