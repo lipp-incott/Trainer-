@@ -21,3 +21,6 @@ Current 51 latest videos: 1,575,290 bytes; posters: 417,357 bytes. 45 candidate 
 
 ## Batch 3 measured update (current)
 81 latest videos: 2,607,809 B; posters: 667,899 B. 64 candidate videos: 1,879,378 B; candidate posters: 532,475 B (combined 2,411,853 B). Median latest video 30,362 B; largest 76,814 B. New batch median local whole-file decode 183.7 ms; max 395.4 ms. All 32 clips decoded (3,144 new frames); max latest seam MAD 0.9975/255. All sizes under per-file caps; no verified device playback, first-frame, FPS, memory, energy or network benchmark. Fetch only requested assets; do not pre-cache the full library.
+
+## Batch 4 measured update (current)
+97 latest videos: 3,080,575 B; posters: 796,632 B. 84 candidate videos: 2,484,461 B; candidate posters: 694,095 B (combined 3,178,556 B). Median latest video 29,930 B; largest 79,081 B. New batch median whole-file local decode 166.2 ms; max 525.2 ms. All 24 clips decoded (2,400 frames), max latest seam pixel MAD 0.8543/255. All files under per-asset caps; durations now 3–6 seconds (stepping/landing sequence needs more time). No verified mobile browser/device, memory, energy or startup benchmark. Load only on user request.
