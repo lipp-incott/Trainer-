@@ -94,3 +94,12 @@ Copy this block for every milestone or transfer:
 - Dependencies / overlapping work: 1.2.7 (PR 7) has priority. Phase 22 never edits sync code or the 1.2.7 rest wheels.
 - Recommended next task: when 1.2.7 is released, run plan §8, then wait for authorization before slice P22-1.
 - Review owner: product owner
+
+### 2026-12-18, Phase 22 authorized; test scaffolding (Thread 2)
+
+- Status: Owner authorized the full Phase 22 implementation (gestures off by default, D-010.3). Build waits for the 1.2.8 code to be final (order 1.2.7 → 1.2.8 → A+B → C). No app files changed.
+- Completed changes: `tests/phase22/phase22_test.py` drives the real coach app with mocked Supabase and the network guard. INV checks (sync code fingerprint, stored data after a scripted workout, no page errors) are pinned on the 1.2.7 candidate; ACC checks for tracks A, B, C report PENDING until built (`TL_P22=A,B,C` makes them binding).
+- Tests executed: on the 1.2.7 candidate (index.html 65e0827f…): 23 checks, 0 failed, 16 pending; INV stable over 3 runs.
+- Tests not executed and why: client/app.html driver not written yet (different navigation); needs release-package helpers (paths.py, netguard.py, p121_backend.py) that aren't in the repository.
+- Risks: fixtures must be re-pinned on the released 1.2.7/1.2.8 (plan §8) before they are used as the gate.
+- Recommended next task: when 1.2.8 is final, re-pin, re-check the code map, then build slice P22-1 on its own branch (PR 6 stays a draft prototype PR).

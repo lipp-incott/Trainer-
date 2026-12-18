@@ -1,0 +1,278 @@
+{
+ "CLG": [
+  "a894be4e8e92f503"
+ ],
+ "CLGNOFN": [
+  "6be0008b590bbc1c"
+ ],
+ "CLGNOREV": [
+  "d92ef34da2c65417"
+ ],
+ "CLGSEL": [
+  "fa5b682deae98d22"
+ ],
+ "clgAck": [
+  "67ee43403523b491"
+ ],
+ "clgAck1": [
+  "8a248f44e438fd9d",
+  "078b7ba201a4114e",
+  "0f7d1df1ce687a33"
+ ],
+ "clgAll": [
+  "52a4d627af150927",
+  "f8fa51460d857ef2",
+  "bc3df746232c8ce2",
+  "52267ddc0ff70fcd"
+ ],
+ "clgAuto": [
+  "77133e17927bce9b",
+  "e343aab695cc88a5",
+  "89a2f6cf8d5581fc",
+  "c7ac964c876b42a1"
+ ],
+ "clgAuto126": [
+  "1efe42e575b98479"
+ ],
+ "clgBanner": [
+  "b3c1cbb1d077fe1b"
+ ],
+ "clgCl": [
+  "bf48f2981b7f6ee9"
+ ],
+ "clgConv": [
+  "810f4294a7055546"
+ ],
+ "clgDo": [
+  "9d3fcff81df9b1f6",
+  "9561eb169294f0b4",
+  "1bc1cf5c43f1765f",
+  "51edc2cf56afb4d0",
+  "903e32044293b1f2"
+ ],
+ "clgDo2": [
+  "8963a5aec463fc24"
+ ],
+ "clgDoneM": [
+  "ac6cbd048c121403"
+ ],
+ "clgExH": [
+  "3b6013ed9ce0862b"
+ ],
+ "clgFetch": [
+  "9f3eadf9f6d7c560"
+ ],
+ "clgFollow": [
+  "88cfaa415fcc74a2",
+  "9df13575996bb9cd"
+ ],
+ "clgIngest": [
+  "e81b501b243c764b",
+  "d24db14f25232c2f"
+ ],
+ "clgKey": [
+  "51b4026ecb68be73"
+ ],
+ "clgMark": [
+  "4769c5c87b921240"
+ ],
+ "clgNew": [
+  "0c0cbf895b71dfd6"
+ ],
+ "clgNm": [
+  "c10f36c9d0b54e6a"
+ ],
+ "clgNofnMsg": [
+  "e71dfe5c608fbab8"
+ ],
+ "clgOkK": [
+  "5cb258c7db658fad"
+ ],
+ "clgOne": [
+  "a2070fddaf40b571",
+  "21e45e3c948112c0",
+  "53b3f5122ee7b3a7",
+  "31954f90ab38fec3"
+ ],
+ "clgPFail": [
+  "410086b8e2b4c59a"
+ ],
+ "clgPend": [
+  "5cbaa215f261c53a"
+ ],
+ "clgPersist": [
+  "f07bcd009fc77e25",
+  "c1d3c58e5dd99585"
+ ],
+ "clgR": [
+  "a242c9d3629c2922"
+ ],
+ "clgRecon": [
+  "b0839f02d70551bb"
+ ],
+ "clgReread": [
+  "80cc357068b1ce5e",
+  "4ff28ff655b3c427"
+ ],
+ "clgRows": [
+  "72d40c6064bbf163"
+ ],
+ "clgS": [
+  "761b3dcac31342d4"
+ ],
+ "clgSame": [
+  "5bf7e25cd4b50571"
+ ],
+ "clgSel": [
+  "b9e5ddead6893ed5"
+ ],
+ "clgSetDone": [
+  "dd689322bcf4c35c"
+ ],
+ "clgSt": [
+  "5393138ee5781f0d"
+ ],
+ "clgVQ": [
+  "2a90073a274bd50f"
+ ],
+ "clgVQset": [
+  "c543b31ce26d6233"
+ ],
+ "clgVerRun": [
+  "9021ae90a46e1f7a",
+  "c4217ee5ea677702"
+ ],
+ "imAcc": [
+  "70443faa289eb7ae"
+ ],
+ "imAccept": [
+  "a6fcc8fc26267f60"
+ ],
+ "imAsk": [
+  "1211f6cfed1aa2af",
+  "aad7678e0285f328"
+ ],
+ "imBanner": [
+  "bd6fd0172347b1fa"
+ ],
+ "imBase": [
+  "a97cc694e140d90c"
+ ],
+ "imCan": [
+  "32d40332544c7b72"
+ ],
+ "imCanE": [
+  "5d7626a324e5d1f1"
+ ],
+ "imConflict": [
+  "e72342f464776517",
+  "0a1f6c78ec052cbe",
+  "368a8467b56b05f7"
+ ],
+ "imH": [
+  "9c355131f8d8b95b",
+  "46651d4569691e1f"
+ ],
+ "imMerge": [
+  "d7260277650caf1a",
+  "dea7f3647c612d23"
+ ],
+ "imNewer": [
+  "2f004bae202b9f13"
+ ],
+ "imNewest": [
+  "341d3f788d5ce0d4"
+ ],
+ "imOpen": [
+  "891ee7489f5541fa"
+ ],
+ "imResolve": [
+  "eccdb245c278aa04",
+  "ac63f8f5b241215e",
+  "c1a84347152bab0e"
+ ],
+ "imS": [
+  "bdc88b4989cf93d5"
+ ],
+ "imSum": [
+  "a93e1b69af39c3eb"
+ ],
+ "imTs": [
+  "4a9325bb5bd0de37"
+ ],
+ "imUs": [
+  "81d1ab93984555ed"
+ ],
+ "imp": [
+  "94b782bc3429d707"
+ ],
+ "impGo": [
+  "d97a0fa18d3461c8"
+ ],
+ "impParse": [
+  "b6b34b4418d8e045"
+ ],
+ "impSheet": [
+  "d2c992c9576863d1"
+ ],
+ "impv2": [
+  "8500ed0e46ce11d4"
+ ],
+ "sbAuth": [
+  "9848ff93456657e0"
+ ],
+ "sbBoot": [
+  "e27165b6b7aae327"
+ ],
+ "sbCol": [
+  "8bd376c597725b67"
+ ],
+ "sbIn": [
+  "898dee7898eb2caa"
+ ],
+ "sbNow": [
+  "52ce2260fed9c7f8"
+ ],
+ "sbOn": [
+  "6653974363b0c8a9"
+ ],
+ "sbOut": [
+  "500b5f8b8fb4e023"
+ ],
+ "sbOutAsk": [
+  "e3aabfd72b9ae2e6"
+ ],
+ "sbPw": [
+  "cd074c43d57423ed"
+ ],
+ "sbReq": [
+  "84d9602d8328329c"
+ ],
+ "sbS": [
+  "78d5b1788eaaefc2"
+ ],
+ "sbSend": [
+  "50b347a628832e55"
+ ],
+ "sbSes": [
+  "c94f9bcd5ccbfbbc"
+ ],
+ "sbSetPw": [
+  "530ed754c90d5f88"
+ ],
+ "sbStore": [
+  "4e738e317bde498e"
+ ],
+ "sbSub": [
+  "a7bef00665b49d0b"
+ ],
+ "sbTok": [
+  "957ce46cb774732c"
+ ],
+ "sbVerify": [
+  "f05745158d930403"
+ ],
+ "sbest": [
+  "732d32814cb3661e"
+ ]
+}

@@ -18,7 +18,7 @@ This plan was checked against the 1.2.7 candidate. It was rebuilt from `main` (1
 - Sync and acknowledgement: every `clg*`, `im*` and `sb*` function, `tl_clgver`, `mark_log_imported*`.
 - The 1.2.7 rest-time wheels: `restBtn` and `whS`/`whU`/`whE` as redefined at the end of the 1.2.7 file. A1 changes the rest **bar** only, never the wheels sheet.
 - Exercise data, definitions, muscle mapping, the picker's contents, media (`ex/`, `gv/`).
-- Stored data shapes, localStorage keys, backup/restore, workout calculations. New preferences go in the existing `pref` object as new keys (`pref.wakeOff`, `pref.swipeOff`). They are device-only, like `rtOff`/`rpeOff`, and older builds ignore them.
+- Stored data shapes, localStorage keys, backup/restore, workout calculations. New preferences go in the existing `pref` object as new keys (`pref.wakeOff`, and `pref.swipeOn` since gestures are off by default per D-010.3). They are device-only, like `rtOff`/`rpeOff`, and older builds ignore them.
 - `client/index.html`'s older workout screen (D-011.7).
 - `client/app.html` is never edited by hand. It is regenerated with `tests/build_client_app.py`.
 
