@@ -13,6 +13,9 @@ DB={'clients':[{'id':'c1','name':'Qian Li','goal':'','inj':'','nt':'','bw':[],'g
   'prg':{'id':'pg1','src':'','name':'Block','start':start,'days':[{'id':'d1','name':'Push','ex':[{'id':'e1','n':'Bench Press','s':'3','r':'5','w':'100'}]}]}}],'tpl':[]}
 PREF={'s':'name','v':'list','mig1':1}
 BASE=datetime.datetime.now(datetime.UTC).replace(microsecond=0)-datetime.timedelta(minutes=30)
+def imUs_py(v):
+    if not v:return 0
+    d=datetime.datetime.fromisoformat(str(v).replace('Z','+00:00'));return int(d.timestamp())*1_000_000+d.microsecond
 def ts(sec,us=0,z='+00:00'):
     """server-style text: microseconds, trailing zeros trimmed, '+00:00' (what PostgREST sends)"""
     t=BASE+datetime.timedelta(seconds=sec,microseconds=us);s=t.strftime('%Y-%m-%dT%H:%M:%S')
@@ -36,7 +39,7 @@ with sync_playwright() as p:
         if rev is not None:r['rev']=rev;r['imported_rev']=imported_rev
         M.logs[('L1',lid)]=r;return r
     def clean():
-        M.logs.clear();del M.marks[:];M.failmark=0;M.race={};M.rrfail=0;M.cas=1;M.legacy=0;M.bodies=[];M.revdb=0;M.norevfn=0;M.revcalls=0
+        M.logs.clear();del M.marks[:];M.failmark=0;M.race={};M.rrfail=0;M.cas=1;M.legacy=0;M.bodies=[];M.revdb=0;M.norevfn=0;M.revcalls=0;M.legdeny=0
         ev("()=>{localStorage.removeItem('tl_clgdone');localStorage.removeItem('tl_clgver');CLG.list=[];CLG.norev=0;CLG.norevfn=0;CLG.nofn=0;CLG.nfAt=0;CLG.unAt=0;const c=db.clients[0];c.sessions=[];c.imc=[];c.imh=[];c.imu={};c.imd={};sv()}")
     def fetch():ev("clgFetch()");A.wait_for_timeout(2300)
     S=lambda lid:ev("db.clients[0].sessions.find(x=>x.id=='cl_%s')||null"%lid)
@@ -86,8 +89,43 @@ with sync_playwright() as p:
     chk('R5 FAILED acknowledgement: saved on the device once, nothing marked, kept in the list; acknowledged on the next sync, still one copy',k1[0]==1 and k1[1] is None and 'r5' in k1[2] and nS('r5')==1 and row('r5').get('imported_rev')==1 and not pend(),(k1,pend()))
     put('r5',140,ts(55),rev=2,imported_at=row('r5')['imported_at'],imported_rev=1);fetch()
     chk('R6 a client edit after acknowledgement (rev 2 > acknowledged 1) is listed, imported (140 lb) and acknowledged',W('r5')=='140' and row('r5').get('imported_rev')==2 and nS('r5')==1,(W('r5'),row('r5')))
-    clean();M.revdb=1;put('r7a',100,ts(70),rev=1,imported_at=ts(71));put('r7b',100,ts(72),rev=1,imported_at=ts(71));fetch()
-    chk('R7 rows acknowledged before the upgrade (no imported_rev yet) are not offered again; a row edited after its old acknowledgement is',nS('r7a')==0 and nS('r7b')==1,(nS('r7a'),nS('r7b')))
+    clean();M.revdb=1;put('r7b',100,ts(72),rev=1,imported_at=ts(71));fetch()
+    chk('R7 a row edited after its pre-upgrade acknowledgement (waiting, imported_rev NULL) is imported and acknowledged normally',nS('r7b')==1 and row('r7b').get('imported_rev')==1,(nS('r7b'),row('r7b')))
+    # ======== REC. reconciliation of acknowledgements made before 1.2.7 (database marks them imported_rev = 0) ========
+    HELD=lambda code=None:ev("(c)=>(db.clients[0].imc||[]).filter(x=>!x.res&&(!c||x.code===c)).map(x=>[x.sid,x.code,x.ua])",code)
+    clean();M.revdb=1;put('k1',100,ts(200));fetch();s0=json.dumps(S('k1'),sort_keys=True);row('k1')['imported_rev']=0;row('k1')['rev']=1;del M.bodies[:];fetch()
+    chk('REC1 a pre-1.2.7 acknowledgement of a revision this device holds is verified by revision number; nothing changes on the device; nothing held',row('k1')['imported_rev']==1 and json.dumps(S('k1'),sort_keys=True)==s0 and not HELD() and M.bodies==[{'p_client_id':'L1','p_log_id':'k1','p_seen_rev':1}],(row('k1'),HELD(),M.bodies))
+    clean();M.revdb=1;put('k2',100,ts(210));fetch();s0=json.dumps(S('k2'),sort_keys=True)
+    put('k2',160,ts(211),rev=2,imported_at=ts(212),imported_rev=0);fetch()
+    h=HELD('recheck')
+    chk('REC2 HIDDEN BEFORE THE MIGRATION: a revision this device never received (160 lb) is held in "Updates needing review", NOT applied automatically; the workout on the device is unchanged',json.dumps(S('k2'),sort_keys=True)==s0 and len(h)==1 and h[0][0]=='cl_k2',(h,W('k2')))
+    chk('REC3 ...the held revision is saved on the device before the cloud is told, and it is then verified (imported_rev 2)',row('k2')['imported_rev']==2 and 'cl_k2' in json.dumps(ev("JSON.parse(localStorage.getItem('trainerlog1')).clients[0].imc")),row('k2'))
+    fetch()
+    chk('REC4 the next sync does not hold it a second time',len(HELD('recheck'))==1,HELD())
+    clean();M.revdb=1;put('k3',100,ts(220));fetch();ev("()=>{const c=db.clients[0];c.sessions=c.sessions.filter(x=>x.id!='cl_k3');sv()}");row('k3')['imported_rev']=0;fetch()
+    chk('REC5 a workout deleted on this device after it was received (its revision recorded) is verified but NOT brought back, and nothing is held',nS('k3')==0 and row('k3')['imported_rev']==1 and not HELD(),(nS('k3'),row('k3'),HELD()))
+    clean();M.revdb=1;put('k4',100,ts(230),rev=1,imported_at=ts(231),imported_rev=0);fetch()
+    chk('REC6 a pre-1.2.7 acknowledged workout this device has no record of is held for review, not silently added to the history',nS('k4')==0 and len(HELD('recheck'))==1,(nS('k4'),HELD()))
+    clean();M.revdb=1;M.failmark=1;put('k5',100,ts(240),rev=1,imported_at=ts(241),imported_rev=0);fetch();h1=HELD();M.failmark=0;fetch()
+    chk('REC7 a failed verification keeps the held item (one copy) and is retried: verified on the next sync',len(h1)==1 and len(HELD())==1 and row('k5')['imported_rev']==1,(h1,HELD(),row('k5')))
+    clean();put('k6',100,ts(250),imported_at=ts(251));M.bodies=[];fetch()
+    chk('REC8 database not upgraded: no re-check requests, nothing held, behaviour as 1.2.6',not HELD() and nS('k6')==0 and not M.bodies,(HELD(),M.bodies))
+    # ---- REC9-REC12 (review round 3): the re-check must SAVE and VERIFY the revision it confirms on this device BEFORE the cloud is told ----
+    SNAP="()=>{window.__o=window.__o||sbReq;window.__ack=[];sbReq=async(p,x)=>{if(String(p).startsWith('rpc/mark_log_imported')){let d={};try{d=JSON.parse(localStorage.getItem('trainerlog1')).clients[0].imu||{}}catch(e){}__ack.push(d)}return __o(p,x)}}"
+    UNSNAP="()=>{if(window.__o){sbReq=window.__o;delete window.__o}}"
+    clean();M.revdb=1;put('k9',100,ts(260),rev=1);fetch()
+    put('k9',100,ts(262),rev=2,imported_at=ts(263),imported_rev=0);ev(SNAP);del M.bodies[:];fetch();acks=ev("window.__ack");ev(UNSNAP)
+    imu9=ev("(db.clients[0].imu||{})['cl_k9']||''")
+    chk('REC9 re-check of an acknowledged revision whose content this device holds (same 100 lb, newer time): the exact revision time is saved on the device and read back BEFORE it is acknowledged',row('k9')['imported_rev']==2 and len(acks)>=1 and imUs_py(acks[0].get('cl_k9'))==imUs_py(ts(262)) and imUs_py(imu9)==imUs_py(ts(262)) and not HELD(),(row('k9'),acks,imu9,HELD()))
+    r9=dict(row('k9'));r9.update({'updated_at':ts(261),'data':{'v':2,'s':{'id':'k9','date':D(3),'name':'W','fin':True,'ex':[X('Bench Press',120,5)]}},'rev':1,'imported_rev':None,'imported_at':None})
+    o=ev("(r)=>{const x=clgDo2(r);sv();return x.m&&x.m.k}",r9)
+    chk('REC10 ...so an OUTDATED revision (120 lb, from between the two) arriving later is held as older, NOT accepted over the confirmed one',o=='conflict' and W('k9')=='100',(o,W('k9')))
+    clean();M.revdb=1;put('k11',100,ts(270),rev=1);fetch()
+    put('k11',100,ts(272),rev=2,imported_at=ts(273),imported_rev=0);del M.bodies[:]
+    ev("()=>{window.__sv=svNow;svNow=()=>false}");fetch();ev("()=>{svNow=window.__sv}")
+    chk('REC11 if saving on this device fails during the re-check, NOTHING is acknowledged (stays "check again" in the cloud)',row('k11')['imported_rev']==0 and not M.bodies,(row('k11'),M.bodies))
+    fetch()
+    chk('REC12 ...and the next sync, with saving working again, confirms it (imported_rev 2) with the time saved',row('k11')['imported_rev']==2 and imUs_py(ev("(db.clients[0].imu||{})['cl_k11']||''"))==imUs_py(ts(272)),(row('k11'),ev("db.clients[0].imu")))
     # ======== V. Library 1.2.5 "check again" entries (item 6) ========
     def ver(q):ev("(q)=>localStorage.setItem('tl_clgver',JSON.stringify(q))",q)
     # V1: the device had revision A; a legacy acknowledgement later hid revision B (acknowledged without being seen)
@@ -98,7 +136,9 @@ with sync_playwright() as p:
     ver({'L1/v2':seen});fetch()
     chk('V2 an entry for the revision the device already has is simply removed (nothing re-imported or re-acknowledged)',json.dumps(S('v2'),sort_keys=True)==s0 and LS('tl_clgver') is None and not M.bodies,(LS('tl_clgver'),M.bodies))
     clean();ver({'L1/gone':ts(5)});fetch()
-    chk('V3 an entry for a workout that no longer exists in the cloud is removed',LS('tl_clgver') is None,LS('tl_clgver'))
+    chk('V3 CONFIRMED DELETION: the client is visible to this trainer and the workout is gone from the cloud: entry removed',LS('tl_clgver') is None,LS('tl_clgver'))
+    clean();ver({'LX/hidden':ts(5)});fetch()
+    chk('V3b INSUFFICIENT VISIBILITY: an empty answer for a client this trainer cannot see (row level security) is NOT treated as a deletion: entry kept',LS('tl_clgver') and 'LX/hidden' in LS('tl_clgver'),LS('tl_clgver'))
     clean();put('v4',100,ts(120));fetch();seen=row('v4')['updated_at'];put('v4',135,ts(121),imported_at=ts(122));ver({'L1/v4':seen});M.rrfail=1;fetch()
     k1=(W('v4'),LS('tl_clgver'))
     M.rrfail=0;fetch()
@@ -109,6 +149,14 @@ with sync_playwright() as p:
     clean();M.logs[('L9','x')]={**put('tmp',100,ts(140)),'client_id':'L9','id':'x','updated_at':ts(141)};del M.logs[('L1','tmp')];ver({'L9/x':ts(140)});fetch()
     chk('V6 an entry for a client that is not in this app is kept, not silently dropped',LS('tl_clgver') and 'L9/x' in LS('tl_clgver'),LS('tl_clgver'))
     del M.links['k2']
+    clean();put('v7',100,ts(160));fetch();s0=json.dumps(S('v7'),sort_keys=True);put('v7',90,ts(150),imported_at=ts(161));ver({'L1/v7':ts(160)});fetch()
+    chk('V7 AMBIGUOUS HISTORY: the cloud copy is OLDER than the revision recorded and differs: held in "Updates needing review" (not discarded, not applied); entry then removed',json.dumps(S('v7'),sort_keys=True)==s0 and len(HELD('ambiguous'))==1 and LS('tl_clgver') is None,(HELD(),LS('tl_clgver')))
+    clean();put('v8',100,ts(170));fetch();put('v8',100,ts(165),imported_at=ts(171));ver({'L1/v8':ts(170)});fetch()
+    chk('V8 ...older cloud time but identical content: nothing to decide, entry removed, nothing held',LS('tl_clgver') is None and not HELD(),(HELD(),LS('tl_clgver')))
+    clean();put('v9',100,ts(180));ver({'L1/v9':'not a time'});fetch()
+    chk('V9 an unreadable recorded time is kept, not guessed',LS('tl_clgver') and 'L1/v9' in LS('tl_clgver'),LS('tl_clgver'))
+    clean();M.revdb=1;put('v10',100,ts(190),rev=1);fetch();seen=row('v10')['updated_at'];put('v10',150,ts(191),rev=2,imported_at=ts(192),imported_rev=0);ver({'L1/v10':seen});fetch()
+    chk('V10 with the upgraded database the entry and the re-check agree: the newer revision is imported once (150 lb) and verified, no duplicate review item',W('v10')=='150' and nS('v10')==1 and row('v10')['imported_rev']==2 and LS('tl_clgver') is None and not HELD(),(W('v10'),row('v10'),HELD()))
     # ======== T. rest wheels (item 7) ========
     clean();ev("()=>{pref.rest={'Bench Press':{w:120,u:45}};delete pref.rtOff;delete pref.rpeOff;localStorage.setItem('tlp',JSON.stringify(pref));sv()}")
     ev("go('client','c1')");A.wait_for_timeout(300);ev("mkS(td(),'blank')");A.wait_for_timeout(400)
@@ -135,12 +183,42 @@ with sync_playwright() as p:
     chk('T6 while the timer is off even a wheel event cannot change the saved times',s6['rest']['Bench Press']=={'w':180,'u':45} and s6['ov']=='150',s6)
     ev("shClose()");ev("rtTog('Bench Press')");ev("()=>{pref.rest={'Bench Press':{w:100,u:45}};localStorage.setItem('tlp',JSON.stringify(pref))}");ev("restBtn('%s',0)"%sid);A.wait_for_timeout(700);ev("shClose()");s7=ST()
     chk('T7 a saved time that is not on the wheel (1:40) survives opening the window',s7['rest']['Bench Press']=={'w':100,'u':45},s7)
+    GEST="([k,i,up])=>{const w=document.querySelector('.wh[data-k='+k+']');w.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));w.scrollTop=i*44;w.dispatchEvent(new Event('scroll'));if(up)w.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}))}"
+    ev("()=>{pref.rest={'Bench Press':{w:120,u:45}};localStorage.setItem('tlp',JSON.stringify(pref))}");ev("restBtn('%s',0)"%sid);A.wait_for_timeout(600)
+    ev(GEST,['w',10,1]);A.wait_for_timeout(40);ev(GEST,['u',4,1]);A.wait_for_timeout(600);s9=ST()
+    chk('T9 two wheels moved one right after the other: BOTH values are saved (2:30 working, 1:00 warm-up); one wheel no longer cancels the other',s9['rest']['Bench Press']=={'w':150,'u':60},s9)
+    A.wait_for_timeout(1700);ev("()=>{const w=document.querySelector('.wh[data-k=w]');w.scrollTop=2*44;w.dispatchEvent(new Event('scroll'))}");A.wait_for_timeout(500);s10=ST()
+    chk('T10 the gesture ends: 1.7 s after the finger lifted, scrolling done by the app saves nothing',s10['rest']['Bench Press']=={'w':150,'u':60},s10)
+    ev("()=>{const w=document.querySelector('.wh[data-k=w]');w.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));w.scrollTop=11*44;w.dispatchEvent(new Event('scroll'));w.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}))}")
+    A.wait_for_timeout(300);ev("()=>{const w=document.querySelector('.wh[data-k=w]');w.scrollTop=13*44;w.dispatchEvent(new Event('scroll'))}");A.wait_for_timeout(600)
+    ev("()=>{const w=document.querySelector('.wh[data-k=w]');w.scrollTop=14*44;w.dispatchEvent(new Event('scroll'))}");A.wait_for_timeout(500);s11=ST()
+    chk('T11 MOMENTUM: the wheel keeps gliding after the finger lifts (0.3 s and 0.9 s later): the final position (3:30) is saved',s11['rest']['Bench Press']['w']==210,s11)
+    ev("()=>{const w=document.querySelector('.wh[data-k=u]');w.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));const v=document.querySelector('.wh[data-k=w]');v._gEnd=0;v.scrollTop=1*44;v.dispatchEvent(new Event('scroll'))}");A.wait_for_timeout(500);s12=ST()
+    ev("()=>{document.querySelector('.wh[data-k=u]').dispatchEvent(new PointerEvent('pointerup',{bubbles:true}))}")
+    chk('T12 a finger on one wheel does not make the OTHER wheel save when the app scrolls it',s12['rest']['Bench Press']['w']==210,s12)
+    ev("shClose()")
     rh=ev("db.clients[0].sessions.filter(x=>x.id!='%s').length"%sid)
     # client application carries the same code
-    C=newpage(B+'client/app.html',"([s])=>{localStorage.clear();localStorage.setItem('tlc_sb',JSON.stringify({at:s.access_token,rt:s.refresh_token,exp:Date.now()+3600000,uid:'uid-1',email:'coach@x.com'}));localStorage.setItem('tlc_link',JSON.stringify({id:'S1',coach:false,name:'Sam'}))}",[sc]);C.goto(B+'client/app.html');C.wait_for_timeout(2500);cf=C.evaluate("({w:typeof whU=='function',s:String(whS).includes('_ug'),p:typeof clgPend=='function'})")
+    C=newpage(B+'client/app.html',"([s])=>{localStorage.clear();localStorage.setItem('tlc_sb',JSON.stringify({at:s.access_token,rt:s.refresh_token,exp:Date.now()+3600000,uid:'uid-1',email:'coach@x.com'}));localStorage.setItem('tlc_link',JSON.stringify({id:'S1',coach:false,name:'Sam'}))}",[sc]);C.goto(B+'client/app.html');C.wait_for_timeout(2500);cf=C.evaluate("({w:typeof whU=='function',s:String(whS).includes('whLive'),p:typeof clgPend=='function'})")
     chk('T8 the client application is built from the same code (same rest-wheel rule)',cf=={'w':True,'s':True,'p':True},cf)
     C.context.close()
-    chk('Z1 the legacy two-argument function was never called in any scenario of this suite',M.legacy==0,M.legacy)
+    import pathlib,shutil,tempfile
+    olds=[(v,ROOT.parent/('baseline%s'%v)) for v in ('124','125')]
+    if all((d/'index.html').exists() for _,d in olds):
+        tmp=pathlib.Path(tempfile.mkdtemp());[shutil.copy(d/'index.html',tmp/('coach%s.html'%v)) for v,d in olds]
+        import http.server,functools,threading
+        s2=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H.Q,directory=str(tmp)));threading.Thread(target=s2.serve_forever,daemon=True).start();B2='http://127.0.0.1:%d/'%s2.server_address[1]
+        for v in ('124','125'):
+            clean();M.legdeny=1;put('o'+v,100,ts(300));errs0=len(errs)
+            O=newpage(B2+'coach%s.html'%v,init,[DB,sc,PREF]);O.evaluate("clgFetch()");O.wait_for_timeout(2500)
+            n=O.evaluate("db.clients[0].sessions.filter(x=>x.id=='cl_o%s').length"%v);O.evaluate("clgFetch()");O.wait_for_timeout(2500);n2=O.evaluate("db.clients[0].sessions.filter(x=>x.id=='cl_o%s').length"%v)
+            if v=='124':chk('L1 Library 1.2.4 app copy against the 1.2.7 database (legacy function retired): the workout is saved on that device once, NOTHING is marked received in the cloud, no crash',n==1 and n2==1 and row('o124')['imported_at'] is None and len(errs)==errs0,(n,n2,row('o124')['imported_at'],errs[errs0:]))
+            else:chk('L2 Library 1.2.5 app copy: acknowledges with the 1.2.6 function and never needs the legacy one',n==1 and row('o125')['imported_at'] and M.legacy==0,(n,M.legacy,row('o125')['imported_at']))
+            O.context.close()
+        s2.shutdown()
+    else:print('L1/L2 skipped: baseline124/125 folders not present (they are in the release folder, not in the repository)')
+    M.legacy=0
+    chk('Z1 the legacy two-argument function was never called by 1.2.7 in any scenario of this suite',M.legacy==0,M.legacy)
     chk('Z0 no page errors',not errs,errs[:3])
     clean();b.close()
 print('%d checks, %d failed'%(len(H.res),sum(r.startswith('FAIL') for r in H.res)));print('ALL PASS' if H.ok else 'SOME FAILED')

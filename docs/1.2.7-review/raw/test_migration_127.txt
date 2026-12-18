@@ -4,9 +4,12 @@ PASS U3 functions: exactly two new (mark_log_imported_rev, private tl_ack_note) 
 PASS U4 policies and triggers unchanged
 PASS U5 schema: only workout_logs.rev, workout_logs.imported_rev and the two private tables were added
 PASS U6 the new private tables have no grants for anon/authenticated (not reachable through the API)
-PASS U7 backup holds the three pre-1.2.7 definitions, from the FIRST run (identical to the originals)
-PASS U8 backfill: acknowledged rows get imported_rev=rev; pending and edited-after-ack rows stay pending; rev=1 everywhere
-PASS U9 the coach list is the same under the 1.2.6 rule and the 1.2.7 rule for every upgraded row
+PASS U7 backup holds the three pre-1.2.7 definitions and the legacy permission (granted), from the FIRST run (identical to the originals)
+PASS U8 backfill: EVERY row that looks acknowledged is marked 0 = unverified, to be re-checked (no pre-1.2.7 acknowledgement is trusted); waiting rows stay NULL; rev=1 everywhere
+PASS U8b RECONCILIATION: the revision hidden before the migration ("never-seen", invisible to the 1.2.6 list) is offered to the 1.2.7 re-check
+PASS U9 waiting rows are listed by both rules; old-app (timestamp) listing of every row is unchanged by the upgrade
+PASS U10b a client edit of a row marked 0 becomes an ordinary waiting revision (imported_rev NULL, rev 2), listed by both rules
+PASS U10c re-check acknowledgement of a 0 row by its revision number marks it verified (imported_rev = rev)
 PASS U10 anon and authenticated cannot read the private tables
 PASS U11 new function privileges: anon no, authenticated yes, public no
 PASS B1 rev starts at 1 and increases by exactly 1 per client save
@@ -25,24 +28,25 @@ PASS B13 a coach of a different client updates nothing (row level security)
 PASS B14 RACE FIXED (1.2.6 app path): rev1 acknowledged, the client's rev2 whose transaction started earlier is LISTED (updated_at > imported_at)
 PASS B15 RACE FIXED (1.2.7 rev path): same interleaving, rev2 is listed
 PASS B16 CONCURRENCY: the acknowledgement waits for the in-flight client save, then refuses (false); the newer revision stays listed
-PASS B17-ts STRESS (2 concurrent client writers with delayed row locks vs 120 fetch+acknowledge rounds): a revision the coach never saw is NEVER hidden (38 acknowledged)
-PASS B17-rev STRESS (2 concurrent client writers with delayed row locks vs 120 fetch+acknowledge rounds): a revision the coach never saw is NEVER hidden (39 acknowledged)
+PASS B17-ts STRESS (2 concurrent client writers with delayed row locks vs 120 fetch+acknowledge rounds): a revision the coach never saw is NEVER hidden (36 acknowledged)
+PASS B17-rev STRESS (2 concurrent client writers with delayed row locks vs 120 fetch+acknowledge rounds): a revision the coach never saw is NEVER hidden (40 acknowledged)
 PASS C1 1.2.6 app: three-argument acknowledgement with the exact PostgREST text still returns true and sets imported_rev
 PASS C2 precision: a timestamp ending in 0 microseconds round-trips as trimmed text (2026-12-17T10:00:00.12345+00:00) and still matches exactly
 PASS C3 ...but a millisecond-truncated copy (what JavaScript Date would produce) does NOT match, so the app must send the server text unchanged
-PASS C4 1.2.4-and-older app: legacy two-argument call still works, sets imported_rev, and is counted in tl_ack_calls
-PASS C5 legacy call on an unknown log: same error as before, not counted
+PASS C4 LEGACY RETIRED AT RELEASE: a 1.2.4-or-older app copy gets "permission denied"; nothing is marked; the revision stays listed
+PASS C5 emergency re-enable: the legacy call works again but records the acknowledgement as UNVERIFIED (imported_rev 0 -> re-checked by 1.2.7) and is counted
 PASS C5b each acknowledgement path is counted separately (legacy / seen_updated_at / rev)
 PASS C5c the private counter helper cannot be called by app users
 PASS C6 the solo-to-coach move path (app.moving) is unchanged: no revision bump
-PASS D1 after disabling: legacy call refused (permission denied); 1.2.6 and 1.2.7 calls still work
-PASS D2 re-running the 1.2.7 migration does not silently re-enable the disabled legacy function
-PASS D3 the documented undo restores it
+PASS D1 with the legacy function retired, the 1.2.6 and 1.2.7 calls still work
+PASS D2 re-running the 1.2.7 migration retires the legacy function again (an emergency re-enable is not left behind)
+PASS D3 re-running the migration keeps the FIRST backup of the legacy permission ("granted", from before 1.2.7)
 PASS R1 rollback: functions (definition and grants), policies, triggers, columns and table grants identical to before 1.2.7
 PASS R2 rollback leaves every workout row identical (original columns)
 PASS R3 after rollback the 1.2.7 call is "function not found" (the 1.2.7 app then falls back to the 1.2.6 path)
 PASS R4 after rollback the 1.2.6 path works as before
-PASS R5 the migration can be applied again after a rollback (backfill re-runs; acknowledged row gets imported_rev)
+PASS R0 after rollback the legacy function is callable again exactly as before 1.2.7
+PASS R5 the migration can be applied again after a rollback (backfill re-runs: the acknowledged row is marked for re-check)
 
-45 checks, 0 failed
+49 checks, 0 failed
 ALL PASS

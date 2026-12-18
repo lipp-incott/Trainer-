@@ -1,0 +1,43 @@
+=== lib127_verify_in_staging.sql (run as the non-superuser owner; ends with an intentional error that undoes its test rows)
+
+psql:/tmp/w127/sql/staging/lib127_verify_in_staging.sql:87: ERROR:  
+==== LIB127 STAGING CHECK ====
+PASS  W1 a new client workout starts at revision 1; the client cannot forge rev / imported_rev / imported_at
+PASS  W2 each client save adds 1 to the revision and moves updated_at forward, even inside one transaction (1.2.6 gave equal times)
+PASS  W3 a coach can NOT set imported_at by a direct table update (coach may only mark logs as imported (use mark_log_imported))
+PASS  W4 ...nor rewrite updated_at (coach may only mark logs as imported (use mark_log_imported))
+PASS  W5 acknowledging an old revision (2 while 3 is current) is refused (false), nothing marked
+PASS  W6 acknowledging the current revision 3 succeeds (true); workout unchanged
+PASS  W7 a client edit after an acknowledgement is always listed again (rev 4 > 3 and updated_at > imported_at), even if the clock stepped back
+PASS  W8 the 1.2.6 app's acknowledgement (exact updated_at text) still works and records revision 4
+PASS  W9 another coach is refused (not allowed)
+PASS  W10 privileges: signed-in users may call mark_log_imported_rev; anonymous may not; the private tables and helper are closed
+PASS  W11 the rollback backup holds the three previous definitions
+PASS  W12 the legacy two-argument acknowledgement is retired (signed-in users cannot call it)
+PASS  W13 every row acknowledged before 1.2.7 is marked for re-check (imported_rev 0 or later verified); none left unmarked
+
+RESULT: 13 passed, 0 failed. ALL CHECKS PASSED
+(This script ends with an error ON PURPOSE so that the database undoes all the test rows. Nothing was saved.)
+=============================
+CONTEXT:  PL/pgSQL function inline_code_block line 80 at RAISE
+
+=== lib126_verify_in_staging.sql (run as the non-superuser owner; ends with an intentional error that undoes its test rows)
+
+psql:/tmp/w127/sql/staging/lib126_verify_in_staging.sql:71: ERROR:  
+==== LIB126 STAGING CHECK ====
+PASS  V1 the new 3-argument function exists
+PASS  V2 the old 2-argument function is still there (older app builds keep working)
+PASS  V3 signed-in users can call it, anonymous callers cannot
+PASS  V4 the revision the coach saw is acknowledged (true); the workout itself is unchanged
+PASS  V5 RACE: a newer client revision is NOT acknowledged by the older call (false); it stays listed
+PASS  V6 the newer revision is acknowledged on the next attempt (true)
+PASS  V7 another coach is refused (not allowed)
+PASS  V8 the client cannot acknowledge their own workout (not allowed)
+PASS  V9 an unfinished workout is never acknowledged (log not found or not finished)
+PASS  V10 a missing revision is refused (seen revision required)
+
+RESULT: 10 passed, 0 failed. ALL CHECKS PASSED
+(This script ends with an error ON PURPOSE so that the database undoes all the test rows. Nothing was saved.)
+=============================
+CONTEXT:  PL/pgSQL function inline_code_block line 63 at RAISE
+

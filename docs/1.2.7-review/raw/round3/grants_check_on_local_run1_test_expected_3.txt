@@ -1,0 +1,106 @@
+   kind    |      who      |                          obj                          |  priv   |  status  
+-----------+---------------+-------------------------------------------------------+---------+----------
+ 0 SUMMARY |               | unexpected: 0  (expected rights present: 44 of 44)    |         | 
+ function  | authenticated | create_invite(text,text)                              | EXECUTE | expected
+ function  | authenticated | create_solo_invite(text)                              | EXECUTE | expected
+ function  | authenticated | is_client_of(uuid)                                    | EXECUTE | expected
+ function  | authenticated | is_coach()                                            | EXECUTE | expected
+ function  | authenticated | is_coach_of(uuid)                                     | EXECUTE | expected
+ function  | authenticated | mark_log_imported(uuid,text)                          | EXECUTE | expected
+ function  | authenticated | mark_log_imported(uuid,text,timestamp with time zone) | EXECUTE | expected
+ function  | authenticated | publish_program(text,text,text,date,jsonb,jsonb)      | EXECUTE | expected
+ function  | authenticated | redeem_invite(text)                                   | EXECUTE | expected
+ function  | authenticated | unpublish_program(text)                               | EXECUTE | expected
+ table     | authenticated | checkins                                              | INSERT  | expected
+ table     | authenticated | checkins                                              | SELECT  | expected
+ table     | authenticated | checkins                                              | UPDATE  | expected
+ table     | authenticated | client_links                                          | DELETE  | expected
+ table     | authenticated | client_links                                          | SELECT  | expected
+ table     | authenticated | client_state                                          | INSERT  | expected
+ table     | authenticated | client_state                                          | SELECT  | expected
+ table     | authenticated | client_state                                          | UPDATE  | expected
+ table     | authenticated | feedback                                              | INSERT  | expected
+ table     | authenticated | feedback                                              | SELECT  | expected
+ table     | authenticated | feedback                                              | UPDATE  | expected
+ table     | authenticated | goals                                                 | DELETE  | expected
+ table     | authenticated | goals                                                 | INSERT  | expected
+ table     | authenticated | goals                                                 | SELECT  | expected
+ table     | authenticated | goals                                                 | UPDATE  | expected
+ table     | authenticated | my_workouts                                           | INSERT  | expected
+ table     | authenticated | my_workouts                                           | SELECT  | expected
+ table     | authenticated | my_workouts                                           | UPDATE  | expected
+ table     | authenticated | prescribed_workouts                                   | DELETE  | expected
+ table     | authenticated | prescribed_workouts                                   | INSERT  | expected
+ table     | authenticated | prescribed_workouts                                   | SELECT  | expected
+ table     | authenticated | prescribed_workouts                                   | UPDATE  | expected
+ table     | authenticated | profiles                                              | SELECT  | expected
+ table     | authenticated | published_programs                                    | DELETE  | expected
+ table     | authenticated | published_programs                                    | INSERT  | expected
+ table     | authenticated | published_programs                                    | SELECT  | expected
+ table     | authenticated | published_programs                                    | UPDATE  | expected
+ table     | authenticated | tl_docs                                               | DELETE  | expected
+ table     | authenticated | tl_docs                                               | INSERT  | expected
+ table     | authenticated | tl_docs                                               | SELECT  | expected
+ table     | authenticated | tl_docs                                               | UPDATE  | expected
+ table     | authenticated | workout_logs                                          | INSERT  | expected
+ table     | authenticated | workout_logs                                          | SELECT  | expected
+ table     | authenticated | workout_logs                                          | UPDATE  | expected
+(45 rows)
+
+ 
+   kind    |      who      |                          obj                          |   priv   |   status   
+-----------+---------------+-------------------------------------------------------+----------+------------
+ 0 SUMMARY |               | unexpected: 4  (expected rights present: 44 of 44)    |          | 
+ function  | authenticated | create_invite(text,text)                              | EXECUTE  | expected
+ function  | authenticated | create_solo_invite(text)                              | EXECUTE  | expected
+ function  | authenticated | is_client_of(uuid)                                    | EXECUTE  | expected
+ function  | authenticated | is_coach()                                            | EXECUTE  | expected
+ function  | authenticated | is_coach_of(uuid)                                     | EXECUTE  | expected
+ function  | authenticated | mark_log_imported(uuid,text)                          | EXECUTE  | expected
+ function  | authenticated | mark_log_imported(uuid,text,timestamp with time zone) | EXECUTE  | expected
+ function  | authenticated | publish_program(text,text,text,date,jsonb,jsonb)      | EXECUTE  | expected
+ function  | authenticated | redeem_invite(text)                                   | EXECUTE  | expected
+ function  | authenticated | unpublish_program(text)                               | EXECUTE  | expected
+ function  | PUBLIC        | mark_log_imported(uuid,text,timestamp with time zone) | EXECUTE  | UNEXPECTED
+ function  | anon          | is_coach()                                            | EXECUTE  | UNEXPECTED
+ function  | anon          | mark_log_imported(uuid,text,timestamp with time zone) | EXECUTE  | UNEXPECTED
+ table     | authenticated | checkins                                              | INSERT   | expected
+ table     | authenticated | checkins                                              | SELECT   | expected
+ table     | authenticated | checkins                                              | UPDATE   | expected
+ table     | authenticated | client_links                                          | DELETE   | expected
+ table     | authenticated | client_links                                          | SELECT   | expected
+ table     | authenticated | client_state                                          | INSERT   | expected
+ table     | authenticated | client_state                                          | SELECT   | expected
+ table     | authenticated | client_state                                          | UPDATE   | expected
+ table     | authenticated | feedback                                              | INSERT   | expected
+ table     | authenticated | feedback                                              | SELECT   | expected
+ table     | authenticated | feedback                                              | UPDATE   | expected
+ table     | authenticated | goals                                                 | DELETE   | expected
+ table     | authenticated | goals                                                 | INSERT   | expected
+ table     | authenticated | goals                                                 | SELECT   | expected
+ table     | authenticated | goals                                                 | UPDATE   | expected
+ table     | authenticated | my_workouts                                           | INSERT   | expected
+ table     | authenticated | my_workouts                                           | SELECT   | expected
+ table     | authenticated | my_workouts                                           | UPDATE   | expected
+ table     | authenticated | prescribed_workouts                                   | DELETE   | expected
+ table     | authenticated | prescribed_workouts                                   | INSERT   | expected
+ table     | authenticated | prescribed_workouts                                   | SELECT   | expected
+ table     | authenticated | prescribed_workouts                                   | UPDATE   | expected
+ table     | authenticated | profiles                                              | SELECT   | expected
+ table     | authenticated | published_programs                                    | DELETE   | expected
+ table     | authenticated | published_programs                                    | INSERT   | expected
+ table     | authenticated | published_programs                                    | SELECT   | expected
+ table     | authenticated | published_programs                                    | UPDATE   | expected
+ table     | authenticated | tl_docs                                               | DELETE   | expected
+ table     | authenticated | tl_docs                                               | INSERT   | expected
+ table     | authenticated | tl_docs                                               | SELECT   | expected
+ table     | authenticated | tl_docs                                               | UPDATE   | expected
+ table     | authenticated | workout_logs                                          | INSERT   | expected
+ table     | authenticated | workout_logs                                          | SELECT   | expected
+ table     | authenticated | workout_logs                                          | UPDATE   | expected
+ table     | authenticated | workout_logs                                          | TRUNCATE | UNEXPECTED
+(49 rows)
+
+ 
+CHECK 1.2.6 build reports 0 unexpected: True
+CHECK three planted mistakes are all reported: False

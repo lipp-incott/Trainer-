@@ -4,9 +4,13 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 
 ## Unreleased — Library 1.2.7
 
-- Proposed corrective release: investigate outstanding workout synchronization correctness findings.
-- Evaluate revision semantics and legacy-function retirement.
-- No completed code, tests, deployment or migration is claimed here.
+Status: approved for production (ChatGPT approval of round 3, commit 0cf2fb5; owner authorization without staging, 2026-12-18). Release in progress; not yet deployed. Not deployed; no Supabase project changed. Evidence and details: `docs/1.2.7-review/LIBRARY_127_CHANGES.md`.
+- Database (`sql/migrations/lib127_revision_guard.sql`, additive): integer revisions `rev`/`imported_rev` on `workout_logs`; strictly increasing `updated_at` (fixes the transaction-start race); coach-side direct updates of acknowledgement columns refused; new `mark_log_imported_rev`; legacy two-argument acknowledgement retired at release; every pre-1.2.7 acknowledgement marked unverified (`imported_rev 0`) for re-check. Rollback: `lib127_rollback.sql` (exact previous definitions and permission).
+- Coach app: exact microsecond revision comparisons; acknowledgement by revision number with automatic fallback to the 1.2.6 function; re-check of pre-1.2.7 acknowledgements (unverifiable revisions go to "Updates needing review", never auto-applied); 1.2.5 "check again" entries processed again without silent discards; rest wheels save only during a real gesture on that wheel. Client app regenerated, no client-side behaviour change beyond the shared rest-wheel code.
+- Round 3: the re-check saves and verifies each confirmed revision on the device before acknowledging it; the rollback restores every affected function's exact permissions.
+- Compatibility: 1.2.5 and 1.2.6 app copies keep working; 1.2.4-or-older copies can no longer mark workouts received (they still save them locally).
+- Round 1: PR #4 (merged as documentation only; no app file changed). Round 2: PR #7 (see HANDOFF.md), including an automated end-to-end run (`sql/e2e127/`, 44/44) of the real apps against real PostgREST: migration, old app copies, reconciliation, race, API security, rollback and re-apply.
+- Not included: the custom-exercise muscle mapping fix (`mus()`) mentioned in the exercise audit; it is not part of this candidate.
 
 ## Unreleased — Library 1.2.8 data (exercise D1)
 
@@ -29,7 +33,7 @@ From the supplied review package, `docs/LIBRARY_126_CHANGES.md`:
 - Reported release limitations: real Supabase, Windows, real-device and GitHub deployment verification outstanding in the package.
 - Subsequent review raised an additional synchronization finding; see PROJECT_STATUS.md.
 
-Deployment status and actual release date: not independently confirmed.
+Deployment: `main` serves the 1.2.6 files (hash-checked 2026-12-17). Release date not recorded.
 
 ## Changelog practice
 

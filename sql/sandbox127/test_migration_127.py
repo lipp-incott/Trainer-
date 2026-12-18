@@ -45,8 +45,9 @@ def row(who,lid):
     return r[0] if r else None
 HAS_REV=False
 def listed_ts(who,lid):u,i,*_=row(who,lid);return i is None or u>i                      # 1.2.6 app rule
-def listed_rev(who,lid):                                                                # 1.2.7 app rule
-    u,i,_,_,rv,irv=row(who,lid);return (i is None or u>i) if irv is None else rv>irv
+def listed_rev(who,lid):                                                                # 1.2.7 app rule: waiting OR to be re-checked
+    u,i,_,_,rv,irv=row(who,lid);return True if irv is None or irv==0 else rv>irv
+def recheck(who,lid):return row(who,lid)[5]==0                                          # 1.2.7 reconciliation list (imported_rev=0)
 def call(who,sql,*a):
     c,cur=conn(U[who])
     try:cur.execute(sql,a);return cur.fetchone()[0] if cur.description else 'ok'
@@ -69,6 +70,8 @@ put('alice','pend','p1')
 put('alice','edited','e1');s=row('alice','edited');m3('coach1','alice','edited',s[3]);put('alice','edited','e2')
 put('alice','draft','d','in_progress')
 put('bob','b1','b');s=row('bob','b1');m3('coach2','bob','b1',s[3])
+# a revision HIDDEN before the migration (legacy acknowledgement after an unseen client save)
+put('alice','hid','seen');put('alice','hid','never-seen');m2('coach1','alice','hid')
 pre=catalog()
 # ---------- upgrade ----------
 psql_file(os.path.join(MIG,'lib127_revision_guard.sql'));post1=catalog()
@@ -84,11 +87,16 @@ tb_new=[x for x in post['tb'] if x not in pre['tb']]
 chk('U5 schema: only workout_logs.rev, workout_logs.imported_rev and the two private tables were added',set((t,c) for t,c,*_ in tb_new)=={('workout_logs','rev'),('workout_logs','imported_rev'),('tl_schema_backup','name'),('tl_schema_backup','def'),('tl_schema_backup','saved_at'),('tl_ack_calls','coach_id'),('tl_ack_calls','fn'),('tl_ack_calls','calls'),('tl_ack_calls','first_call'),('tl_ack_calls','last_call')} and not [x for x in pre['tb'] if x not in post['tb']],tb_new)
 chk('U6 the new private tables have no grants for anon/authenticated (not reachable through the API)',not [g for g in post['gr'] if g[0] in('tl_schema_backup','tl_ack_calls') and g[1] in('anon','authenticated','PUBLIC')])
 bk=q("select name from public.tl_schema_backup order by 1")
-chk('U7 backup holds the three pre-1.2.7 definitions, from the FIRST run (identical to the originals)',[x[0] for x in bk]==sorted(chg) and all(q("select md5(def) from public.tl_schema_backup where name=%s",k)[0][0]==pf[k][1] for k in chg))
-st={k:row(*k) for k in [('alice','acked'),('alice','pend'),('alice','edited'),('alice','draft'),('bob','b1')]}
-chk('U8 backfill: acknowledged rows get imported_rev=rev; pending and edited-after-ack rows stay pending; rev=1 everywhere',
-    st[('alice','acked')][5]==1 and st[('bob','b1')][5]==1 and st[('alice','pend')][5] is None and st[('alice','edited')][5] is None and all(v[4]==1 for v in st.values()),st)
-chk('U9 the coach list is the same under the 1.2.6 rule and the 1.2.7 rule for every upgraded row',all(listed_ts(*k)==listed_rev(*k) for k in st) and [k[1] for k in st if listed_rev(*k)]==['pend','edited','draft'])
+chk('U7 backup holds the three pre-1.2.7 definitions, their exact permission lists (round 3) and the legacy permission (granted), from the FIRST run (identical to the originals)',[x[0] for x in bk]==sorted(list(chg)+['acl:'+k for k in chg]+['grant:mark_log_imported(uuid,text)']) and q("select def from public.tl_schema_backup where name='grant:mark_log_imported(uuid,text)'")[0][0]=='granted' and all(q("select md5(def) from public.tl_schema_backup where name=%s",k)[0][0]==pf[k][1] for k in chg) and all(q("select def from public.tl_schema_backup where name=%s",'acl:'+k)[0][0]==(pf[k][2] or 'DEFAULT') for k in chg),[x[0] for x in bk])
+st={k:row(*k) for k in [('alice','acked'),('alice','pend'),('alice','edited'),('alice','draft'),('bob','b1'),('alice','hid')]}
+chk('U8 backfill: EVERY row that looks acknowledged is marked 0 = unverified, to be re-checked (no pre-1.2.7 acknowledgement is trusted); waiting rows stay NULL; rev=1 everywhere',
+    st[('alice','acked')][5]==0 and st[('bob','b1')][5]==0 and st[('alice','hid')][5]==0 and st[('alice','pend')][5] is None and st[('alice','edited')][5] is None and st[('alice','draft')][5] is None and all(v[4]==1 for v in st.values()),st)
+chk('U8b RECONCILIATION: the revision hidden before the migration ("never-seen", invisible to the 1.2.6 list) is offered to the 1.2.7 re-check',not listed_ts('alice','hid') and recheck('alice','hid') and row('alice','hid')[2]=='never-seen')
+chk('U9 waiting rows are listed by both rules; old-app (timestamp) listing of every row is unchanged by the upgrade',[k[1] for k in st if listed_ts(*k)]==['pend','edited','draft'] and all(listed_rev(*k) for k in st if listed_ts(*k)))
+put('alice','acked','a2')
+chk('U10b a client edit of a row marked 0 becomes an ordinary waiting revision (imported_rev NULL, rev 2), listed by both rules',row('alice','acked')[5] is None and row('alice','acked')[4]==2 and listed_ts('alice','acked') and listed_rev('alice','acked'))
+s_=row('alice','hid')
+chk('U10c re-check acknowledgement of a 0 row by its revision number marks it verified (imported_rev = rev)',mr('coach1','alice','hid',s_[4]) is True and row('alice','hid')[5]==s_[4] and not listed_rev('alice','hid'))
 c,cur=conn(role='authenticated')
 gp=[]
 for t in ['tl_schema_backup','tl_ack_calls']:
@@ -187,10 +195,12 @@ r=row('alice','old')
 chk('C2 precision: a timestamp ending in 0 microseconds round-trips as trimmed text (%s) and still matches exactly'%r[3],r[3].endswith('.12345+00:00') and m3('coach1','alice','old',r[3]) is True)
 chk('C3 ...but a millisecond-truncated copy (what JavaScript Date would produce) does NOT match, so the app must send the server text unchanged',m3('coach1','alice','old','2026-12-17T10:00:00.123Z') is False)
 put('alice','leg','l1');put('alice','leg','l2')
-before=q("select coalesce(sum(calls),0) from public.tl_ack_calls where fn='legacy'")[0][0]
 r2_=m2('coach1','alice','leg')
-chk('C4 1.2.4-and-older app: legacy two-argument call still works, sets imported_rev, and is counted in tl_ack_calls',r2_=='ok' and row('alice','leg')[5]==row('alice','leg')[4] and q("select coalesce(sum(calls),0) from public.tl_ack_calls where fn='legacy'")[0][0]==before+1,(r2_,row('alice','leg'),q("select * from public.tl_ack_calls")))
-chk('C5 legacy call on an unknown log: same error as before, not counted',m2('coach1','alice','zzz')=='ERR:log not found or not finished' and q("select coalesce(sum(calls),0) from public.tl_ack_calls where fn='legacy'")[0][0]==before+1)
+chk('C4 LEGACY RETIRED AT RELEASE: a 1.2.4-or-older app copy gets "permission denied"; nothing is marked; the revision stays listed',r2_.startswith('ERR:permission denied') and row('alice','leg')[1] is None and listed_rev('alice','leg') and listed_ts('alice','leg'),r2_)
+psql_file(os.path.join(MIG,'lib127_legacy_emergency_reenable.sql'))
+r2_=m2('coach1','alice','leg')
+chk('C5 emergency re-enable: the legacy call works again but records the acknowledgement as UNVERIFIED (imported_rev 0 -> re-checked by 1.2.7) and is counted',r2_=='ok' and row('alice','leg')[5]==0 and recheck('alice','leg') and q("select coalesce(sum(calls),0) from public.tl_ack_calls where fn='legacy'")[0][0]>=1,(r2_,row('alice','leg')))
+q("revoke execute on function public.mark_log_imported(uuid, text) from authenticated")
 cnt=dict(q("select fn,sum(calls) from public.tl_ack_calls group by fn"))
 chk('C5b each acknowledgement path is counted separately (legacy / seen_updated_at / rev)',set(cnt)=={'legacy','seen_updated_at','rev'} and all(v>0 for v in cnt.values()),cnt)
 o=call('coach1',"select public.tl_ack_note('rev')")
@@ -200,13 +210,11 @@ cid=q("select id from public.client_links where id=%s",L['alice'])[0][0]
 c,cur=conn(role='postgres');cur.execute("begin");cur.execute("select set_config('app.moving','1',true)");cur.execute("update public.workout_logs set rev=rev where client_id=%s and id='r'",(L['alice'],));cur.execute("commit");c.close()
 chk('C6 the solo-to-coach move path (app.moving) is unchanged: no revision bump',row('alice','r')[4]==3)
 # ---------- legacy retirement (item 4) ----------
-psql_file(os.path.join(MIG,'lib127_disable_legacy.sql'))
 put('alice','h','h1');s=row('alice','h')
-chk('D1 after disabling: legacy call refused (permission denied); 1.2.6 and 1.2.7 calls still work',m2('coach1','alice','h').startswith('ERR:permission denied') and m3('coach1','alice','h',s[3]) is True)
-psql_file(os.path.join(MIG,'lib127_revision_guard.sql'))
-chk('D2 re-running the 1.2.7 migration does not silently re-enable the disabled legacy function',m2('coach1','alice','h').startswith('ERR:permission denied'))
-q("grant execute on function public.mark_log_imported(uuid, text) to authenticated")
-chk('D3 the documented undo restores it',m2('coach1','alice','h')=='ok')
+chk('D1 with the legacy function retired, the 1.2.6 and 1.2.7 calls still work',m3('coach1','alice','h',s[3]) is True and mr('coach1','alice','h',row('alice','h')[4]) is True)
+psql_file(os.path.join(MIG,'lib127_legacy_emergency_reenable.sql'));psql_file(os.path.join(MIG,'lib127_revision_guard.sql'))
+chk('D2 re-running the 1.2.7 migration retires the legacy function again (an emergency re-enable is not left behind)',m2('coach1','alice','h').startswith('ERR:permission denied'))
+chk('D3 re-running the migration keeps the FIRST backup of the legacy permission ("granted", from before 1.2.7)',q("select def from public.tl_schema_backup where name='grant:mark_log_imported(uuid,text)'")[0][0]=='granted')
 # ---------- rollback ----------
 pre_rb_d=q("select md5(string_agg(concat_ws('|',client_id,id,prescription_key,prescription_version,log_date,status,data,source,updated_at,finished_at,imported_at),'#' order by client_id,id)) from public.workout_logs")[0][0]
 psql_file(os.path.join(MIG,'lib127_rollback.sql'));HAS_REV=False;rb=catalog()
@@ -216,7 +224,9 @@ o=mr('coach1','alice','h',1)
 chk('R3 after rollback the 1.2.7 call is "function not found" (the 1.2.7 app then falls back to the 1.2.6 path)','does not exist' in o,o)
 put('alice','after','x');s=row('alice','after')
 chk('R4 after rollback the 1.2.6 path works as before',m3('coach1','alice','after',s[3]) is True)
+put('alice','lg2','x')
+chk('R0 after rollback the legacy function is callable again exactly as before 1.2.7',m2('coach1','alice','lg2')=='ok')
 psql_file(os.path.join(MIG,'lib127_revision_guard.sql'));HAS_REV=True
-chk('R5 the migration can be applied again after a rollback (backfill re-runs; acknowledged row gets imported_rev)',row('alice','after')[5]==1 and listed_rev('alice','after')==listed_ts('alice','after')==False)
+chk('R5 the migration can be applied again after a rollback (backfill re-runs: the acknowledged row is marked for re-check)',row('alice','after')[5]==0 and recheck('alice','after') and not listed_ts('alice','after'))
 bad=[n for n,o in RES if not o]
 print('\n%d checks, %d failed'%(len(RES),len(bad)));print('ALL PASS' if not bad else 'SOME FAILED: '+', '.join(bad));sys.exit(1 if bad else 0)
