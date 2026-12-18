@@ -1,3 +1,6 @@
+"""Library 1.2.6 suite adapted for Library 1.2.8 Phase 22A (A3, decision D-008.5): the per-set prompt says RIR and no longer carries
+its own off button; the switch is in More (and Settings). Only checks C1, C3 (how it is turned off), C5, C6, C7 and D1 change; everything else
+is the 1.2.6 suite unchanged. Ported into testkit/tests/lib126_test.py at integration (Claude 1)."""
 """Library 1.2.6: the revision-checked acknowledgement is the only path (safe failure state if the function is missing); timer and RPE can be turned off and on (mocked Supabase)."""
 import sys,json,datetime
 sys.argv=sys.argv[:1]
@@ -157,22 +160,22 @@ Storage.prototype.getItem=function(k){if(kk(k)&&mode=='blocked')throw new DOMExc
     # ---- RPE
     ev("(sid)=>{const e=S_(sid).ex[0];e.sl.forEach(x=>{x.d=false;delete x.rir});delete e.rpe;sv()}",sid);ev("shR&&shR()");ev("exJump(0)");A.wait_for_timeout(300)
     ev("logNext('%s',0)"%sid);A.wait_for_timeout(500)
-    ob=A.query_selector('#rpeoff')
-    chk('C1 the existing rating prompt ("How many more reps could they have done?") now has a clearly visible "Turn off RPE" button',ob is not None and ob.is_visible() and ob.inner_text().strip()=='Turn off RPE' and A.query_selector('.rbq .rir') is not None,ob and ob.inner_text())
+    ob=A.query_selector('#rpeoff');qt=A.query_selector('.rbq').inner_text() if A.query_selector('.rbq') else ''
+    chk('C1 [1.2.8 Phase 22 A3] the rating prompt asks the RIR question and has no off button of its own (the switch is in More and Settings)',ob is None and 'RIR' in qt and 'more reps' in qt and A.query_selector('.rbq .rir') is not None,qt[:120])
     ev("rateSet('2')");rated=ev("(sid)=>S_(sid).ex[0].sl[0].rir",sid)
     chk('C2 rating still works while RPE is on (existing behaviour)',rated=='2',rated)
-    A.click('#rpeoff');A.wait_for_timeout(400)
+    ev("moreX('%s',0)"%sid);A.wait_for_timeout(400);A.click('#rpetog');A.wait_for_timeout(400);ev("shClose()");A.wait_for_timeout(300)
     st=ev("({o:pref.rpeOff,p:RP,s:JSON.parse(localStorage.getItem('tlp')).rpeOff,rir:S_('%s').ex[0].sl[0].rir})"%sid)
     chk('C3 turning it off hides the prompt, is saved, and keeps the rating already logged (2)',st['o']==1 and st['p'] is None and st['s']==1 and st['rir']=='2' and A.query_selector('.rbq') is None,st)
     ev("logNext('%s',0)"%sid);A.wait_for_timeout(500)
     chk('C4 while RPE is off the next logged set asks nothing and its set is still logged normally',ev("RP")is None and A.query_selector('.rbq') is None and ev("S_('%s').ex[0].sl[1].d"%sid)==True)
     ev("moreX('%s',0)"%sid);A.wait_for_timeout(400)
     tg=A.query_selector('#rpetog')
-    chk('C5 easy to re-enable: the existing More window shows "Turn on RPE" while it is off',tg is not None and tg.is_visible() and tg.inner_text().strip()=='Turn on RPE' and 'Off.' in TOP(),tg and tg.inner_text())
+    chk('C5 [A3 wording] easy to re-enable: the existing More window shows "Turn on RIR" while it is off',tg is not None and tg.is_visible() and tg.inner_text().strip()=='Turn on RIR' and 'Off.' in TOP(),tg and tg.inner_text())
     A.click('#rpetog');A.wait_for_timeout(400)
-    chk('C6 turning it on again removes the flag, the button now reads "Turn off RPE"',not ev("pref.rpeOff") and A.query_selector('#rpetog').inner_text().strip()=='Turn off RPE' and 'On.' in TOP())
+    chk('C6 [A3 wording] turning it on again removes the flag, the button now reads "Turn off RIR"',not ev("pref.rpeOff") and A.query_selector('#rpetog').inner_text().strip()=='Turn off RIR' and 'On.' in TOP())
     ev("shClose()");A.wait_for_timeout(300);ev("logNext('%s',0)"%sid);A.wait_for_timeout(500)
-    chk('C7 with RPE on again the prompt returns after the next logged set',ev("RP")is not None and A.query_selector('#rpeoff') is not None)
+    chk('C7 with RIR on again the prompt returns after the next logged set',ev("RP")is not None and A.query_selector('.rbq .rir') is not None)
     ev("rpeSet(1)");ev("rtTog('Row')");A.wait_for_timeout(300)
     A.reload();A.wait_for_timeout(1500);ev=A.evaluate;ev('loading=false')
     chk('C8 both settings survive a restart (device storage)',ev("pref.rpeOff")==1 and ev("pref.rtOff")=={'Row':1} and ev("restE({n:'Row'}).w")==0 and ev("restOf('Bench Press').w")==120)
@@ -180,8 +183,8 @@ Storage.prototype.getItem=function(k){if(kk(k)&&mode=='blocked')throw new DOMExc
     chk('C9 history untouched: every other workout is byte-identical to before; the exercise definitions, variations and library are untouched by these controls',hist0==hist1 and ev("(window.EXDEF?Object.keys(EXDEF).length:-1)")==ev("(window.EXDEF?Object.keys(EXDEF).length:-1)"))
     # ---- client application
     CA=newpage(B+'client/app.html',"([s])=>{localStorage.clear();localStorage.setItem('tlc_sb',JSON.stringify({at:s.access_token,rt:s.refresh_token,exp:Date.now()+3600000,uid:'uid-1',email:'coach@x.com'}));localStorage.setItem('tlc_link',JSON.stringify({id:'S1',coach:false,name:'Sam'}))}",[sc]);CA.goto(B+'client/app.html');CA.wait_for_timeout(2500);cev=CA.evaluate
-    ca=cev("({f:['rtTog','rpeSet','rtIsOff','restBtn'].every(n=>typeof window[n]=='function'),m:String(moreX).includes('rpetog'),r:String(restBtn).includes('rtoff'),b:String(rbR).includes('rpeoff')})")
-    chk('D1 the generated client application contains the same controls (Turn off timer, Turn off RPE, Turn on RPE)',ca['f'] and ca['m'] and ca['r'] and ca['b'],ca)
+    ca=cev("({f:['rtTog','rpeSet','rtIsOff','restBtn'].every(n=>typeof window[n]=='function'),m:String(moreX).includes('rpetog'),r:String(restBtn).includes('rtoff'),b:!String(rbR).includes('rpeoff')&&String(rbR).includes('RIR')})")
+    chk('D1 [A3] the generated client application contains the same controls (Turn off timer; RIR on/off in More; RIR prompt without its own off button)',ca['f'] and ca['m'] and ca['r'] and ca['b'],ca)
     cev("()=>{pref.rest={X:{w:90,u:60}};rtTog('X')}");cd=cev("({o:pref.rtOff,w:restE({n:'X'}).w,k:pref.rest.X.w,raw:restOf('X').w})")
     cev("rpeSet(1)");c2=cev("pref.rpeOff");cev("rpeSet(0)");c3=cev("pref.rpeOff||null")
     chk('D2 client application: timer off keeps the stored times, RPE can be turned off and on again',cd['o']=={'X':1} and cd['w']==0 and cd['k']==90 and cd['raw']==90 and c2==1 and c3 is None,(cd,c2,c3))

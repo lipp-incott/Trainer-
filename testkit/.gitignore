@@ -4,3 +4,4 @@ docs/screenshots/
 .venv/
 __pycache__/
 *.pyc
+tests/phase22/results.txt

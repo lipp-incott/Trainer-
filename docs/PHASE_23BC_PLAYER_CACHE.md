@@ -2,7 +2,7 @@
 
 Status: built on PR #5 (branch `claude/project-thread-6gqwwn` → `release/1.2.8`). Not published. Follows ChatGPT's
 `phase23/docs/INTEGRATION.md` (PR #10) wherever it differs from the earlier draft in `PHASE_23_REQUIREMENTS.md`.
-Decision record: DECISIONS.md D-016.
+Decision record: DECISIONS.md D-018.
 
 ## What ships today
 Nothing visible changes. `media/approvals.json` is empty, so `media/manifest.json` (built from it) allows no clip and
@@ -49,3 +49,18 @@ read; a newer one only if it declares `compat` <= 2.
   QC-pass candidates match both catalogs exactly.
 - Not run (needs a person or hardware): iOS Safari / Android Chrome on real phones, VoiceOver/TalkBack, slow-network
   timing, memory profile. ChatGPT's acceptance items 3 and 5 stay open for the release.
+
+## ChatGPT review refinements (2026-12-18)
+ChatGPT accepted the architecture, gate, playback design, fallback and defaults (autoplay off, HTTP cache default,
+optional 20 MB offline cache, only reviewed + owner-approved clips) and asked for five refinements:
+1. Stale loads: each tap gets a token; a load that finishes after a newer tap, a close or an exercise switch is dropped
+   before any object URL is created. Each object URL belongs to its video element and is revoked when it stops.
+2. Cache bookkeeping runs through one serial queue; cache and bookkeeping keys are absolute URLs, so the coach app
+   (`phase23/...`) and client app (`../phase23/...`) share one copy per clip.
+3. The visibility observer forgets players that were removed or replaced (checked on every render and after sheet close).
+4. Tests B38-B45 in `lib128_media_test.py`: delayed cached load overtaken by a second tap, close during a delayed load,
+   12 rapid switches with delayed loads, three clips cached at once, client/coach cache keys, 20 player replacements,
+   15 open/play/close rounds of the library detail. On the previous code B38-B41 fail (two object URLs left alive) and
+   B42-B45 cannot run (the queue and observer list didn't exist).
+5. Merged release/1.2.8 (PR #11 Phase 22A, e2e changes). `tools/lib128_media_patch.py` now upgrades the PR 5 block in
+   place on top of release/1.2.8 (rebuild: release index.html → this patch → build_client_app.py).

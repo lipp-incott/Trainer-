@@ -1,0 +1,53 @@
+  build_client_app           PASS      1 passed   0 failed  (expected 1)  0s
+  release_check              PASS      1 passed   0 failed  (expected 1)  0s
+  isolation_audit            PASS      7 passed   0 failed  (expected 7)  0s
+  guard_selftest             PASS      6 passed   0 failed  (expected 6)  2s
+  lib126_test                FAIL     26 passed   1 failed  (expected 37)  67s
+      FAIL C1 the existing rating prompt ("How many more reps could they have done?") now has a clearly visible "Turn off RPE" button  -> None
+  lib125_test                PASS     24 passed   0 failed  (expected 24)  72s
+  lib124_test                PASS     63 passed   0 failed  (expected 63)  123s
+  lib123_test                PASS     28 passed   0 failed  (expected 28)  52s
+  lib122_test                PASS     76 passed   0 failed  (expected 76)  11s
+  lib122_sync_test           PASS     26 passed   0 failed  (expected 26)  65s
+  lib122_isolation_test      PASS     17 passed   0 failed  (expected 17)  11s
+  lib121_roundtrip_test      PASS     45 passed   0 failed  (expected 45)  33s
+  lib121_test                PASS     51 passed   0 failed  (expected 51)  8s
+  lib12_test                 FAIL      0 passed   0 failed  (expected 73)  0s
+      exit code 1; last output:     with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f: |          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File "/usr/local/lib/python3.13/pathlib/_l
+  lib12_diff_test            PASS     19 passed   0 failed  (expected 19)  8s
+  lib11_test                 FAIL      0 passed   0 failed  (expected 183)  0s
+      exit code 1; last output:     with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f: |          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File "/usr/local/lib/python3.13/pathlib/_l
+  lib11_regress_test         FAIL      0 passed   0 failed  (expected 17)  0s
+      exit code 1; last output:     with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f: |          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File "/usr/local/lib/python3.13/pathlib/_l
+  lib11_screens              PASS     24 passed   0 failed  (expected 24)  36s
+  phase21_test               PASS     97 passed   0 failed  (expected 97)  17s
+  p21_regress_test           PASS     16 passed   0 failed  (expected 16)  5s
+  p21_ux_test                PASS     26 passed   0 failed  (expected 26)  22s
+  phase21_1_test             PASS     93 passed   0 failed  (expected 93)  18s
+  scenario_check             PASS     50 passed   0 failed  (expected 50)  36s
+  phase20_test               PASS     68 passed   0 failed  (expected 68)  22s
+  phase20_1_test             PASS     70 passed   0 failed  (expected 70)  29s
+  p20_regress_test           PASS     10 passed   0 failed  (expected 10)  9s
+  p20_ux_test                PASS     68 passed   0 failed  (expected 68)  33s
+  core_test                  PASS     20 passed   0 failed  (expected 20)  18s
+  workflow_test              PASS     23 passed   0 failed  (expected 23)  21s
+  progdash_test              PASS     11 passed   0 failed  (expected 11)  10s
+  edit_test                  PASS     11 passed   0 failed  (expected 11)  11s
+  coachnav_test              PASS     17 passed   0 failed  (expected 17)  8s
+  navv2_test                 PASS     17 passed   0 failed  (expected 17)  11s
+  pers_test                  PASS      9 passed   0 failed  (expected 9)  8s
+  pers2_test                 PASS     22 passed   0 failed  (expected 22)  23s
+  reliab_test                PASS      9 passed   0 failed  (expected 9)  7s
+  followup_test              PASS     27 passed   0 failed  (expected 27)  78s
+  followup2_test             PASS     17 passed   0 failed  (expected 17)  80s
+  p2pub_test                 PASS     31 passed   0 failed  (expected 31)  32s
+  p5auto_test                PASS     25 passed   0 failed  (expected 25)  43s
+  acct_test                  PASS     38 passed   0 failed  (expected 38)  130s
+
+
+TOTAL: 1189 checks passed, 1 failed across 41 runs; 4 suite(s) not passing
+Requests to Supabase that were not mocked: 0 (must be 0)
+Other external requests blocked by the guard: 150 (fonts etc., harmless)
+RESULT: NOT ALL PASSED
+Results written to /tmp/w22/results
+EXIT 1

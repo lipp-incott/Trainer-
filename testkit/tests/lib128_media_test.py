@@ -28,12 +28,13 @@ def man(**cfg):
     m=copy.deepcopy(MAN);m['config'].update(cfg);return m
 FN="(ns)=>Object.fromEntries(ns.map(n=>{const i=lxFind(n);return[n,[exHero(n),exHowP(n),pkTh(n),gvTh(n),lxImg(i)]]}))"
 FNO="(ns)=>Object.fromEntries(ns.map(n=>{const i=lxFind(n);return[n,[MXO.exHero(n),MXO.exHowP(n),MXO.pkTh(n),MXO.gvTh(n),MXO.lxImg(i)]]}))"
+INIT="(()=>{window.__live=new Set();const c=URL.createObjectURL.bind(URL),r=URL.revokeObjectURL.bind(URL);URL.createObjectURL=b=>{const u=c(b);if(b instanceof Blob)window.__live.add(u);return u};URL.revokeObjectURL=u=>{window.__live.delete(u);return r(u)};const of=window.fetch.bind(window);window.fetch=(u,o)=>{const k=String(u&&u.url||u);return window.__slow&&k.includes(window.__slowk||'bodyweight-squat')&&k.endsWith('.mp4')?new Promise(x=>setTimeout(x,window.__slow)).then(()=>of(u,o)):of(u,o)}})()"
 ACTIVE="()=>[...document.querySelectorAll('video')].filter(v=>v.getAttribute('src')).length"
 PLAYER="n=>{document.querySelectorAll('#zq').forEach(x=>x.remove());document.body.insertAdjacentHTML('beforeend','<div id=zq style=\"position:fixed;top:0;left:0;z-index:9999;width:360px;height:240px\">'+exHero(n)+'</div>')}"
 with sync_playwright() as p:
     b=p.chromium.launch();errs=[]
     def page(m,url='index.html',pref=None,reduce=False,mp4=None):
-        ctx=b.new_context(viewport={'width':390,'height':800},reduced_motion='reduce' if reduce else 'no-preference');ctx.route('https://clcgjcjitukirxtwhpay.supabase.co/**',handler)
+        ctx=b.new_context(viewport={'width':390,'height':800},reduced_motion='reduce' if reduce else 'no-preference');ctx.route('https://clcgjcjitukirxtwhpay.supabase.co/**',handler);ctx.add_init_script(INIT)
         def mf(route,req):
             if m is None:return route.fulfill(status=404,body='')
             return route.fulfill(status=200,headers={'content-type':'application/json'},body=json.dumps(m))
@@ -122,6 +123,38 @@ with sync_playwright() as p:
     chk('B32 client app reads ../media/ and resolves clips under ../phase23/media/ (built from index.html)',"MXP='../media/'" in src and C.evaluate("mxPath('phase23/media/x.mp4')")=='../phase23/media/x.mp4')
     tap(C,'Bodyweight Squat')
     chk('B33 client app: the clip plays from the app root',C.evaluate("!!document.querySelector('#zq video')&&!document.querySelector('#zq video').paused") and any(u==B+SQ['video'] for u in C.reqs),[u for u in C.reqs if 'mp4' in u])
+    # ChatGPT review of PR 14: stale async loads, serialized bookkeeping, normalized URLs, observer cleanup
+    LIVE="()=>window.__live.size"
+    D=page(man(offline='cache'));D.evaluate("window.__slow=1500")
+    D.evaluate(PLAYER,'Bodyweight Squat');D.click('#zq .mxgo');D.wait_for_timeout(150)
+    D.evaluate(PLAYER,'Barbell Squat');D.click('#zq .mxgo');D.wait_for_timeout(2600)
+    chk('B38 delayed cached load: the slower earlier request cannot take over playback or leave an object URL behind',D.evaluate(ACTIVE)==1 and D.evaluate("document.querySelector('#zq video').dataset.mxa")=='fedb--barbell-squat-v1' and D.evaluate("MXV.dataset.mxa")=='fedb--barbell-squat-v1' and D.evaluate(LIVE)==1,(D.evaluate(ACTIVE),D.evaluate(LIVE)))
+    D.evaluate("mxStop()");D.wait_for_timeout(200)
+    chk('B39 stopping releases the object URL',D.evaluate(LIVE)==0 and D.evaluate(ACTIVE)==0)
+    D.evaluate(PLAYER,'Bodyweight Squat');D.click('#zq .mxgo');D.wait_for_timeout(150);D.evaluate("shClose(),mxStop()");D.wait_for_timeout(2200)
+    chk('B40 closing during a delayed load: nothing starts afterwards and no object URL is created',D.evaluate(ACTIVE)==0 and D.evaluate(LIVE)==0 and D.evaluate("MXV===null"))
+    D.evaluate("window.__slow=400;window.__slowk='squat'")
+    for k in range(12):
+        D.evaluate(PLAYER,['Bodyweight Squat','Barbell Squat','Dumbbell Bench Press'][k%3]);D.click('#zq .mxgo');D.wait_for_timeout(40)
+    D.wait_for_timeout(1500)
+    chk('B41 12 rapid switches with delayed cached loads: one clip loaded, at most one object URL alive',D.evaluate(ACTIVE)==1 and D.evaluate(LIVE)==1 and D.evaluate("document.querySelector('#zq video').dataset.mxa")=='fedb--dumbbell-bench-press-v1',(D.evaluate(ACTIVE),D.evaluate(LIVE)))
+    D.evaluate("window.__slow=0;mxStop()")
+    Q=page(man(offline='cache',cache_mb=20))
+    qm=Q.evaluate("""async()=>{const ks=['fedb--bodyweight-squat-v1','fedb--barbell-squat-v1','fedb--dumbbell-bench-press-v1'];await Promise.all(ks.map(k=>mxSrc({...MX.assets[k],aid:k})));await MXQ;const c=await caches.open('tl-media-v1');const m=await (await c.match(MXMETA)).json();return{m:Object.keys(m).sort(),k:(await c.keys()).map(r=>r.url).sort()}}""")
+    exp=sorted(B+MAN['assets'][k]['video'] for k in ['fedb--bodyweight-squat-v1','fedb--barbell-squat-v1','fedb--dumbbell-bench-press-v1'])
+    chk('B42 three clips cached at the same moment: bookkeeping serialized, all three recorded under absolute URLs',qm['m']==exp and [k for k in qm['k'] if k.endswith('.mp4')]==exp and B+'media/cache-meta.json' in qm['k'],qm)
+    Cc=page(man(offline='cache'),'client/app.html');tap(Cc,'Bodyweight Squat')
+    ck=Cc.evaluate("caches.open('tl-media-v1').then(c=>c.keys()).then(k=>k.map(r=>r.url).sort())")
+    chk('B43 client app uses the same normalized cache keys as the coach app (one copy per clip)',ck==sorted([B+SQ['video'],B+'media/cache-meta.json']) and Cc.evaluate("MXMETA")==B+'media/cache-meta.json',ck)
+    O=page(man());O.evaluate(PLAYER,'Bodyweight Squat');O.wait_for_timeout(200)
+    for k in range(20):O.evaluate("()=>{document.getElementById('zq').innerHTML=exHero(['Bodyweight Squat','Barbell Squat'][%d%%2])}"%k);O.wait_for_timeout(20)
+    O.wait_for_timeout(300)
+    chk('B44 replaced players: observer keeps only elements still on screen (no growing target list)',O.evaluate("MXOBS.size")==1 and O.evaluate("[...MXOBS].every(w=>w.isConnected)"),O.evaluate("MXOBS.size"))
+    O.evaluate("document.querySelectorAll('#zq').forEach(x=>x.remove())");O.wait_for_timeout(50)
+    for k in range(15):
+        O.evaluate("libS('Bodyweight Squat')");O.wait_for_timeout(120);O.click('.sh .mxgo');O.wait_for_timeout(150);O.evaluate("shClose()");O.wait_for_timeout(330)
+    O.evaluate("mxGc()")
+    chk('B45 15 open/play/close rounds of the library detail: no clip left playing, no observer targets left, no object URLs',O.evaluate(ACTIVE)==0 and O.evaluate("MXV===null") and O.evaluate("MXOBS.size")==0 and O.evaluate(LIVE)==0 and len([u for u in O.reqs if u.endswith(SQ['video'])])>=1,(O.evaluate(ACTIVE),O.evaluate("MXOBS.size")))
     ex=[];
     for pg in(T,C):
         for r in CAND:
