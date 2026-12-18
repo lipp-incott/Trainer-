@@ -1,5 +1,5 @@
 {
-"note": "Library 1.2.7 candidate round 2 (PR 7, commit 0151ce4, app/index.html 65e0827f...) as the running coach app resolves it: logged name -> definition name, every XM and picture-map name. Identical to 1.2.6.",
+"note": "Library 1.2.7 as released (main 8a3acf9, index.html 1c684d70...) as the running coach app resolves it: logged name -> definition name, every XM and picture-map name. Identical to 1.2.6.",
 "resolve": {
 "ab roller": "Ab Roller",
 "ab wheel": "Ab Roller",

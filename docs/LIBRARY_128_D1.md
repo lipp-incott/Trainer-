@@ -1,7 +1,7 @@
 # Library 1.2.8 data — decision D1 (exercise name → definition fixes)
 
-Status: ready for review. **Not published.** The app files are deliberately not committed, so merging this
-cannot change what GitHub Pages serves. Ships after Library 1.2.7 is approved and live.
+Status: ready for review. **Not published.** Applied on the integration branch release/1.2.8 (not served by GitHub Pages),
+on top of Library 1.2.7 as released (main 8a3acf9). Ships in the combined Library 1.2.8 release (D-013).
 Decision record: DECISIONS.md D-009, D-010. Audit: https://claude.ai/artifact/6Zoqnha6nWCtnkC2jNuDhQ sections 9–10.
 
 ## What changes
@@ -80,3 +80,14 @@ Not run: Windows quick run, a real phone, live Supabase (not touched).
 ## Rollback
 
 Restore the previous index.html and client/app.html (or index.html.bak-d1 and rebuild). No data to undo.
+
+
+## Final run on Library 1.2.7 as released (2026-12-18)
+
+Baseline: main 8a3acf9 (index.html 1c684d70…, client/app.html 5313faf4…; client rebuild byte-identical). 1.2.7 tests and
+mock from Thread 1's round-3 snapshot (lib127_test 51 checks). Name resolution and all 924 built-in muscle results on the
+released build are identical to the candidate tested before (fixtures regenerated from the released build).
+With D1 + muscle fix: index.html 4be2464b…d6a9, client/app.html e55f99e6…746b (these are the files on release/1.2.8).
+
+Full `tests/run_all.py` with per-suite count check: **1,542 passed, 0 failed, 44 runs, every count matched,
+0 unmocked Supabase requests** (`docs/lib128-raw/full_suite_127release_d1_mus.txt`).

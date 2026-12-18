@@ -1,6 +1,6 @@
 # Library 1.2.8 — custom-exercise muscles are counted (mus() fix)
 
-Status: ready for review. **Not published.** No app files in the PR. Independent of D1: apply either or both.
+Status: ready for review. **Not published.** Applied on release/1.2.8 together with D1 (independent: either can be applied alone).
 
 ## The bug (reproduced on 1.2.7 candidate r2)
 
@@ -31,3 +31,14 @@ past charts for custom exercises recalculate.
 - Fixture `tests/fixtures/lib127_library_mus.json`: mus() of all 924 definitions on unfixed 1.2.7 r2.
 
 Not run: Windows quick run, real phone. Rollback: previous index.html and client/app.html.
+
+
+## Final run on Library 1.2.7 as released (2026-12-18)
+
+Baseline: main 8a3acf9 (index.html 1c684d70…, client/app.html 5313faf4…; client rebuild byte-identical). 1.2.7 tests and
+mock from Thread 1's round-3 snapshot (lib127_test 51 checks). Name resolution and all 924 built-in muscle results on the
+released build are identical to the candidate tested before (fixtures regenerated from the released build).
+With D1 + muscle fix: index.html 4be2464b…d6a9, client/app.html e55f99e6…746b (these are the files on release/1.2.8).
+
+Full `tests/run_all.py` with per-suite count check: **1,542 passed, 0 failed, 44 runs, every count matched,
+0 unmocked Supabase requests** (`docs/lib128-raw/full_suite_127release_d1_mus.txt`).

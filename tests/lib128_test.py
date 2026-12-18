@@ -31,7 +31,7 @@ with sync_playwright() as p:
         if BASE['resolve'].get(k)==t:chk('D1b %s already pointed at %s in the baseline'%(k,t),False)
     others=[k for k in BASE['resolve'] if k not in D1];r2=ev(RES,others)
     bad={k:(r2[k],BASE['resolve'][k]) for k in others if r2[k]!=BASE['resolve'][k]}
-    chk('D2 coach app: every other mapped or pictured name (%d) resolves exactly as the running 1.2.7 candidate did'%len(others),len(others)>150 and not bad,bad)
+    chk('D2 coach app: every other mapped or pictured name (%d) resolves exactly as the running released 1.2.7 did'%len(others),len(others)>150 and not bad,bad)
     chk('D3 the baseline really had the wrong definitions (split squat -> the stretch, single leg press -> two-leg Leg Press)',BASE['resolve']['split squat']=='Split Squats' and BASE['resolve']['single leg press']=='Leg Press')
     ev("sv()");A.wait_for_timeout(300)
     st=ev("JSON.parse(localStorage.getItem('trainerlog1'))")
