@@ -133,7 +133,7 @@ Copy this block for every milestone or transfer:
 
 - Date/time: 2026-12-17, about 5:20 PM PT (2026-12-18 01:20 UTC)
 - Workstream / phase: Library 1.2.7 release
-- Status: Released. App verified on main. Database postflight: all checks true (raw CSV in docs/1.2.7-review/raw/production/); project ID confirmation pending.
+- Status: Released. App verified on main. Database postflight: all checks true (raw CSV in docs/1.2.7-review/raw/production/); live project confirmed by the owner in words (not by screenshot).
 - Baseline branch + commit SHA: main 8a3acf9 (PR #8 merge). PR #7 was also merged (same content as PR #8 without the app files).
 - Completed changes: index.html 1c684d70…07ec, client/app.html 5313faf4…4ed3, client/index.html unchanged f8ad3dca…74; checked on main through the GitHub API after the merge.
 - Tests executed: hash check of the three files on main (match). All pre-release results in docs/1.2.7-review/raw/round3/.
