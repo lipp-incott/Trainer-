@@ -1,0 +1,9 @@
+  phase22_test               PASS     83 passed   0 failed  (expected 83)  88s
+  pers2_test                 PASS     22 passed   0 failed  (expected 22)  23s
+
+
+TOTAL: 105 checks passed, 0 failed across 2 runs; 0 suite(s) not passing
+Requests to Supabase that were not mocked: 0 (must be 0)
+Other external requests blocked by the guard: 100 (fonts etc., harmless)
+RESULT: ALL PASSED
+Results written to /home/user/trainer/testkit/results

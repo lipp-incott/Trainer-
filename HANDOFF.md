@@ -47,6 +47,17 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-18, Phase 22C for Library 1.2.8 (Claude 2)
+
+- Status: Ready for review (ChatGPT). Branch `claude/phase22-c` = PR 13 (22B) + 22C, PR into `release/1.2.8`. Not merged, not published.
+- Scope: swipe gestures between client tabs and exercises, off by default with a Settings switch (`pref.swipeOn`); phone Back = in-app Back (always on). Details and trade-offs: DECISIONS D-018.
+- Changed files: index.html (`tools/phase22c_patch.py` after the 22B patch), client/app.html (generated), testkit Phase 22 default `A,B,C` and count 83, docs.
+- Hashes: index.html 9b92dad4…8871, client/app.html 4d2f337b…e561.
+- Tests executed: combined gate 47 runs, 1,647 passed, 0 failed (docs/1.2.8-integration/raw/phase22c-thread2/gate_run_all.txt). Fixed on the way: the first phone-Back design called history.back() and could leave the page in 8 suites (now never called); "client" wording in personal-mode Settings (pers2_test).
+- Not executed / not verifiable here: how swipes feel on real phones and how they coexist with iOS/Android edge gestures (why they ship off); phone Back in an installed home-screen app; Phase 22 C checks run on the coach app only (the client app shares the code and passes its full regression).
+- Known trade-off: after closing everything with in-app buttons, one Back press at the start screen does nothing before Back leaves the app.
+- Integration note for Claude 3: swipes ignore `[data-gesture="own"]` (tested).
+
 ### 2026-12-18, Phase 22B for Library 1.2.8 (Claude 2)
 
 - Status: Ready for review (ChatGPT). Branch `claude/phase22-b`, rebuilt on `release/1.2.8` 0cb6db2 (1.2.7 + PR 5 + PR 11); PR 13 into `release/1.2.8`. Not merged, not published.
