@@ -18,3 +18,6 @@ A maximum-size 39,146 B file would take ~0.31 s of payload transmission at 1 Mbi
 
 ## Batch 2 measured update
 Current 51 latest videos: 1,575,290 bytes; posters: 417,357 bytes. 45 candidate videos: 1,319,981 bytes; candidate posters: 365,399 bytes (combined 1,685,380 bytes). Median current video 31,159 bytes; largest 76,814 bytes (review-only power snatch). New batch median whole-file local software decode 135.8 ms; max 381.1 ms. Max current seam pixel MAD 0.8341/255. All 31 new videos passed format, size and decoding; 2,976 new frames decoded. At 1 Mbit/s the largest file is ~0.615 s payload only, excluding latency/overhead. Current candidates largest file is specified in manifest. Still no actual iPhone/Android or browser benchmark; do not infer battery, startup or FPS from ffmpeg evidence.
+
+## Batch 3 measured update (current)
+81 latest videos: 2,607,809 B; posters: 667,899 B. 64 candidate videos: 1,879,378 B; candidate posters: 532,475 B (combined 2,411,853 B). Median latest video 30,362 B; largest 76,814 B. New batch median local whole-file decode 183.7 ms; max 395.4 ms. All 32 clips decoded (3,144 new frames); max latest seam MAD 0.9975/255. All sizes under per-file caps; no verified device playback, first-frame, FPS, memory, energy or network benchmark. Fetch only requested assets; do not pre-cache the full library.

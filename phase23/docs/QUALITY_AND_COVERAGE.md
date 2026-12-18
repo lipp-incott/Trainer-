@@ -26,3 +26,6 @@ No live device playback or actual trainer/client integration exercised. Local br
 
 ## Batch 2 update
 The first-batch numbers above are historical. See [BATCH_2_REPORT.md](BATCH_2_REPORT.md) for current coverage, revised vs new clips and exclusions. Current: 51 unique rendered IDs, 45 QC-pass candidates, 6 held, 873 pending (4.87% candidate coverage). Six superseded v1 files retained, never selected by latest manifest.
+
+## Batch 3 update (current)
+See [BATCH_3_REPORT.md](BATCH_3_REPORT.md). Current: 81 unique rendered IDs, 64 QC-pass candidates (6.93% of catalog), 17 held and 843 pending. Eight superseded versions retained. All 32 new continuous clips passed measurable technical checks. 13 were withheld on visual/technique grounds; no client display before D-007.
