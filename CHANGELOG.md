@@ -12,6 +12,12 @@ Status: released 2026-12-18. ChatGPT approved round 3 (commit 0cf2fb5); the owne
 - Round 1: PR #4 (merged as documentation only; no app file changed). Round 2: PR #7 (see HANDOFF.md), including an automated end-to-end run (`sql/e2e127/`, 44/44) of the real apps against real PostgREST: migration, old app copies, reconciliation, race, API security, rollback and re-apply.
 - Not included: the custom-exercise muscle mapping fix (`mus()`) mentioned in the exercise audit; it is not part of this candidate.
 
+## Unreleased — Library 1.2.8 exercise media (Phase 23A-C technical side)
+
+- Exercise demonstrations from ChatGPT's original clip set can show on the exercise screen and library detail (tap "Play demonstration"), with posters in the How-To panel, picker, library and workout rows. Only clips approved by a coach and the owner (D-007) can ever show; none are approved yet, so the app looks exactly like 1.2.7.
+- One clip at a time, muted, no autoplay by default; falls back to the poster, then the old picture, on any error. Optional offline copy of played clips (off by default). No stored data changes.
+- Tested 2026-12-18 on Linux/Chromium with the real clips. Details: docs/PHASE_23BC_PLAYER_CACHE.md.
+
 ## Unreleased — Library 1.2.8 data (exercise D1)
 
 - 17 logged exercise names point at the right library definition (for example split squat now shows the rear-foot-elevated (Bulgarian) split squat instead of a hamstring stretch; lateral cable raise shows a standing cable lateral raise). Only the name → definition table changes; no stored data, names, history or PRs change.

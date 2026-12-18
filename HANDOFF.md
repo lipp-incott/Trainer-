@@ -197,3 +197,15 @@ Copy this block for every milestone or transfer:
 - Evidence: D1 + muscle fix on 1.2.7 release: 1,542/1,542; end-to-end (real Postgres + PostgREST) with the 1.2.8 apps 44/44; with 23A: 1,563 passed + audit fix re-run 121/121.
 - Phase 23: docs/PHASE_23_REQUIREMENTS.md (draft), docs/PHASE_23A_FOUNDATION.md (built). Waiting on ChatGPT's asset-format answers before 23B/23C. Questions and owner decisions: /mnt/project-files/phase23/asset-questions-and-owner-decisions.md.
 - Coordination: the workout row thumbnail (xth) and the library detail hero still use 1.2.7 pictures; wiring them touches Phase 22 screens, so it waits for Claude 2's changes.
+
+### 2026-12-18, Library 1.2.8 Thread 3: Phase 23A finished, 23B player, 23C caching
+
+- Status: Ready for ChatGPT review on PR 5 (base release/1.2.8). Not published. Nothing visible changes until clips are approved.
+- Follows ChatGPT's phase23/docs/INTEGRATION.md (PR #10): H.264 MP4 480x400 + JPEG poster, tap to play, no preloading, versioned names. Decision D-016.
+- Quality gate: media/approvals.json (coach + owner D-007, pinned SHA-256) → python tools/media_allowlist.py → media/manifest.json v2. Shipped empty. The app re-checks the review record and exact id/name/equipment.
+- Wired: workout row thumbnail (xth) and library detail hero, via two exact-once edits in tools/lib128_media_patch.py (Claude 2 confirmed 22A/22B don't touch those lines; 22C swipes ignore [data-gesture="own"]).
+- Config in media/manifest.json: autoplay false, offline "http" (option "cache": Cache API, played clips only, LRU), cache_mb 20. Owner decisions still open; each is a one-line change.
+- Tests: media_manifest_test 16, lib128_media_test 37 (real clips, coach + client apps). Expected total 1,595. Raw output: docs/lib128-raw/full_suite_23abc.txt.
+- To enable a clip after review: add its approval line, run the builder, run python testkit/tests/run_all.py, commit both JSON files.
+- Not verified: real iOS/Android phones, VoiceOver/TalkBack, slow-network timing, memory. Details: docs/PHASE_23BC_PLAYER_CACHE.md.
+- Note for the integrator: PR #11 uses D-014/D-015; my variation rule is renumbered D-017 to avoid the clash.

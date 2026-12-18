@@ -1,0 +1,5 @@
+{
+ "version": 1,
+ "note": "Clips approved for the app. One entry per clip: asset (file stem, e.g. fedb--bodyweight-squat-v1), video_sha256 (the exact bytes that were reviewed), coach (independent trainer review: who and date), owner (D-007 owner approval: date or reference). Then run python tools/media_allowlist.py. Empty = no clip shows.",
+ "approvals": []
+}
