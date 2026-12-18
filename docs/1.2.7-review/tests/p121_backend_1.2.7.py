@@ -58,6 +58,7 @@ def handler(route,req):
                 if not visible(me,c):continue
                 if 'status' in q and r['status']!=q['status'][0][3:]:continue
                 if 'id' in q and r['id']!=q['id'][0][3:]:continue
+                if 'imported_rev' in q and str(r.get('imported_rev'))!=q['imported_rev'][0][3:]:continue
                 if getattr(M,'rrfail',0) and 'id' in q:return route.abort('connectionfailed')
                 out.append({**r,'rev':r.get('rev',1),'imported_rev':r.get('imported_rev')} if getattr(M,'revdb',0) else {k:v for k,v in r.items() if k not in('rev','imported_rev')})
             return J(200,out)
@@ -96,6 +97,7 @@ def handler(route,req):
             if k in M.logs and M.logs[k]['updated_at']==b['p_seen_updated_at']:
                 M.logs[k]['imported_at']=datetime.datetime.now(datetime.UTC).isoformat().replace('+00:00','Z');M.logs[k]['imported_rev']=M.logs[k].get('rev',1);return J(200,True)
             return J(200,False)
+        if getattr(M,'legdeny',0):M.legacy=getattr(M,'legacy',0)+1;return J(403,{'code':'42501','message':'permission denied for function mark_log_imported'})   # Library 1.2.7 database: retired
         M.marks.append(k);M.legacy=getattr(M,'legacy',0)+1   # the pre-1.2.6 two-argument function: Library 1.2.6 must never call it
         if getattr(M,'failmark',0):return J(500,{'message':'simulated cloud failure'})
         race=getattr(M,'race',{}).pop(k[1],None)

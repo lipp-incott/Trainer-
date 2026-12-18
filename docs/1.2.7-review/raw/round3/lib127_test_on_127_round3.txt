@@ -1,0 +1,55 @@
+App under test: /tmp/w127/app (Library 1.2.7 code present)
+PASS P1 imUs reads every server time format exactly to the microsecond (trimmed zeros, Z, +00, +00:00, -08:00, old millisecond strings)
+PASS P2 two revisions saved in the same millisecond (…345100 vs …345900) are ordered correctly, not treated as equal
+PASS P3 imAcc returns the newer ORIGINAL server text unchanged (no millisecond rebuild)
+PASS P4 the coach list rule: newer-by-microseconds is waiting, older/equal is not; with revision numbers the numbers decide
+PASS P5 an older revision from the same millisecond is held for review ("older"), the newer 120 lb workout is kept
+PASS R1 database NOT upgraded: the app notices the missing revision columns, reads the list without them and acknowledges with the 1.2.6 seen-updated_at function; legacy never called
+PASS R2 database upgraded: acknowledged with mark_log_imported_rev naming exactly the revision imported (p_seen_rev=1); no timestamp or legacy call
+PASS R3 RACE: the client saves revision 2 while revision 1 is being acknowledged: the server refuses rev 1, the app reads rev 2, imports it (125 lb) and acknowledges rev 2; one copy
+PASS R4 revision columns present but the new function missing (partial install): falls back to the 1.2.6 function, acknowledged once, no legacy call
+PASS R5 FAILED acknowledgement: saved on the device once, nothing marked, kept in the list; acknowledged on the next sync, still one copy
+PASS R6 a client edit after acknowledgement (rev 2 > acknowledged 1) is listed, imported (140 lb) and acknowledged
+PASS R7 a row edited after its pre-upgrade acknowledgement (waiting, imported_rev NULL) is imported and acknowledged normally
+PASS REC1 a pre-1.2.7 acknowledgement of a revision this device holds is verified by revision number; nothing changes on the device; nothing held
+PASS REC2 HIDDEN BEFORE THE MIGRATION: a revision this device never received (160 lb) is held in "Updates needing review", NOT applied automatically; the workout on the device is unchanged
+PASS REC3 ...the held revision is saved on the device before the cloud is told, and it is then verified (imported_rev 2)
+PASS REC4 the next sync does not hold it a second time
+PASS REC5 a workout deleted on this device after it was received (its revision recorded) is verified but NOT brought back, and nothing is held
+PASS REC6 a pre-1.2.7 acknowledged workout this device has no record of is held for review, not silently added to the history
+PASS REC7 a failed verification keeps the held item (one copy) and is retried: verified on the next sync
+PASS REC8 database not upgraded: no re-check requests, nothing held, behaviour as 1.2.6
+PASS REC9 re-check of an acknowledged revision whose content this device holds (same 100 lb, newer time): the exact revision time is saved on the device and read back BEFORE it is acknowledged
+PASS REC10 ...so an OUTDATED revision (120 lb, from between the two) arriving later is held as older, NOT accepted over the confirmed one
+PASS REC11 if saving on this device fails during the re-check, NOTHING is acknowledged (stays "check again" in the cloud)
+PASS REC12 ...and the next sync, with saving working again, confirms it (imported_rev 2) with the time saved
+PASS V1 UPGRADE RECOVERY: a 1.2.5 entry whose newer revision had been hidden is checked: the newer workout (130 lb) is imported, acknowledged again, and the entry is removed
+PASS V2 an entry for the revision the device already has is simply removed (nothing re-imported or re-acknowledged)
+PASS V3 CONFIRMED DELETION: the client is visible to this trainer and the workout is gone from the cloud: entry removed
+PASS V3b INSUFFICIENT VISIBILITY: an empty answer for a client this trainer cannot see (row level security) is NOT treated as a deletion: entry kept
+PASS V4 when the cloud cannot be read the entry is KEPT (nothing lost); it is processed on the next sync (135 lb imported, entry removed)
+PASS V5 the same recovery works on the upgraded database (acknowledged by revision number)
+PASS V6 an entry for a client that is not in this app is kept, not silently dropped
+PASS V7 AMBIGUOUS HISTORY: the cloud copy is OLDER than the revision recorded and differs: held in "Updates needing review" (not discarded, not applied); entry then removed
+PASS V8 ...older cloud time but identical content: nothing to decide, entry removed, nothing held
+PASS V9 an unreadable recorded time is kept, not guessed
+PASS V10 with the upgraded database the entry and the re-check agree: the newer revision is imported once (150 lb) and verified, no duplicate review item
+   (programmatic scroll events reaching whS while opening the window: 2, XS set: True)
+PASS T1 opening the Rest timer window during a workout changes nothing: saved times 2:00/0:45 kept and the prescribed 2:30 rest for this exercise is NOT removed
+PASS T2 turning the timer off (the app re-scrolls the wheels) changes no saved time and keeps the prescribed rest
+PASS T3 turning it back on changes nothing either
+PASS T4 opening and closing the window while the timer is off, then turning it on from elsewhere: nothing changed
+PASS T5 the person moving the wheel still works as before: working rest saved as 3:00 for every client, and (as before) the prescribed override for this workout gives way to it
+PASS T6 while the timer is off even a wheel event cannot change the saved times
+PASS T7 a saved time that is not on the wheel (1:40) survives opening the window
+PASS T9 two wheels moved one right after the other: BOTH values are saved (2:30 working, 1:00 warm-up); one wheel no longer cancels the other
+PASS T10 the gesture ends: 1.7 s after the finger lifted, scrolling done by the app saves nothing
+PASS T11 MOMENTUM: the wheel keeps gliding after the finger lifts (0.3 s and 0.9 s later): the final position (3:30) is saved
+PASS T12 a finger on one wheel does not make the OTHER wheel save when the app scrolls it
+PASS T8 the client application is built from the same code (same rest-wheel rule)
+PASS L1 Library 1.2.4 app copy against the 1.2.7 database (legacy function retired): the workout is saved on that device once, NOTHING is marked received in the cloud, no crash
+PASS L2 Library 1.2.5 app copy: acknowledges with the 1.2.6 function and never needs the legacy one
+PASS Z1 the legacy two-argument function was never called by 1.2.7 in any scenario of this suite
+PASS Z0 no page errors
+51 checks, 0 failed
+ALL PASS

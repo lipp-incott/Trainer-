@@ -1,0 +1,56 @@
+== Phase 1: 1.2.6 database + 1.2.6 apps (what is live today)
+PASS E1 coach signs in through the app sign-in sheet (password), adds the device data; client, templates and prefs land in the cloud (tl_docs)
+PASS E2 coach shares the program (real publish_program): one published program with its prescribed workouts
+PASS E3 client opens the invite link, signs in, is linked (real redeem_invite) and lands in the client app
+PASS E4 client finishes workout W1 (101 lb) in the client app: it is in workout_logs, not yet received
+PASS E5 coach app imports W1 once and acknowledges it with the 1.2.6 seen-time function (imported_at set)
+     · W2 after the client edited it (102 -> 112) and the coach synced again: coach copy ['112'], held for review []
+PASS E6 client edits W2 after the coach received it (102 -> 112): the coach app picks up the change, still ONE copy
+PASS E7 setup: W3 carries a hidden revision (cloud 133 lb, coach has 103, updated_at not after imported_at) - the state the 1.2.6 race leaves behind
+PASS E8 W4 finished while the coach app is closed: waiting in the cloud
+PASS E9 setup: second coach and client (Bob) linked through the real invite functions; Bob has two waiting workouts
+== Phase 2: 1.2.7 migration on the 1.2.6 database; old app copies
+PASS E10 migration runs as the non-superuser owner (as in the Supabase SQL editor); not one workout's data, status or times changed
+PASS E11 every row is revision 1; every acknowledged row is marked "check again" (imported_rev 0: W1, W2, W3); waiting rows stay waiting (W4, Bob's two)
+PASS E12 the OLD 1.2.6 client app still saves new workouts on the 1.2.7 database (W5: revision 1, waiting)
+PASS E13 the OLD 1.2.6 client app edits W2 (112 -> 122): revision 2, waiting again (its "check again" mark becomes "waiting"), time moved forward
+     · Library 124 app acknowledgement calls: [(403, '{"code":"42501","details":null,"hint":null,"message":"permission denied for function mark_'), (403, '{"code":"42501","details":null,"hint":null,"message":"permission denied for function mark_')]
+PASS E14 Library 1.2.4 coach app copy on the 1.2.7 database (old function retired): Bob's workout is kept on that device once, nothing is marked received (its legacy call is refused), no crash
+     · Library 125 app acknowledgement calls: [(200, 'true'), (200, 'true')]
+PASS E15 Library 1.2.5 coach app copy: imports Bob's workout once and acknowledges it with the 1.2.6 function (imported_rev = rev)
+PASS E16 the OLD 1.2.6 coach app on the 1.2.7 database: imports W4 and W5 once and acknowledges them (imported_rev = rev); W2 change picked up
+PASS E17 (known limit of the old app) the 1.2.6 coach app still cannot see W3's hidden revision: coach copy stays 103 - this is what the 1.2.7 app repairs
+== Phase 3: 1.2.7 coach and client apps
+PASS E18 1.2.7 coach app (same device, upgraded): the 1.2.5 "check again" entry for W1 is resolved and removed
+PASS E19 reconciliation: W1 (identical on the device) is confirmed silently; no row is left marked "check again"
+PASS E20 reconciliation: W3's hidden revision (133 lb) is FOUND and held for the coach to review; the coach's 103 copy is not overwritten silently; one copy
+PASS E21 1.2.7 client app + 1.2.7 coach app: W6 imported once and acknowledged with mark_log_imported_rev (imported_rev = rev); no legacy call ever
+     . ack parked: True
+     . client edit done
+PASS E22 RACE: the client edits W7 (107 -> 117, revision 2) while the coach app is acknowledging revision 1: the server refuses the stale acknowledgement, the app re-reads, imports 117 and acknowledges revision 2; one copy
+PASS E23 coach changes a client workout directly through the API: refused, nothing changed
+PASS E23b W1 unchanged after that attempt
+PASS E24 coach rewrites the received marks directly through the API: refused
+PASS E25 client tries to set the revision numbers itself: they are not taken (rev counts by itself, imported_rev is not the client's to set)
+PASS E26 client cannot call the coach acknowledgement function
+PASS E27 the retired legacy 2-argument function is refused for signed-in users
+PASS E28 private table tl_schema_backup is unreachable through the API (signed in and anonymous)
+PASS E28 private table tl_ack_calls is unreachable through the API (signed in and anonymous)
+PASS E29 the private counter function tl_ack_note cannot be called through the API
+PASS E30 another client (Bob) sees only his own workouts, none of Qian's
+PASS E31 anonymous requests read nothing
+PASS E32 the coach's private notes and injuries never reach anything the client can read
+PASS E33 rest timer "off" and a per-exercise rest override saved on one device come back identical on a second device
+== Phase 4: rollback to 1.2.6
+PASS E34 rollback runs as the owner; not one workout's data, status or times changed
+FAIL E35 rollback restores the exact 1.2.6 functions and permissions (guard_logs and both mark_log_imported, same definition and grants) and removes the 1.2.7 additions  -> ([{'f': 'guard_logs()', 'd': 'eba3e2cdb97c845d0be13d5d5639510f', 'a': '{service_role=X/supa_postgres,supa_postgres=X/supa_postgres}'}, {'f': 'mark_log_imported(uuid,text)', 'd': 'a10f6ee5e7d8c93de6fac19029e3de56', 'a': '{service_role=X/supa_postgres,supa_postgres=X/supa_postgres,authenticated=X/supa_postgres}'}, {'f': 'mark_log_imported(uuid,text,timestamp with time zone)', 'd': '1af4af2ba3187fa5827d9dd50d2d6762', 'a': '{authenticated=X/supa_postgres,service_role=X/supa_postgres,supa_postgres=X/supa_postgres}'}], [{'f': 'guard_logs()', 'd': 'eba3e2cdb97c845d0be13d5d5639510f', 'a': '{service_role=X/supa_postgres,supa_postgres=X/supa_postgres}'}, {'f': 'mark_log_imported(uuid,text)', 'd': 'a10f6ee5e7d8c93de6fac19029e3de56', 'a': '{authenticated=X/supa_postgres,service_role=X/supa_postgres,supa_postgres=X/supa_postgres}'}, {'f': 'mark_log_imported(uuid,text,timestamp with time zone)', 'd': 
+PASS E36 1.2.7 coach app on the rolled-back database: notices the missing columns, imports W8 once and acknowledges it with the 1.2.6 function
+PASS E37 1.2.6 coach app on the rolled-back database works as before (W9 imported and acknowledged)
+== Phase 5: re-apply 1.2.7
+PASS E38 re-applying the migration after a rollback changes no workout data
+PASS E39 1.2.7 coach app reconciles again: every acknowledged Qian row confirmed silently (device copy identical), nothing new held for review
+PASS E40 every workout the client finished is on the coach device exactly once with its latest content (W3 keeps 103 with 133 waiting for review)
+PASS E41 no JavaScript errors in any app page
+PASS E42 every request was answered by the local stand-ins (no unknown auth/API path, nothing sent elsewhere)
+
+E2E 1.2.7: 43 passed, 1 failed, 44 checks

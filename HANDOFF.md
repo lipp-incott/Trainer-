@@ -63,3 +63,68 @@ Copy this block for every milestone or transfer:
 - Dependencies / overlapping work: none with 1.2.7 or Phase 22. D2 waits for the 1.2.7 mus() fix and Phase 23.
 - Recommended next task: implement D1 on a branch with the test plan in audit section 10.
 - Review owner: product owner
+
+### 2026-12-17, Library 1.2.7 correction, review round 2 (main implementation thread)
+
+- Date/time: 2026-12-17, about 3:30 PM PT
+- Workstream / phase: Library 1.2.7 corrective update
+- Status: Ready for review (round 2). Not in staging, not in production, app not published.
+- Baseline branch + commit SHA: main 6f8299f (serves 1.2.6: index.html be8ca7ec…0c87, client/app.html c77f6598…f7af). Round 1 = PR #4 (docs/SQL only, merged). Round 2 = branch `claude/lib127-review-r2`.
+- Scope and acceptance criteria: ChatGPT round-1 findings 1–7: reconcile pre-migration acknowledgements, retire the legacy function at release, no silent discards in clgVerRun, independent bounded wheel gestures, tests, full regression and staging plan, coordination docs.
+- Completed changes: see "Review round 2" in docs/1.2.7-review/LIBRARY_127_CHANGES.md. App files are not committed; the diffs reproduce them (SHA-256 in that file: index 65e0827f…23bc9, client/app 0ad9798b…23dd).
+- Changed files: sql/migrations/lib127_revision_guard.sql, lib127_rollback.sql, lib127_legacy_emergency_reenable.sql (lib127_disable_legacy.sql removed); sql/staging/lib127_verify_in_staging.sql; sql/sandbox127/test_migration_127.py; docs/SQL_MIGRATION_1.2.7.md; docs/1.2.7-review/*; PROJECT_STATUS.md, CHANGELOG.md, DECISIONS.md (D-005), HANDOFF.md.
+- Tests executed (Linux container; PostgreSQL 16.15 with Supabase stand-ins; Playwright 1.63/Chromium 158, mocked Supabase): DB 49/49; staging scripts on local DB 13/13 and 10/10; app suite lib127_test 47/47 (27 of them fail on 1.2.6, as expected); full regression `python tests/run_all.py` 1,520 passed, 0 failed, 42 runs, 0 unmocked requests. Raw output: docs/1.2.7-review/raw/.
+- Tests not executed and why: real Supabase staging/production (no access; owner runs the staging plan); iPhone/Safari touch and momentum (no device); Windows run-tests.ps1 (no Windows); two real devices end to end.
+- Risks, migration and rollback: migration is additive except replacing guard_logs and the acknowledgement functions and revoking the legacy function; first-run backup of exact previous definitions and permission; rollback restores them and drops the new objects. The re-check may hold some old workouts in "Updates needing review" on the first 1.2.7 sync (by design; count measured in staging plan step 4).
+- Open questions / approval needed: independent re-review; owner approval to run the staging plan; later, owner approval for production and publication.
+- Dependencies / overlapping work: Phase 22 build waits for 1.2.7 (D-002). Exercise audit D1/D2 mention a 1.2.7 `mus()` fix: it is NOT in this candidate; decide whether it joins 1.2.7 or ships separately.
+- Recommended next task: ChatGPT re-review of the round-2 PR; then staging plan in docs/SQL_MIGRATION_1.2.7.md.
+- Review owner: ChatGPT technical lead, then product owner
+
+### 2026-12-17, Library 1.2.7 correction, automated end-to-end run (main implementation thread)
+
+- Date/time: 2026-12-17, about 3:40 PM PT
+- Workstream / phase: Library 1.2.7 corrective update, release verification
+- Status: Ready for review (added to PR #7). Not in staging, not in production, app not published.
+- Baseline branch + commit SHA: main 6f8299f (serves 1.2.6); PR #7 branch `claude/lib127-review-r2` (round 2 at 0151ce4). Apps under test: 1.2.6 release files (index be8ca7ec…0c87, client/app c77f6598…f7af), 1.2.7 candidate (index 65e0827f…23bc9, client/app 0ad9798b…23dd), baseline 1.2.4 and 1.2.5 coach files from the release ZIP.
+- Scope and acceptance criteria: owner direction to replace manual staging with automated verification (isolated databases, browser automation, simulated coach/client accounts), without bypassing release safeguards; list what cannot be automated.
+- Completed changes: `sql/e2e127/` (stack.py: isolated PostgreSQL + real PostgREST 12.2.3 + Supabase-Auth stand-in, every Trainer Log SQL file run as a non-superuser owner with Supabase default grants reproduced; run_e2e.py: 44 checks; README). Docs: LIBRARY_127_CHANGES.md, README_FOR_REVIEWER.md, SQL_MIGRATION_1.2.7.md, PROJECT_STATUS.md, CHANGELOG.md, this entry.
+- Changed files: the above only. No app file, migration, rollback or test-suite file changed.
+- Tests executed (Linux container; PostgreSQL 16.15; PostgREST 12.2.3; Playwright 1.63/Chromium): `PGRST_BIN=… TL_WWW=… python3 sql/e2e127/run_e2e.py` run 1: 43 passed, 1 failed (E35, a test bug: permission lists compared in order; fixed to compare as sets); run 2: 44 passed, 0 failed. Real PostgREST error codes for the app's fallback: 42703 (missing column), PGRST202 (missing function). Full regression not re-run: no app or test-suite file changed since 1,520/0. Raw: docs/1.2.7-review/raw/e2e_run*.txt, postgrest_error_codes.txt.
+- Tests not executed and why: anything that needs the real Supabase project (Auth/GoTrue and auth.users triggers, its PostgREST version/settings, the real tl_docs definition, real data volume): staging plan steps 1-3 in the SQL editor; production. iPhone/Safari touch and momentum, VoiceOver (no device, no WebKit here); Windows run-tests.ps1 (no Windows).
+- Risks, migration and rollback: unchanged from round 2; the end-to-end run executed migration, rollback and re-apply with the apps running and found no data change.
+- Open questions / approval needed: (2026-12-18) owner chose to skip the staging SQL step (D-012); remaining: ChatGPT approval of PR #7, then the owner's final go for production and publication.
+- Dependencies / overlapping work: none new. `mus()` stays out of 1.2.7 (exercise thread).
+- Recommended next task: ChatGPT re-review of PR #7 including `sql/e2e127/`.
+- Review owner: ChatGPT technical lead, then product owner
+
+### 2026-12-18, Library 1.2.7 correction, review round 3: two remaining issues (main implementation thread)
+
+- Date/time: 2026-12-17, about 4:40 PM PT (2026-12-18 UTC)
+- Workstream / phase: Library 1.2.7 corrective update
+- Status: Ready for review (round 3, PR #7). Not in production; staging skipped by owner decision (D-012).
+- Baseline branch + commit SHA: main 6f8299f (serves 1.2.6); PR #7 branch `claude/lib127-review-r2`.
+- Scope and acceptance criteria: owner-reported issues 1 (re-check must save and verify revision information before acknowledging) and 2 (rollback must restore all original function permissions), each reproduced by a failing test first.
+- Completed changes: engine127.js `clgRecon` + new `clgRecSave`; `lib127_revision_guard.sql` saves `acl:` rows; `lib127_rollback.sql` restores them; new `sql/sandbox127/test_rollback_permissions.py`; `lib127_test.py` REC9–REC12; `test_migration_127.py` U7 extended; e2e stand-in lets the owner role write auth.users (as in Supabase) so the staging scripts run as that role. Candidate SHA-256: index 1c684d70…07ec, client/app 5313faf4…4ed3, client/index unchanged.
+- Tests executed (Linux; PostgreSQL 16.15; PostgREST 12.2.3; Playwright 1.63/Chromium): before the fix, REC9–REC12 fail (4 of 51) and RP3–RP7 fail (5 of 8). After: lib127_test 51/51; rollback permissions 8/8; DB 49/49 (run 1 failed U7 on the old expected row list; extended and passed); staging scripts 13/13, 10/10; production read-only checks pass; full regression 1,524 passed, 0 failed, 42 runs, 0 unmocked; end-to-end 44/44. Raw: docs/1.2.7-review/raw/round3/.
+- Tests not executed and why: real Supabase (staging skipped by D-012; production only after approval); iPhone/Safari, VoiceOver; Windows run-tests.ps1.
+- Risks, migration and rollback: rollback re-issues grants as the role running it, so "granted by" may differ; rights identical. Saved permission lists come only from the first run.
+- Open questions / approval needed: ChatGPT approval of PR #7, then the owner's final go for production and publication.
+- Dependencies / overlapping work: Library 1.2.8 (PR #5) and Phase 22 follow 1.2.7.
+- Recommended next task: ChatGPT re-review of PR #7 (round 3).
+- Review owner: ChatGPT technical lead, then product owner
+
+### 2026-12-18, Library 1.2.7 production release prepared (main implementation thread)
+
+- Date/time: 2026-12-17, about 4:55 PM PT (2026-12-18 UTC)
+- Workstream / phase: Library 1.2.7 release
+- Status: Approved; release prepared, not yet run. The owner runs the SQL steps (Claude has no Supabase access, by design).
+- Baseline branch + commit SHA: approved commit 0cf2fb5 (PR #7). Release branch `claude/project-thread-101udd` = 0cf2fb5 + the two app files + read-only grants check + runbook.
+- Scope and acceptance criteria: backups, grants check, preflight, migration, postflight, stop and rollback rule, publish the exact approved builds, confirm.
+- Completed changes: `docs/RELEASE_1.2.7_RUNBOOK.md`; `sql/production/lib127_grants_check_readonly.sql` and `test_grants_check.py`; index.html (1c684d70…07ec) and client/app.html (5313faf4…4ed3) committed on the release branch only; copies in project files `release-1.2.7/`. The e2e tl_docs stand-in now grants signed-in users only select/insert/update/delete.
+- Tests executed: grants check on the local 1.2.6 build gives 0 unexpected; 3 planted mistakes are reported as 4 rows (run 1 of the test expected 3; the PUBLIC grant also gives anon the right, so the test was corrected; raw kept). End-to-end re-run after the stand-in change: 44/44. App files on the branch match the approved hashes.
+- Tests not executed and why: production itself (owner runs it); iPhone/Safari, Windows.
+- Risks, migration and rollback: see the runbook's stop and rollback point. The real tl_docs grants are unknown; if the grants check flags them, the release stops for review.
+- Open questions / approval needed: none. The release is authorized; the owner merges the release PR only after postflight passes.
+- Recommended next task: after the owner reports a merge, verify the files on main and record the release; then Library 1.2.8 verification.
+- Review owner: product owner
