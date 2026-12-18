@@ -142,3 +142,15 @@ Copy this block for every milestone or transfer:
 - Open questions / approval needed: none.
 - Recommended next task: record the postflight output; then Library 1.2.8 verification (PR #5), then Phase 22.
 - Review owner: product owner
+
+### 2026-12-18, Library 1.2.8 integration branch (Claude 1)
+
+- Date/time: 2026-12-17, about 5:40 PM PT (2026-12-18 UTC)
+- Workstream / phase: Library 1.2.8 integration
+- Status: In progress.
+- Baseline branch + commit SHA: `release/1.2.8` from main c7d5e41 (1.2.7 live: index.html 1c684d70…07ec, client/app.html 5313faf4…4ed3).
+- Scope and acceptance criteria: ROADMAP.md "Library 1.2.8"; D-013.
+- For other threads: open workstream PRs with base `release/1.2.8`, not `main`. Rebase open PRs (#5 Thread 3, #6 Thread 2) onto it. Claude 1 merges after ChatGPT review and the combined gate. Keep `client/app.html` generated from `index.html` (tests/build_client_app.py), never hand-edited.
+- Tests executed: none yet on this branch (no code change; identical to main).
+- Recommended next task: Claude 1 adds the automated suite to the repository for the gate.
+- Review owner: ChatGPT technical lead, then product owner
