@@ -3,8 +3,8 @@
 **DO NOT merge into main or deploy.** D-013: workstream PR targets release/1.2.8. D-007 remains owner approval pending. The repository's current `EXMEDIA={}` and `exMedia(n)` are display-only hooks; this workstream does not alter them, `exId()`, XM, EXCAT, preferences, synchronization or history.
 
 ## Contract
-- `phase23/media-manifest.json`: 20 QC-pass candidates, exact permanent definition IDs, original filename, poster, path, H.264, dimensions, fps, elapsed duration, bytes, SHA-256, cue and review note. Treat as candidate until independent coach review and D-007 approval. No review-required clip is in this manifest.
-- `phase23/production-tracker.json`: all 924 IDs, including 26 rendered, 6 of those require technique/visual review; 898 no video. Do not ship this tracker as runtime data.
+- `phase23/media-manifest.json`: 45 QC-pass candidates, exact permanent definition IDs, original filename, poster, path, H.264, dimensions, fps, elapsed duration, bytes, SHA-256, cue and review note. Treat as candidate until independent coach review and D-007 approval. No review-required clip is in this manifest.
+- `phase23/production-tracker.json`: all 924 IDs, including 51 rendered, 6 of those require technique/visual review; 873 no video. Do not ship this tracker as runtime data. Six old v1 variants are superseded; resolve only the active version in the manifest, not filenames inferred from ID.
 - Assets use a versioned stem (e.g. `fedb--barbell-squat-v1.mp4`); bump version on any byte change, update SHA/size. Never replace a stable version in place.
 - Verify final catalog with coach/client build: exact ID, name, equipment and meaningful variation; reject collisions, unknown IDs, renamed/mismatched definitions. Confirm D1 repoints and custom override intent. Do not change stored names to IDs, infer from fuzzy name matching, or map any unverified variation.
 - Build a small explicit allowlist from approved records after coach review. Resolve via existing exId() only when candidate intent matches displayed exercise and exact variation; if no verified mapping, no new video. Do not fill EXMEDIA from the full tracker.

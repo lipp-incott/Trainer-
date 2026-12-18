@@ -15,6 +15,8 @@ def dec(p):
 def image(raw,n):return Image.frombytes('RGB',(480,400),raw[n*480*400*3:(n+1)*480*400*3])
 def diff(a,b):return round(sum(ImageStat.Stat(ImageChops.difference(a,b)).mean)/3,4)
 def main():
+ if (ROOT/'docs/qc-results-batch2.json').exists():
+    raise SystemExit('Batch 2 exists. Run verify_batch2.py; refusing to overwrite cumulative manifests.')
  catalog=json.loads(CAT.read_text());assert len(catalog)==924 and len({x['id'] for x in catalog})==924
  assert len({x[0] for x in ASSETS})==len(ASSETS)
  lookup={x['id']:x for x in catalog}
