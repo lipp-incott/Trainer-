@@ -1,0 +1,37 @@
+PASS Progress shows the Muscles card in Recovery mode by default, with the Recovery / Training volume switch
+PASS the old Muscle volume card is not shown twice (one muscles card)
+PASS with the recovery engine the map renders a colour for every muscle
+PASS recovery colours follow the estimate: red high, orange recovering, yellow mild, green low, grey no data
+PASS the five colours are distinct and grey means no data
+PASS the estimate note is shown next to the map
+PASS muscles are listed most fatigued first (accessible alternative to the map)
+PASS tapping a muscle on the map selects it and shows status, last trained, direct/indirect sets, trend, exercises and workouts
+PASS the selected muscle is outlined and the others are dimmed
+PASS tapping the selected row again clears the selection
+PASS a horizontal swipe on the character rotates it and it settles on a view (front or rear)
+PASS rotating the character never changes the client tab (gesture isolation, swipes on)
+PASS a rotate does not select a muscle
+PASS Rear shortcut turns to the rear view and labels it
+PASS Front shortcut turns back to the front view
+PASS mid-turn the view is narrowed (simulated turntable)
+PASS pinch to zoom enlarges the character (up to 3x) and shows Reset zoom
+PASS Reset zoom returns to 1x
+PASS the viewer is excluded from tab swipes and swipe-down (data-gesture="own")
+PASS Training volume mode has Workout, 7, 14 and 30 day periods (and keeps Month, 3 months, All, Custom)
+PASS 14 days covers the last 14 days
+PASS volume uses the blue scale, never the recovery colours
+PASS volume names muscles with little or no work in the period
+PASS tapping a muscle in volume mode shows direct and indirect sets
+PASS Workout period shows the latest workout
+PASS coach Workout tab (no workout in progress) has a collapsed Muscle recovery card
+PASS opening it shows the recovery map in place (no pop-up)
+PASS its summary names the muscles still recovering
+PASS during a live workout the Workout tab has no recovery card (no clutter while logging)
+PASS a character manifest replaces the built-in map (4 views)
+PASS rotating to 90 degrees shows the 90-degree view
+PASS muscle regions in the manifest are tappable by muscle id
+PASS manifest regions are coloured by the estimate
+PASS client app build includes the heatmap and the Training tab card
+PASS no page errors
+35 checks: 0 failed
+ALL PASSED

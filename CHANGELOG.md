@@ -2,6 +2,19 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## Library 1.2.9 candidate — gestures (draft, not released)
+
+- Muscles card (Progress): Recovery / Training volume switch. Recovery colours the body by estimated fatigue (grey no data, green low, yellow mild, orange recovering, red high) and tapping a muscle shows status, last trained, direct and indirect sets, trend, contributing exercises and recent workouts. Volume uses a blue scale with Workout, 7, 14 and 30 day periods (Month, 3 months, All, Custom kept) and names muscles with little or no work.
+- Character viewer: swipe to rotate (simulated turntable of the built-in front/rear map; the character art is swappable), pinch to zoom, Front / Rear buttons. Rotating never changes tabs.
+- Collapsed Muscle recovery card on the coach Workout tab and the client Training tab when no workout is in progress.
+- Back from either screen edge in the iPhone home-screen app.
+
+- Swipes (still off by default, Settings > Workout) are now decided while the finger moves, so they are no longer lost when Android cancels the touch to scroll; icons no longer block a swipe; no 0.8 s time limit; the whole client page counts except exercise rows, calendars and charts; in the logging sheet everything above the set rows swipes exercises; an open keyboard is closed first.
+- Swipe down closes any sheet or pop-up (Workout summary, More, the logging sheet from its header), only when its content is scrolled to the top, never from set rows, fields, wheels or the rest timer.
+- Swipe between Home, Clients and Calendar.
+- One-thumb Back: swipe right on a client's first tab goes back to the client list. In the iPhone home-screen app (which has no system Back gesture) a swipe right from the left screen edge acts as Back (closes the top sheet first). Browsers and Android keep their own Back gestures.
+- Tests: Phase 22 suite 106 checks, 0 failed; 9 of the new checks fail on 1.2.8 (the causes). Patch: `tools/lib129_swipe_patch.py`.
+
 ## Library 1.2.8 — released 2026-12-18
 
 D1 exercise-name fixes and custom-exercise muscles; Phase 22A/B/C (docked rest timer, finish check, RIR wording, keep screen on, compact header, zoom, contrast, accessible tabs and dialogs, swipes off by default, phone Back); Phase 23 player, approved-only allowlist and optional offline cache with no clip enabled (animations held). No database change. Evidence: docs/1.2.8-integration/. Live smoke test not run before release (owner override).

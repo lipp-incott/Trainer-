@@ -1,0 +1,110 @@
+PASS INV sync code (84 clg*/im*/sb* definitions) is byte-identical to the pinned 1.2.7 fingerprint
+PASS INV stored data after the scripted workout (3 exercises x 3 sets, edits, RIR) equals the pinned 1.2.7 result
+PASS INV the scripted workout really happened (9 sets done, finished)
+PASS ACC/A A1 rest bar is docked inside the logging sheet (not a fixed overlay)
+PASS ACC/A A1 during rest the next set reps+weight are visible and not covered
+PASS ACC/A A3 the per-set prompt says RIR and has no off switch
+PASS ACC/A review fix 1: editing a logged set saves it (stored value updated)
+PASS ACC/A review fix 3: a background render does not take focus from the set being typed
+PASS ACC/A A4 workout progress shows exercises and sets separately
+PASS ACC/A A2 Finish with unfinished exercises offers Keep logging / Remove empty exercises / Finish anyway
+PASS ACC/A A2 the workout is not finished until a choice is made
+PASS ACC/A A5 keep-screen-on is held on the live Workout tab
+PASS ACC/A A5 released on another tab
+PASS ACC/A A5 released when the app is hidden and asked for again on return
+PASS ACC/A A5 a lock dropped by the system is asked for again at the next redraw
+PASS ACC/A A5 repeated redraws never ask twice while held
+PASS ACC/A A5 the Settings switch turns it off (saved on the device, nothing requested)
+PASS ACC/A A5 released once the workout is finished
+PASS ACC/A A2 Keep logging goes back and changes nothing
+PASS ACC/A A2 Remove empty exercises drops only exercises with no logged set, then finishes
+PASS ACC/A A2 Finish anyway keeps every exercise and finishes
+PASS ACC/A A2 with every exercise empty, Remove empty is disabled (it would leave an empty workout)
+PASS ACC/A A2 only warm-ups done everywhere: Finish asks first (says warm-ups only) and nothing is finished
+PASS ACC/A A2 warm-up-only exercises are not "empty": Remove empty is disabled
+PASS ACC/A A2 Finish anyway with warm-ups only keeps every exercise and every warm-up
+PASS ACC/A A2 mixed: Remove empty drops only the exercise with nothing logged; the warm-up-only one and its warm-up are kept
+PASS ACC/A A2 an exercise with no sets at all counts as empty: Finish asks first
+PASS ACC/A A2 Remove empty drops the set-less exercise and keeps the logged one
+PASS ACC/A A2 everything done (warm-ups too): no question, the workout finishes as in 1.2.7
+PASS ACC/A A2 a warm-up-only exercise with a warm-up left: Finish asks first
+PASS ACC/A A1 at 390x844 after Log Set the RIR buttons are on screen and uncovered
+PASS ACC/A A1 at 390x844 after Log Set + RIR: next set, rest time, Skip and Log Set all visible
+PASS ACC/A A1 at 390x844 the top-bar mini timer shows the rest time
+PASS ACC/A A1 at 375x667 after Log Set the RIR buttons are on screen and uncovered
+PASS ACC/A A1 at 375x667 after Log Set + RIR: next set, rest time, Skip and Log Set all visible
+PASS ACC/A A1 at 375x667 the top-bar mini timer shows the rest time
+PASS ACC/A A1 at 320x568 after Log Set the RIR buttons are on screen and uncovered
+PASS ACC/A A1 at 320x568 after Log Set + RIR: next set, rest time, Skip and Log Set all visible
+PASS ACC/A A1 at 320x568 the top-bar mini timer shows the rest time
+PASS ACC/A A1 at 844x390 after Log Set the RIR buttons are on screen and uncovered
+PASS ACC/A A1 at 844x390 after Log Set + RIR: next set, rest time, Skip and Log Set all visible
+PASS ACC/A A1 at 844x390 the top-bar mini timer shows the rest time
+PASS ACC/A A1 the rest bar stays docked after moving to the next exercise
+PASS ACC/A A1 closing the logging sheet during rest keeps the timer as the 1.2.7 floating bar
+PASS ACC/A review fix 3: a background shR()+R() keeps the field, the keyboard and the typed text
+PASS ACC/A review fix 3: the waiting redraw runs when the field is left
+PASS ACC/A review fix 3: if the open workout itself changed, the sheet redraws at once (no stale copy)
+PASS ACC/A A3/A5 Settings has a Workout group with Keep screen on and RIR question switches
+PASS ACC/A A3 the Settings RIR switch uses the existing pref.rpeOff key
+PASS ACC/A A3 More still has the RIR on/off switch
+PASS ACC/A client app: A4 progress shows exercises and sets separately
+PASS ACC/A client app: A5 keep-screen-on is held on the live Training tab
+PASS ACC/A client app: A1 rest bar docked in the logging sheet
+PASS ACC/A client app: A3 the prompt says RIR and has no off switch
+PASS ACC/A client app: A1 next set, rest time and Skip visible after Log Set
+PASS ACC/A client app: A2 Finish asks first and the workout is not finished yet
+PASS ACC/B B3 pinch zoom allowed (no maximum-scale) in all 3 files
+PASS ACC/B B1 Workout tab content starts in the top 25% of the screen at 390x844 (now 25%)
+PASS ACC/B B5 bottom tabs are buttons and the active one has aria-current
+PASS ACC/B B5 set inputs are named like "Set 2 reps"
+PASS ACC/B B6 sheets are modal dialogs and take focus
+PASS ACC/B B4 no visible text under 12 px (logging sheet; now 0 elements)
+PASS ACC/B B8 error toasts stay until dismissed (still visible after 5 s)
+PASS ACC/C C0 swipe gestures are off by default (no gesture setting on in pref)
+PASS ACC/C C6 phone Back closes the top sheet and stays in the app
+PASS ACC/C C0 with gestures off (default) a swipe does nothing
+PASS ACC/C C0 the Settings switch turns swipes on and is saved on the device
+PASS ACC/C C1 swipe left on the client page goes to the next tab
+PASS ACC/C C1 on the live Workout tab a swipe over an exercise row does nothing (rows keep tap/hold)
+PASS ACC/C C1 on the live Workout tab the header strip swipes back to Overview
+PASS ACC/C C2 a swipe starting in the 24 px screen edge is left to the phone (no tab change)
+PASS ACC/C C2 a diagonal/vertical move (less than 2:1) is scrolling, not a swipe
+PASS ACC/C C2 a short move (under 60 px) is not a swipe
+PASS ACC/C C2 touches inside [data-gesture="own"] (Phase 23 player) are ignored
+PASS ACC/C C3 a swipe that starts on a set field never changes exercise
+PASS ACC/C C3 swipe left on the exercise header goes to the next exercise
+PASS ACC/C C4 a swipe on the rest timer never changes exercise
+PASS ACC/C C3 swipe right on the exercise header goes back
+PASS ACC/C C5 swipes change only the screen: the workout data is untouched
+PASS ACC/C C7 a swipe that starts on an icon counts (1.2.8 ignored touches on any icon)
+PASS ACC/C C7 on a live Workout tab the area outside the exercise rows counts (muscles card)
+PASS ACC/C C7 a slow swipe (about 1.4 s) still counts
+PASS ACC/C C7 a swipe still counts when the browser cancels the touch to scroll (Android)
+PASS ACC/C C7 a mostly vertical move is still scrolling, not a swipe
+PASS ACC/C C7 exercise rows still never swipe (they keep tap and hold)
+PASS ACC/C C7 in the logging sheet the whole area above the sets swipes exercises (tool buttons row)
+PASS ACC/C C7 set rows still never swipe
+PASS ACC/C C7 with the keyboard open on a set field, a header swipe closes it and changes exercise
+PASS ACC/C C8 swipe down on "Workout summary" closes it
+PASS ACC/C C8 a short pull down springs back and keeps the sheet open
+PASS ACC/C C8 swipe down on a pop-up body closes it, even if the browser cancels the touch
+PASS ACC/C C8 a pull down on the set rows never closes the logging sheet
+PASS ACC/C C8 swipe down on the exercise header closes the logging sheet
+PASS ACC/C C8 with gestures off, swipe down does nothing
+PASS ACC/C C9 swipe left on Home goes to Clients
+PASS ACC/C C9 swipe left on Clients goes to Calendar
+PASS ACC/C C10 swipe right on a client's first tab goes back to the client list
+PASS ACC/C C10 with nowhere to go back to, a right swipe on the first tab does nothing
+PASS ACC/C C10 in a browser (not the iPhone home-screen app) a left-edge swipe is left to the browser
+PASS ACC/C C10 iPhone home-screen app: a left-edge swipe right closes the open sheet first (even if the touch is cancelled)
+PASS ACC/C C10 iPhone home-screen app: a second left-edge swipe goes back from the client to the list
+PASS ACC/C C10 left-handed: in the iPhone home-screen app a swipe left from the right edge also goes Back
+PASS ACC/C C10 a swipe right that starts at the right edge is not Back
+PASS ACC/C C10 with gestures off, the left-edge swipe does nothing
+PASS ACC/C C6 phone Back steps back one layer at a time: More, then the logging sheet, then the client screen, staying in the app
+PASS ACC/C C6 after closing a sheet with its own button, one Back press goes back one screen (no dead press)
+PASS ACC/C C6 phone Back works with gestures off (it is not a swipe setting)
+PASS INV no page errors in any run
+108 checks: 0 failed, 0 pending (tracks built: A,B,C; app: index.html)
+ALL PASSED

@@ -270,3 +270,16 @@ Copy this block for every milestone or transfer:
 - Tests: full 1,686/0 on the merge (before the new suite was registered) + new suite 17/17 via run_all (with isolation_audit, guard_selftest); E2E 44/44 with the combined apps. Expected total 1,703. Raw: docs/1.2.8-integration/raw/gate-03-final/.
 - Report: docs/1.2.8-integration/RELEASE_READINESS.md. Not verified: real devices, VoiceOver/TalkBack, real Supabase, Windows.
 - Next: ChatGPT final review of this commit; owner final approval; release PR to main.
+
+### 2026-12-18 — Library 1.2.9 gestures (Claude 2, PR 18)
+- Status: built and tested on draft PR 18. Merge to main PAUSED by owner (2026-12-18 08:09 UTC); do not merge or publish until the owner re-enables it.
+- Build: 1.2.8 index.html + `tools/lib129_swipe_patch.py` + `tools/lib129_back_patch.py`, then `testkit/tests/build_client_app.py`.
+- Tests: `python testkit/tests/run_all.py` (raw output in `docs/1.2.9-gestures/raw/`). Phase 22 suite 106 checks.
+- Not verifiable here: real iPhone/Android touch feel, iPhone home-screen edge swipe on a device. Gestures stay off by default (D-020).
+- Rollback: `docs/1.2.9-gestures/ROLLBACK.md`.
+
+### 2026-12-18 — Library 1.2.9 heatmap UI (Claude 2)
+- Build on release/1.2.9: `tools/lib129_heatmap_patch.py` (after Claude 3's recovery patch if present; works without it, recovery then grey), then `testkit/tests/build_client_app.py`.
+- Tests: `testkit/tests/heatmap129_test.py` (35, recEst stubbed for colour checks), phase22 108.
+- Swap the character: set `HM_ART` (inline) or `HM_ART_URL` (JSON) in index.html; manifest = `{views:[{id,label,a,img,w,h,regions:{chest:["x y x y …"],…}}]}` using the 13 MORD keys. Real artwork needs per-view muscle regions drawn on it.
+- Not verifiable here: real-phone feel of rotate/pinch, iOS Safari pointer behaviour.
