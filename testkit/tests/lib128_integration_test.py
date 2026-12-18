@@ -30,12 +30,11 @@ def man(**cfg):
     m=copy.deepcopy(MAN);m['config'].update(cfg);return m
 T=_dt.date.today().isoformat()
 EXN=['Bodyweight Squat','Barbell Squat','Dumbbell Bench Press']
-# The open session's planned weight is '' (what the app itself stores for no planned weight). 1.2.7 and 1.2.8 both rewrite
-# a planned weight of "0" to '' about 20 s after the logging sheet opens; that existing behaviour is reported, not tested here.
+# 1.2.9: planned weight "0" is kept when the logging sheet opens (lib129_fixes_test F1), so the stored data must stay identical.
 def seed():
     return {'clients':[{'id':'c1','name':'Ana Ruiz','goal':'','inj':'','nt':'','bw':[],'gd':3,'prg':None,'sessions':[
      {'id':'h1','date':'2026-11-02','name':'Old','fin':True,'ex':[{'n':'Barbell Squat','s':'2','r':'5','w':'135','sl':[{'r':'5','w':'135','d':True,'rpe':2},{'r':'5','w':'135','d':True}]}]},
-     {'id':'s1','date':T,'name':'Legs','fin':False,'ex':[{'n':n,'s':'2','r':'8','w':'','sl':[{'r':'8','w':'0','d':False} for _ in range(2)]} for n in EXN]}]}],'tpl':[]}
+     {'id':'s1','date':T,'name':'Legs','fin':False,'ex':[{'n':n,'s':'2','r':'8','w':'0','sl':[{'r':'8','w':'0','d':False} for _ in range(2)]} for n in EXN]}]}],'tpl':[]}
 INIT="(()=>{window.__live=new Set();const c=URL.createObjectURL.bind(URL),r=URL.revokeObjectURL.bind(URL);URL.createObjectURL=b=>{const u=c(b);if(b instanceof Blob)window.__live.add(u);return u};URL.revokeObjectURL=u=>{window.__live.delete(u);return r(u)}})()"
 ACTIVE="()=>[...document.querySelectorAll('video')].filter(v=>v.getAttribute('src')).length"
 LIVE="()=>window.__live.size"
