@@ -42,3 +42,6 @@ With D1 + muscle fix: index.html 4be2464b…d6a9, client/app.html e55f99e6…746
 
 Full `tests/run_all.py` with per-suite count check: **1,542 passed, 0 failed, 44 runs, every count matched,
 0 unmocked Supabase requests** (`docs/lib128-raw/full_suite_127release_d1_mus.txt`).
+
+End-to-end (Thread 1's `sql/e2e127/run_e2e.py`: real PostgreSQL 16 + real PostgREST 12.2.3, the 1.2.8 apps in the
+1.2.7 slot, 1.2.4/1.2.5/1.2.6 apps unchanged): **44 passed, 0 failed** (`docs/lib128-raw/e2e127_with_128_apps.txt`).
