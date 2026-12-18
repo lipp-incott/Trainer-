@@ -113,3 +113,18 @@ Copy this block for every milestone or transfer:
 - Dependencies / overlapping work: Library 1.2.8 (PR #5) and Phase 22 follow 1.2.7.
 - Recommended next task: ChatGPT re-review of PR #7 (round 3).
 - Review owner: ChatGPT technical lead, then product owner
+
+### 2026-12-18, Library 1.2.7 production release prepared (main implementation thread)
+
+- Date/time: 2026-12-17, about 4:55 PM PT (2026-12-18 UTC)
+- Workstream / phase: Library 1.2.7 release
+- Status: Approved; release prepared, not yet run. The owner runs the SQL steps (Claude has no Supabase access, by design).
+- Baseline branch + commit SHA: approved commit 0cf2fb5 (PR #7). Release branch `claude/project-thread-101udd` = 0cf2fb5 + the two app files + read-only grants check + runbook.
+- Scope and acceptance criteria: backups, grants check, preflight, migration, postflight, stop and rollback rule, publish the exact approved builds, confirm.
+- Completed changes: `docs/RELEASE_1.2.7_RUNBOOK.md`; `sql/production/lib127_grants_check_readonly.sql` and `test_grants_check.py`; index.html (1c684d70…07ec) and client/app.html (5313faf4…4ed3) committed on the release branch only; copies in project files `release-1.2.7/`. The e2e tl_docs stand-in now grants signed-in users only select/insert/update/delete.
+- Tests executed: grants check on the local 1.2.6 build gives 0 unexpected; 3 planted mistakes are reported as 4 rows (run 1 of the test expected 3; the PUBLIC grant also gives anon the right, so the test was corrected; raw kept). End-to-end re-run after the stand-in change: 44/44. App files on the branch match the approved hashes.
+- Tests not executed and why: production itself (owner runs it); iPhone/Safari, Windows.
+- Risks, migration and rollback: see the runbook's stop and rollback point. The real tl_docs grants are unknown; if the grants check flags them, the release stops for review.
+- Open questions / approval needed: none. The release is authorized; the owner merges the release PR only after postflight passes.
+- Recommended next task: after the owner reports a merge, verify the files on main and record the release; then Library 1.2.8 verification.
+- Review owner: product owner
