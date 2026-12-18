@@ -27,6 +27,7 @@
   "lib128_media_test": 45,
   "lib128_mus_test": 7,
   "lib128_test": 10,
+  "lib129_fixes_test": 10,
   "lib12_diff_test": 19,
   "lib12_test": 73,
   "media_manifest_test": 16, "lib129_recovery_test": 18,
@@ -43,12 +44,12 @@
   "phase20_test": 68,
   "phase21_1_test": 93,
   "phase21_test": 97,
-  "phase22_test": 83,
+  "phase22_test": 106,
   "progdash_test": 11,
   "release_check": 1,
   "reliab_test": 9,
   "scenario_check": 50,
   "workflow_test": 23
  },
- "total": 1721
+ "total": 1754
 }
