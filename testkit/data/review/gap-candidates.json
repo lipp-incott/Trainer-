@@ -1,0 +1,162 @@
+[
+  {
+    "name": "Bird Dog",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Dumbbell Romanian Deadlift",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Single-Leg Dumbbell Romanian Deadlift",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Standing Cable Row",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Single-Leg Leg Press",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Overhead Walking Lunge",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Barbell Split Squat (Stationary)",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Safety Squat Bar Back Squat",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Safety Squat Bar Front Squat",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Low-Bar Back Squat",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Paused Back Squat",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Band-Resisted Back Squat",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Pendlay Row",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Dumbbell Snatch",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "BOSU Ball Squat",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "BOSU Ball Push-Up",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "BOSU Ball Crunch",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Wagon Romanian Deadlift",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Kettlebell Swing (Two-Hand)",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Half-Kneeling Landmine Press",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Half-Kneeling Cable Pulldown",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Half-Kneeling Pallof Press",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Side-Lying Hip Abduction (Loaded)",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Trap Bar Carry",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Assisted Dip",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Tibialis Raise (Wall-Supported)",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Spanish Squat",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Reverse Nordic Curl",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Single-Leg Calf Raise",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Seated Box Jump",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Depth Drop",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  },
+  {
+    "name": "Clean and Jerk (Split Jerk)",
+    "status": "candidate_check_against_catalog_and_coaching_intent",
+    "reason": "Distinct equipment, stance, tempo, or movement configuration; verify overlap and actual need."
+  }
+]

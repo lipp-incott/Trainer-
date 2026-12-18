@@ -153,4 +153,14 @@ Copy this block for every milestone or transfer:
 - For other threads: open workstream PRs with base `release/1.2.8`, not `main`. Rebase open PRs (#5 Thread 3, #6 Thread 2) onto it. Claude 1 merges after ChatGPT review and the combined gate. Keep `client/app.html` generated from `index.html` (tests/build_client_app.py), never hand-edited.
 - Tests executed: none yet on this branch (no code change; identical to main).
 - Recommended next task: Claude 1 adds the automated suite to the repository for the gate.
+
+### 2026-12-18, automated test kit in the repository (Claude 1)
+
+- Workstream / phase: Library 1.2.8 integration (gate)
+- Status: Done. `testkit/` on `release/1.2.8` holds the release-package suite (tests, mocked backend, network guard, runner, expected counts, fixtures, data, baseline124/125, patch tools). See `testkit/README.md`.
+- Changed from the package copy: path lookup only (paths.py, build_client_app.py, p20_common.py find the app at the repository root; lib127_test finds baselines in testkit/; lib12_diff_test and lib12_screens put their temporary `_before11.html` next to the app via ROOT). No check or count changed. App files unchanged.
+- Tests executed (Linux, Chromium, from the repository checkout, app = 1.2.7 live hashes): full run 1,505 passed, 0 failed, 41 of 42 suites; `lib12_diff_test` failed to start (0/19) on the old fixed `app/` path; after the path fix, re-ran only that suite: 19/19. Total 1,524, matching 1.2.7. 0 unmocked Supabase requests. Raw: `docs/1.2.8-integration/raw/gate-00-baseline/`.
+- Not run: Windows `run-tests.ps1` from the new folder (no Windows here); database suites and the end-to-end run (they already live in `sql/`; next step points them at the repository app).
+- For other threads: run `python testkit/tests/run_all.py` before asking for review; add new suites + expected counts with the feature.
+- Recommended next task: point `sql/e2e127` at the repository app as the 1.2.8 target; merge PRs #5/#6 once retargeted and reviewed.
 - Review owner: ChatGPT technical lead, then product owner

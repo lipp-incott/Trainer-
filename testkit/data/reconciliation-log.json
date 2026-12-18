@@ -1,0 +1,266 @@
+[
+ {
+  "item": "Bulgarian Split Squat",
+  "source": "Library 1.1 addition",
+  "decision": "converted to alias of \"Split Squat with Dumbbells\"",
+  "reason": "Owner decision: same exercise (rows 735 and 876)."
+ },
+ {
+  "item": "Nordic Hamstring Curl",
+  "source": "Library 1.1 addition",
+  "decision": "converted to alias of \"Natural Glute Ham Raise\"",
+  "reason": "Review group: alias recommended (rows 274, 477, 881). The GHD version (#299) stays separate."
+ },
+ {
+  "item": "Chest-Supported Dumbbell Row",
+  "source": "Library 1.1 addition",
+  "decision": "converted to alias of \"Dumbbell Incline Row\"",
+  "reason": "Review group: alias recommended (rows 227, 335, 889). Elbow path and grip to be confirmed when the animation is made."
+ },
+ {
+  "item": "Paused Bench Press",
+  "source": "Library 1.1 addition",
+  "decision": "converted to alias of \"Barbell Bench Press - Medium Grip\"",
+  "reason": "Owner variation architecture: Paused is a variation label, not a separate exercise."
+ },
+ {
+  "item": "Pec Deck",
+  "source": "Library 1.1 addition",
+  "decision": "converted to alias of \"Butterfly\"",
+  "reason": "Same seated machine fly (review group: alias recommended, rows 108 and 894). Existing library name kept so history and pictures stay valid."
+ },
+ {
+  "item": "Copenhagen Plank",
+  "source": "catalog review",
+  "decision": "accepted: primary adductors + abdominals, secondary glutes",
+  "reason": "Review correction matches the movement."
+ },
+ {
+  "item": "Kettlebell Rack Hold",
+  "source": "catalog review",
+  "decision": "accepted in part: shoulders added to primary",
+  "reason": "Rack holds load the shoulder girdle and trunk."
+ },
+ {
+  "item": "Landmine Press",
+  "source": "catalog review",
+  "decision": "accepted: chest added to primary",
+  "reason": "Angled press loads the upper chest."
+ },
+ {
+  "item": "SkiErg",
+  "source": "catalog review",
+  "decision": "accepted: abdominals added to primary",
+  "reason": "Trunk flexion drives the pull."
+ },
+ {
+  "item": "Sandbag Carry",
+  "source": "catalog review",
+  "decision": "accepted in part: glutes and quadriceps added as secondary",
+  "reason": "Whole-body carry."
+ },
+ {
+  "item": "Cossack Squat",
+  "source": "catalog review",
+  "decision": "declined: kept adductors as primary (lateral pattern)",
+  "reason": "Own review of the movement."
+ },
+ {
+  "item": "Heel-Elevated Squat",
+  "source": "catalog review",
+  "decision": "declined: kept quadriceps only as primary (heel wedge emphasises quads)",
+  "reason": "Own review of the movement."
+ },
+ {
+  "item": "Banded Lateral Walk",
+  "source": "catalog review",
+  "decision": "declined: kept abductors (gluteus medius is an abductor)",
+  "reason": "Own review of the movement."
+ },
+ {
+  "item": "Clamshells",
+  "source": "catalog review",
+  "decision": "declined: kept abductors",
+  "reason": "Own review of the movement."
+ },
+ {
+  "item": "Toes to Bar",
+  "source": "catalog review",
+  "decision": "declined: kept abdominals only: the vocabulary has no hip flexors",
+  "reason": "Own review of the movement."
+ },
+ {
+  "item": "Bench Hollow Hold",
+  "source": "catalog review",
+  "decision": "declined: kept abdominals only (not a quadriceps exercise)",
+  "reason": "Own review of the movement."
+ },
+ {
+  "item": "Tracking labels (293 rows \"needs review\")",
+  "source": "catalog review",
+  "decision": "not adopted wholesale",
+  "reason": "They are suggestions, not data. Only explicit corrections were used. Types come from catalog data."
+ },
+ {
+  "item": "Loaded carries / holds (load + distance or duration)",
+  "source": "catalog review",
+  "decision": "limitation recorded",
+  "reason": "The Time type records time + weight, the Distance type records distance + time (no load). Loaded carries need the load typed in the exercise note until a load field is added. Needs owner decision."
+ },
+ {
+  "item": "Band resistance level",
+  "source": "catalog review",
+  "decision": "limitation recorded",
+  "reason": "Banded exercises use Bodyweight reps; the band level can be typed in the + Weight field or note. A real band-level field needs owner decision."
+ },
+ {
+  "item": "Captain's Chair Leg Raise",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Shrug",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Bird Dog",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Dumbbell Romanian Deadlift",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Single-Leg Dumbbell Romanian Deadlift",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Single-Leg Leg Press",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Overhead Lunge",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Barbell Split Squat (Stationary)",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Pendlay Row",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Dumbbell Snatch",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Two-Hand Kettlebell Swing",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Trap Bar Carry",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Assisted Dip",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Wall-Supported Tibialis Raise",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Reverse Nordic Curl",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Single-Leg Calf Raise",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Depth Drop",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "BOSU Ball Squat",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "BOSU Ball Push-Up",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "BOSU Ball Crunch",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Wagon Romanian Deadlift",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Cable Lat Pullover",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "Standing Cable Row",
+  "source": "catalog review / owner decision",
+  "decision": "added definition (no media)",
+  "reason": "Review gap list, owner decision, or correction for a wrong media association. Original text."
+ },
+ {
+  "item": "shrug -> dumbbell shrug",
+  "source": "owner decision",
+  "decision": "merge removed",
+  "reason": "Historical Shrug records stay unspecified; Barbell/Dumbbell are optional variations of Shrug."
+ },
+ {
+  "item": "Existing-vs-existing alias groups (5 of 9)",
+  "source": "catalog review",
+  "decision": "recommended only, not applied",
+  "reason": "Hammer-grip incline DB, seated bench knee tuck, front dumbbell raise, seated DB press, overhead rope extension: each changes how existing library entries are listed. Listed in docs for per-group approval."
+ }
+]

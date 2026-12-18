@@ -1,0 +1,3729 @@
+[
+  {
+    "key": "ab roller",
+    "name": "ab roller",
+    "source": "App names",
+    "category": "Core",
+    "target": "#3 Ab Roller",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "ab wheel",
+    "owner_note": "Duplicate of ab wheel.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "ab-wheel-rollout",
+      "wger id": "1573",
+      "Free Exercise DB id": "Ab_Roller"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "ab wheel",
+    "name": "ab wheel",
+    "source": "App names",
+    "category": "Core",
+    "target": "#3 Ab Roller",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "ab-wheel-rollout",
+      "wger id": "1573",
+      "Free Exercise DB id": "Ab_Roller"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "abductor",
+    "name": "abductor",
+    "source": "App names",
+    "category": "Leg isolation",
+    "target": "#817 Thigh Abductor",
+    "icon": "0597",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "",
+      "wger id": "",
+      "Free Exercise DB id": "Thigh_Abductor"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "adductor",
+    "name": "adductor",
+    "source": "App names",
+    "category": "Leg isolation",
+    "target": "#818 Thigh Adductor",
+    "icon": "0598",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "hip-adduction",
+      "wger id": "",
+      "Free Exercise DB id": "Thigh_Adductor"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "arnold press",
+    "name": "arnold press",
+    "source": "App names",
+    "category": "Vertical push",
+    "target": "#25 Arnold Dumbbell Press",
+    "icon": "2137",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "arnold-press",
+      "wger id": "20",
+      "Free Exercise DB id": "Arnold_Dumbbell_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "assisted pull up",
+    "name": "assisted pull up",
+    "source": "App names",
+    "category": "Vertical pull",
+    "target": "No explicit XM link",
+    "icon": "0017",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "assisted-pull-ups",
+      "wger id": "1929",
+      "Free Exercise DB id": "Band_Assisted_Pull-Up"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "back extension",
+    "name": "back extension",
+    "source": "App names",
+    "category": "Hinge / hip extension",
+    "target": "#330 Hyperextensions (Back Extensions)",
+    "icon": "0573",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "back-extension",
+      "wger id": "1348",
+      "Free Exercise DB id": "Hyperextensions_Back_Extensions"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "back fly",
+    "name": "back fly",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#591 Reverse Flyes",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "rear delt fly",
+    "owner_note": "",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "rear-delt-fly",
+      "wger id": "1709",
+      "Free Exercise DB id": "Reverse_Flyes"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "ball slam",
+    "name": "ball slam",
+    "source": "App names",
+    "category": "Power / conditioning",
+    "target": "#524 Overhead Slam",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "medicine-ball-slam",
+      "wger id": "1525",
+      "Free Exercise DB id": "Overhead_Slam"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "bar push up",
+    "name": "bar push up",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "#570 Pushups",
+    "icon": "0662",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "Answered: push-up with hands on a barbell set in the rack. Kept as its own variant of push-up.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "push-up",
+      "wger id": "1551",
+      "Free Exercise DB id": "Pushups"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "barbell lunge",
+    "name": "barbell lunge",
+    "source": "App names",
+    "category": "Lunge / single leg",
+    "target": "#54 Barbell Lunge",
+    "icon": "0054",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "barbell-lunge",
+      "wger id": "46",
+      "Free Exercise DB id": "Barbell_Lunge"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "barbell romanian deadlift",
+    "name": "barbell romanian deadlift",
+    "source": "App names",
+    "category": "Hinge / hip extension",
+    "target": "No explicit XM link",
+    "icon": "0085",
+    "icon_in_handoff": "No",
+    "proposal": "romanian deadlift",
+    "owner_note": "Duplicate of romanian deadlift.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "romanian-deadlift",
+      "wger id": "1700",
+      "Free Exercise DB id": "Romanian_Deadlift"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "barbell split squat",
+    "name": "barbell split squat",
+    "source": "App names",
+    "category": "Lunge / single leg",
+    "target": "#736 Split Squats",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "Barbell version not in sources.",
+    "review": "#736 describes jumping. Needs a barbell-specific demonstration.",
+    "flags": [
+      "Mapping review"
+    ],
+    "references": {
+      "RepDB id": "split-squat",
+      "wger id": "991",
+      "Free Exercise DB id": "Split_Squats"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Resolve incorrect reference; do not merge histories by media match."
+  },
+  {
+    "key": "barbell squat",
+    "name": "barbell squat",
+    "source": "App names",
+    "category": "Squat",
+    "target": "No explicit XM link",
+    "icon": "0102",
+    "icon_in_handoff": "No",
+    "proposal": "squat",
+    "owner_note": "Duplicate of squat.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "squat",
+      "wger id": "1805",
+      "Free Exercise DB id": "Barbell_Squat"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "barbell wrist curl",
+    "name": "barbell wrist curl",
+    "source": "App names",
+    "category": "Arm: wrist",
+    "target": "No explicit XM link",
+    "icon": "0126",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "Current How-To shows a regular barbell curl.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "barbell-wrist-curl",
+      "wger id": "51",
+      "Free Exercise DB id": "Palms-Up_Barbell_Wrist_Curl_Over_A_Bench"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "battle rope",
+    "name": "battle rope",
+    "source": "App names",
+    "category": "Power / conditioning",
+    "target": "#67 Battling Ropes",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "battle-ropes",
+      "wger id": "1524",
+      "Free Exercise DB id": "Battling_Ropes"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "bench",
+    "name": "bench",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "#43 Barbell Bench Press - Medium Grip",
+    "icon": "0025",
+    "icon_in_handoff": "Yes",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "bench-press",
+      "wger id": "73",
+      "Free Exercise DB id": "Barbell_Bench_Press_-_Medium_Grip"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "bench dip",
+    "name": "bench dip",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "No explicit XM link",
+    "icon": "0129",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "bench-dips",
+      "wger id": "",
+      "Free Exercise DB id": "Bench_Dips"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "bent over barbell row",
+    "name": "bent over barbell row",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "No explicit XM link",
+    "icon": "0027",
+    "icon_in_handoff": "No",
+    "proposal": "bent over row",
+    "owner_note": "Duplicate of bent over row.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "barbell-row",
+      "wger id": "83",
+      "Free Exercise DB id": "Bent_Over_Barbell_Row"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "bent over dumbbell row",
+    "name": "bent over dumbbell row",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#81 Bent Over Two-Dumbbell Row",
+    "icon": "0293",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "bent-over-db-row",
+      "wger id": "81",
+      "Free Exercise DB id": "Bent_Over_Two-Dumbbell_Row"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "bent over row",
+    "name": "bent over row",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#76 Bent Over Barbell Row",
+    "icon": "0027",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "barbell-row",
+      "wger id": "83",
+      "Free Exercise DB id": "Bent_Over_Barbell_Row"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "bicep curl",
+    "name": "bicep curl",
+    "source": "App names",
+    "category": "Arm: elbow flexion",
+    "target": "#223 Dumbbell Bicep Curl",
+    "icon": "2401",
+    "icon_in_handoff": "Yes",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "bicep-curl",
+      "wger id": "621",
+      "Free Exercise DB id": "Dumbbell_Bicep_Curl"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "bicycle crunch",
+    "name": "bicycle crunch",
+    "source": "App names",
+    "category": "Core",
+    "target": "#7 Air Bike",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "bicycle-crunch",
+      "wger id": "1412",
+      "Free Exercise DB id": "Air_Bike"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "bird dog",
+    "name": "bird dog",
+    "source": "App names",
+    "category": "Core",
+    "target": "#804 Superman",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "Current How-To shows Superman (wrong).",
+    "review": "Superman shows a different movement. Needs its own demonstration.",
+    "flags": [
+      "Mapping review"
+    ],
+    "references": {
+      "RepDB id": "bird-dog",
+      "wger id": "1572",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Resolve incorrect reference; do not merge histories by media match."
+  },
+  {
+    "key": "bosu ball crunch",
+    "name": "bosu ball crunch",
+    "source": "App names",
+    "category": "Core",
+    "target": "#258 Exercise Ball Crunch",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "No BOSU version in any source; current How-To is a Swiss-ball crunch.",
+    "review": "Exercise ball and BOSU are different implements.",
+    "flags": [
+      "Mapping review"
+    ],
+    "references": {
+      "RepDB id": "",
+      "wger id": "",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Resolve incorrect reference; do not merge histories by media match."
+  },
+  {
+    "key": "bosu ball push up",
+    "name": "bosu ball push up",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "No explicit XM link",
+    "icon": "1307",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "No BOSU push-up in any source.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "",
+      "wger id": "",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "bosu ball squat",
+    "name": "bosu ball squat",
+    "source": "App names",
+    "category": "Squat",
+    "target": "No explicit XM link",
+    "icon": "1705",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "No BOSU squat in any source.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "",
+      "wger id": "",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "box jump",
+    "name": "box jump",
+    "source": "App names",
+    "category": "Power / conditioning",
+    "target": "#286 Front Box Jump",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "box-jump",
+      "wger id": "1373",
+      "Free Exercise DB id": "Front_Box_Jump"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "box squat",
+    "name": "box squat",
+    "source": "App names",
+    "category": "Squat",
+    "target": "#101 Box Squat",
+    "icon": "0043",
+    "icon_in_handoff": "Yes",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "box-squat",
+      "wger id": "977",
+      "Free Exercise DB id": "Box_Squat"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "burpee",
+    "name": "burpee",
+    "source": "App names",
+    "category": "Power / conditioning",
+    "target": "No explicit XM link",
+    "icon": "1160",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "burpees",
+      "wger id": "132",
+      "Free Exercise DB id": "Burpees"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "cable bench press",
+    "name": "cable bench press",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "No explicit XM link",
+    "icon": "0151",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "Sources only have a standing/seated cable chest press.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "cable-chest-press",
+      "wger id": "",
+      "Free Exercise DB id": "Cable_Chest_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "cable crunch",
+    "name": "cable crunch",
+    "source": "App names",
+    "category": "Core",
+    "target": "#111 Cable Crunch",
+    "icon": "0175",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "cable-crunch",
+      "wger id": "",
+      "Free Exercise DB id": "Cable_Crunch"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "cable curl",
+    "name": "cable curl",
+    "source": "App names",
+    "category": "Arm: elbow flexion",
+    "target": "#322 High Cable Curls",
+    "icon": "0868",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "Current How-To shows a lying high-cable curl.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "cable-curl",
+      "wger id": "1531",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "cable hammer curl",
+    "name": "cable hammer curl",
+    "source": "App names",
+    "category": "Arm: elbow flexion",
+    "target": "No explicit XM link",
+    "icon": "0165",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "cable-hammer-curl",
+      "wger id": "",
+      "Free Exercise DB id": "Cable_Hammer_Curls_-_Rope_Attachment"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "cable press",
+    "name": "cable press",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "#109 Cable Chest Press",
+    "icon": "0151",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "cable-chest-press",
+      "wger id": "",
+      "Free Exercise DB id": "Cable_Chest_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "cable pulldown",
+    "name": "cable pulldown",
+    "source": "App names",
+    "category": "Vertical pull",
+    "target": "No explicit XM link",
+    "icon": "0198",
+    "icon_in_handoff": "No",
+    "proposal": "lat pullover",
+    "owner_note": "Answered: same as lat pullover (cable). Merge.",
+    "review": "Owner confirmed cable pullover. Resolve target media before linking.",
+    "flags": [
+      "Mapping review",
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "straight-arm-pulldown",
+      "wger id": "1726",
+      "Free Exercise DB id": "Straight-Arm_Pulldown"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Resolve incorrect reference; do not merge histories by media match."
+  },
+  {
+    "key": "cable row",
+    "name": "cable row",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#628 Seated Cable Rows",
+    "icon": "0861",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "seated-cable-row",
+      "wger id": "1117",
+      "Free Exercise DB id": "Seated_Cable_Rows"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "cable twist",
+    "name": "cable twist",
+    "source": "App names",
+    "category": "Core",
+    "target": "No explicit XM link",
+    "icon": "0243",
+    "icon_in_handoff": "No",
+    "proposal": "pallof rotation",
+    "owner_note": "Answered: same as pallof rotation. Merge into pallof rotation.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "",
+      "wger id": "",
+      "Free Exercise DB id": "Pallof_Press_With_Rotation"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "calf extension",
+    "name": "calf extension",
+    "source": "App names",
+    "category": "Leg isolation",
+    "target": "#754 Standing Calf Raises",
+    "icon": "1372",
+    "icon_in_handoff": "No",
+    "proposal": "calf raise",
+    "owner_note": "Duplicate of calf raise.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "standing-calf-raise",
+      "wger id": "622",
+      "Free Exercise DB id": "Standing_Calf_Raises"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "calf raise",
+    "name": "calf raise",
+    "source": "App names",
+    "category": "Leg isolation",
+    "target": "#754 Standing Calf Raises",
+    "icon": "1372",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "standing-calf-raise",
+      "wger id": "622",
+      "Free Exercise DB id": "Standing_Calf_Raises"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "chest fly",
+    "name": "chest fly",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "#226 Dumbbell Flyes",
+    "icon": "0227",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "db-fly",
+      "wger id": "",
+      "Free Exercise DB id": "Dumbbell_Flyes"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "chest press",
+    "name": "chest press",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "#416 Leverage Chest Press",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "chest-press-machine",
+      "wger id": "129",
+      "Free Exercise DB id": "Leverage_Chest_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "chest supported row",
+    "name": "chest supported row",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#421 Leverage Iso Row",
+    "icon": "0574",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "Answered: chest-supported dumbbell row.",
+    "review": "Owner means dumbbells. Compare #227 and #335 before adding another entry.",
+    "flags": [
+      "Mapping review"
+    ],
+    "references": {
+      "RepDB id": "chest-supported-db-row",
+      "wger id": "",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Resolve incorrect reference; do not merge histories by media match."
+  },
+  {
+    "key": "chin up",
+    "name": "chin up",
+    "source": "App names",
+    "category": "Vertical pull",
+    "target": "#160 Chin-Up",
+    "icon": "1326",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "chin-ups",
+      "wger id": "152",
+      "Free Exercise DB id": "Chin-Up"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "chin ups",
+    "name": "chin ups",
+    "source": "App names",
+    "category": "Vertical pull",
+    "target": "#160 Chin-Up",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "chin up",
+    "owner_note": "",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "chin-ups",
+      "wger id": "152",
+      "Free Exercise DB id": "Chin-Up"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "clap push up",
+    "name": "clap push up",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "No explicit XM link",
+    "icon": "1273",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "clap-push-ups",
+      "wger id": "1554",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "conv deadlift",
+    "name": "conv deadlift",
+    "source": "App names",
+    "category": "Hinge / hip extension",
+    "target": "#46 Barbell Deadlift",
+    "icon": "0032",
+    "icon_in_handoff": "No",
+    "proposal": "deadlift",
+    "owner_note": "Duplicate of deadlift.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "deadlift",
+      "wger id": "184",
+      "Free Exercise DB id": "Barbell_Deadlift"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "cross body crunch",
+    "name": "cross body crunch",
+    "source": "App names",
+    "category": "Core",
+    "target": "#183 Cross-Body Crunch",
+    "icon": "0262",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "cross-body-crunch",
+      "wger id": "",
+      "Free Exercise DB id": "Cross-Body_Crunch"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "crunch",
+    "name": "crunch",
+    "source": "App names",
+    "category": "Core",
+    "target": "#188 Crunches",
+    "icon": "0274",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "crunches",
+      "wger id": "167",
+      "Free Exercise DB id": "Crunches"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "curl",
+    "name": "curl",
+    "source": "App names",
+    "category": "Arm: elbow flexion",
+    "target": "#44 Barbell Curl",
+    "icon": "0031",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "barbell-curl",
+      "wger id": "",
+      "Free Exercise DB id": "Barbell_Curl"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "curl up",
+    "name": "curl up",
+    "source": "App names",
+    "category": "Core",
+    "target": "No explicit XM link",
+    "icon": "3016",
+    "icon_in_handoff": "No",
+    "proposal": "sit up",
+    "owner_note": "Answered: sit-up. Merge into sit up.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "sit-ups",
+      "wger id": "591",
+      "Free Exercise DB id": "Sit-Up"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "dead bug",
+    "name": "dead bug",
+    "source": "App names",
+    "category": "Core",
+    "target": "No explicit XM link",
+    "icon": "0276",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "dead-bug",
+      "wger id": "",
+      "Free Exercise DB id": "Dead_Bug"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "deadlift",
+    "name": "deadlift",
+    "source": "App names",
+    "category": "Hinge / hip extension",
+    "target": "#46 Barbell Deadlift",
+    "icon": "0032",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "deadlift",
+      "wger id": "184",
+      "Free Exercise DB id": "Barbell_Deadlift"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "deficit deadlift",
+    "name": "deficit deadlift",
+    "source": "App names",
+    "category": "Hinge / hip extension",
+    "target": "#205 Deficit Deadlift",
+    "icon": "0032",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "deficit-deadlift",
+      "wger id": "189",
+      "Free Exercise DB id": "Deficit_Deadlift"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "delt fly",
+    "name": "delt fly",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#123 Cable Rear Delt Fly",
+    "icon": "0215",
+    "icon_in_handoff": "No",
+    "proposal": "rear delt fly",
+    "owner_note": "Answered: rear delt fly. Merge with back fly.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "rear-delt-fly",
+      "wger id": "1709",
+      "Free Exercise DB id": "Reverse_Flyes"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "deltoid cable fly",
+    "name": "deltoid cable fly",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#123 Cable Rear Delt Fly",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "Answered: cable rear delt fly.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "cable-reverse-fly",
+      "wger id": "822",
+      "Free Exercise DB id": "Cable_Rear_Delt_Fly"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "deltoid fly",
+    "name": "deltoid fly",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#123 Cable Rear Delt Fly",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "rear delt fly",
+    "owner_note": "Answered: rear delt fly. Merge with back fly.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "rear-delt-fly",
+      "wger id": "1709",
+      "Free Exercise DB id": "Reverse_Flyes"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "dip",
+    "name": "dip",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "#208 Dips - Chest Version",
+    "icon": "0251",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "",
+      "wger id": "194",
+      "Free Exercise DB id": "Dips_-_Chest_Version"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "dips",
+    "name": "dips",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "#208 Dips - Chest Version",
+    "icon": "0251",
+    "icon_in_handoff": "No",
+    "proposal": "dip",
+    "owner_note": "Duplicate of dip.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "",
+      "wger id": "194",
+      "Free Exercise DB id": "Dips_-_Chest_Version"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "donkey kick",
+    "name": "donkey kick",
+    "source": "App names",
+    "category": "Hinge / hip extension",
+    "target": "#300 Glute Kickback",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "glute-kickback",
+      "wger id": "",
+      "Free Exercise DB id": "Glute_Kickback"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "dumbbell clean",
+    "name": "dumbbell clean",
+    "source": "App names",
+    "category": "Power / conditioning",
+    "target": "No explicit XM link",
+    "icon": "0295",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "",
+      "wger id": "",
+      "Free Exercise DB id": "Dumbbell_Clean"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "dumbbell lunge",
+    "name": "dumbbell lunge",
+    "source": "App names",
+    "category": "Lunge / single leg",
+    "target": "No explicit XM link",
+    "icon": "0336",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "db-lunge",
+      "wger id": "205",
+      "Free Exercise DB id": "Dumbbell_Lunges"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "dumbbell press",
+    "name": "dumbbell press",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "#221 Dumbbell Bench Press",
+    "icon": "0289",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "db-bench-press",
+      "wger id": "1676",
+      "Free Exercise DB id": "Dumbbell_Bench_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "dumbbell push press",
+    "name": "dumbbell push press",
+    "source": "App names",
+    "category": "Power / conditioning",
+    "target": "No explicit XM link",
+    "icon": "1700",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "dumbbell-push-press",
+      "wger id": "",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "dumbbell romanian deadlift",
+    "name": "dumbbell romanian deadlift",
+    "source": "App names",
+    "category": "Hinge / hip extension",
+    "target": "#606 Romanian Deadlift",
+    "icon": "1459",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "Current How-To is the barbell RDL.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "dumbbell-romanian-deadlift",
+      "wger id": "1652",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "dumbbell row",
+    "name": "dumbbell row",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#497 One-Arm Dumbbell Row",
+    "icon": "0292",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "single-arm-db-row",
+      "wger id": "",
+      "Free Exercise DB id": "One-Arm_Dumbbell_Row"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "dumbbell shoulder press",
+    "name": "dumbbell shoulder press",
+    "source": "App names",
+    "category": "Vertical push",
+    "target": "#243 Dumbbell Shoulder Press",
+    "icon": "0405",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "Your sample is seated.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "seated-db-press",
+      "wger id": "1337",
+      "Free Exercise DB id": "Dumbbell_Shoulder_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "dumbbell shrug",
+    "name": "dumbbell shrug",
+    "source": "App names",
+    "category": "Shoulder / upper back isolation",
+    "target": "No explicit XM link",
+    "icon": "0406",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "db-shrug",
+      "wger id": "1645",
+      "Free Exercise DB id": "Dumbbell_Shrug"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "dumbbell snatch",
+    "name": "dumbbell snatch",
+    "source": "App names",
+    "category": "Power / conditioning",
+    "target": "#718 Snatch",
+    "icon": "3888",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "Current How-To is a barbell snatch.",
+    "review": "Check implement. Current Snatch entry is for a barbell.",
+    "flags": [
+      "Mapping review"
+    ],
+    "references": {
+      "RepDB id": "dumbbell-snatch",
+      "wger id": "",
+      "Free Exercise DB id": "Snatch"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Resolve incorrect reference; do not merge histories by media match."
+  },
+  {
+    "key": "dumbbell squat",
+    "name": "dumbbell squat",
+    "source": "App names",
+    "category": "Squat",
+    "target": "No explicit XM link",
+    "icon": "0413",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "db-squat",
+      "wger id": "",
+      "Free Exercise DB id": "Dumbbell_Squat"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "face pull",
+    "name": "face pull",
+    "source": "App names",
+    "category": "Vertical pull",
+    "target": "#266 Face Pull",
+    "icon": "0233",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "face-pull",
+      "wger id": "222",
+      "Free Exercise DB id": "Face_Pull"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "farmer carry",
+    "name": "farmer carry",
+    "source": "App names",
+    "category": "Carry",
+    "target": "#267 Farmer's Walk",
+    "icon": "2133",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "dumbbell-farmers-walk",
+      "wger id": "1116",
+      "Free Exercise DB id": "Farmers_Walk"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "flat dumbbell press",
+    "name": "flat dumbbell press",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "#221 Dumbbell Bench Press",
+    "icon": "0289",
+    "icon_in_handoff": "No",
+    "proposal": "dumbbell press",
+    "owner_note": "",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "db-bench-press",
+      "wger id": "1676",
+      "Free Exercise DB id": "Dumbbell_Bench_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "flat machine press",
+    "name": "flat machine press",
+    "source": "App names",
+    "category": "Vertical pull",
+    "target": "#458 Machine Bench Press",
+    "icon": "1301",
+    "icon_in_handoff": "No",
+    "proposal": "chest press",
+    "owner_note": "",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "chest-press-machine",
+      "wger id": "1694",
+      "Free Exercise DB id": "Machine_Bench_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "front squat",
+    "name": "front squat",
+    "source": "App names",
+    "category": "Squat",
+    "target": "#284 Front Barbell Squat",
+    "icon": "0042",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "front-squat",
+      "wger id": "257",
+      "Free Exercise DB id": "Front_Barbell_Squat"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "glute raise",
+    "name": "glute raise",
+    "source": "App names",
+    "category": "Hinge / hip extension",
+    "target": "#299 Glute Ham Raise",
+    "icon": "3193",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "Answered: glute bridge.",
+    "review": "Owner means glute bridge. Compare #106 or #48 by load. Current target is a glute-ham raise.",
+    "flags": [
+      "Mapping review"
+    ],
+    "references": {
+      "RepDB id": "glute-bridge",
+      "wger id": "265",
+      "Free Exercise DB id": "Barbell_Glute_Bridge"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Resolve incorrect reference; do not merge histories by media match."
+  },
+  {
+    "key": "goblet squat",
+    "name": "goblet squat",
+    "source": "App names",
+    "category": "Squat",
+    "target": "#301 Goblet Squat",
+    "icon": "1760",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "goblet-squat",
+      "wger id": "",
+      "Free Exercise DB id": "Goblet_Squat"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "good morning",
+    "name": "good morning",
+    "source": "App names",
+    "category": "Hinge / hip extension",
+    "target": "#302 Good Morning",
+    "icon": "0044",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "good-morning",
+      "wger id": "1392",
+      "Free Exercise DB id": "Good_Morning"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "hack squat",
+    "name": "hack squat",
+    "source": "App names",
+    "category": "Squat",
+    "target": "#307 Hack Squat",
+    "icon": "0046",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "hack-squat",
+      "wger id": "1414",
+      "Free Exercise DB id": "Hack_Squat"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "hammer curl",
+    "name": "hammer curl",
+    "source": "App names",
+    "category": "Arm: elbow flexion",
+    "target": "#308 Hammer Curls",
+    "icon": "0313",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "hammer-curl",
+      "wger id": "1932",
+      "Free Exercise DB id": "Hammer_Curls"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "hanging leg raise",
+    "name": "hanging leg raise",
+    "source": "App names",
+    "category": "Core",
+    "target": "#318 Hanging Leg Raise",
+    "icon": "0472",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "hanging-leg-raise",
+      "wger id": "283",
+      "Free Exercise DB id": "Hanging_Leg_Raise"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "hb squat",
+    "name": "hb squat",
+    "source": "App names",
+    "category": "Squat",
+    "target": "#63 Barbell Squat",
+    "icon": "1436",
+    "icon_in_handoff": "No",
+    "proposal": "squat",
+    "owner_note": "Duplicate of squat (high-bar).",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "squat",
+      "wger id": "1805",
+      "Free Exercise DB id": "Barbell_Squat"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "high cable row",
+    "name": "high cable row",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#628 Seated Cable Rows",
+    "icon": "0167",
+    "icon_in_handoff": "No",
+    "proposal": "cable row",
+    "owner_note": "Answered: cable row to upper chest, minor variation. Merge into cable row.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "seated-cable-row",
+      "wger id": "1117",
+      "Free Exercise DB id": "Seated_Cable_Rows"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "hip abductor",
+    "name": "hip abductor",
+    "source": "App names",
+    "category": "Leg isolation",
+    "target": "#817 Thigh Abductor",
+    "icon": "0597",
+    "icon_in_handoff": "No",
+    "proposal": "abductor",
+    "owner_note": "Duplicate of abductor.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "",
+      "wger id": "",
+      "Free Exercise DB id": "Thigh_Abductor"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "hip thrust",
+    "name": "hip thrust",
+    "source": "App names",
+    "category": "Hinge / hip extension",
+    "target": "#51 Barbell Hip Thrust",
+    "icon": "1409",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "hip-thrust",
+      "wger id": "901",
+      "Free Exercise DB id": "Barbell_Hip_Thrust"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "incline",
+    "name": "incline",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "#342 Incline Dumbbell Press",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "incline dumbbell press",
+    "owner_note": "Answered: incline dumbbell press. Merge.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "incline-db-press",
+      "wger id": "1277",
+      "Free Exercise DB id": "Incline_Dumbbell_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "incline bench",
+    "name": "incline bench",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "#52 Barbell Incline Bench Press - Medium Grip",
+    "icon": "0047",
+    "icon_in_handoff": "No",
+    "proposal": "incline bench press",
+    "owner_note": "Duplicate of incline bench press.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "incline-bench-press",
+      "wger id": "539",
+      "Free Exercise DB id": "Barbell_Incline_Bench_Press_-_Medium_Grip"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "incline bench press",
+    "name": "incline bench press",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "#52 Barbell Incline Bench Press - Medium Grip",
+    "icon": "0047",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "incline-bench-press",
+      "wger id": "539",
+      "Free Exercise DB id": "Barbell_Incline_Bench_Press_-_Medium_Grip"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "incline dumbbell press",
+    "name": "incline dumbbell press",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "#342 Incline Dumbbell Press",
+    "icon": "0314",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "incline-db-press",
+      "wger id": "1277",
+      "Free Exercise DB id": "Incline_Dumbbell_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "incline machine press",
+    "name": "incline machine press",
+    "source": "App names",
+    "category": "Vertical pull",
+    "target": "#420 Leverage Incline Chest Press",
+    "icon": "0047",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "",
+      "wger id": "",
+      "Free Exercise DB id": "Leverage_Incline_Chest_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "incline press",
+    "name": "incline press",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "#342 Incline Dumbbell Press",
+    "icon": "0047",
+    "icon_in_handoff": "No",
+    "proposal": "incline dumbbell press",
+    "owner_note": "Answered: incline dumbbell press. Merge.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "incline-db-press",
+      "wger id": "1277",
+      "Free Exercise DB id": "Incline_Dumbbell_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "incline push up",
+    "name": "incline push up",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "#345 Incline Push-Up",
+    "icon": "0493",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "incline-push-ups",
+      "wger id": "313",
+      "Free Exercise DB id": "Incline_Push-Up"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "incline pushup",
+    "name": "incline pushup",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "No explicit XM link",
+    "icon": "0493",
+    "icon_in_handoff": "No",
+    "proposal": "incline push up",
+    "owner_note": "",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "incline-push-ups",
+      "wger id": "313",
+      "Free Exercise DB id": "Incline_Push-Up"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "inverted body row",
+    "name": "inverted body row",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#354 Inverted Row",
+    "icon": "0499",
+    "icon_in_handoff": "No",
+    "proposal": "inverted row",
+    "owner_note": "Duplicate of inverted row.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "inverted-row",
+      "wger id": "1198",
+      "Free Exercise DB id": "Inverted_Row"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "inverted row",
+    "name": "inverted row",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "No explicit XM link",
+    "icon": "0499",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "inverted-row",
+      "wger id": "1198",
+      "Free Exercise DB id": "Inverted_Row"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "jump squat",
+    "name": "jump squat",
+    "source": "App names",
+    "category": "Power / conditioning",
+    "target": "No explicit XM link",
+    "icon": "0514",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "jump-squat",
+      "wger id": "614",
+      "Free Exercise DB id": "Weighted_Jump_Squat"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "kettlebell squat",
+    "name": "kettlebell squat",
+    "source": "App names",
+    "category": "Squat",
+    "target": "#301 Goblet Squat",
+    "icon": "0534",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "kettlebell-squat",
+      "wger id": "",
+      "Free Exercise DB id": "Goblet_Squat"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "kettlebell swing",
+    "name": "kettlebell swing",
+    "source": "App names",
+    "category": "Power / conditioning",
+    "target": "#512 One-Arm Kettlebell Swings",
+    "icon": "0549",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "Current How-To is the one-arm swing.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "kettlebell-swing",
+      "wger id": "960",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "knee raise",
+    "name": "knee raise",
+    "source": "App names",
+    "category": "Core",
+    "target": "#393 Knee/Hip Raise On Parallel Bars",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "hanging leg raise",
+    "owner_note": "Answered: merge with hanging leg raise.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "hanging-leg-raise",
+      "wger id": "283",
+      "Free Exercise DB id": "Hanging_Leg_Raise"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "kneeling dumbbell shoulder press",
+    "name": "kneeling dumbbell shoulder press",
+    "source": "App names",
+    "category": "Vertical push",
+    "target": "#243 Dumbbell Shoulder Press",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "No kneeling version in sources.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "dumbbell-shoulder-press",
+      "wger id": "",
+      "Free Exercise DB id": "Dumbbell_Shoulder_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "lat pulldown",
+    "name": "lat pulldown",
+    "source": "App names",
+    "category": "Vertical pull",
+    "target": "#862 Wide-Grip Lat Pulldown",
+    "icon": "2330",
+    "icon_in_handoff": "Yes",
+    "proposal": "",
+    "owner_note": "",
+    "review": "General label points to wide grip. Confirm default grip. Keep close grip #175 and one-arm #490 distinct.",
+    "flags": [
+      "Mapping review"
+    ],
+    "references": {
+      "RepDB id": "lat-pulldown",
+      "wger id": "1697",
+      "Free Exercise DB id": "Wide-Grip_Lat_Pulldown"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Resolve incorrect reference; do not merge histories by media match."
+  },
+  {
+    "key": "lat pulldown machine",
+    "name": "lat pulldown machine",
+    "source": "App names",
+    "category": "Vertical pull",
+    "target": "#862 Wide-Grip Lat Pulldown",
+    "icon": "2330",
+    "icon_in_handoff": "Yes",
+    "proposal": "lat pulldown",
+    "owner_note": "Duplicate of lat pulldown.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "lat-pulldown",
+      "wger id": "1697",
+      "Free Exercise DB id": "Wide-Grip_Lat_Pulldown"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "lat pulldown wide",
+    "name": "lat pulldown wide",
+    "source": "App names",
+    "category": "Vertical pull",
+    "target": "#862 Wide-Grip Lat Pulldown",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "lat pulldown",
+    "owner_note": "Duplicate of lat pulldown.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "lat-pulldown",
+      "wger id": "1697",
+      "Free Exercise DB id": "Wide-Grip_Lat_Pulldown"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "lat pullover",
+    "name": "lat pullover",
+    "source": "App names",
+    "category": "Vertical pull",
+    "target": "#798 Straight-Arm Dumbbell Pullover",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "Answered: done on a cable. Merge with cable pulldown.",
+    "review": "Owner means cable. Compare #799 and #611 by attachment.",
+    "flags": [
+      "Mapping review"
+    ],
+    "references": {
+      "RepDB id": "straight-arm-pulldown",
+      "wger id": "1726",
+      "Free Exercise DB id": "Straight-Arm_Pulldown"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Resolve incorrect reference; do not merge histories by media match."
+  },
+  {
+    "key": "lateral cable raise",
+    "name": "lateral cable raise",
+    "source": "App names",
+    "category": "Shoulder / upper back isolation",
+    "target": "No explicit XM link",
+    "icon": "0178",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "cable-lateral-raise",
+      "wger id": "1730",
+      "Free Exercise DB id": "Cable_Seated_Lateral_Raise"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "lateral raise",
+    "name": "lateral raise",
+    "source": "App names",
+    "category": "Shoulder / upper back isolation",
+    "target": "#666 Side Lateral Raise",
+    "icon": "0334",
+    "icon_in_handoff": "Yes",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "lateral-raise",
+      "wger id": "348",
+      "Free Exercise DB id": "Side_Lateral_Raise"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "lateral raise machine",
+    "name": "lateral raise machine",
+    "source": "App names",
+    "category": "Shoulder / upper back isolation",
+    "target": "#666 Side Lateral Raise",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "Current How-To shows the dumbbell version.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "",
+      "wger id": "1744",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "leg curl",
+    "name": "leg curl",
+    "source": "App names",
+    "category": "Leg isolation",
+    "target": "#646 Seated Leg Curl",
+    "icon": "0599",
+    "icon_in_handoff": "No",
+    "proposal": "seated leg curl",
+    "owner_note": "Answered: seated. Merge into seated leg curl.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "seated-leg-curl",
+      "wger id": "364",
+      "Free Exercise DB id": "Seated_Leg_Curl"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "leg curl machine",
+    "name": "leg curl machine",
+    "source": "App names",
+    "category": "Leg isolation",
+    "target": "#646 Seated Leg Curl",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "seated leg curl",
+    "owner_note": "Answered: same as leg curl (seated). Merge.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "seated-leg-curl",
+      "wger id": "",
+      "Free Exercise DB id": "Seated_Leg_Curl"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "leg extension",
+    "name": "leg extension",
+    "source": "App names",
+    "category": "Leg isolation",
+    "target": "#410 Leg Extensions",
+    "icon": "0585",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "leg-extension",
+      "wger id": "851",
+      "Free Exercise DB id": "Leg_Extensions"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "leg extension single",
+    "name": "leg extension single",
+    "source": "App names",
+    "category": "Leg isolation",
+    "target": "#687 Single-Leg Leg Extension",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "single-leg-extension",
+      "wger id": "71",
+      "Free Exercise DB id": "Single-Leg_Leg_Extension"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "leg press",
+    "name": "leg press",
+    "source": "App names",
+    "category": "Squat",
+    "target": "#412 Leg Press",
+    "icon": "1463",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "leg-press",
+      "wger id": "371",
+      "Free Exercise DB id": "Leg_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "leg raise",
+    "name": "leg raise",
+    "source": "App names",
+    "category": "Core",
+    "target": "#272 Flat Bench Lying Leg Raise",
+    "icon": "0472",
+    "icon_in_handoff": "No",
+    "proposal": "hanging leg raise",
+    "owner_note": "Answered: hanging / captain's chair leg raise. Merge with hanging leg raise.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "hanging-leg-raise",
+      "wger id": "283",
+      "Free Exercise DB id": "Hanging_Leg_Raise"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "low bar squat",
+    "name": "low bar squat",
+    "source": "App names",
+    "category": "Squat",
+    "target": "#63 Barbell Squat",
+    "icon": "1435",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "Low-bar variant of back squat.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "squat",
+      "wger id": "1805",
+      "Free Exercise DB id": "Barbell_Squat"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "low cable fly",
+    "name": "low cable fly",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "No explicit XM link",
+    "icon": "0179",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "cable-fly",
+      "wger id": "1270",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "low row",
+    "name": "low row",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "No explicit XM link",
+    "icon": "0180",
+    "icon_in_handoff": "No",
+    "proposal": "cable row",
+    "owner_note": "Answered: cable row. Merge into cable row.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "seated-cable-row",
+      "wger id": "1117",
+      "Free Exercise DB id": "Seated_Cable_Rows"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "lunge",
+    "name": "lunge",
+    "source": "App names",
+    "category": "Lunge / single leg",
+    "target": "#229 Dumbbell Lunges",
+    "icon": "0336",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "Answered: either is fine. Kept as generic lunge.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "lunge",
+      "wger id": "984",
+      "Free Exercise DB id": "Dumbbell_Lunges"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "lunge twist",
+    "name": "lunge twist",
+    "source": "App names",
+    "category": "Lunge / single leg",
+    "target": "No explicit XM link",
+    "icon": "1688",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "Only a stretch exists in sources.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "",
+      "wger id": "",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "lying leg curl",
+    "name": "lying leg curl",
+    "source": "App names",
+    "category": "Leg isolation",
+    "target": "#450 Lying Leg Curls",
+    "icon": "0586",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "leg-curl",
+      "wger id": "",
+      "Free Exercise DB id": "Lying_Leg_Curls"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "machine back fly",
+    "name": "machine back fly",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#596 Reverse Machine Flyes",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "machine-reverse-fly",
+      "wger id": "",
+      "Free Exercise DB id": "Reverse_Machine_Flyes"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "machine chest fly",
+    "name": "machine chest fly",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "#108 Butterfly",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "machine-chest-fly",
+      "wger id": "926",
+      "Free Exercise DB id": "Butterfly"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "machine row",
+    "name": "machine row",
+    "source": "App names",
+    "category": "Vertical pull",
+    "target": "#421 Leverage Iso Row",
+    "icon": "1350",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "",
+      "wger id": "1770",
+      "Free Exercise DB id": "Leverage_Iso_Row"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "machine shoulder press",
+    "name": "machine shoulder press",
+    "source": "App names",
+    "category": "Vertical pull",
+    "target": "#461 Machine Shoulder (Military) Press",
+    "icon": "0603",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "machine-shoulder-press",
+      "wger id": "",
+      "Free Exercise DB id": "Machine_Shoulder_Military_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "mountain climber",
+    "name": "mountain climber",
+    "source": "App names",
+    "category": "Power / conditioning",
+    "target": "#470 Mountain Climbers",
+    "icon": "0630",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "mountain-climbers",
+      "wger id": "996",
+      "Free Exercise DB id": "Mountain_Climbers"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "overhead lunge",
+    "name": "overhead lunge",
+    "source": "App names",
+    "category": "Lunge / single leg",
+    "target": "#54 Barbell Lunge",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "No source has an overhead lunge; current How-To is wrong.",
+    "review": "Current target omits overhead position.",
+    "flags": [
+      "Mapping review"
+    ],
+    "references": {
+      "RepDB id": "",
+      "wger id": "",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Resolve incorrect reference; do not merge histories by media match."
+  },
+  {
+    "key": "overhead press",
+    "name": "overhead press",
+    "source": "App names",
+    "category": "Vertical push",
+    "target": "#774 Standing Military Press",
+    "icon": "0091",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "ohp",
+      "wger id": "687",
+      "Free Exercise DB id": "Standing_Military_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "pallof press",
+    "name": "pallof press",
+    "source": "App names",
+    "category": "Core",
+    "target": "#528 Pallof Press",
+    "icon": "0979",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "cable-pallof-press",
+      "wger id": "1194",
+      "Free Exercise DB id": "Pallof_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "pallof rotation",
+    "name": "pallof rotation",
+    "source": "App names",
+    "category": "Core",
+    "target": "#529 Pallof Press With Rotation",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "",
+      "wger id": "",
+      "Free Exercise DB id": "Pallof_Press_With_Rotation"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "pause squat",
+    "name": "pause squat",
+    "source": "App names",
+    "category": "Squat",
+    "target": "#63 Barbell Squat",
+    "icon": "0043",
+    "icon_in_handoff": "Yes",
+    "proposal": "",
+    "owner_note": "Variant of back squat.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "pause-squat",
+      "wger id": "",
+      "Free Exercise DB id": "Barbell_Squat"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "paused squat",
+    "name": "paused squat",
+    "source": "App names",
+    "category": "Squat",
+    "target": "#63 Barbell Squat",
+    "icon": "0043",
+    "icon_in_handoff": "Yes",
+    "proposal": "",
+    "owner_note": "Variant of back squat; same as pause squat.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "pause-squat",
+      "wger id": "",
+      "Free Exercise DB id": "Barbell_Squat"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "pendlay row",
+    "name": "pendlay row",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#76 Bent Over Barbell Row",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "Current How-To is a regular bent-over row.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "pendlay-row",
+      "wger id": "448",
+      "Free Exercise DB id": "Bent_Over_Barbell_Row"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "plank",
+    "name": "plank",
+    "source": "App names",
+    "category": "Core",
+    "target": "#541 Plank",
+    "icon": "2135",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "plank",
+      "wger id": "1317",
+      "Free Exercise DB id": "Plank"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "power clean",
+    "name": "power clean",
+    "source": "App names",
+    "category": "Power / conditioning",
+    "target": "No explicit XM link",
+    "icon": "0648",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "hang-power-clean",
+      "wger id": "683",
+      "Free Exercise DB id": "Power_Clean"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "pull",
+    "name": "pull",
+    "source": "App names",
+    "category": "Other",
+    "target": "No explicit XM link",
+    "icon": "0650",
+    "icon_in_handoff": "No",
+    "proposal": "Archive",
+    "owner_note": "Answered: remove from the library. Past workouts keep the name.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "",
+      "wger id": "",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Hide from new selection; retain history."
+  },
+  {
+    "key": "pull up",
+    "name": "pull up",
+    "source": "App names",
+    "category": "Vertical pull",
+    "target": "#562 Pullups",
+    "icon": "0652",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "pull-up",
+      "wger id": "475",
+      "Free Exercise DB id": "Pullups"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "pullup",
+    "name": "pullup",
+    "source": "App names",
+    "category": "Vertical pull",
+    "target": "No explicit XM link",
+    "icon": "0651",
+    "icon_in_handoff": "No",
+    "proposal": "pull up",
+    "owner_note": "Duplicate of pull up.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "pull-up",
+      "wger id": "475",
+      "Free Exercise DB id": "Pullups"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "push press",
+    "name": "push press",
+    "source": "App names",
+    "category": "Power / conditioning",
+    "target": "#563 Push Press",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "push-press",
+      "wger id": "478",
+      "Free Exercise DB id": "Push_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "push up",
+    "name": "push up",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "#570 Pushups",
+    "icon": "0662",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "push-up",
+      "wger id": "1551",
+      "Free Exercise DB id": "Pushups"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "renegade row",
+    "name": "renegade row",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#19 Alternating Renegade Row",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "renegade-row",
+      "wger id": "490",
+      "Free Exercise DB id": "Alternating_Renegade_Row"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "reverse barbell lunge",
+    "name": "reverse barbell lunge",
+    "source": "App names",
+    "category": "Lunge / single leg",
+    "target": "#54 Barbell Lunge",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "Current How-To shows a forward barbell lunge.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "barbell-reverse-lunge",
+      "wger id": "",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "reverse hyper",
+    "name": "reverse hyper",
+    "source": "App names",
+    "category": "Hinge / hip extension",
+    "target": "#595 Reverse Hyperextension",
+    "icon": "0593",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "",
+      "wger id": "1809",
+      "Free Exercise DB id": "Reverse_Hyperextension"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "reverse lunge",
+    "name": "reverse lunge",
+    "source": "App names",
+    "category": "Lunge / single leg",
+    "target": "#184 Crossover Reverse Lunge",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "Current How-To shows a crossover lunge.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "reverse-lunge",
+      "wger id": "999",
+      "Free Exercise DB id": "Dumbbell_Rear_Lunge"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "romanian deadlift",
+    "name": "romanian deadlift",
+    "source": "App names",
+    "category": "Hinge / hip extension",
+    "target": "#606 Romanian Deadlift",
+    "icon": "0085",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "romanian-deadlift",
+      "wger id": "507",
+      "Free Exercise DB id": "Romanian_Deadlift"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "russian twist",
+    "name": "russian twist",
+    "source": "App names",
+    "category": "Core",
+    "target": "#616 Russian Twist",
+    "icon": "0687",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "russian-twist",
+      "wger id": "1193",
+      "Free Exercise DB id": "Russian_Twist"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "seated dumbbell shoulder press",
+    "name": "seated dumbbell shoulder press",
+    "source": "App names",
+    "category": "Vertical push",
+    "target": "No explicit XM link",
+    "icon": "0405",
+    "icon_in_handoff": "No",
+    "proposal": "dumbbell shoulder press",
+    "owner_note": "Duplicate of dumbbell shoulder press.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "seated-db-press",
+      "wger id": "1337",
+      "Free Exercise DB id": "Seated_Dumbbell_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "seated leg curl",
+    "name": "seated leg curl",
+    "source": "App names",
+    "category": "Leg isolation",
+    "target": "#646 Seated Leg Curl",
+    "icon": "0599",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "seated-leg-curl",
+      "wger id": "",
+      "Free Exercise DB id": "Seated_Leg_Curl"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "shoulder press",
+    "name": "shoulder press",
+    "source": "App names",
+    "category": "Vertical push",
+    "target": "#243 Dumbbell Shoulder Press",
+    "icon": "0603",
+    "icon_in_handoff": "No",
+    "proposal": "dumbbell shoulder press",
+    "owner_note": "Answered: dumbbell. Merge into dumbbell shoulder press; icon must change from machine.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "seated-db-press",
+      "wger id": "1337",
+      "Free Exercise DB id": "Dumbbell_Shoulder_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "shoulder tap",
+    "name": "shoulder tap",
+    "source": "App names",
+    "category": "Core",
+    "target": "No explicit XM link",
+    "icon": "3699",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "",
+      "wger id": "1091",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "shrug",
+    "name": "shrug",
+    "source": "App names",
+    "category": "Shoulder / upper back isolation",
+    "target": "#244 Dumbbell Shrug",
+    "icon": "0406",
+    "icon_in_handoff": "No",
+    "proposal": "dumbbell shrug",
+    "owner_note": "",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "db-shrug",
+      "wger id": "1645",
+      "Free Exercise DB id": "Dumbbell_Shrug"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "side plank",
+    "name": "side plank",
+    "source": "App names",
+    "category": "Core",
+    "target": "#663 Side Bridge",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "side-plank",
+      "wger id": "580",
+      "Free Exercise DB id": "Side_Bridge"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "single arm cable row",
+    "name": "single arm cable row",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#648 Seated One-arm Cable Pulley Rows",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "one-arm-seated-cable-row",
+      "wger id": "",
+      "Free Exercise DB id": "Seated_One-arm_Cable_Pulley_Rows"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "single arm dumbbell row",
+    "name": "single arm dumbbell row",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#497 One-Arm Dumbbell Row",
+    "icon": "0292",
+    "icon_in_handoff": "No",
+    "proposal": "dumbbell row",
+    "owner_note": "Duplicate of dumbbell row.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "single-arm-db-row",
+      "wger id": "",
+      "Free Exercise DB id": "One-Arm_Dumbbell_Row"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "single arm tricep extension",
+    "name": "single arm tricep extension",
+    "source": "App names",
+    "category": "Arm: elbow extension",
+    "target": "#235 Dumbbell One-Arm Triceps Extension",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "",
+      "wger id": "",
+      "Free Exercise DB id": "Dumbbell_One-Arm_Triceps_Extension"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "single leg press",
+    "name": "single leg press",
+    "source": "App names",
+    "category": "Squat",
+    "target": "#412 Leg Press",
+    "icon": "1425",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "Current target is generic. Show unilateral setup.",
+    "flags": [
+      "Mapping review"
+    ],
+    "references": {
+      "RepDB id": "single-leg-press",
+      "wger id": "",
+      "Free Exercise DB id": "Leg_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Resolve incorrect reference; do not merge histories by media match."
+  },
+  {
+    "key": "single leg romanian deadlift",
+    "name": "single leg romanian deadlift",
+    "source": "App names",
+    "category": "Hinge / hip extension",
+    "target": "#606 Romanian Deadlift",
+    "icon": "1757",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "Current How-To is a two-leg RDL.",
+    "review": "Current target omits single-leg stance.",
+    "flags": [
+      "Mapping review"
+    ],
+    "references": {
+      "RepDB id": "single-leg-romanian-deadlift",
+      "wger id": "1388",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Resolve incorrect reference; do not merge histories by media match."
+  },
+  {
+    "key": "sissy squat",
+    "name": "sissy squat",
+    "source": "App names",
+    "category": "Squat",
+    "target": "#854 Weighted Sissy Squat",
+    "icon": "1489",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "sissy-squat",
+      "wger id": "",
+      "Free Exercise DB id": "Weighted_Sissy_Squat"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "sit up",
+    "name": "sit up",
+    "source": "App names",
+    "category": "Core",
+    "target": "#690 Sit-Up",
+    "icon": "0001",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "sit-ups",
+      "wger id": "591",
+      "Free Exercise DB id": "Sit-Up"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "ski machine",
+    "name": "ski machine",
+    "source": "App names",
+    "category": "Power / conditioning",
+    "target": "#613 Rowing, Stationary",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "Current How-To shows a rowing machine.",
+    "review": "Current target is stationary rowing. Confirm SkiErg before linking.",
+    "flags": [
+      "Mapping review"
+    ],
+    "references": {
+      "RepDB id": "ski-erg",
+      "wger id": "1526",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Resolve incorrect reference; do not merge histories by media match."
+  },
+  {
+    "key": "skull crusher",
+    "name": "skull crusher",
+    "source": "App names",
+    "category": "Arm: elbow extension",
+    "target": "#265 EZ-Bar Skullcrusher",
+    "icon": "0060",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "skull-crusher",
+      "wger id": "1297",
+      "Free Exercise DB id": "EZ-Bar_Skullcrusher"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "split squat",
+    "name": "split squat",
+    "source": "App names",
+    "category": "Lunge / single leg",
+    "target": "#736 Split Squats",
+    "icon": "2368",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "wger splits it into left/right entries.",
+    "review": "#736 describes jumping. Confirm a stationary split squat separately.",
+    "flags": [
+      "Mapping review"
+    ],
+    "references": {
+      "RepDB id": "split-squat",
+      "wger id": "991",
+      "Free Exercise DB id": "Split_Squats"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Resolve incorrect reference; do not merge histories by media match."
+  },
+  {
+    "key": "squat",
+    "name": "squat",
+    "source": "App names",
+    "category": "Squat",
+    "target": "#63 Barbell Squat",
+    "icon": "0043",
+    "icon_in_handoff": "Yes",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "squat",
+      "wger id": "1805",
+      "Free Exercise DB id": "Barbell_Squat"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "squat band",
+    "name": "squat band",
+    "source": "App names",
+    "category": "Squat",
+    "target": "No explicit XM link",
+    "icon": "1004",
+    "icon_in_handoff": "No",
+    "proposal": "squat",
+    "owner_note": "Answered: squat with a band that day. Merge into squat.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "squat",
+      "wger id": "1805",
+      "Free Exercise DB id": "Barbell_Squat"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "ssb front squat",
+    "name": "ssb front squat",
+    "source": "App names",
+    "category": "Squat",
+    "target": "#284 Front Barbell Squat",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "Safety-squat-bar versions exist in no source.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "front-squat",
+      "wger id": "257",
+      "Free Exercise DB id": ""
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "ssb squat",
+    "name": "ssb squat",
+    "source": "App names",
+    "category": "Squat",
+    "target": "#63 Barbell Squat",
+    "icon": "0043",
+    "icon_in_handoff": "Yes",
+    "proposal": "",
+    "owner_note": "Safety-squat-bar versions exist in no source.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "squat",
+      "wger id": "1805",
+      "Free Exercise DB id": "Barbell_Squat"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "standing arnold press",
+    "name": "standing arnold press",
+    "source": "App names",
+    "category": "Vertical push",
+    "target": "#25 Arnold Dumbbell Press",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "arnold press",
+    "owner_note": "",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "arnold-press",
+      "wger id": "20",
+      "Free Exercise DB id": "Arnold_Dumbbell_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "standing cable row",
+    "name": "standing cable row",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#628 Seated Cable Rows",
+    "icon": "0234",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "No standing cable row in sources.",
+    "review": "Current demonstration is seated.",
+    "flags": [
+      "Mapping review"
+    ],
+    "references": {
+      "RepDB id": "",
+      "wger id": "",
+      "Free Exercise DB id": "Seated_Cable_Rows"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Resolve incorrect reference; do not merge histories by media match."
+  },
+  {
+    "key": "standing dumbbell shoulder press",
+    "name": "standing dumbbell shoulder press",
+    "source": "App names",
+    "category": "Vertical push",
+    "target": "#757 Standing Dumbbell Press",
+    "icon": "0361",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "RepDB's dumbbell shoulder press is standing.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "dumbbell-shoulder-press",
+      "wger id": "",
+      "Free Exercise DB id": "Standing_Dumbbell_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "step up",
+    "name": "step up",
+    "source": "App names",
+    "category": "Lunge / single leg",
+    "target": "#791 Step-up with Knee Raise",
+    "icon": "0431",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "Current How-To adds a knee raise.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "step-ups",
+      "wger id": "981",
+      "Free Exercise DB id": "Barbell_Step_Ups"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "sumo deadlift",
+    "name": "sumo deadlift",
+    "source": "App names",
+    "category": "Hinge / hip extension",
+    "target": "#801 Sumo Deadlift",
+    "icon": "0117",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "sumo-deadlift",
+      "wger id": "630",
+      "Free Exercise DB id": "Sumo_Deadlift"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "sumo squat",
+    "name": "sumo squat",
+    "source": "App names",
+    "category": "Squat",
+    "target": "#545 Plie Dumbbell Squat",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "sumo-squat",
+      "wger id": "632",
+      "Free Exercise DB id": "Plie_Dumbbell_Squat"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "t bar row",
+    "name": "t bar row",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#814 T-Bar Row with Handle",
+    "icon": "0606",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "t-bar-row",
+      "wger id": "919",
+      "Free Exercise DB id": "T-Bar_Row_with_Handle"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "toe touch",
+    "name": "toe touch",
+    "source": "App names",
+    "category": "Core",
+    "target": "#786 Standing Toe Touches",
+    "icon": "",
+    "icon_in_handoff": "",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "",
+      "wger id": "1390",
+      "Free Exercise DB id": "Standing_Toe_Touches"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "trap bar deadlift",
+    "name": "trap bar deadlift",
+    "source": "App names",
+    "category": "Hinge / hip extension",
+    "target": "#823 Trap Bar Deadlift",
+    "icon": "0811",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "hex-bar-deadlift",
+      "wger id": "",
+      "Free Exercise DB id": "Trap_Bar_Deadlift"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "tricep",
+    "name": "tricep",
+    "source": "App names",
+    "category": "Arm: elbow extension",
+    "target": "#827 Triceps Pushdown",
+    "icon": "0201",
+    "icon_in_handoff": "No",
+    "proposal": "tricep extension",
+    "owner_note": "Answered: triceps extension (not pushdown). Merge into tricep extension.",
+    "review": "",
+    "flags": [
+      "Proposed rename"
+    ],
+    "references": {
+      "RepDB id": "dumbbell-tricep-extension",
+      "wger id": "211",
+      "Free Exercise DB id": "Standing_Dumbbell_Triceps_Extension"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Previously approved proposal; verify equivalent mechanics, custom aliases and history before applying."
+  },
+  {
+    "key": "tricep dip",
+    "name": "tricep dip",
+    "source": "App names",
+    "category": "Horizontal push",
+    "target": "#209 Dips - Triceps Version",
+    "icon": "0814",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "",
+      "wger id": "194",
+      "Free Exercise DB id": "Dips_-_Triceps_Version"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "tricep extension",
+    "name": "tricep extension",
+    "source": "App names",
+    "category": "Arm: elbow extension",
+    "target": "#760 Standing Dumbbell Triceps Extension",
+    "icon": "0194",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "dumbbell-tricep-extension",
+      "wger id": "211",
+      "Free Exercise DB id": "Standing_Dumbbell_Triceps_Extension"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "tricep pushdown",
+    "name": "tricep pushdown",
+    "source": "App names",
+    "category": "Arm: elbow extension",
+    "target": "#827 Triceps Pushdown",
+    "icon": "0201",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "tricep-pushdown",
+      "wger id": "1185",
+      "Free Exercise DB id": "Triceps_Pushdown"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "upright row",
+    "name": "upright row",
+    "source": "App names",
+    "category": "Horizontal pull",
+    "target": "#840 Upright Barbell Row",
+    "icon": "0120",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "upright-row",
+      "wger id": "693",
+      "Free Exercise DB id": "Upright_Barbell_Row"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "vertical leg press",
+    "name": "vertical leg press",
+    "source": "App names",
+    "category": "Squat",
+    "target": "#412 Leg Press",
+    "icon": "1463",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "Vertical machine not in sources.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "leg-press",
+      "wger id": "371",
+      "Free Exercise DB id": "Leg_Press"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "wagon romanian deadlift",
+    "name": "wagon romanian deadlift",
+    "source": "App names",
+    "category": "Hinge / hip extension",
+    "target": "#606 Romanian Deadlift",
+    "icon": "0085",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "Answered: RDL on your gym's wagon machine. Kept as its own variant; needs original media.",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "romanian-deadlift",
+      "wger id": "507",
+      "Free Exercise DB id": "Romanian_Deadlift"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  },
+  {
+    "key": "walking lunge",
+    "name": "walking lunge",
+    "source": "App names",
+    "category": "Lunge / single leg",
+    "target": "#66 Barbell Walking Lunge",
+    "icon": "1460",
+    "icon_in_handoff": "No",
+    "proposal": "",
+    "owner_note": "",
+    "review": "",
+    "flags": [],
+    "references": {
+      "RepDB id": "walking-lunge",
+      "wger id": "1903",
+      "Free Exercise DB id": "Barbell_Walking_Lunge"
+    },
+    "migration_status": "review_only",
+    "recommended_handling": "Preserve original history; resolve only after checking coaching intent."
+  }
+]
