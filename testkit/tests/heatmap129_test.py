@@ -126,5 +126,5 @@ with sync_playwright() as p:
     chk('client app build includes the heatmap and the Training tab card',all(x in cl for x in ['function recCard(','train:c=>pTrain(c)+hmMini(c)','function hmFig(']))
     chk('no page errors',not errs,errs[:5])
     b.close()
-print('%d checks: %d failed'%(len(res),bad))
+print('%d checks: %d failed'%(len(res),bad));print('ALL PASSED' if not bad else 'FAILURES')
 sys.exit(1 if bad else 0)
