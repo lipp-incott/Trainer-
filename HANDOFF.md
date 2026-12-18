@@ -63,3 +63,43 @@ Copy this block for every milestone or transfer:
 - Dependencies / overlapping work: none with 1.2.7 or Phase 22. D2 waits for the 1.2.7 mus() fix and Phase 23.
 - Recommended next task: implement D1 on a branch with the test plan in audit section 10.
 - Review owner: product owner
+
+### 2026-12-17, Phase 22 implementation prep (Thread 2)
+
+- Date/time: 2026-12-17, 3:10 PM PT
+- Workstream / phase: Phase 22 mobile UX
+- Status: Ready for review (plan). Prototype approved by independent review. Implementation not started.
+- Baseline branch + commit SHA: plan checked against the 1.2.7 candidate = main 1.2.6 (be8ca7ec…) + PR 7 diffs, reproducing index.html 65e0827f…3bc9 and client/app.html 0ad9798b…23dd. Branch claude/project-thread-31geaw (PR 6).
+- Scope and acceptance criteria: prototype/phase22/IMPLEMENTATION-PLAN.md (code map, four build slices, automated test plan); acceptance criteria in Phase22-proposal.txt.
+- Completed changes: prototype revision 2; implementation plan; coordination-file updates.
+- Changed files / proposed files: only prototype/phase22/* and the four coordination files. Future build: index.html (regenerating client/app.html), viewport line of client/index.html.
+- Tests executed: prototype only, headless Chromium + Playwright: 24/24 regression and 49/49 review-fix checks, 0 script errors (prototype/phase22/tests/). Code map verified by reproducing the 1.2.7 candidate and diffing function lists against 1.2.6.
+- Tests not executed and why: no app tests (no app change). Real-device swipe feel, Wake Lock and VoiceOver can't be automated.
+- Risks, migration and rollback: no database or stored-data change; rollback = previous app files. Gestures behind a Settings switch.
+- Open questions / approval needed: D-010 (P22-D1–D4), sent to coordinator.
+- Dependencies / overlapping work: waits for PR 7 (1.2.7) live; rebase on PR 5 (1.2.8 D1) if it lands first. Never edits clg*/im*/sb* sync code or the 1.2.7 rest wheels.
+- Recommended next task: once 1.2.7 is live, re-check the code map on the live commit, then build slice P22-1.
+- Review owner: ChatGPT technical lead, then product owner
+
+### 2026-12-17, Phase 22 Thread 2 complete (awaiting authorization)
+
+- Date/time: 2026-12-17, 3:15 PM PT
+- Workstream / phase: Phase 22 mobile UX
+- Status: Complete — awaiting the owner's authorization to begin Phase 22. Nothing implemented in the app.
+- Baseline branch + commit SHA: branch claude/project-thread-31geaw (draft PR 6, keep as draft; do not merge or publish the prototype).
+- Completed changes: D-010.1–.4 recorded as approved; duplicate D-008 resolved by renumbering the Phase 22 design decisions to D-011 (with a note in DECISIONS.md); IMPLEMENTATION-PLAN.md §5a (deferred rendering never changes sync: sync code untouched, deferral only inside R(), immediate redraw if the open workout changed), expanded "cannot be verified" table, §8 recheck steps.
+- Tests executed: none new (documentation only). Prototype evidence unchanged: 24/24 and 49/49.
+- Tests not executed and why: recheck against the released 1.2.7 waits for its release (plan §8).
+- Open questions / approval needed: owner authorization to start Phase 22, after 1.2.7 (and 1.2.8 D1) are live.
+- Dependencies / overlapping work: 1.2.7 (PR 7) has priority. Phase 22 never edits sync code or the 1.2.7 rest wheels.
+- Recommended next task: when 1.2.7 is released, run plan §8, then wait for authorization before slice P22-1.
+- Review owner: product owner
+
+### 2026-12-18, Phase 22 authorized; test scaffolding (Thread 2)
+
+- Status: Owner authorized the full Phase 22 implementation (gestures off by default, D-010.3). Build waits for the 1.2.8 code to be final (order 1.2.7 → 1.2.8 → A+B → C). No app files changed.
+- Completed changes: `tests/phase22/phase22_test.py` drives the real coach app with mocked Supabase and the network guard. INV checks (sync code fingerprint, stored data after a scripted workout, no page errors) are pinned on the 1.2.7 candidate; ACC checks for tracks A, B, C report PENDING until built (`TL_P22=A,B,C` makes them binding).
+- Tests executed: on the 1.2.7 candidate (index.html 65e0827f…): 23 checks, 0 failed, 16 pending; INV stable over 3 runs.
+- Tests not executed and why: client/app.html driver not written yet (different navigation); needs release-package helpers (paths.py, netguard.py, p121_backend.py) that aren't in the repository.
+- Risks: fixtures must be re-pinned on the released 1.2.7/1.2.8 (plan §8) before they are used as the gate.
+- Recommended next task: when 1.2.8 is final, re-pin, re-check the code map, then build slice P22-1 on its own branch (PR 6 stays a draft prototype PR).

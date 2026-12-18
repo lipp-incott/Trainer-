@@ -1,0 +1,25 @@
+PASS log focus on title
+PASS set2 visible during rest
+PASS set2 inside viewport {"x":108,"y":376.703125,"width":144,"height":52}
+PASS rir buttons
+PASS rir folded
+PASS rir tag
+PASS swipe to next ex
+PASS sheet focus
+PASS dialog role
+PASS back closes sheet
+PASS focus returned
+PASS esc closes log
+PASS focus to row
+PASS main swipe ignored in live workout
+PASS strip swipe → progress
+PASS reorder focus
+PASS moved
+PASS focus in finish
+PASS drag closes sheet
+PASS finished
+PASS focus again
+PASS se no h-overflow 0
+PASS land no h-overflow 0
+PASS no text <12px 
+ERRORS []

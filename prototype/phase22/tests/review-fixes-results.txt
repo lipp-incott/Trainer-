@@ -1,0 +1,50 @@
+PASS "Saved" confirmation shown after editing a logged set
+PASS edited logged set stored  [10x140]
+PASS edit survives leaving and returning
+PASS clearing a logged value restores it, not saved as blank
+PASS workout volume reflects the edit (10×140=1,400)
+PASS 390×844 next-set reps+weight fully visible
+PASS 390×844 rest time visible  [docked timer visible, top-bar timer visible]
+PASS 390×844 rest controls (Skip) visible
+PASS 390×844 after RIR: next set + docked timer both visible
+PASS 375×667 next-set reps+weight fully visible
+PASS 375×667 rest time visible  [docked timer visible, top-bar timer visible]
+PASS 375×667 rest controls (Skip) visible
+PASS 375×667 after RIR: next set + docked timer both visible
+PASS 320×568 next-set reps+weight fully visible
+PASS 320×568 rest time visible  [docked timer visible, top-bar timer visible]
+PASS 320×568 rest controls (Skip) visible
+PASS 320×568 after RIR: next set + docked timer both visible
+PASS 844×390 next-set reps+weight fully visible
+PASS 844×390 rest time visible  [docked timer visible, top-bar timer visible]
+PASS 844×390 rest controls (Skip) visible
+PASS 844×390 after RIR: next set + docked timer both visible
+PASS timer expiry: same input element still focused
+PASS timer expiry: "Rest done" message shown
+PASS typing continues uninterrupted  [12]
+PASS toast auto-hide did not steal focus
+PASS deferred update applied after leaving the field (rest bar removed)
+PASS no contrast failures: workout tab
+PASS no contrast failures: logging + RIR + rest bar
+PASS no contrast failures: finish check sheet
+PASS no contrast failures: overview
+PASS held on live Workout tab
+PASS released on Progress tab  [release]
+PASS not held on Overview
+PASS held in logging screen
+PASS no duplicate requests from re-renders  [1 requests]
+PASS system release while hidden: not re-requested while hidden
+PASS re-acquired when visible again  [request,release,request]
+PASS switch off in Settings releases it
+PASS switch back on (workout screen) re-acquires
+PASS released after finishing the workout
+PASS vertical finger scroll scrolls the page and does not change tab  [scrollTop 0→253, tab overview]
+PASS small diagonal wobble does not change tab
+PASS positive control: horizontal swipe changes tab
+PASS swipe starting at the left screen edge is left to iOS back (no tab change)
+PASS reorder mode: swipes do not change tab
+PASS swipe starting on a set input does not change exercise
+PASS swipe across rest controls: no exercise change, no accidental tap
+PASS positive control: swipe on exercise name changes exercise
+PASS Swipe gestures off: no swipe actions
+Script errors: none
