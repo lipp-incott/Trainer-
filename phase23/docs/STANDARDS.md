@@ -23,3 +23,6 @@ When a hold has a meaningful setup and exit, a real non-looping sequence can dem
 
 ## Locomotion and ballistic clips (batch 8)
 Demonstrate forward stepping relative to a fixed floor with stance and swing phases. Use a non-looping clip when endpoint position differs from start or a medicine ball has been released; do not reverse the trajectory to fabricate a loop. Explicit replay is safe, automatic replay is not the default. Apply numerical seam threshold only to loop=true.
+
+## Complex lifts and multi-variant definitions (batch 9)
+When plate occlusion hides front-rack turnover, a synchronized labeled supplemental schematic side view may omit plates only in the inset; main view retains actual load. Both views must be generated from the exact same pose and rasterized into one file. Generic definitions explicitly permitting multiple implements can show clearly labeled synchronized examples without implying that specific variants share IDs. Keep nonloop for one-way receiving sequences when a realistic reset cannot be depicted. Any complex lift needs independent coach signoff.

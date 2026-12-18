@@ -1,6 +1,6 @@
 # Phase 23B–C quality and coverage report
 
-Status: **Batch 8 current: 167 producer QC candidates; Phase 23 not fully complete.** Baseline release/1.2.8 @ 434b58aa310c6f90e75f11a9af54cd0fbfb353d9. D-007 remains pending. No app code, logged history, exercise identities, synchronization or production changed.
+Status: **Batch 9 current: 193 producer QC candidates; Phase 23 not fully complete.** Baseline release/1.2.8 @ 434b58aa310c6f90e75f11a9af54cd0fbfb353d9. D-007 remains pending. No app code, logged history, exercise identities, synchronization or production changed.
 
 ## Audit
 Read ROADMAP, PROJECT_STATUS, DECISIONS, CHANGELOG, HANDOFF, trainer index and release branch. The repo documentation shows 876 base LX rows and 48 EXCAT additions; extracted and verified 924 distinct permanent IDs, no collisions. `exId` uses fedb slugs / tl IDs, not mutable numeric LX indexes. Existing photos load via gv icons and two-pose photo packs using lxImg(), lxHM() and data-ex; crossfade is not continuous exercise motion. EXMEDIA is empty. A requested root media-manifest.json returns 404. A full binary inventory/license audit of legacy packs was not possible in this pass, so no existing pixels, third-party clips or instructions are reproduced in our assets. D1 correction PR #5 and Phase 22 prototype PR #6 were open when inspected; coordinate on final release branch.
@@ -44,3 +44,6 @@ See [BATCH_7_REPORT.md](BATCH_7_REPORT.md). Current: 149 rendered exact definiti
 
 ## Batch 8 update (current)
 See [BATCH_8_REPORT.md](BATCH_8_REPORT.md). Current: 172 rendered exact definitions, 167 QC-pass candidates (18.07% of catalog), 5 held, 752 pending. 23 new IDs and 2 revised clips; 24 batch candidates. All 25 outputs passed technical checks; seam threshold applies only to loop=true. 31 superseded versions retained. No automatic activation.
+
+## Batch 9 update (current)
+See [BATCH_9_REPORT.md](BATCH_9_REPORT.md). Current: 195 rendered exact definitions, 193 QC-pass candidates (20.89% of catalog), 2 held, 729 pending. 23 new definitions and 5 revised; 26 batch candidates. All 28 passed technical checks. Complex Olympic movements remain subject to independent trainer validation. 36 superseded versions retained. Review-only alias suggestions are isolated, not applied; no automatic activation.
