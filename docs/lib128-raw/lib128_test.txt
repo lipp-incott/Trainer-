@@ -1,0 +1,12 @@
+PASS D1 coach app: all 17 logged names resolve to the D1 definition
+PASS D2 coach app: every other mapped or pictured name (165) resolves exactly as the running 1.2.7 candidate did
+PASS D3 the baseline really had the wrong definitions (split squat -> the stretch, single leg press -> two-leg Leg Press)
+PASS D4 stored workouts keep every exercise name exactly as logged (no rename or merge)
+PASS D5 stored sets and weights unchanged
+PASS D6 history is still found by the logged name (2 workouts each)
+PASS D7 the how-to for a repointed name is the new definition (Split Squat no longer shows the stretch)
+PASS D8 client app: carries the identical name -> definition table (built from index.html, not hand-edited)
+PASS D10 a trainer's own re-match on the device (pref.exmap) still wins over the new table
+PASS D9 no page errors
+10 checks, 0 failed
+ALL PASS

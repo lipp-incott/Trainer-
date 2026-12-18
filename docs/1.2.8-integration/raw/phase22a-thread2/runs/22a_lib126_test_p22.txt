@@ -1,0 +1,40 @@
+PASS A1 automatic import acknowledges through the revision-checked function only (legacy function never called)
+PASS A2 the acknowledgement names exactly the revision that was imported (client, workout, seen updated_at = the row's updated_at) and sends nothing else
+PASS A3 individual and bulk imports use the same path: both acknowledged, legacy never called
+PASS A4 FUNCTION MISSING, automatic: the workout is saved on the device exactly once, NOTHING is acknowledged (not even by the legacy function), it stays listed and the cloud row is untouched
+PASS A5 the trainer is told exactly what is missing and that nothing is lost or duplicated
+PASS A6 repeated syncs in that state do not duplicate the workout and do not repeat the long notice every time
+PASS A7 FUNCTION MISSING, individual: saved, not acknowledged, still listed, honest message (no "Imported into")
+PASS A8 FUNCTION MISSING, bulk: saved once, never claims "Imported 1/2 workouts" as if acknowledged, still listed
+PASS A9 once the function is installed the next sync acknowledges every pending workout, still exactly one copy each
+PASS A10 acknowledgement fails after the workout was saved: kept, not acknowledged, one copy
+PASS A11 the app was closed in that state: after restart the cloud still lists it, it is recognised as already saved (one copy) and then acknowledged
+PASS A12 a newer revision lands between fetch and acknowledgement and the follow-up read fails: the OLD revision is not acknowledged (cloud still lists the newer one), no queue is needed
+PASS A13 on the next sync the newer revision (120 lb) is imported, acknowledged, still one copy
+PASS A14 the race with a working read: newer revision imported and acknowledged in the same sync (125 lb), one copy, nothing overwritten silently
+PASS A15 two newer revisions in a row: the last one (150 lb) wins, one copy
+PASS A16 no verification queue exists any more (nothing to lose when storage is unavailable)
+PASS A17 the legacy two-argument function was never called in any scenario of this suite
+PASS B1 the existing Rest timer window shows a clearly visible "Turn off timer" button
+PASS B2 the existing wheels, labels and "Start rest now" are still there (visual design kept)
+PASS B3 turning it off stores a separate flag for this exercise only; the saved times (2:00 working, 0:45 warm-up) are untouched; it is saved
+PASS B4 the window now says the timer is off, offers "Turn timer back on" (primary), disables the wheels and hides "Start rest now"
+PASS B5 with the timer off no rest timer starts after logging a set, and the exercise button reads "Rest off"
+PASS B6 other exercises are unaffected: Row still starts its normal rest timer
+PASS B7 it is easy to turn back on from the same window: flag removed, times still 2:00 / 0:45, "Turn off timer" and "Start rest now" back
+PASS B8 after turning it back on the 2:00 rest timer runs again
+PASS C1 [1.2.8 Phase 22 A3] the rating prompt asks the RIR question and has no off button of its own (the switch is in More and Settings)
+PASS C2 rating still works while RPE is on (existing behaviour)
+PASS C3 turning it off hides the prompt, is saved, and keeps the rating already logged (2)
+PASS C4 while RPE is off the next logged set asks nothing and its set is still logged normally
+PASS C5 [A3 wording] easy to re-enable: the existing More window shows "Turn on RIR" while it is off
+PASS C6 [A3 wording] turning it on again removes the flag, the button now reads "Turn off RIR"
+PASS C7 with RIR on again the prompt returns after the next logged set
+PASS C8 both settings survive a restart (device storage)
+PASS C9 history untouched: every other workout is byte-identical to before; the exercise definitions, variations and library are untouched by these controls
+PASS D1 [A3] the generated client application contains the same controls (Turn off timer; RIR on/off in More; RIR prompt without its own off button)
+PASS D2 client application: timer off keeps the stored times, RPE can be turned off and on again
+PASS Z0 no page errors
+37 checks, 0 failed
+ALL PASS
+EXIT 0

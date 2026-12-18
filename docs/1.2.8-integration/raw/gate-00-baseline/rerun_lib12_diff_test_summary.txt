@@ -1,0 +1,10 @@
+Trainer Log verification results
+python 3.13.18 on Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39, playwright 1.63.0
+
+suite                      result  passed  failed  expected   secs
+lib12_diff_test            PASS        19       0        19      9  Library 1.2 differential vs 1.1, blocked media, wiring
+
+TOTAL: 19 checks passed, 0 failed across 1 runs; 0 suite(s) not passing
+Requests to Supabase that were not mocked: 0 (must be 0)
+Other external requests blocked by the guard: 3 (fonts etc., harmless)
+RESULT: ALL PASSED

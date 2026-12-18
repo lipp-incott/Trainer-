@@ -1,0 +1,15 @@
+setup: client linked -> True
+PASS S1 test coach signs in to real Supabase through the app sign-in sheet
+PASS S2 SAFETY: the coach account holds only test clients (names contain "test"); otherwise stop before any write
+PASS S3 test client signs in and lands in the client app
+PASS S4 client logs and finishes a workout (2 sets, 100 lb) in the 1.2.8 client app
+PASS S5 the finished workout reached real Supabase (workout_logs has it)
+PASS S6 coach app imports it exactly once with the logged values (trainer/client sync)
+PASS S7 a second sync does not import it again (no duplicate)
+PASS S8 offline: the client can still log and finish a workout (kept on the phone)
+PASS S9 back online: the offline workout is uploaded after reconnect
+PASS S10 coach imports the reconnected workout exactly once
+PASS S11 after reopening both apps, both workouts are still there on the client and on the coach
+PASS S12 no JavaScript errors in either app
+PASS S13 the apps talked only to this computer and the Supabase project (no other host)
+SMOKE DRY RUN (local stack): 13 passed, 0 failed

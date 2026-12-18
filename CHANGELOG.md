@@ -2,6 +2,42 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## Library 1.2.8 — released 2026-12-18
+
+D1 exercise-name fixes and custom-exercise muscles; Phase 22A/B/C (docked rest timer, finish check, RIR wording, keep screen on, compact header, zoom, contrast, accessible tabs and dialogs, swipes off by default, phone Back); Phase 23 player, approved-only allowlist and optional offline cache with no clip enabled (animations held). No database change. Evidence: docs/1.2.8-integration/. Live smoke test not run before release (owner override).
+
+## Library 1.2.8 — in development (not released)
+
+### Phase 22C swipe gestures and phone Back (2026-12-18, PR from `claude/phase22-c` into `release/1.2.8`, stacked on 22B, ready for review)
+
+- Swipe between client tabs and between exercises; **off by default** with a switch in Settings > Workout (device-only `pref.swipeOn`). Every swipe also has a button. Guards and zones: DECISIONS D-018.
+- The phone's Back button acts as the app's Back (closes the top sheet or dialog, then goes back a screen), always on.
+- Tests (release/1.2.8 + 22B + 22C, combined test kit): `python testkit/tests/run_all.py` 47 runs, 1,647 passed, 0 failed, all counts matched, 0 unmocked requests. Phase 22 suite default now `TL_P22=A,B,C`: 83 passed, 0 failed, 0 pending. Earlier runs found and fixed two problems: phone Back calling `history.back()` could leave the page (8 suites), and the Settings text said "client" in personal mode (pers2_test). Hashes index.html 9b92dad4…8871, client/app.html 4d2f337b…e561.
+
+### Phase 22B layout and accessibility (2026-12-18, PR from `claude/phase22-b` into `release/1.2.8`, ready for review; on top of 22A, merged)
+
+- Compact one-line client header (name, last session, options) on every client tab except Overview, which keeps the full profile card. Tapping it opens Overview.
+- Pinch zoom allowed (no `maximum-scale`).
+- Contrast: white-text buttons use the deeper red #d0404e→#c43846 (D-014.4); the RIR "2" button has dark text.
+- No text under 12 px (33 CSS/inline sizes raised; chart axis labels unchanged).
+- Bottom tabs are real buttons with `aria-current="page"`; set fields are named ("Set 2 reps", "Set 2 weight").
+- Sheets are modal dialogs (role, name, focus moves in and returns to what opened them); close buttons are named.
+- Error messages stay until dismissed with their ✕, and never block taps on the screen under them.
+- Not in this PR: B2 extra short-screen header rules and B7 reorder (see D-017).
+- Tests (on release/1.2.8 0cb6db2 + 22B, combined test kit): `python testkit/tests/run_all.py` 47 runs, 1,629 passed, 0 failed, every count matched, 0 unmocked requests; Phase 22 suite (TL_P22=A,B) 65 passed, 0 failed, Track C pending. Hashes index.html 3d9b1c7f…9d60, client/app.html 7f364f52…7b83.
+
+### Phase 22A workout screen (2026-12-18, PR 11, merged into `release/1.2.8`)
+
+Built from the approved prototype (ChatGPT-approved rev 2) on the released 1.2.7 files. Not published; ships only with the combined 1.2.8 release (D-013).
+- Rest timer docked in the logging sheet under the sets, so the next set, the time, Skip and Log Set are visible together (checked at 390×844, 375×667, 320×568 and 844×390; landscape uses a right-hand column). A mini timer in the sheet's top bar shows the time and jumps to the controls. Outside the logging sheet the 1.2.7 floating bar is unchanged.
+- Finish workout asks first when sets are left, including when only warm-up sets are done: Keep logging (default), Remove empty exercises (only exercises with no logged set, warm-ups included, or no sets at all), Finish anyway.
+- The per-set question says RIR ("reps in reserve") and no longer carries its own off button; the switch stays in More and is also in a new Settings "Workout" group. Same `pref.rpeOff` key.
+- Workout tab shows "x of y exercises · a of b sets".
+- Keep screen on while the live workout is on screen (Screen Wake Lock, Settings switch, device-only `pref.wakeOff`; silently does nothing where unsupported).
+- A background redraw no longer takes the field or keyboard away while a set value is being typed; it runs when the field is left, or at once if the open workout itself changed.
+- Unchanged: sync code (84 `clg*`/`im*`/`sb*` definitions byte-identical to 1.2.7), stored data shapes, localStorage keys, backup/restore, calculations, the 1.2.7 rest wheels. Client app regenerated with `tests/build_client_app.py`.
+- Tests: Phase 22 suite 58 checks, 0 failed (8 pending = Tracks B/C); full regression 41 runs, all pass except the 1.2.6 "Turn off RPE" prompt button check (changed by design; adapted copy `tests/phase22/lib126_test_p22.py` 37/0); `lib127_test` 51/0. Details in HANDOFF.md.
+
 ## Library 1.2.7 — released 2026-12-18
 
 Status: released 2026-12-18. ChatGPT approved round 3 (commit 0cf2fb5); the owner authorized production without staging (D-012). App: PR #8 merged (8a3acf9), main serves the approved hashes. Database: migration run by the owner in the live project (owner's confirmation); postflight all checks true. Not deployed; no Supabase project changed. Evidence and details: `docs/1.2.7-review/LIBRARY_127_CHANGES.md`.
@@ -11,6 +47,22 @@ Status: released 2026-12-18. ChatGPT approved round 3 (commit 0cf2fb5); the owne
 - Compatibility: 1.2.5 and 1.2.6 app copies keep working; 1.2.4-or-older copies can no longer mark workouts received (they still save them locally).
 - Round 1: PR #4 (merged as documentation only; no app file changed). Round 2: PR #7 (see HANDOFF.md), including an automated end-to-end run (`sql/e2e127/`, 44/44) of the real apps against real PostgREST: migration, old app copies, reconciliation, race, API security, rollback and re-apply.
 - Not included: the custom-exercise muscle mapping fix (`mus()`) mentioned in the exercise audit; it is not part of this candidate.
+
+## Unreleased — Library 1.2.8 exercise media (Phase 23A-C technical side)
+
+- Exercise demonstrations from ChatGPT's original clip set can show on the exercise screen and library detail (tap "Play demonstration"), with posters in the How-To panel, picker, library and workout rows. Only clips approved by a coach and the owner (D-007) can ever show; none are approved yet, so the app looks exactly like 1.2.7.
+- One clip at a time, muted, no autoplay by default; falls back to the poster, then the old picture, on any error. Optional offline copy of played clips (off by default). No stored data changes.
+- Tested 2026-12-18 on Linux/Chromium with the real clips. Details: docs/PHASE_23BC_PLAYER_CACHE.md.
+
+## Unreleased — Library 1.2.8 data (exercise D1)
+
+- 17 logged exercise names point at the right library definition (for example split squat now shows the rear-foot-elevated (Bulgarian) split squat instead of a hamstring stretch; lateral cable raise shows a standing cable lateral raise). Only the name → definition table changes; no stored data, names, history or PRs change.
+- 2026-12-17: owner confirmed split squat, cable bench press, assisted pull up (bands), clap push up; lateral cable raise corrected. Tested on the 1.2.7 candidate round 2: 1,530 passed, 0 failed. Ships after 1.2.7. Details: docs/LIBRARY_128_D1.md.
+
+## Unreleased — Library 1.2.8 custom-exercise muscles
+
+- Muscle chips, charts and the muscle map now count all muscles picked for a custom exercise (before, 8 of 13 choices were dropped, for example quads and hamstrings). Built-in exercises unchanged.
+- Built 2026-12-17; tested on 1.2.7 candidate r2 + D1: 1,538 passed, 0 failed. Not published. Details: docs/LIBRARY_128_MUS.md.
 
 ## Library 1.2.6 — reviewed release candidate
 

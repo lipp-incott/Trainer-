@@ -1,6 +1,6 @@
 # Trainer Log — Project status
 
-Last updated: 2026-12-18 (Library 1.2.7 released)
+Last updated: 2026-12-18 (1.2.7 released; 1.2.8 integration branch created; Phase 22A merged, 22B and 22C ready for review)
 
 ## Current baseline
 
@@ -13,10 +13,11 @@ Last updated: 2026-12-18 (Library 1.2.7 released)
 
 | Workstream | Owner | Status | Next deliverable |
 | --- | --- | --- | --- |
+| Library 1.2.8 integration | Claude 1 (main implementation thread) | **Released 2026-12-18 by owner authorization (PR 16)**; animations held (no clip enabled). Live smoke test not run before release (owner override); runs post-release. | Post-release smoke test with test accounts; owner phone checklist; 1.2.9 deferrals (zero-weight quirk, cross-tab cache) |
 | Library 1.2.7 correction | Main Claude implementation thread | **Released 2026-12-18.** App: PR #8 merged at 01:17 UTC (merge 8a3acf9); `main` serves index.html 1c684d70…07ec and client/app.html 5313faf4…4ed3, the approved round-3 builds (checked through the GitHub API; the GitHub Pages site itself could not be fetched from Claude's environment). Database: the owner ran the migration ("Success. No rows returned") and the postflight; postflight output (`docs/1.2.7-review/raw/production/postflight_2026-12-18.csv`): all 11 checks true, 1 workout_logs row, 1 marked for re-check, rollback backup 7 rows (definitions + permission lists + legacy grant), fingerprint 26cacbf2…. The owner confirmed in words (2026-12-18 01:23 UTC, not by screenshot) that this was the live project. Not recorded: the preflight output (no fingerprint to compare; the migration changes no workout data, as tested). | Owner's first coach sync on the phone (re-checks the one existing workout). Then Library 1.2.8 verification (PR #5). Evidence: `docs/1.2.7-review/`, `docs/RELEASE_1.2.7_RUNBOOK.md` |
-| Phase 22 mobile UX/navigation | Dedicated Claude planning thread | Audit + proposal done; open questions decided 2026-12-17 (D-008). Build waits for verified 1.2.7 | [Proposal](https://claude.ai/artifact/1JFo7YhD4ae2GPBoVrJX7V) |
-| Phase 23 exercise animation/media | ChatGPT media workstream | Research/design may proceed | Asset specification, reviewed original demonstrations and integration proposal |
-| Exercise catalog | Exercise-library research thread | Ready for review (2026-12-17): read-only audit done, D1–D12 settled by Claude at owner's request; nothing implemented | Owner go-ahead to implement D1 (definition-only repoints) after 1.2.7 ships |
+| Phase 22 mobile UX/navigation | Claude 2 (Phase 22 thread) | **22A merged into release/1.2.8 (PR 11); 22B ready for review (PR 13); 22C ready for review (stacked on PR 13)** (2026-12-18). 22A: Built from the approved prototype on the released 1.2.7 files: rest timer docked in the logging sheet with a top-bar mini timer, finish check, RIR wording, "x of y exercises · a of b sets", keep screen on (Settings switch), background redraws wait while a set field is typed in. Sync code byte-identical to 1.2.7 (84 definitions). Phase 22 suite 58 checks, 0 failed (8 pending = tracks B/C); full regression results in HANDOFF. 22B and 22C next, each its own PR. Prototype PR #6 stays a draft and is never merged. | ChatGPT review of the 22A PR; then 22B |
+| Phase 23 exercise animation/media | ChatGPT (assets, standards, review); Claude 3 (technical: PR 5) | Clips: first batches in review (PR 10 merged, PR 12 open). Technical 23A-C built on PR 5 (gate, player, cache), no clip approved yet | Coach review + owner D-007 approval per clip, then media/approvals.json; real-phone checks |
+| Exercise catalog | Exercise-library research thread | Ready for review (2026-12-17): D1 with owner's mapping corrections, tested on 1.2.7 candidate r2 (1,530 passed, 0 failed); mus() custom-exercise fix built (separate patch, D-011), 1.2.7 r2 + D1 + fix: 1,538 passed, 0 failed | Re-run on approved 1.2.7; publish only after 1.2.7 is live, with owner approval |
 | Independent verification | ChatGPT technical lead | Awaiting 1.2.7 deliverables | Findings and release recommendation |
 
 ## Release gates

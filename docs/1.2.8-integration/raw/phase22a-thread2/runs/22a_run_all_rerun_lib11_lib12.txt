@@ -1,0 +1,10 @@
+  lib12_test                 PASS     73 passed   0 failed  (expected 73)  14s
+  lib11_test                 PASS    183 passed   0 failed  (expected 183)  32s
+  lib11_regress_test         PASS     17 passed   0 failed  (expected 17)  5s
+
+
+TOTAL: 273 checks passed, 0 failed across 3 runs; 0 suite(s) not passing
+Requests to Supabase that were not mocked: 0 (must be 0)
+Other external requests blocked by the guard: 15 (fonts etc., harmless)
+RESULT: ALL PASSED
+Results written to /tmp/w22/results
