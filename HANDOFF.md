@@ -152,3 +152,29 @@ Copy this block for every milestone or transfer:
 - Open questions / approval needed: none. The release is authorized; the owner merges the release PR only after postflight passes.
 - Recommended next task: after the owner reports a merge, verify the files on main and record the release; then Library 1.2.8 verification.
 - Review owner: product owner
+
+### 2026-12-18, Library 1.2.7 released (main implementation thread)
+
+- Date/time: 2026-12-17, about 5:20 PM PT (2026-12-18 01:20 UTC)
+- Workstream / phase: Library 1.2.7 release
+- Status: Released. App verified on main. Database postflight: all checks true (raw CSV in docs/1.2.7-review/raw/production/); live project confirmed by the owner in words (not by screenshot).
+- Baseline branch + commit SHA: main 8a3acf9 (PR #8 merge). PR #7 was also merged (same content as PR #8 without the app files).
+- Completed changes: index.html 1c684d70…07ec, client/app.html 5313faf4…4ed3, client/index.html unchanged f8ad3dca…74; checked on main through the GitHub API after the merge.
+- Tests executed: hash check of the three files on main (match). All pre-release results in docs/1.2.7-review/raw/round3/.
+- Tests not executed and why: live GitHub Pages fetch (host not reachable from Claude's environment); live database queries (no access by design; the owner's postflight output is the evidence and is still to be recorded); iPhone/Safari, Windows.
+- Risks, migration and rollback: docs/RELEASE_1.2.7_RUNBOOK.md, "If something is wrong after publishing".
+- Open questions / approval needed: none.
+- Recommended next task: record the postflight output; then Library 1.2.8 verification (PR #5), then Phase 22.
+- Review owner: product owner
+
+### 2026-12-18, Library 1.2.8 integration branch (Claude 1)
+
+- Date/time: 2026-12-17, about 5:40 PM PT (2026-12-18 UTC)
+- Workstream / phase: Library 1.2.8 integration
+- Status: In progress.
+- Baseline branch + commit SHA: `release/1.2.8` from main c7d5e41 (1.2.7 live: index.html 1c684d70…07ec, client/app.html 5313faf4…4ed3).
+- Scope and acceptance criteria: ROADMAP.md "Library 1.2.8"; D-013.
+- For other threads: open workstream PRs with base `release/1.2.8`, not `main`. Rebase open PRs (#5 Thread 3, #6 Thread 2) onto it. Claude 1 merges after ChatGPT review and the combined gate. Keep `client/app.html` generated from `index.html` (tests/build_client_app.py), never hand-edited.
+- Tests executed: none yet on this branch (no code change; identical to main).
+- Recommended next task: Claude 1 adds the automated suite to the repository for the gate.
+- Review owner: ChatGPT technical lead, then product owner
