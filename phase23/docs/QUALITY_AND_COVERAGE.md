@@ -32,3 +32,6 @@ See [BATCH_3_REPORT.md](BATCH_3_REPORT.md). Current: 81 unique rendered IDs, 64 
 
 ## Batch 4 update (current)
 See [BATCH_4_REPORT.md](BATCH_4_REPORT.md). Current: 97 unique rendered IDs, 84 QC-pass candidates (9.09% of catalog), 13 held and 827 pending. Sixteen superseded versions retained. 24 new continuous clips passed measurable technical checks. Five previously held IDs progressed, fifteen new IDs passed producer QC, and four batch-local clips held. No automatic activation.
+
+## Batch 5 update (current)
+See [BATCH_5_REPORT.md](BATCH_5_REPORT.md). Current: 97 unique rendered IDs, 95 QC-pass candidates (10.28% of catalog), 2 held (Power Clean and Power Snatch), 827 pending. All 13 prior holds re-rendered, 11 progressed. 29 superseded versions retained. All 13 new continuous videos passed measurable technical checks; geometric reach check added. No automatic activation.

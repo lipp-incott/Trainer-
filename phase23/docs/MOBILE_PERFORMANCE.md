@@ -24,3 +24,6 @@ Current 51 latest videos: 1,575,290 bytes; posters: 417,357 bytes. 45 candidate 
 
 ## Batch 4 measured update (current)
 97 latest videos: 3,080,575 B; posters: 796,632 B. 84 candidate videos: 2,484,461 B; candidate posters: 694,095 B (combined 3,178,556 B). Median latest video 29,930 B; largest 79,081 B. New batch median whole-file local decode 166.2 ms; max 525.2 ms. All 24 clips decoded (2,400 frames), max latest seam pixel MAD 0.8543/255. All files under per-asset caps; durations now 3–6 seconds (stepping/landing sequence needs more time). No verified mobile browser/device, memory, energy or startup benchmark. Load only on user request.
+
+## Batch 5 measured update (current)
+97 latest videos: 3,181,237 B; posters: 796,482 B. 95 candidate videos: 3,013,353 B; candidate posters: 780,803 B (combined 3,794,156 B). Median latest video 30,362 B; largest 87,349 B. New batch median local decode 187.0 ms; max 522.5 ms. All 13 clips decoded (1,488 frames), max latest seam MAD 0.786/255. All per-asset caps passed; synchronized overhead camera already rasterized into halo videos, no second player. No verified actual mobile browser/device benchmark.
