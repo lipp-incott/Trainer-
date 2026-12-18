@@ -262,3 +262,11 @@ Copy this block for every milestone or transfer:
 - Not verified: real iOS/Android phones, VoiceOver/TalkBack, slow-network timing, memory. Details: docs/PHASE_23BC_PLAYER_CACHE.md.
 - Decision IDs: integration gave PR #11 D-016, so the Phase 23 technical row is D-019 (D-018 went to Phase 22C at integration); the variation rule stays D-014.
 - 2026-12-18 ChatGPT refinements 1-5 done (stale async loads, serialized cache bookkeeping with absolute keys, observer cleanup, tests B38-B45, merged release/1.2.8). Rebuild: release/1.2.8 index.html -> tools/lib128_media_patch.py (replaces the PR 5 block in place) -> build_client_app.py. lib128_media_test 45; expected total 1,661. Raw: docs/lib128-raw/full_suite_pr14_refinements.txt.
+
+### 2026-12-18, final integration: PR #13, #15, #14 into release/1.2.8 (Claude 1)
+
+- Merged in order #13 (45c9de7), #15 (3df7702), #14 (e341733). App merged without overlap; client regenerated (identical). DECISIONS: PR 14's D-018 renumbered D-019.
+- New suite testkit/tests/lib128_integration_test.py (17): player + swipes, Back during playback, repeated navigation, accessibility, stored workouts.
+- Tests: full 1,686/0 on the merge (before the new suite was registered) + new suite 17/17 via run_all (with isolation_audit, guard_selftest); E2E 44/44 with the combined apps. Expected total 1,703. Raw: docs/1.2.8-integration/raw/gate-03-final/.
+- Report: docs/1.2.8-integration/RELEASE_READINESS.md. Not verified: real devices, VoiceOver/TalkBack, real Supabase, Windows.
+- Next: ChatGPT final review of this commit; owner final approval; release PR to main.
