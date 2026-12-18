@@ -40,3 +40,6 @@ Full regression 1,686/0; cross-feature 17/17; end-to-end with real PostgreSQL + 
 
 ## Recommendation
 **NO-GO until the live smoke test passes; then GO** (publish = owner merges PR #16, followed by the phone checklist and the post-deployment smoke tests, with rollback ready). Nothing else blocks.
+
+## Owner decision (2026-12-18 07:05 UTC)
+The owner authorized publishing ("make it live") after reading the NO-GO-until-smoke-test recommendation. **The live smoke test was NOT run before publishing (owner override).** Rollback to 1.2.7 is ready (ROLLBACK_AND_SMOKE.md, no SQL). The live smoke test runs after release as soon as the test-account sign-ins are available; the owner phone checklist runs right after publishing.

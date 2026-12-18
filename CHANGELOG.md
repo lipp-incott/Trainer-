@@ -2,6 +2,10 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## Library 1.2.8 — released 2026-12-18
+
+D1 exercise-name fixes and custom-exercise muscles; Phase 22A/B/C (docked rest timer, finish check, RIR wording, keep screen on, compact header, zoom, contrast, accessible tabs and dialogs, swipes off by default, phone Back); Phase 23 player, approved-only allowlist and optional offline cache with no clip enabled (animations held). No database change. Evidence: docs/1.2.8-integration/. Live smoke test not run before release (owner override).
+
 ## Library 1.2.8 — in development (not released)
 
 ### Phase 22C swipe gestures and phone Back (2026-12-18, PR from `claude/phase22-c` into `release/1.2.8`, stacked on 22B, ready for review)
