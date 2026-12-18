@@ -44,12 +44,13 @@
   "phase20_test": 68,
   "phase21_1_test": 93,
   "phase21_test": 97,
-  "phase22_test": 106,
+  "heatmap129_test": 35,
+  "phase22_test": 108,
   "progdash_test": 11,
   "release_check": 1,
   "reliab_test": 9,
   "scenario_check": 50,
   "workflow_test": 23
  },
- "total": 1736
+ "total": 1773
 }
