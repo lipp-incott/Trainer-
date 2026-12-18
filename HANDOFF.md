@@ -277,3 +277,9 @@ Copy this block for every milestone or transfer:
 - Tests: `python testkit/tests/run_all.py` (raw output in `docs/1.2.9-gestures/raw/`). Phase 22 suite 106 checks.
 - Not verifiable here: real iPhone/Android touch feel, iPhone home-screen edge swipe on a device. Gestures stay off by default (D-020).
 - Rollback: `docs/1.2.9-gestures/ROLLBACK.md`.
+
+### 2026-12-18 — Library 1.2.9 heatmap UI (Claude 2)
+- Build on release/1.2.9: `tools/lib129_heatmap_patch.py` (after Claude 3's recovery patch if present; works without it, recovery then grey), then `testkit/tests/build_client_app.py`.
+- Tests: `testkit/tests/heatmap129_test.py` (35, recEst stubbed for colour checks), phase22 108.
+- Swap the character: set `HM_ART` (inline) or `HM_ART_URL` (JSON) in index.html; manifest = `{views:[{id,label,a,img,w,h,regions:{chest:["x y x y …"],…}}]}` using the 13 MORD keys. Real artwork needs per-view muscle regions drawn on it.
+- Not verifiable here: real-phone feel of rotate/pinch, iOS Safari pointer behaviour.

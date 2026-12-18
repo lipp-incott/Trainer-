@@ -4,6 +4,11 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 
 ## Library 1.2.9 candidate — gestures (draft, not released)
 
+- Muscles card (Progress): Recovery / Training volume switch. Recovery colours the body by estimated fatigue (grey no data, green low, yellow mild, orange recovering, red high) and tapping a muscle shows status, last trained, direct and indirect sets, trend, contributing exercises and recent workouts. Volume uses a blue scale with Workout, 7, 14 and 30 day periods (Month, 3 months, All, Custom kept) and names muscles with little or no work.
+- Character viewer: swipe to rotate (simulated turntable of the built-in front/rear map; the character art is swappable), pinch to zoom, Front / Rear buttons. Rotating never changes tabs.
+- Collapsed Muscle recovery card on the coach Workout tab and the client Training tab when no workout is in progress.
+- Back from either screen edge in the iPhone home-screen app.
+
 - Swipes (still off by default, Settings > Workout) are now decided while the finger moves, so they are no longer lost when Android cancels the touch to scroll; icons no longer block a swipe; no 0.8 s time limit; the whole client page counts except exercise rows, calendars and charts; in the logging sheet everything above the set rows swipes exercises; an open keyboard is closed first.
 - Swipe down closes any sheet or pop-up (Workout summary, More, the logging sheet from its header), only when its content is scrolled to the top, never from set rows, fields, wheels or the rest timer.
 - Swipe between Home, Clients and Calendar.
