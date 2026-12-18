@@ -13,6 +13,9 @@ DB={'clients':[{'id':'c1','name':'Qian Li','goal':'','inj':'','nt':'','bw':[],'g
   'prg':{'id':'pg1','src':'','name':'Block','start':start,'days':[{'id':'d1','name':'Push','ex':[{'id':'e1','n':'Bench Press','s':'3','r':'5','w':'100'}]}]}}],'tpl':[]}
 PREF={'s':'name','v':'list','mig1':1}
 BASE=datetime.datetime.now(datetime.UTC).replace(microsecond=0)-datetime.timedelta(minutes=30)
+def imUs_py(v):
+    if not v:return 0
+    d=datetime.datetime.fromisoformat(str(v).replace('Z','+00:00'));return int(d.timestamp())*1_000_000+d.microsecond
 def ts(sec,us=0,z='+00:00'):
     """server-style text: microseconds, trailing zeros trimmed, '+00:00' (what PostgREST sends)"""
     t=BASE+datetime.timedelta(seconds=sec,microseconds=us);s=t.strftime('%Y-%m-%dT%H:%M:%S')
@@ -107,6 +110,22 @@ with sync_playwright() as p:
     chk('REC7 a failed verification keeps the held item (one copy) and is retried: verified on the next sync',len(h1)==1 and len(HELD())==1 and row('k5')['imported_rev']==1,(h1,HELD(),row('k5')))
     clean();put('k6',100,ts(250),imported_at=ts(251));M.bodies=[];fetch()
     chk('REC8 database not upgraded: no re-check requests, nothing held, behaviour as 1.2.6',not HELD() and nS('k6')==0 and not M.bodies,(HELD(),M.bodies))
+    # ---- REC9-REC12 (review round 3): the re-check must SAVE and VERIFY the revision it confirms on this device BEFORE the cloud is told ----
+    SNAP="()=>{window.__o=window.__o||sbReq;window.__ack=[];sbReq=async(p,x)=>{if(String(p).startsWith('rpc/mark_log_imported')){let d={};try{d=JSON.parse(localStorage.getItem('trainerlog1')).clients[0].imu||{}}catch(e){}__ack.push(d)}return __o(p,x)}}"
+    UNSNAP="()=>{if(window.__o){sbReq=window.__o;delete window.__o}}"
+    clean();M.revdb=1;put('k9',100,ts(260),rev=1);fetch()
+    put('k9',100,ts(262),rev=2,imported_at=ts(263),imported_rev=0);ev(SNAP);del M.bodies[:];fetch();acks=ev("window.__ack");ev(UNSNAP)
+    imu9=ev("(db.clients[0].imu||{})['cl_k9']||''")
+    chk('REC9 re-check of an acknowledged revision whose content this device holds (same 100 lb, newer time): the exact revision time is saved on the device and read back BEFORE it is acknowledged',row('k9')['imported_rev']==2 and len(acks)>=1 and imUs_py(acks[0].get('cl_k9'))==imUs_py(ts(262)) and imUs_py(imu9)==imUs_py(ts(262)) and not HELD(),(row('k9'),acks,imu9,HELD()))
+    r9=dict(row('k9'));r9.update({'updated_at':ts(261),'data':{'v':2,'s':{'id':'k9','date':D(3),'name':'W','fin':True,'ex':[X('Bench Press',120,5)]}},'rev':1,'imported_rev':None,'imported_at':None})
+    o=ev("(r)=>{const x=clgDo2(r);sv();return x.m&&x.m.k}",r9)
+    chk('REC10 ...so an OUTDATED revision (120 lb, from between the two) arriving later is held as older, NOT accepted over the confirmed one',o=='conflict' and W('k9')=='100',(o,W('k9')))
+    clean();M.revdb=1;put('k11',100,ts(270),rev=1);fetch()
+    put('k11',100,ts(272),rev=2,imported_at=ts(273),imported_rev=0);del M.bodies[:]
+    ev("()=>{window.__sv=svNow;svNow=()=>false}");fetch();ev("()=>{svNow=window.__sv}")
+    chk('REC11 if saving on this device fails during the re-check, NOTHING is acknowledged (stays "check again" in the cloud)',row('k11')['imported_rev']==0 and not M.bodies,(row('k11'),M.bodies))
+    fetch()
+    chk('REC12 ...and the next sync, with saving working again, confirms it (imported_rev 2) with the time saved',row('k11')['imported_rev']==2 and imUs_py(ev("(db.clients[0].imu||{})['cl_k11']||''"))==imUs_py(ts(272)),(row('k11'),ev("db.clients[0].imu")))
     # ======== V. Library 1.2.5 "check again" entries (item 6) ========
     def ver(q):ev("(q)=>localStorage.setItem('tl_clgver',JSON.stringify(q))",q)
     # V1: the device had revision A; a legacy acknowledgement later hid revision B (acknowledged without being seen)

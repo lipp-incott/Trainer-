@@ -97,3 +97,19 @@ Copy this block for every milestone or transfer:
 - Dependencies / overlapping work: none new. `mus()` stays out of 1.2.7 (exercise thread).
 - Recommended next task: ChatGPT re-review of PR #7 including `sql/e2e127/`.
 - Review owner: ChatGPT technical lead, then product owner
+
+### 2026-12-18, Library 1.2.7 correction, review round 3: two remaining issues (main implementation thread)
+
+- Date/time: 2026-12-17, about 4:40 PM PT (2026-12-18 UTC)
+- Workstream / phase: Library 1.2.7 corrective update
+- Status: Ready for review (round 3, PR #7). Not in production; staging skipped by owner decision (D-012).
+- Baseline branch + commit SHA: main 6f8299f (serves 1.2.6); PR #7 branch `claude/lib127-review-r2`.
+- Scope and acceptance criteria: owner-reported issues 1 (re-check must save and verify revision information before acknowledging) and 2 (rollback must restore all original function permissions), each reproduced by a failing test first.
+- Completed changes: engine127.js `clgRecon` + new `clgRecSave`; `lib127_revision_guard.sql` saves `acl:` rows; `lib127_rollback.sql` restores them; new `sql/sandbox127/test_rollback_permissions.py`; `lib127_test.py` REC9–REC12; `test_migration_127.py` U7 extended; e2e stand-in lets the owner role write auth.users (as in Supabase) so the staging scripts run as that role. Candidate SHA-256: index 1c684d70…07ec, client/app 5313faf4…4ed3, client/index unchanged.
+- Tests executed (Linux; PostgreSQL 16.15; PostgREST 12.2.3; Playwright 1.63/Chromium): before the fix, REC9–REC12 fail (4 of 51) and RP3–RP7 fail (5 of 8). After: lib127_test 51/51; rollback permissions 8/8; DB 49/49 (run 1 failed U7 on the old expected row list; extended and passed); staging scripts 13/13, 10/10; production read-only checks pass; full regression 1,524 passed, 0 failed, 42 runs, 0 unmocked; end-to-end 44/44. Raw: docs/1.2.7-review/raw/round3/.
+- Tests not executed and why: real Supabase (staging skipped by D-012; production only after approval); iPhone/Safari, VoiceOver; Windows run-tests.ps1.
+- Risks, migration and rollback: rollback re-issues grants as the role running it, so "granted by" may differ; rights identical. Saved permission lists come only from the first run.
+- Open questions / approval needed: ChatGPT approval of PR #7, then the owner's final go for production and publication.
+- Dependencies / overlapping work: Library 1.2.8 (PR #5) and Phase 22 follow 1.2.7.
+- Recommended next task: ChatGPT re-review of PR #7 (round 3).
+- Review owner: ChatGPT technical lead, then product owner

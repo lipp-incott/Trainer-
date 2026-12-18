@@ -1,8 +1,16 @@
 # Library 1.2.7 (proposed corrective update): findings, changes, evidence
 
-**Status: Ready for independent review (round 2). Not published, not installed in any Supabase project, Phase 22 not started.**
+**Status: Ready for independent review (round 3: the two remaining issues fixed). Not published, not installed in any Supabase project, Phase 22 not started.**
 Baseline: Library 1.2.6 as published (`app/index.html` SHA-256 `be8ca7ec…0c87`, repository `main` at `2cd693b`).
 Environment for every result below: Linux container, PostgreSQL 16.15 (throw-away local server with Supabase stand-ins and the unmodified phase 0–6 SQL), Python 3.13, Playwright 1.63 with Chromium 158, mocked Supabase API. No real Supabase, iPhone or Windows run.
+
+## Review round 3 (two remaining issues): changes
+| # | Issue | Reproduced on the round-2 candidate | Change | Tests after the fix |
+|---|---|---|---|---|
+| 1 | Re-check of pre-1.2.7 acknowledgements acknowledged a confirmed revision without first saving that revision on the device | `lib127_test`: REC9–REC12 fail (`raw/round3/lib127_test_before_fix_on_round2_candidate.txt`, 51 checks, 4 failed). REC10 shows the impact: an outdated 120 lb revision arriving later was **accepted** over the confirmed 100 lb one | `clgRecon` (engine127.js): for a confirmed row (revision recorded / same content / same dismissed content) the exact revision time is recorded as the newest accepted for that workout (`imAccept`, never moves backwards), saved, and **read back** (`clgRecSave`) before `mark_log_imported_rev` is called. If the save or read-back fails, nothing is acknowledged and the row stays "check again" for the next sync. Held items were already saved and checked first. No data-structure change (uses the existing `imu` record). | REC9–REC12 pass; `lib127_test` 51/51 |
+| 2 | Rollback restored only the legacy function's "granted/revoked" state, not every permission | `sql/sandbox127/test_rollback_permissions.py`: RP3–RP7 fail (`raw/round3/rollback_permissions_before_fix.txt`, 8 checks, 5 failed): hand-changed or default permissions on `guard_logs()` and both `mark_log_imported` overloads came back wrong | The migration saves each affected function's exact permission list (`acl:<function>` rows in `tl_schema_backup`, `DEFAULT` when never changed) together with the definitions on the first run only. The rollback removes every current grant on those functions and grants the saved list back (grantee, right, grant option). Older installs without saved lists keep the previous behaviour. Grants are re-issued by the role running the rollback (in Supabase, the project owner), so the "granted by" field can differ from the original; the rights themselves are identical. | RP1–RP8 pass (normal, hand-changed, run-twice, default list, migrate-rollback-migrate-rollback); DB suite 49/49 (U7 now also checks the saved lists) |
+
+Candidate SHA-256 changed (see below). Run 1 of the DB suite after the fix failed only U7, whose expected list of backup rows did not yet include the new permission rows; the check was extended (it now also compares each saved list with the original) and passed (`raw/round3/test_migration_127_round3_run1_U7_old_expectation.txt`, unedited).
 
 ## Review round 2 (ChatGPT initial review of PR 4): changes
 | # | Finding | Change | Tests |
@@ -39,8 +47,8 @@ Environment for every result below: Linux container, PostgreSQL 16.15 (throw-awa
 The app files are deliberately not committed, so GitHub Pages keeps serving 1.2.6. Reproduce them exactly from this repository's 1.2.6 files: `patch index.html < docs/1.2.7-review/app-code/1.2.6-to-1.2.7-coach-app.diff` and `patch client/app.html < docs/1.2.7-review/app-code/1.2.6-to-1.2.7-client-app.diff` (checked: the results match the SHA-256 below). Or, from the published 1.2.6 release folder: `python3 tools/lib127_patch.py && python3 tests/build_client_app.py`. Expected SHA-256:
 
 ```
-65e0827f54fdad6feba4250b576025c0851cdb19c6b21fca4f5e67294b723bc9  app/index.html
-0ad9798b067d9584622e9056dafb282bbd0c5fe2ac6a2925b8cb3fe52e8023dd  app/client/app.html
+1c684d707ef3cdeea337532b2e51d6cbc549907c183ccf49f3ad4daa9a2607ec  app/index.html
+5313faf47236c26a9576452683fed5c0fe76308a59bd87c5abdcb56819194ed3  app/client/app.html
 f8ad3dcac4ce28b0abd3c49537e98cf4f86e9e56fdbf31d01917e537be5b2474  app/client/index.html
 ```
 `client/index.html` is unchanged from 1.2.6.
@@ -68,6 +76,10 @@ f8ad3dcac4ce28b0abd3c49537e98cf4f86e9e56fdbf31d01917e537be5b2474  app/client/ind
 | `lib127_test.py` on the unmodified 1.2.6 app (shows the defects) | 27 failed as expected: P1–P5, R2, R6, REC1–REC7, V1–V5, V3, V7, V8, V10, T6, T8, T9, T10, T12 (`lib127_test_on_126.txt`) |
 | Full regression, 1.2.6 baseline here | 1,473 passed, 0 failed, 41 runs (`full_suite_126_here.txt`) |
 | Full regression, 1.2.7 round 1 | 1,501 passed, 0 failed, 42 runs (`full_suite_127_round1.txt`) |
+| **Round 3: full regression** (`raw/round3/full_suite_127_round3.txt`) | **1,524 passed, 0 failed, 42 runs; 0 unmocked Supabase requests** |
+| **Round 3: 1.2.7 database suite / rollback permissions / staging scripts / production read-only checks** | **49/49**, **8/8**, **13/13 and 10/10** (now run as the non-superuser owner), fingerprints identical and all checks true (`raw/round3/`) |
+| **Round 3: app suite `lib127_test`** | **51/51** (`raw/round3/lib127_test_on_127_round3.txt`) |
+| **Round 3: end-to-end, real PostgREST + real apps** | **44/44** (`raw/round3/e2e_round3.txt`) |
 | **Full regression, 1.2.7 round 2** | **1,520 passed, 0 failed, 42 runs; 0 unmocked Supabase requests** (`full_suite_127_round2.txt`) |
 | **End-to-end, real PostgREST + real apps** (`sql/e2e127/run_e2e.py`, added after round 2) | **44 passed, 0 failed** (`e2e_run2_44of44.txt`). The first run was 43/44: E35 compared permission lists as ordered text and PostgreSQL listed the same grants in another order after rollback; the check now compares them as sets (`e2e_run1_43of44_test_bug.txt`, unedited). No app, SQL migration or test-suite file changed between the runs. |
 | PostgREST error codes the 1.2.7 fallback relies on (real PostgREST 12.2.3, 1.2.6 database) | missing column `42703` (HTTP 400), missing function `PGRST202` (HTTP 404) (`postgrest_error_codes.txt`) |

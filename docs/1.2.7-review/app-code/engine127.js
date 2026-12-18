@@ -68,11 +68,18 @@ async function clgRecon(){if(CLG.norev||CLG.norevfn||CLG.recBusy)return 0;CLG.re
    const o=c.sessions.find(x=>x.id==s.id),seen=c.imu&&c.imu[s.id]&&imUs(c.imu[s.id])===imUs(r.updated_at),same=o&&o.cl&&o.cl.ih===s.cl.ih,dis=c.imd&&c.imd[s.id]&&c.imd[s.id].ih===s.cl.ih;
    if(!(seen||same||dis)){imConflict(c,s,'found while re-checking workouts acknowledged before Library 1.2.7: this version may never have reached this device','recheck',r.updated_at);
     if(!clgPersist([{cid:c.id,sid:s.id,ih:s.cl.ih,ua:r.updated_at,k:'conflict'}])){clgPFail(1);continue}held++}
+   else{/* confirmed: record exactly this revision as the newest one accepted on this device (never moves backwards), save it and
+          read it back BEFORE telling the cloud. Otherwise an older revision arriving later could look newer than what was confirmed. */
+    imAccept(c,s.id,r.updated_at);if(!clgRecSave(c.id,s.id,r.updated_at)){clgPFail(1);continue}}
    const a=await clgAck1(r);if(a.k==='ok')n++}
   last=rows[rows.length-1];if(rows.length<200)break}}
  finally{CLG.recBusy=0}
  if(held)toast(held+' earlier client workout'+(held==1?'':'s')+' could not be confirmed as received and '+(held==1?'is':'are')+' waiting in “Updates needing review”.','err');
  return n}
+/* Verified save of a confirmed revision: the save must succeed AND reading this device's storage back must show that revision
+   (or a newer one) recorded for that workout. */
+function clgRecSave(cid,sid,ua){let ok=false;try{ok=!!svNow()}catch(e){ok=false}if(!ok)return false;
+ try{const d=JSON.parse(localStorage.getItem(K)),c=d.clients.find(z=>z.id===cid);return !!(c&&c.imu&&c.imu[sid]&&imUs(c.imu[sid])>=imUs(ua))}catch(e){return false}}
 async function clgAuto(){try{const n=await clgVerRun();if(n)toast(n+' earlier client workout update'+(n==1?' was':'s were')+' checked again and imported.','info')}catch(e){}
  try{await clgRecon()}catch(e){}return clgAuto126()}
 /* ---- Rest wheels: each wheel has its own state and its own save timer. A value is saved only while a gesture of the person is

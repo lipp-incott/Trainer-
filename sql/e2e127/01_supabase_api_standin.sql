@@ -9,7 +9,7 @@ grant anon, authenticated, service_role to authenticator;
 -- supa_postgres plays Supabase's "postgres" role: owns the database and schema public, bypasses RLS, is NOT a superuser.
 grant anon, authenticated, service_role to supa_postgres;
 grant usage on schema auth to supa_postgres;
-grant select, references on auth.users to supa_postgres;
+grant select, insert, update, delete, references on auth.users to supa_postgres;   -- as Supabase's postgres role can
 alter default privileges for role supa_postgres in schema public grant all on tables to anon, authenticated, service_role;
 alter default privileges for role supa_postgres in schema public grant all on functions to anon, authenticated, service_role;
 alter default privileges for role supa_postgres in schema public grant all on sequences to anon, authenticated, service_role;

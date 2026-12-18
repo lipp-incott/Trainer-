@@ -21,7 +21,7 @@
 --      and passes the new guard. The legacy mark_log_imported(client, log) is RETIRED: signed-in users can no longer call it
 --      (it cannot check the revision). Its body is replaced so that, if it is ever re-enabled, its acknowledgements are recorded
 --      as unverified (imported_rev 0). The previous permission is saved and restored by the rollback.
---   e. NEW private tables tl_schema_backup (exact previous function definitions, for rollback) and tl_ack_calls
+--   e. NEW private tables tl_schema_backup (exact previous function definitions and permission lists, for rollback) and tl_ack_calls
 --      (which acknowledgement each trainer account used, and when: 'seen_updated_at' = 1.2.5/1.2.6, 'rev' = 1.2.7,
 --      'legacy' only if it is ever re-enabled), with its private helper tl_ack_note().
 --      Row level security on, no grants: not reachable through the app's API.
@@ -35,6 +35,14 @@
 create table if not exists public.tl_schema_backup(name text primary key, def text not null, saved_at timestamptz not null default now());
 alter table public.tl_schema_backup enable row level security;
 revoke all on public.tl_schema_backup from public, anon, authenticated;
+-- ...and the exact permission list of each of those functions ('DEFAULT' = never changed), so the rollback restores it exactly.
+-- Saved only together with the definitions on the first run, never from a state this script already changed.
+insert into public.tl_schema_backup(name,def)
+  select 'acl:'||p.oid::regprocedure::text, coalesce(p.proacl::text,'DEFAULT') from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+  where n.nspname='public' and p.oid::regprocedure::text in
+    ('guard_logs()','mark_log_imported(uuid,text)','mark_log_imported(uuid,text,timestamp with time zone)')
+    and not exists (select 1 from public.tl_schema_backup where name='guard_logs()')
+on conflict (name) do nothing;
 insert into public.tl_schema_backup(name,def)
   select p.oid::regprocedure::text, pg_get_functiondef(p.oid) from pg_proc p join pg_namespace n on n.oid=p.pronamespace
   where n.nspname='public' and p.oid::regprocedure::text in

@@ -1,0 +1,10 @@
+PASS RP1 normal 1.2.6 permissions: after migrate + rollback every affected function has exactly the permissions it had
+PASS RP2 setup: the migration still applies its own rules on top of that state (legacy closed to everyone, anonymous cannot acknowledge, guard closed)
+PASS RP3 hand-changed permissions: after rollback each of the three functions has EXACTLY its earlier permission list (grantees, rights, grant options)
+PASS RP4 ...and the same effective EXECUTE right for PUBLIC, anon, authenticated and service_role
+PASS RP5 migration run twice before the rollback: the permissions saved by the FIRST run are restored
+PASS RP6 a function that had the DEFAULT permissions (owner and PUBLIC) gets exactly those back
+PASS RP7 migrate, rollback, migrate again, rollback again: still exactly the original permissions
+PASS RP8 nothing of 1.2.7 is left after the rollback (no backup table, no new function, no new columns)
+
+rollback permissions: 8 passed, 0 failed, 8 checks

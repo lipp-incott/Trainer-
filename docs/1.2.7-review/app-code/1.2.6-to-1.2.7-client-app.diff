@@ -1,5 +1,5 @@
---- /tmp/lib/Trainer-Log-Library-1.2.6/app/client/app.html	2026-12-17 16:05:10.000000000 +0000
-+++ /tmp/w127/app/client/app.html	2026-12-17 22:13:42.600630580 +0000
+--- 1.2.6/client/app.html
++++ 1.2.7/client/app.html
 @@ -1391,8 +1391,8 @@
  /* ===== client workouts: review and import ===== */
  let CLG={list:[],map:{},at:0,busy:0,err:'',cur:-1};
@@ -64,7 +64,7 @@
   const got=[];for(const r of L){const o=clgDo2(r);if(o.k)got.push({r,m:o.m})}if(!got.length)return;
   if(!clgPersist(got.map(g=>g.m))){clgPFail(got.length);return}
   CLG.pf=0;const nm={};let n=0,nc=0,un=0,nf=0;const done=[];
-@@ -2671,10 +2671,101 @@
+@@ -2671,10 +2671,108 @@
  function rtTog(n){const o={...(pref.rtOff||{})};if(o[n])delete o[n];else o[n]=1;pref.rtOff=o;prefSave();if(o[n]&&RT&&RT.lbl===n){clearInterval(ti);RT=null;if(RP)rtShow();else rtHide()}
   shR();setTimeout(()=>document.querySelectorAll('.wh').forEach(w=>{const v=restOf(w.dataset.n)[w.dataset.k],i=Math.max(0,RV5.indexOf(v));w.scrollTop=i*44}),60);toast(o[n]?'Rest timer is off for '+n+'. Your times are kept.':'Rest timer is on for '+n+'.','info')}
  function restBtn(id,j){const n=ES(id,j).n,q=JSON.stringify(n).replace(/"/g,'&quot;');sheet('Rest timer',()=>{const r=restOf(n),off=rtIsOff(n);
@@ -144,11 +144,18 @@
 +   const o=c.sessions.find(x=>x.id==s.id),seen=c.imu&&c.imu[s.id]&&imUs(c.imu[s.id])===imUs(r.updated_at),same=o&&o.cl&&o.cl.ih===s.cl.ih,dis=c.imd&&c.imd[s.id]&&c.imd[s.id].ih===s.cl.ih;
 +   if(!(seen||same||dis)){imConflict(c,s,'found while re-checking workouts acknowledged before Library 1.2.7: this version may never have reached this device','recheck',r.updated_at);
 +    if(!clgPersist([{cid:c.id,sid:s.id,ih:s.cl.ih,ua:r.updated_at,k:'conflict'}])){clgPFail(1);continue}held++}
++   else{/* confirmed: record exactly this revision as the newest one accepted on this device (never moves backwards), save it and
++          read it back BEFORE telling the cloud. Otherwise an older revision arriving later could look newer than what was confirmed. */
++    imAccept(c,s.id,r.updated_at);if(!clgRecSave(c.id,s.id,r.updated_at)){clgPFail(1);continue}}
 +   const a=await clgAck1(r);if(a.k==='ok')n++}
 +  last=rows[rows.length-1];if(rows.length<200)break}}
 + finally{CLG.recBusy=0}
 + if(held)toast(held+' earlier client workout'+(held==1?'':'s')+' could not be confirmed as received and '+(held==1?'is':'are')+' waiting in “Updates needing review”.','err');
 + return n}
++/* Verified save of a confirmed revision: the save must succeed AND reading this device's storage back must show that revision
++   (or a newer one) recorded for that workout. */
++function clgRecSave(cid,sid,ua){let ok=false;try{ok=!!svNow()}catch(e){ok=false}if(!ok)return false;
++ try{const d=JSON.parse(localStorage.getItem(K)),c=d.clients.find(z=>z.id===cid);return !!(c&&c.imu&&c.imu[sid]&&imUs(c.imu[sid])>=imUs(ua))}catch(e){return false}}
 +async function clgAuto(){try{const n=await clgVerRun();if(n)toast(n+' earlier client workout update'+(n==1?' was':'s were')+' checked again and imported.','info')}catch(e){}
 + try{await clgRecon()}catch(e){}return clgAuto126()}
 +/* ---- Rest wheels: each wheel has its own state and its own save timer. A value is saved only while a gesture of the person is

@@ -26,7 +26,7 @@ Policies, other triggers, other functions and all grants are unchanged (checked:
    - **B. Migration:** paste `sql/migrations/lib127_revision_guard.sql`, Run. Expect "Success. No rows returned".
    - **C. Read-only check after:** paste `sql/production/lib127_postflight_readonly.sql`, Run. Every `ok` is true; `fingerprint` equals A's (no workout data or time changed); `rows marked re-check` equals A's `acked` (it can be lower only if a client saved in between). If anything is off: run `lib127_rollback.sql`, then A again (its fingerprint must equal the first one).
    - **D.** Publish the 1.2.7 app files (index.html, client/app.html; client/index.html unchanged), then check their SHA-256 on GitHub Pages.
-   Both read-only scripts were run here around the migration and the rollback inside read-only transactions as a non-superuser owner: fingerprints identical, all checks true (`docs/1.2.7-review/raw/production_scripts_on_local.txt`, `sql/production/test_production_scripts.py`).
+   Both read-only scripts were run here around the migration and the rollback inside read-only transactions as a non-superuser owner: fingerprints identical, all checks true (`docs/1.2.7-review/raw/round3/production_scripts_on_local.txt`, `sql/production/test_production_scripts.py`).
    The 1.2.6 app keeps working before and after the migration, and the 1.2.7 app works before and after it (it falls back to the 1.2.6 acknowledgement automatically), so the order is forgiving. Database first is still recommended: it closes the race for the 1.2.6 app copies that are still open.
 
 ## Staging verification plan (in this order; record each result in PROJECT_STATUS.md)
@@ -63,6 +63,6 @@ Compatibility consequences, tested with the real 1.2.4 and 1.2.5 files against a
 `tl_ack_calls` still shows which acknowledgement each trainer account uses (`seen_updated_at` = 1.2.5/1.2.6 copies still open, `rev` = 1.2.7).
 
 ## Rollback
-- **Database:** `lib127_rollback.sql` restores the three saved definitions exactly, and drops the new function, columns, helper and private tables. Workout data is untouched (`updated_at` values written meanwhile are ordinary timestamps). Checked: R1–R5 (catalog identical to before 1.2.7; rows identical; re-install works afterwards).
+- **Database:** `lib127_rollback.sql` restores the three saved definitions and their exact permission lists (round 3; `sql/sandbox127/test_rollback_permissions.py` 8/8), and drops the new function, columns, helper and private tables. Workout data is untouched (`updated_at` values written meanwhile are ordinary timestamps). Checked: R1–R5 (catalog identical to before 1.2.7; rows identical; re-install works afterwards).
 - **App:** put the 1.2.6 files back. 1.2.7 also works on a rolled-back database (falls back to the 1.2.6 function; checked R1, R4 in `lib127_test.py`).
 - Order for a full rollback: app first (or either), then database.
