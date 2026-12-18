@@ -4,13 +4,14 @@ Stack: real PostgreSQL 16 + real PostgREST + local Supabase-Auth stand-in (stack
 run in Chromium, signed in as simulated coach and client accounts, exactly as a person would use them.
 Story: a 1.2.6 database with real 1.2.6 usage -> 1.2.7 migration -> old app copies -> 1.2.7 apps -> race -> security
 -> rollback -> 1.2.7 app falling back -> re-apply. Exit 0 only if every check passed.
-Env: PGHOST PGPORT PGUSER PGRST_BIN, TL_WWW (folder with v124/ v125/ v126/ v127/ app copies, see README.md)."""
+Env: PGHOST PGPORT PGUSER PGRST_BIN, TL_WWW (folder with v124/ v125/ v126/ v127/ app copies; TL_NEW picks the newest-app slot, default v127, see README.md)."""
 import os,sys,json,datetime,time,traceback,faulthandler,signal
 faulthandler.register(signal.SIGUSR1)
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import stack as S
 from playwright.sync_api import sync_playwright
 WWW=os.environ.get('TL_WWW','/tmp/e2e_www');open(os.path.join(WWW,'blank.html'),'w').write('<!doctype html><title>blank</title>')
+NEW=os.environ.get('TL_NEW','v127')  # slot of the newest app under test (TL_NEW=v128 for the 1.2.8 candidate)
 RES=[];ERRS=[]
 def chk(n,c,i=''):
     RES.append((n,bool(c)));print(('PASS ' if c else 'FAIL ')+n+('' if c else '  -> '+str(i)[:900]),flush=True)
@@ -127,12 +128,12 @@ try:
   if os.environ.get('E2E_STOP')=='2':raise SystemExit
   # ---------------- PHASE 3: 1.2.7 apps ----------------
   print('== Phase 3: 1.2.7 coach and client apps',flush=True)
-  A=open_(coachDev,'v127/index.html','coach127');A.wait_for_timeout(4000);r=rows()
+  A=open_(coachDev,NEW+'/index.html','coach127');A.wait_for_timeout(4000);r=rows()
   ver=A.evaluate("localStorage.getItem('tl_clgver')")
   chk('E18 1.2.7 coach app (same device, upgraded): the 1.2.5 "check again" entry for W1 is resolved and removed',not ver or LID+'/'+W1 not in ver,ver)
   chk('E19 reconciliation: W1 (identical on the device) is confirmed silently; no row is left marked "check again"',r[W1]['imported_rev']==r[W1]['rev'] and not [k for k,v in r.items() if v['imported_rev']==0] and W1 not in [x[3:] for x in imc(A)],(r[W1],[k for k,v in r.items() if v['imported_rev']==0]))
   chk('E20 reconciliation: W3\'s hidden revision (133 lb) is FOUND and held for the coach to review; the coach\'s 103 copy is not overwritten silently; one copy',cs(A,W3)==['103'] and W3 in [x[3:] for x in imc(A)] and r[W3]['imported_rev']==r[W3]['rev'],(cs(A,W3),imc(A),r[W3]))
-  C.goto(W+'v127/client/app.html');C.wait_for_timeout(2500)
+  C.goto(W+NEW+'/client/app.html');C.wait_for_timeout(2500)
   W6=finish(C,106);fetch(A);r=rows()
   calls=[l for l in S.LOG if l[1].startswith('rpc/mark_log_imported')]
   chk('E21 1.2.7 client app + 1.2.7 coach app: W6 imported once and acknowledged with mark_log_imported_rev (imported_rev = rev); no legacy call ever',cs(A,W6)==['106'] and r[W6]['imported_rev']==r[W6]['rev']==1 and calls[-1][1]=='rpc/mark_log_imported_rev' and not any(c[1]=='rpc/mark_log_imported' and c[2]==200 and 'p_seen_updated_at' not in c[4] for c in calls),(cs(A,W6),r[W6],calls[-3:]))
@@ -167,7 +168,7 @@ try:
   # rest timer preferences survive the real cloud round trip (item 7)
   A.evaluate("()=>{pref.rtOff=1;pref.rest={'Bench Press':{w:210}};setP('rtOff',1);setP('rest',pref.rest)}");A.wait_for_timeout(4000)
   d=device();seed(d,{'tl_sb':{'at':tc,'rt':'rt.'+S.USERS[COACH]['id'],'exp':int(time.time()*1000)+3600000,'uid':S.USERS[COACH]['id'],'email':COACH}})
-  A2=open_(d,'v127/index.html','coach127b');A2.wait_for_timeout(4000);pf=A2.evaluate("[pref.rtOff,JSON.stringify(pref.rest||{})]");d.close()
+  A2=open_(d,NEW+'/index.html','coach127b');A2.wait_for_timeout(4000);pf=A2.evaluate("[pref.rtOff,JSON.stringify(pref.rest||{})]");d.close()
   chk('E33 rest timer "off" and a per-exercise rest override saved on one device come back identical on a second device',pf==[1,'{"Bench Press":{"w":210}}'],pf)
   # ---------------- PHASE 4: rollback ----------------
   print('== Phase 4: rollback to 1.2.6',flush=True)
@@ -183,7 +184,7 @@ try:
   print('== Phase 5: re-apply 1.2.7',flush=True)
   before=S.qj(ROWS);S.run_sql_file('migrations/lib127_revision_guard.sql');after=S.qj(ROWS)
   chk('E38 re-applying the migration after a rollback changes no workout data',before==after)
-  A=open_(coachDev,'v127/index.html','coach127');A.wait_for_timeout(4500);r=rows()
+  A=open_(coachDev,NEW+'/index.html','coach127');A.wait_for_timeout(4500);r=rows()
   q0=[k for k,v in r.items() if v['imported_rev']==0 and not k.startswith('b')]
   chk('E39 1.2.7 coach app reconciles again: every acknowledged Qian row confirmed silently (device copy identical), nothing new held for review',not q0 and sorted(imc(A))==['cl_'+W3],(q0,imc(A)))
   allw={W1:'101',W2:'122',W3:'103',W4:'104',W5:'105',W6:'106',W7:'117',W8:'108',W9:'109'}

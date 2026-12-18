@@ -31,3 +31,7 @@ It exits 0 only if every check passed. It drops and recreates the database `tl_e
 
 ## What this cannot show (needs the real Supabase project or a real device)
 See "Not verified" in `docs/1.2.7-review/LIBRARY_127_CHANGES.md`.
+
+## 1.2.8 candidate
+
+`TL_NEW=v128` runs every "newest app" step with the app in `$TL_WWW/v128/` (a checkout of `release/1.2.8`: `index.html`, `client/`). 1.2.8 has no database change so far, so this is the real deployment case: 1.2.8 apps on the 1.2.7 database, alongside 1.2.4–1.2.6 apps. Use `PGHOST=127.0.0.1`, not a socket folder (PostgREST's connection string is built from it).
