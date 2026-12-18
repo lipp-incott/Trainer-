@@ -565,6 +565,11 @@ button.p{background:linear-gradient(180deg,#d0404e,#c43846)}
 .r2,#rb .rir button.r2{color:#14151a}
 .toast.stay{pointer-events:none;width:max-content}
 .toast.stay .tx{pointer-events:auto;flex:none;width:36px;height:36px;min-height:0;padding:0;margin:-6px -8px -6px 4px;border-radius:50%;background:rgba(255,255,255,.12);border:0;color:inherit;font-size:15px;font-style:normal;box-shadow:none}
+
+/* Phase 22C (Library 1.2.8) */
+@media (prefers-reduced-motion:no-preference){.swl{animation:swl .18s ease-out}.swr{animation:swr .18s ease-out}}
+@keyframes swl{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}
+@keyframes swr{from{transform:translateX(-24px);opacity:.6}to{transform:none;opacity:1}}
 </style></head><body>
 <header><button id="bk" class="ib" onclick="goBack()" style="display:none" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg></button><div class="brand" onclick="go('hub')"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></i>Trainer Log</div><span id="sy"></span><input id="q" type="search" placeholder="Search clients &amp; exercises" oninput="R()"></header>
 <main id="app"></main><div id="tm" class="tmr"></div><nav id="nv"></nav><datalist id="exl"></datalist>
@@ -2837,7 +2842,7 @@ function finQ(id){const s=S_(id);if(!s)return;const W=e=>(e.sl||[]).filter(y=>!y
 const msg=[emp.length?`${emp.length} ${emp.length>1?'exercises have':'exercise has'} no completed sets.`:'',...wo.map(e=>`${esc(e.n||'Exercise')} has only warm-up sets done (0 of ${W(e).length} working sets).`),...part.map(e=>`${esc(e.n||'Exercise')} has ${dn(e)} of ${W(e).length} sets done.`),...wuo.map(e=>`${esc(e.n||'Exercise')} has warm-up sets left.`)].filter(Boolean).join(' '),canRm=emp.length&&emp.length<s.ex.length;
 sheet('Finish this workout?',()=>`<div class="p22f"><p>${msg}</p><div class="mlist"><button class="p" id="fq-keep" onclick="shClose()">Keep logging<small>Go back to the workout</small></button><button id="fq-rm" onclick="finRm('${id}')" ${canRm?'':'disabled'}>Remove empty exercises<small>${canRm?'Removes '+esc(emp.map(e=>e.n||'Exercise').join(', '))+'. Exercises with any logged set, warm-ups included, are kept. Then finishes.':emp.length?'Every exercise is empty':'No exercises are empty'}</small></button><button id="fq-any" onclick="shClose();finS('${id}')">Finish anyway<small>Saves the workout as it is</small></button></div></div>`);setTimeout(()=>{const k=g('fq-keep');if(k)k.focus()},60)}
 function finRm(id){const s=S_(id);if(!s)return;const keep=s.ex.filter(e=>!(e.sl&&!e.sl.some(y=>y.d)));if(!keep.length)return;s.ex=keep;gpClean(s);sv();shClose();finS(id)}
-function p22SetG(row){const sw=(on,f)=>`<div class="seg"><button class="${on?'on':''}" onclick="${f}(1)">On</button><button class="${on?'':'on'}" onclick="${f}(0)">Off</button></div>`;return`<div class="sg"><div class="sgt">Workout</div><div class="card lst">${row('clock','#e9b44c','Keep screen on','While a workout is open on screen'+(('wakeLock' in navigator)?'':' (not supported in this browser)'),sw(!pref.wakeOff,'wakeSet'))}${row('chart','#ff8f99','RIR question','After each logged set: how many more reps (reps in reserve)',sw(!pref.rpeOff,'rpeSetS'))}</div></div>`}
+function p22SetG(row){const sw=(on,f)=>`<div class="seg"><button class="${on?'on':''}" onclick="${f}(1)">On</button><button class="${on?'':'on'}" onclick="${f}(0)">Off</button></div>`;return`<div class="sg"><div class="sgt">Workout</div><div class="card lst">${row('clock','#e9b44c','Keep screen on','While a workout is open on screen'+(('wakeLock' in navigator)?'':' (not supported in this browser)'),sw(!pref.wakeOff,'wakeSet'))}${row('chart','#ff8f99','RIR question','After each logged set: how many more reps (reps in reserve)',sw(!pref.rpeOff,'rpeSetS'))}${row('swap','#7da7ff','Swipe gestures','Swipe between tabs and between exercises. Off until checked on your phone; every swipe also has a button',sw(!!pref.swipeOn,'swipeSet'))}</div></div>`}
 function rpeSetS(on){rpeSet(on?0:1,1)}
 function wakeSet(on){if(on)delete pref.wakeOff;else pref.wakeOff=1;prefSave();wakeSync();shR()}
 let WL=null,WLQ=null;
@@ -2852,9 +2857,29 @@ function p22Defer(){if(P22U>0||!p22Typing())return false;if(p22FPv()!==P22FP)ret
 function p22Flush(){clearTimeout(P22PT);if(!P22PD)return;P22U++;try{if(p22Typing()){R();P22PT=setTimeout(p22Flush,10000)}else{P22PD=0;R();shR()}}finally{P22U--}}
 document.addEventListener('input',()=>{P22FP=p22FPv()});
 document.addEventListener('focusout',()=>setTimeout(()=>{if(P22PD&&!p22Typing())p22Flush()},0));
-function p22After(){P22FP=p22FPv();if(RBE)rbDock();wakeSync()}
+function p22After(){P22FP=p22FPv();if(RBE)rbDock();wakeSync();hbSync()}
 /* ---- Phase 22B (Library 1.2.8): compact client header ---- */
 function pfMini(c){const q=cStats(c);return`<div class="pfmini"><button class="pfmb" onclick="setTab('overview')" aria-label="${esc(c.name)}. Open profile">${cav(c,32,14)}<span class="lt"><b>${esc(c.name)}</b><span class="m">${q.la?'Last session '+rl(q.la):'No sessions yet'}</span></span></button><button class="ib" aria-label="Client options" onclick="cMenu()">${ic('more',20)}</button></div>${c.ar?`<div class="arb">${ic('archive',16)}<span>Archived ${fmt(c.ar)}. History is kept.</span><button onclick="cRestore()">Restore</button></div>`:''}`}
+/* ---- Phase 22C (Library 1.2.8): swipe gestures (off by default) and phone Back ---- */
+let HBT=false,HBB=0;
+function hbInit(){try{if(history.state&&history.state.tl===1)history.replaceState({tl:0},'')}catch(e){}}
+function hbWant(){return SH.length>0||HS.length>0||!!document.querySelector('.dlgb')}
+function hbSync(){if(HBB||HBT)return;try{if(hbWant()){history.pushState({tl:1},'');HBT=true}}catch(e){}}
+addEventListener('popstate',()=>{if(!HBT)return;HBT=false;if(hbWant()){HBB=1;try{goBack()}finally{HBB=0}}hbSync()});
+function swipeSet(on){if(on)pref.swipeOn=1;else delete pref.swipeOn;prefSave();shR();toast(on?'Swipe gestures are on. Every swipe also has a button.':'Swipe gestures are off.','info')}
+let SW=null;const SWEDGE=24,SWMIN=60;
+const SWNO='input,textarea,select,video,audio,[contenteditable],[data-noswipe],[data-gesture="own"],#rb,.rbm,.wh,.exs,.dlgb,#cxo,.toast,nav';
+function swZone(t){if(!pref.swipeOn)return null;if(document.querySelector('.dlgb')||g('cxo')||(typeof DG!='undefined'&&DG&&DG.on))return null;if(t.closest(SWNO))return null;
+ const top=SH.at(-1);if(top){if(!top.contains(t))return null;if(XS&&top.querySelector('.sh.full .fxft')&&t.closest('.fxtop,.fxtr'))return 'ex';return null}
+ const app=g('app');if(!app||!app.contains(t)||view.t!='client'||!C())return null;const c=C(),k=curTab(c),live=['workout','train'].includes(k)&&c.sessions.some(x=>x.date==td()&&!x.fin);
+ if(live&&!t.closest('.pfmini,.pfh,.wsum,#app>h2,#app>.m'))return null;if(t.closest('.xr,.cal,.chart,svg,[draggable]'))return null;return 'tab'}
+document.addEventListener('touchstart',e=>{SW=null;if(!pref.swipeOn||e.touches.length!==1)return;const p=e.touches[0];if(p.clientX<=SWEDGE||p.clientX>=innerWidth-SWEDGE)return;const z=swZone(e.target);if(z)SW={z,x:p.clientX,y:p.clientY,t:Date.now()}},{passive:true});
+document.addEventListener('touchmove',e=>{if(SW&&e.touches.length!==1)SW=null},{passive:true});
+document.addEventListener('touchcancel',()=>{SW=null},{passive:true});
+document.addEventListener('touchend',e=>{const w=SW;SW=null;if(!w||!pref.swipeOn)return;const p=e.changedTouches[0],dx=p.clientX-w.x,dy=p.clientY-w.y;if(Math.abs(dx)<SWMIN||Math.abs(dx)<2*Math.abs(dy)||Date.now()-w.t>800)return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;swGo(w.z,dx<0?1:-1)},{passive:true});
+function swGo(z,d){if(z=='ex'){if(!XS)return;const s=S_(XS.id),n=XS.j+d;if(!s||n<0||n>=s.ex.length)return;exNav(d);const t=SH.at(-1)&&SH.at(-1).querySelector('.fxb');if(t){t.classList.remove('swl','swr');void t.offsetWidth;t.classList.add(d>0?'swl':'swr')}return}
+ const c=C();if(!c)return;const T=tabsFor(c).map(x=>x[0]),i=T.indexOf(curTab(c)),n=i+d;if(i<0||n<0||n>=T.length)return;setTab(T[n]);const a=g('app');if(a){a.classList.remove('swl','swr');void a.offsetWidth;a.classList.add(d>0?'swl':'swr')}}
+hbInit();
 /* ===== personal mode (client app): runs inside the coach engine ===== */
 window.PMODE=1;
 const LKEY='tlc_link';

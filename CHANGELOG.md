@@ -4,6 +4,12 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 
 ## Library 1.2.8 — in development (not released)
 
+### Phase 22C swipe gestures and phone Back (2026-12-18, PR from `claude/phase22-c` into `release/1.2.8`, stacked on 22B, ready for review)
+
+- Swipe between client tabs and between exercises; **off by default** with a switch in Settings > Workout (device-only `pref.swipeOn`). Every swipe also has a button. Guards and zones: DECISIONS D-018.
+- The phone's Back button acts as the app's Back (closes the top sheet or dialog, then goes back a screen), always on.
+- Tests (release/1.2.8 + 22B + 22C, combined test kit): `python testkit/tests/run_all.py` 47 runs, 1,647 passed, 0 failed, all counts matched, 0 unmocked requests. Phase 22 suite default now `TL_P22=A,B,C`: 83 passed, 0 failed, 0 pending. Earlier runs found and fixed two problems: phone Back calling `history.back()` could leave the page (8 suites), and the Settings text said "client" in personal mode (pers2_test). Hashes index.html 9b92dad4…8871, client/app.html 4d2f337b…e561.
+
 ### Phase 22B layout and accessibility (2026-12-18, PR from `claude/phase22-b` into `release/1.2.8`, ready for review; on top of 22A, merged)
 
 - Compact one-line client header (name, last session, options) on every client tab except Overview, which keeps the full profile card. Tapping it opens Overview.
