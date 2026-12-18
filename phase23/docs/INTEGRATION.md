@@ -1,0 +1,26 @@
+# Phase 23C — Claude Thread 3 integration handoff
+
+**DO NOT merge into main or deploy.** D-013: workstream PR targets release/1.2.8. D-007 remains owner approval pending. The repository's current `EXMEDIA={}` and `exMedia(n)` are display-only hooks; this workstream does not alter them, `exId()`, XM, EXCAT, preferences, synchronization or history.
+
+## Contract
+- `phase23/media-manifest.json`: 20 QC-pass candidates, exact permanent definition IDs, original filename, poster, path, H.264, dimensions, fps, elapsed duration, bytes, SHA-256, cue and review note. Treat as candidate until independent coach review and D-007 approval. No review-required clip is in this manifest.
+- `phase23/production-tracker.json`: all 924 IDs, including 26 rendered, 6 of those require technique/visual review; 898 no video. Do not ship this tracker as runtime data.
+- Assets use a versioned stem (e.g. `fedb--barbell-squat-v1.mp4`); bump version on any byte change, update SHA/size. Never replace a stable version in place.
+- Verify final catalog with coach/client build: exact ID, name, equipment and meaningful variation; reject collisions, unknown IDs, renamed/mismatched definitions. Confirm D1 repoints and custom override intent. Do not change stored names to IDs, infer from fuzzy name matching, or map any unverified variation.
+- Build a small explicit allowlist from approved records after coach review. Resolve via existing exId() only when candidate intent matches displayed exercise and exact variation; if no verified mapping, no new video. Do not fill EXMEDIA from the full tracker.
+- Preserve `exMedia()` legacy frame/icon contract for callers. Add optional unique media type to returned object. Do not alter the legacy picture packs or gv assets.
+- Relative paths: root trainer uses `phase23/media/...`; client/app.html and client/index.html under client/ must resolve against app root (e.g. `new URL('../phase23/media/...', location.href)` only on client path). Never use a hard-coded GitHub raw URL or external domain. Test on GitHub Pages repository subpath and offline shell.
+- Display one active video only when opening exercise detail or tapping Play demonstration. List cards display existing thumbnails/poster on demand, not video. Avoid mounting a video element for every exercise, no preloading entire manifest/assets. Use aspect ratio 6:5, object-fit contain, no cropping, controls with accessible exercise name, muted playsinline loop preload=none. Set src only after explicit user tap; avoid relying on automatic playback. Pause/clear src on close, tab switch, exercise change, document hidden. Do not play on focus alone. Prefer reduced motion with static poster/text by default. Standard controls must remain keyboard accessible; no conflict with Phase 22C swipe zones. Preserve cues and instructions as text.
+- On a fetch/play/decode error, show available poster and instructions; if poster fails use legacy icon/still if correct and licensed or text. Do not silently substitute a similar exercise. Existing two-frame transitions may be retained only as legacy and clearly not new animations. Never block workout logging.
+- Service worker/cache (if added): do not include all clips in initial cache; versioned immutable path cache-first for explicitly requested assets only; optional media cache 20 MB LRU (proposal), evict on pressure and continue offline with poster/instructions. Do not modify current offline launch/cache behavior as an incidental change; no stale app shell risk. No exercise media should require Supabase or client data. Do not promise offline availability if not cached.
+
+## Acceptance/tests owned by Claude
+1. Re-extract final LX/EXCAT/exId for coach/client, assert each enabled ID exact and no review-required ID enabled. Verify known D1 corrections and negative tests (e.g., RDL vs SLRDL, barbell vs trap bar, rear delt variation).
+2. Assert app history/logging, sync contract and all existing assets intact; run regression suite and automated release checks. Media errors do not change logging.
+3. Local mobile browser/physical device where available: iOS Safari & Android Chrome, slow connection, offline missing/cached clip, reduced motion, focus/VoiceOver, open/close, swiping/scrolling, 10 rapid exercise switches (only active file loading and no orphan playback), portrait/landscape.
+4. Assert no new media network on initial launch or normal scrolling; one video request after user tap; response size matches manifest, correct MIME, no external fetch; no stalled player when file missing.
+5. Check runtime memory/profile and cache policy; gather network waterfall and video-start timing on target hardware. Local ffmpeg evidence is not a mobile benchmark.
+6. Obtain D-007 owner signoff and independent trainer visual review before enabling. Record exclusions and version pin in combined 1.2.8 release status. Rollback: remove new allowlist/hook or gate it off; legacy behavior unchanged. No migration.
+
+## Review
+Serve this branch locally from repository root with `python -m http.server 8000`, open `/phase23/review.html`, select each exercise and Play. It is an isolated review aid, not app code. MP4 assets are actual rendered continuous motion. No autoplay. Use review-only clips to assess what needs a new camera or rig, not as approved demos.
