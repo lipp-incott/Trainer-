@@ -30,3 +30,6 @@ Current 51 latest videos: 1,575,290 bytes; posters: 417,357 bytes. 45 candidate 
 
 ## Batch 6 measured update (current)
 121 latest videos: 3,989,130 B; posters: 1,009,892 B. 117 candidate videos: 3,712,589 B; candidate posters: 977,660 B (combined 4,690,249 B). Median latest video 30,554 B; largest 87,349 B. New batch median local decode 170.1 ms; max 447.2 ms. All 24 clips decoded (2,400 frames); max latest seam MAD 0.786/255. All files under per-asset caps. No verified physical-device or mobile-browser benchmark.
+
+## Batch 7 measured update (current)
+149 latest videos: 4,925,611 B; posters: 1,253,114 B. 143 candidate videos: 4,594,022 B; candidate posters: 1,201,818 B (combined 5,795,840 B). Median latest video 29,937 B; largest 87,349 B. New batch median local decode 168.35 ms; max 398.8 ms. All 28 clips decoded (2,784 frames); max latest seam MAD 0.786/255. All under per-file caps. Plank video intentionally does not loop. No verified device/browser benchmark or network/first-frame measurements.

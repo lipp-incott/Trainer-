@@ -17,3 +17,6 @@ Technique reference: NSCA, Progressive Strategies for Teaching Fundamental Resis
 ## Identity
 Existing exId() defines fedb:<slug> for base LX definitions, tl:<slug> for EXCAT additions. Use IDs with exact names and confirm against final candidate. LX contains 876 base definitions and EXCAT 48 additions. Runtime LX indexes are not persistent asset IDs. Existing XM repoints, custom mappings and aliases can resolve to the wrong physical movement; additionally require exact intended movement, variant and equipment before choosing media. Never write identities, historical workout names or mappings.
 
+
+## Hold/setup motion (batch 7)
+When a hold has a meaningful setup and exit, a real non-looping sequence can demonstrate them. Set loop=false and use a correct held-pose poster. Do not imply the video duration is the prescribed hold time. Static-only holds remain poster/text fallback rather than fake animated reps.

@@ -1,11 +1,11 @@
 # Phase 23B–C quality and coverage report
 
-Status: **first production batch ready for review; Phase 23 not fully complete.** Baseline release/1.2.8 @ 434b58aa310c6f90e75f11a9af54cd0fbfb353d9. D-007 remains pending. No app code, logged history, exercise identities, synchronization or production changed.
+Status: **Batch 7 current: 143 producer QC candidates; Phase 23 not fully complete.** Baseline release/1.2.8 @ 434b58aa310c6f90e75f11a9af54cd0fbfb353d9. D-007 remains pending. No app code, logged history, exercise identities, synchronization or production changed.
 
 ## Audit
 Read ROADMAP, PROJECT_STATUS, DECISIONS, CHANGELOG, HANDOFF, trainer index and release branch. The repo documentation shows 876 base LX rows and 48 EXCAT additions; extracted and verified 924 distinct permanent IDs, no collisions. `exId` uses fedb slugs / tl IDs, not mutable numeric LX indexes. Existing photos load via gv icons and two-pose photo packs using lxImg(), lxHM() and data-ex; crossfade is not continuous exercise motion. EXMEDIA is empty. A requested root media-manifest.json returns 404. A full binary inventory/license audit of legacy packs was not possible in this pass, so no existing pixels, third-party clips or instructions are reproduced in our assets. D1 correction PR #5 and Phase 22 prototype PR #6 were open when inspected; coordinate on final release branch.
 
-Frequency priorities are engineering estimates from common gym movements and catalog alias prominence, not actual client usage (no client data accessed). All 924 IDs have a tracker row. No visual reuse across definitions; mapping shares only existing verified exact canonical aliases once Claude confirms intent. Do not auto-map across equipment, stance, grip, unilateral/bilateral, load path, range, tempo where visible, or distinct explosive/hold movements.
+Initial batches used common-movement/catalog estimates. Batch 7 uses authorized, local-only aggregate frequency and recency, with exact-variant verification still required; no personal records or raw workout data are committed. All 924 IDs have a tracker row. No visual reuse across definitions; mapping shares only existing verified exact canonical aliases once Claude confirms intent. Do not auto-map across equipment, stance, grip, unilateral/bilateral, load path, range, tempo where visible, or distinct explosive/hold movements.
 
 ## Completion
 | Status | Count | Release behavior |
@@ -16,7 +16,7 @@ Frequency priorities are engineering estimates from common gym movements and cat
 | Pending / no new video | 898 | Legacy correct still/text |
 | Total definition IDs | 924 | 100% tracked; 2.16% QC-pass candidate coverage |
 
-Render categories: barbell, dumbbell, kettlebell, cable, machine, bodyweight, plyometric, band, core stability, weightlifting assistance. Full Olympic lifts (snatch, clean, jerk), variants needing front/three-quarter views, most machines, mobility and resistance-band motions remain backlog. Static plank/dead-hang previews intentionally not passed off as animations. The six review-only assets need technique/visual refinements; see individual tracker notes. Schematic camera does not show all three planes. No claim of clinically validated biomechanics or footage of a real athlete.
+Render categories: barbell, dumbbell, kettlebell, cable, machine, bodyweight, plyometric, band, core stability, weightlifting assistance. Full Olympic lifts (snatch, clean, jerk), variants needing front/three-quarter views, most machines, mobility and resistance-band motions remain backlog. Initial static plank/dead-hang previews were not passed off as animations; Batch 7 provides a real non-looping plank setup/hold/exit sequence. The six review-only assets need technique/visual refinements; see individual tracker notes. Schematic camera does not show all three planes. No claim of clinically validated biomechanics or footage of a real athlete.
 
 Priority next: refine six held assets; pullup, split squat/lunge, trap-bar deadlift, hip thrust, incline press, overhead variation, leg press/curl, face pull, rope extensions, chest supported row, mobility; then Olympic lifts using multi-phase rig with distinct receiving, turnover and recovery and independent weightlifting coach review. Never bulk-render approximate similar movements.
 
@@ -38,3 +38,6 @@ See [BATCH_5_REPORT.md](BATCH_5_REPORT.md). Current: 97 unique rendered IDs, 95 
 
 ## Batch 6 update (current)
 See [BATCH_6_REPORT.md](BATCH_6_REPORT.md). Current: 121 unique rendered IDs, 117 QC-pass candidates (12.66% of catalog), 4 held, 803 pending. 24 new exact definitions including 14 custom IDs; 22 passed producer QC. 29 superseded files retained. All 24 clips passed technical checks; four cumulative holds excluded. No automatic activation.
+
+## Batch 7 update (current)
+See [BATCH_7_REPORT.md](BATCH_7_REPORT.md). Current: 149 rendered exact definitions, 143 QC-pass candidates (15.48% of catalog), 6 held, 775 pending. 28 new continuous clips; 26 passed producer visual QC, two held for articulated trunk/rotation refinement. All files passed technical checks. 29 superseded versions retained. No automatic activation.
