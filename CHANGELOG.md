@@ -2,6 +2,20 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## Library 1.2.8 — in development (not released)
+
+### Phase 22A workout screen (2026-12-18, PR from `claude/phase22-a` into `release/1.2.8`, ready for review)
+
+Built from the approved prototype (ChatGPT-approved rev 2) on the released 1.2.7 files. Not published; ships only with the combined 1.2.8 release (D-013).
+- Rest timer docked in the logging sheet under the sets, so the next set, the time, Skip and Log Set are visible together (checked at 390×844, 375×667, 320×568 and 844×390; landscape uses a right-hand column). A mini timer in the sheet's top bar shows the time and jumps to the controls. Outside the logging sheet the 1.2.7 floating bar is unchanged.
+- Finish workout asks first when sets are left: Keep logging (default), Remove empty exercises (only exercises with no logged set), Finish anyway.
+- The per-set question says RIR ("reps in reserve") and no longer carries its own off button; the switch stays in More and is also in a new Settings "Workout" group. Same `pref.rpeOff` key.
+- Workout tab shows "x of y exercises · a of b sets".
+- Keep screen on while the live workout is on screen (Screen Wake Lock, Settings switch, device-only `pref.wakeOff`; silently does nothing where unsupported).
+- A background redraw no longer takes the field or keyboard away while a set value is being typed; it runs when the field is left, or at once if the open workout itself changed.
+- Unchanged: sync code (84 `clg*`/`im*`/`sb*` definitions byte-identical to 1.2.7), stored data shapes, localStorage keys, backup/restore, calculations, the 1.2.7 rest wheels. Client app regenerated with `tests/build_client_app.py`.
+- Tests: Phase 22 suite 58 checks, 0 failed (8 pending = Tracks B/C); full regression 41 runs, all pass except the 1.2.6 "Turn off RPE" prompt button check (changed by design; adapted copy `tests/phase22/lib126_test_p22.py` 37/0); `lib127_test` 51/0. Details in HANDOFF.md.
+
 ## Library 1.2.7 — released 2026-12-18
 
 Status: released 2026-12-18. ChatGPT approved round 3 (commit 0cf2fb5); the owner authorized production without staging (D-012). App: PR #8 merged (8a3acf9), main serves the approved hashes. Database: migration run by the owner in the live project (owner's confirmation); postflight all checks true. Not deployed; no Supabase project changed. Evidence and details: `docs/1.2.7-review/LIBRARY_127_CHANGES.md`.
