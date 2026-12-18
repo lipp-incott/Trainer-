@@ -2,7 +2,7 @@
 
 Do this on **real phones** with the **test coach and test client accounts only** (never a real client). Tick each line on each phone, or write what you saw. Results from this sheet are the only *real-device* evidence; everything else so far is browser-emulated (Chromium on Linux).
 
-Before you start: open the 1.2.8 preview link (given in the release report), not the live site. Coach phone = trainer app (`index.html`); client phone = client app (`client/`).
+Before you start: there is no separate preview site (GitHub Pages serves only `main`). Run this right after publishing, with the test accounts only, and roll back (ROLLBACK_AND_SMOKE.md) if steps 1-3, 12-14 fail. Coach phone = trainer app (`index.html`); client phone = client app (`client/`).
 
 | # | Check | iPhone | Android |
 |---|---|---|---|
