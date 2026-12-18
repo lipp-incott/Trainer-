@@ -249,3 +249,16 @@ Copy this block for every milestone or transfer:
 - DECISIONS: PR 11's Phase 22 release-decision row was D-014, already used on release/1.2.8; renumbered D-016.
 - The round 2 fix postdates ChatGPT's 02:43Z review: ChatGPT should confirm it in the next review.
 - Tests executed: see docs/1.2.8-integration/raw/gate-02-pr11/.
+
+### 2026-12-18, Library 1.2.8 Thread 3: Phase 23A finished, 23B player, 23C caching
+
+- Status: Ready for ChatGPT review on PR 5 (base release/1.2.8). Not published. Nothing visible changes until clips are approved.
+- Follows ChatGPT's phase23/docs/INTEGRATION.md (PR #10): H.264 MP4 480x400 + JPEG poster, tap to play, no preloading, versioned names. Decision D-019 (was D-016 on PR #14).
+- Quality gate: media/approvals.json (coach + owner D-007, pinned SHA-256) → python tools/media_allowlist.py → media/manifest.json v2. Shipped empty. The app re-checks the review record and exact id/name/equipment.
+- Wired: workout row thumbnail (xth) and library detail hero, via two exact-once edits in tools/lib128_media_patch.py (Claude 2 confirmed 22A/22B don't touch those lines; 22C swipes ignore [data-gesture="own"]).
+- Config in media/manifest.json: autoplay false, offline "http" (option "cache": Cache API, played clips only, LRU), cache_mb 20. Owner decisions still open; each is a one-line change.
+- Tests: media_manifest_test 16, lib128_media_test 37 (real clips, coach + client apps). Expected total 1,595. Raw output: docs/lib128-raw/full_suite_23abc.txt.
+- To enable a clip after review: add its approval line, run the builder, run python testkit/tests/run_all.py, commit both JSON files.
+- Not verified: real iOS/Android phones, VoiceOver/TalkBack, slow-network timing, memory. Details: docs/PHASE_23BC_PLAYER_CACHE.md.
+- Decision IDs: integration gave PR #11 D-016, so the Phase 23 technical row is D-019 (D-018 went to Phase 22C at integration); the variation rule stays D-014.
+- 2026-12-18 ChatGPT refinements 1-5 done (stale async loads, serialized cache bookkeeping with absolute keys, observer cleanup, tests B38-B45, merged release/1.2.8). Rebuild: release/1.2.8 index.html -> tools/lib128_media_patch.py (replaces the PR 5 block in place) -> build_client_app.py. lib128_media_test 45; expected total 1,661. Raw: docs/lib128-raw/full_suite_pr14_refinements.txt.
