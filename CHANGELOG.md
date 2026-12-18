@@ -2,9 +2,9 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
-## Unreleased — Library 1.2.7
+## Library 1.2.7 — released 2026-12-18
 
-Status: approved for production (ChatGPT approval of round 3, commit 0cf2fb5; owner authorization without staging, 2026-12-18). Release in progress; not yet deployed. Not deployed; no Supabase project changed. Evidence and details: `docs/1.2.7-review/LIBRARY_127_CHANGES.md`.
+Status: released 2026-12-18. ChatGPT approved round 3 (commit 0cf2fb5); the owner authorized production without staging (D-012). App: PR #8 merged (8a3acf9), main serves the approved hashes. Database: migration run by the owner in the live project (postflight result requested). Not deployed; no Supabase project changed. Evidence and details: `docs/1.2.7-review/LIBRARY_127_CHANGES.md`.
 - Database (`sql/migrations/lib127_revision_guard.sql`, additive): integer revisions `rev`/`imported_rev` on `workout_logs`; strictly increasing `updated_at` (fixes the transaction-start race); coach-side direct updates of acknowledgement columns refused; new `mark_log_imported_rev`; legacy two-argument acknowledgement retired at release; every pre-1.2.7 acknowledgement marked unverified (`imported_rev 0`) for re-check. Rollback: `lib127_rollback.sql` (exact previous definitions and permission).
 - Coach app: exact microsecond revision comparisons; acknowledgement by revision number with automatic fallback to the 1.2.6 function; re-check of pre-1.2.7 acknowledgements (unverifiable revisions go to "Updates needing review", never auto-applied); 1.2.5 "check again" entries processed again without silent discards; rest wheels save only during a real gesture on that wheel. Client app regenerated, no client-side behaviour change beyond the shared rest-wheel code.
 - Round 3: the re-check saves and verifies each confirmed revision on the device before acknowledging it; the rollback restores every affected function's exact permissions.
