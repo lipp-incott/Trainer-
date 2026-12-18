@@ -1,0 +1,15 @@
+item,value,ok
+fingerprint (data+times),26cacbf2e5793d735c4e7fcce7eace7d,null
+workout_logs rows,1,null
+rows marked re-check (imported_rev 0),1,null
+columns rev and imported_rev,2,true
+every row has a revision,0 without,true
+mark_log_imported_rev installed,"mark_log_imported_rev(uuid,text,bigint)",true
+signed-in users may call it,true,true
+1.2.6 function still callable,true,true
+legacy 2-argument function retired,true,true
+anonymous cannot call the new function,true,true
+rollback backup saved,7,true
+private tables closed to the API,true,true
+guard trigger on workout_logs,1,true
+row level security on workout_logs,true,true
