@@ -93,7 +93,7 @@ Copy this block for every milestone or transfer:
 - Tests executed (Linux container; PostgreSQL 16.15; PostgREST 12.2.3; Playwright 1.63/Chromium): `PGRST_BIN=… TL_WWW=… python3 sql/e2e127/run_e2e.py` run 1: 43 passed, 1 failed (E35, a test bug: permission lists compared in order; fixed to compare as sets); run 2: 44 passed, 0 failed. Real PostgREST error codes for the app's fallback: 42703 (missing column), PGRST202 (missing function). Full regression not re-run: no app or test-suite file changed since 1,520/0. Raw: docs/1.2.7-review/raw/e2e_run*.txt, postgrest_error_codes.txt.
 - Tests not executed and why: anything that needs the real Supabase project (Auth/GoTrue and auth.users triggers, its PostgREST version/settings, the real tl_docs definition, real data volume): staging plan steps 1-3 in the SQL editor; production. iPhone/Safari touch and momentum, VoiceOver (no device, no WebKit here); Windows run-tests.ps1 (no Windows).
 - Risks, migration and rollback: unchanged from round 2; the end-to-end run executed migration, rollback and re-apply with the apps running and found no data change.
-- Open questions / approval needed: owner decides whether staging steps 1-3 (SQL editor only) stay a release gate; later, approval for production and publication.
+- Open questions / approval needed: (2026-12-18) owner chose to skip the staging SQL step (D-012); remaining: ChatGPT approval of PR #7, then the owner's final go for production and publication.
 - Dependencies / overlapping work: none new. `mus()` stays out of 1.2.7 (exercise thread).
 - Recommended next task: ChatGPT re-review of PR #7 including `sql/e2e127/`.
 - Review owner: ChatGPT technical lead, then product owner
