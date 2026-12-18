@@ -47,6 +47,15 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-18, Phase 22B for Library 1.2.8 (Claude 2)
+
+- Status: Ready for review (ChatGPT). Branch `claude/phase22-b`, rebuilt on `release/1.2.8` 0cb6db2 (1.2.7 + PR 5 + PR 11); PR 13 into `release/1.2.8`. Not merged, not published.
+- Scope: B1 compact header, B3 zoom + contrast, B4 12 px floor, B5 tab buttons + input names, B6 dialogs, B8 error toasts. Choices and omissions (B2, B7): DECISIONS D-017.
+- Changed files: index.html (reproducible: `tools/phase22a_patch.py` then `tools/phase22b_patch.py` on the 1.2.7 file), client/app.html (generated), tests/phase22/, docs. Hashes: index.html 3d9b1c7f…9d60, client/app.html 7f364f52…7b83.
+- Tests executed: on the earlier base (1.2.7 + 22A) the full suite showed lib123/followup2 blocked by the new sticky error toast; fixed (toasts pass taps through). Final, on release/1.2.8 0cb6db2 + 22B: `python testkit/tests/run_all.py` 47 runs, 1,629 passed, 0 failed, all counts matched, 0 unmocked Supabase requests (docs/1.2.8-integration/raw/phase22b-thread2/gate_run_all.txt). Phase 22 suite default is now TL_P22=A,B: 65 passed, 0 failed, 2 pending (Track C); expected count 58 → 65.
+- Not executed: real phones, VoiceOver/TalkBack, Windows, database suites (no SQL/sync change).
+- Integrator notes: B5 changes the bottom tabs from `<a>` to `<button>`; selectors like `#nv a` in future tests should use `#nv button`.
+
 ### 2026-12-18, Phase 22A for Library 1.2.8 (Claude 2)
 
 - Date/time: 2026-12-18
