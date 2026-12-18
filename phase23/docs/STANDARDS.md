@@ -20,3 +20,6 @@ Existing exId() defines fedb:<slug> for base LX definitions, tl:<slug> for EXCAT
 
 ## Hold/setup motion (batch 7)
 When a hold has a meaningful setup and exit, a real non-looping sequence can demonstrate them. Set loop=false and use a correct held-pose poster. Do not imply the video duration is the prescribed hold time. Static-only holds remain poster/text fallback rather than fake animated reps.
+
+## Locomotion and ballistic clips (batch 8)
+Demonstrate forward stepping relative to a fixed floor with stance and swing phases. Use a non-looping clip when endpoint position differs from start or a medicine ball has been released; do not reverse the trajectory to fabricate a loop. Explicit replay is safe, automatic replay is not the default. Apply numerical seam threshold only to loop=true.

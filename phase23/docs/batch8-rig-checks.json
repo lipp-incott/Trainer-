@@ -1,0 +1,102 @@
+{
+  "cablecrunch2": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "pallofrot2": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "walklunge": {
+    "joint_solutions": 288,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "farmer": {
+    "joint_solutions": 240,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "sacablerow": {
+    "joint_solutions": 384,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "uprightrow": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "reversepec": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "deficit": {
+    "joint_solutions": 288,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "sidebridge": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "platelateral": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "inclpush": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "tbar": {
+    "joint_solutions": 288,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "abmachine": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "bosusquat": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "dbshrug": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "ropehammer": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "climber": {
+    "joint_solutions": 384,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "floorpress": {
+    "joint_solutions": 288,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "hangleg": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "underlat": {
+    "joint_solutions": 192,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "benchdip": {
+    "joint_solutions": 288,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "zercher": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  },
+  "glutebridge": {
+    "joint_solutions": 96,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "crosscrunch": {
+    "joint_solutions": 480,
+    "max_endpoint_reach_excess_px": 0
+  },
+  "slam": {
+    "joint_solutions": 0,
+    "note": "Analytic coordinate/angle path; 3D IK reach check not applicable."
+  }
+}

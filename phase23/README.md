@@ -1,4 +1,4 @@
-# Trainer Log Phase 23 — original animation production • batch 7
+# Trainer Log Phase 23 — original animation production • batch 8
 
 ## Start here
 - [Standards](docs/STANDARDS.md)
@@ -10,6 +10,8 @@
 - [Per-clip QC](docs/qc-results.json)
 - [Playback gallery](review.html) — serve locally via HTTP from repository root; do not integrate into the app.
 - [Batch 1 generator](render.py), [batch 2 generator](render_batch2.py), [cumulative validation](verify_batch2.py).
+- [Batch 8 report](docs/BATCH_8_REPORT.md); decoded contact sheets [1](docs/batch8-contact-1.jpg), [2](docs/batch8-contact-2.jpg), [3](docs/batch8-contact-3.jpg), [rig geometry evidence](docs/batch8-rig-checks.json).
+- [Batch 8 generator](render_batch8.py), [cumulative validation](verify_batch8.py).
 - [Batch 7 report](docs/BATCH_7_REPORT.md); decoded contact sheets [1](docs/batch7-contact-1.jpg), [2](docs/batch7-contact-2.jpg), [3](docs/batch7-contact-3.jpg), [rig geometry evidence](docs/batch7-rig-checks.json).
 - [Batch 7 generator](render_batch7.py), [cumulative validation](verify_batch7.py).
 - [Batch 6 report](docs/BATCH_6_REPORT.md); decoded contact sheets [1](docs/batch6-contact-1.jpg), [2](docs/batch6-contact-2.jpg), [3](docs/batch6-contact-3.jpg), [rig geometry evidence](docs/batch6-rig-checks.json).
@@ -22,7 +24,7 @@
 - [Batch 3 generator](render_batch3.py), [cumulative validation](verify_batch3.py).
 - [Batch 2 report](docs/BATCH_2_REPORT.md); contact sheets [1](docs/batch2-contact-1.jpg), [2](docs/batch2-contact-2.jpg), [3](docs/batch2-contact-3.jpg).
 
-149 unique exercise definitions have rendered original continuous clips + posters; 143 QC-pass candidates, 6 held, 775 definitions without new media. 178 total versioned video files including 29 superseded clips. Batch 7 prioritizes actual aggregate use rather than catalog order. This is not a full-catalog or owner-approved release. Source is original procedural illustrated art, not real footage/3D mocap. No legacy imagery used. No application or data changes. D-007 and combined release approval remain required.
+172 unique exercise definitions have rendered original continuous clips + posters; 167 QC-pass candidates, 5 held, 752 definitions without new media. 203 total versioned video files including 31 superseded clips. Batches 7–8 prioritize actual aggregate use rather than catalog order. This is not a full-catalog or owner-approved release. Source is original procedural illustrated art, not real footage/3D mocap. No legacy imagery used. No application or data changes. D-007 and combined release approval remain required.
 
 Reproduce only in a clean scratch copy with media outputs absent. Do not overwrite committed versioned media.
 ```sh
@@ -35,7 +37,8 @@ python phase23/render_batch4.py
 python phase23/render_batch5.py
 python phase23/render_batch6.py
 python phase23/render_batch7.py
-python phase23/verify_batch7.py
+python phase23/render_batch8.py
+python phase23/verify_batch8.py
 python -m http.server 8000
 # review at http://localhost:8000/phase23/review.html
 # optional browser test (install Playwright Chromium first):
