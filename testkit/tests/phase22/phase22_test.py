@@ -354,6 +354,26 @@ with sync_playwright() as p:
         chk('ACC','C','C9 swipe left on Home goes to Clients',D.evaluate("view.t")=='home',D.evaluate("view.t"))
         D.evaluate(STEP,['#app',[[-40,0],[-120,0]],30,False]);D.wait_for_timeout(400)
         chk('ACC','C','C9 swipe left on Clients goes to Calendar',D.evaluate("view.t")=='cal',D.evaluate("view.t"))
+        # 1.2.9: one-thumb Back swipes
+        EDGE="""([x0,dx,cancel])=>new Promise(res=>{const el=document.elementFromPoint(x0,300)||document.body;const mk=(x,y)=>new Touch({identifier:1,target:el,clientX:x,clientY:y});const ev=(k,x,t)=>el.dispatchEvent(new TouchEvent(k,{bubbles:true,cancelable:true,touches:t?[mk(x,300)]:[],changedTouches:[mk(x,300)]}));
+          ev('touchstart',x0,1);let i=1;const st=()=>{if(i<=4){ev('touchmove',x0+dx*i/4,1);i++;setTimeout(st,30)}else{ev(cancel?'touchcancel':'touchend',x0+dx,0);res('ok')}};setTimeout(st,30)})"""
+        K=page();K.evaluate("swipeSet(1);while(SH.length)shClose();go('hub');go('client','c1');setTab('overview');document.querySelectorAll('.toast').forEach(t=>t.remove())");K.wait_for_timeout(400)
+        K.evaluate(STEP,['.pfh',[[30,0],[70,0],[120,0]],30,False]);K.wait_for_timeout(400)
+        chk('ACC','C','C10 swipe right on a client\'s first tab goes back to the client list',K.evaluate("view.t")=='hub',K.evaluate("view.t"))
+        K.evaluate("go('client','c1');setTab('overview');HS.length=0");K.wait_for_timeout(400)
+        K.evaluate(STEP,['.pfh',[[30,0],[70,0],[120,0]],30,False]);K.wait_for_timeout(400)
+        chk('ACC','C','C10 with nowhere to go back to, a right swipe on the first tab does nothing',K.evaluate("view.t")=='client' and K.evaluate("curTab(C())")=='overview',K.evaluate("[view.t,curTab(C())]"))
+        K.evaluate("go('hub');go('client','c1');xTap('s1',0)");K.wait_for_timeout(400)
+        K.evaluate(EDGE,[10,140,False]);K.wait_for_timeout(400)
+        chk('ACC','C','C10 in a browser (not the iPhone home-screen app) a left-edge swipe is left to the browser',K.evaluate("SH.length")==1,K.evaluate("SH.length"))
+        K.evaluate("Object.defineProperty(navigator,'standalone',{value:true,configurable:true})")
+        K.evaluate(EDGE,[10,140,True]);K.wait_for_timeout(400)
+        chk('ACC','C','C10 iPhone home-screen app: a left-edge swipe right closes the open sheet first (even if the touch is cancelled)',K.evaluate("SH.length")==0 and K.evaluate("view.t")=='client',K.evaluate("[SH.length,view.t]"))
+        K.evaluate(EDGE,[10,140,False]);K.wait_for_timeout(400)
+        chk('ACC','C','C10 iPhone home-screen app: a second left-edge swipe goes back from the client to the list',K.evaluate("view.t")=='hub',K.evaluate("view.t"))
+        K.evaluate("go('client','c1');swipeSet(0)");K.wait_for_timeout(300)
+        K.evaluate(EDGE,[10,140,False]);K.wait_for_timeout(400)
+        chk('ACC','C','C10 with gestures off, the left-edge swipe does nothing',K.evaluate("view.t")=='client',K.evaluate("view.t"))
         # C6 phone Back
         H=page();H.evaluate("xTap('s1',0)");H.wait_for_timeout(300);H.evaluate("moreX('s1',0)");H.wait_for_timeout(300)
         H.evaluate("history.back()");H.wait_for_timeout(500)

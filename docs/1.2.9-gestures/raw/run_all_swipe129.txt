@@ -1,0 +1,56 @@
+  build_client_app           PASS      1 passed   0 failed  (expected 1)  0s
+  release_check              PASS      1 passed   0 failed  (expected 1)  0s
+  isolation_audit            PASS      7 passed   0 failed  (expected 7)  0s
+  guard_selftest             PASS      6 passed   0 failed  (expected 6)  2s
+  lib128_test                PASS     10 passed   0 failed  (expected 10)  2s
+  lib128_integration_test    PASS     17 passed   0 failed  (expected 17)  33s
+  phase22_test               PASS    100 passed   0 failed  (expected 100)  125s
+  lib128_mus_test            PASS      7 passed   0 failed  (expected 7)  2s
+  lib128_media_test          PASS     45 passed   0 failed  (expected 45)  88s
+  media_manifest_test        PASS     16 passed   0 failed  (expected 16)  0s
+  lib127_test                PASS     51 passed   0 failed  (expected 51)  136s
+  lib126_test                PASS     37 passed   0 failed  (expected 37)  46s
+  lib125_test                PASS     24 passed   0 failed  (expected 24)  72s
+  lib124_test                PASS     63 passed   0 failed  (expected 63)  123s
+  lib123_test                PASS     28 passed   0 failed  (expected 28)  51s
+  lib122_test                PASS     76 passed   0 failed  (expected 76)  11s
+  lib122_sync_test           PASS     26 passed   0 failed  (expected 26)  65s
+  lib122_isolation_test      PASS     17 passed   0 failed  (expected 17)  11s
+  lib121_roundtrip_test      PASS     45 passed   0 failed  (expected 45)  32s
+  lib121_test                PASS     51 passed   0 failed  (expected 51)  8s
+  lib12_test                 PASS     73 passed   0 failed  (expected 73)  14s
+  lib12_diff_test            PASS     19 passed   0 failed  (expected 19)  9s
+  lib11_test                 PASS    183 passed   0 failed  (expected 183)  32s
+  lib11_regress_test         PASS     18 passed   0 failed  (expected 18)  5s
+  lib11_screens              PASS     24 passed   0 failed  (expected 24)  36s
+  phase21_test               PASS     97 passed   0 failed  (expected 97)  17s
+  p21_regress_test           PASS     16 passed   0 failed  (expected 16)  5s
+  p21_ux_test                PASS     26 passed   0 failed  (expected 26)  22s
+  phase21_1_test             PASS     93 passed   0 failed  (expected 93)  18s
+  scenario_check             PASS     50 passed   0 failed  (expected 50)  36s
+  phase20_test               PASS     68 passed   0 failed  (expected 68)  22s
+  phase20_1_test             PASS     70 passed   0 failed  (expected 70)  29s
+  p20_regress_test           PASS     10 passed   0 failed  (expected 10)  9s
+  p20_ux_test                PASS     68 passed   0 failed  (expected 68)  33s
+  core_test                  PASS     20 passed   0 failed  (expected 20)  18s
+  workflow_test              PASS     23 passed   0 failed  (expected 23)  21s
+  progdash_test              PASS     11 passed   0 failed  (expected 11)  10s
+  edit_test                  PASS     11 passed   0 failed  (expected 11)  11s
+  coachnav_test              PASS     17 passed   0 failed  (expected 17)  9s
+  navv2_test                 PASS     17 passed   0 failed  (expected 17)  12s
+  pers_test                  PASS      9 passed   0 failed  (expected 9)  8s
+  pers2_test                 PASS     22 passed   0 failed  (expected 22)  23s
+  reliab_test                PASS      9 passed   0 failed  (expected 9)  7s
+  followup_test              PASS     27 passed   0 failed  (expected 27)  78s
+  followup2_test             PASS     17 passed   0 failed  (expected 17)  73s
+  p2pub_test                 PASS     31 passed   0 failed  (expected 31)  32s
+  p5auto_test                PASS     25 passed   0 failed  (expected 25)  43s
+  acct_test                  PASS     38 passed   0 failed  (expected 38)  130s
+
+
+TOTAL: 1720 checks passed, 0 failed across 48 runs; 0 suite(s) not passing
+Requests to Supabase that were not mocked: 0 (must be 0)
+Other external requests blocked by the guard: 276 (fonts etc., harmless)
+RESULT: ALL PASSED
+Results written to /home/user/trainer/testkit/results
+EXIT 0

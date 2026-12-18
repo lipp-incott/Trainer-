@@ -7,7 +7,8 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 - Swipes (still off by default, Settings > Workout) are now decided while the finger moves, so they are no longer lost when Android cancels the touch to scroll; icons no longer block a swipe; no 0.8 s time limit; the whole client page counts except exercise rows, calendars and charts; in the logging sheet everything above the set rows swipes exercises; an open keyboard is closed first.
 - Swipe down closes any sheet or pop-up (Workout summary, More, the logging sheet from its header), only when its content is scrolled to the top, never from set rows, fields, wheels or the rest timer.
 - Swipe between Home, Clients and Calendar.
-- Tests: Phase 22 suite 100 checks, 0 failed; 9 of the new checks fail on 1.2.8 (the causes). Patch: `tools/lib129_swipe_patch.py`.
+- One-thumb Back: swipe right on a client's first tab goes back to the client list. In the iPhone home-screen app (which has no system Back gesture) a swipe right from the left screen edge acts as Back (closes the top sheet first). Browsers and Android keep their own Back gestures.
+- Tests: Phase 22 suite 106 checks, 0 failed; 9 of the new checks fail on 1.2.8 (the causes). Patch: `tools/lib129_swipe_patch.py`.
 
 ## Library 1.2.8 — released 2026-12-18
 

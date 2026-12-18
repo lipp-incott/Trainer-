@@ -2924,12 +2924,13 @@ function swZone(t){if(!pref.swipeOn)return null;if(document.querySelector('.dlgb
  const top=SH.at(-1);if(top){if(!top.contains(t))return null;if(XS&&top.querySelector('.sh.full .fxft')&&t.closest('.fxtop,.fxb')&&!t.closest('.fsets,.fsh,.fadr,.fxft'))return 'ex';return null}
  const app=g('app');if(!app||!app.contains(t))return null;if(['hub','home','cal'].includes(view.t)&&!window.PMODE)return t.closest('.cal,.chart,[draggable],.xr')?null:'top';if(view.t!='client'||!C())return null;
  if(t.closest('.xr,.addx,.cal,.chart,[draggable]'))return null;return 'tab'}
-function swEval(p,end){const w=SW;if(!w)return;const dx=p.clientX-w.x,dy=p.clientY-w.y;if(Math.abs(dx)>=SWMIN&&Math.abs(dx)>=SWRATIO*Math.abs(dy)){SW=null;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))a.blur();if(w.z=='top')swTop(dx<0?1:-1);else swGo(w.z,dx<0?1:-1);return}
+function swEval(p,end){const w=SW;if(!w)return;const dx=p.clientX-w.x,dy=p.clientY-w.y;if(Math.abs(dx)>=SWMIN&&Math.abs(dx)>=SWRATIO*Math.abs(dy)){SW=null;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))a.blur();if(w.z=='back'){if(dx>0)goBack();return}if(w.z=='top')swTop(dx<0?1:-1);else swGo(w.z,dx<0?1:-1);return}
  if(Math.abs(dy)>30&&Math.abs(dy)>Math.abs(dx))SW=null;else if(end)SW=null}
-document.addEventListener('touchstart',e=>{SW=null;if(!pref.swipeOn||e.touches.length!==1)return;const p=e.touches[0];if(p.clientX<=SWEDGE||p.clientX>=innerWidth-SWEDGER)return;const z=swZone(e.target);if(z)SW={z,x:p.clientX,y:p.clientY,lx:p.clientX,ly:p.clientY}},{passive:true});
+document.addEventListener('touchstart',e=>{SW=null;if(!pref.swipeOn||e.touches.length!==1)return;const p=e.touches[0];if(p.clientX<=SWEDGE&&swEdgeBack()&&!g('cxo')&&!(typeof DG!='undefined'&&DG&&DG.on)&&hbWant()){SW={z:'back',x:p.clientX,y:p.clientY,lx:p.clientX,ly:p.clientY};return}if(p.clientX<=SWEDGE||p.clientX>=innerWidth-SWEDGER)return;const z=swZone(e.target);if(z)SW={z,x:p.clientX,y:p.clientY,lx:p.clientX,ly:p.clientY}},{passive:true});
 document.addEventListener('touchmove',e=>{if(!SW)return;if(e.touches.length!==1){SW=null;return}const p=e.touches[0];SW.lx=p.clientX;SW.ly=p.clientY;swEval(p,0)},{passive:true});
 document.addEventListener('touchcancel',()=>{if(SW)swEval({clientX:SW.lx,clientY:SW.ly},1)},{passive:true});
 document.addEventListener('touchend',e=>{if(!SW||!pref.swipeOn){SW=null;return}swEval(e.changedTouches[0],1)},{passive:true});
+function swEdgeBack(){return navigator.standalone===true}
 const SWT=['hub','home','cal'];function swTop(d){const i=SWT.indexOf(view.t),n=i+d;if(i<0||n<0||n>=SWT.length)return;go(SWT[n]);const a=g('app');if(a){a.classList.remove('swl','swr');void a.offsetWidth;a.classList.add(d>0?'swl':'swr')}}
 /* swipe down to close the top sheet or pop-up (same Settings switch) */
 let SD=null;const SDNO='input,textarea,select,video,audio,[contenteditable],[data-noswipe],[data-gesture="own"],.wh,.exs,#rb,.fsets,.fadr,.dlgb,#cxo';
@@ -2939,7 +2940,7 @@ document.addEventListener('touchmove',e=>{const d=SD;if(!d)return;if(e.touches.l
 function sdEnd(ok){const d=SD;SD=null;if(!d||!d.on)return;const dy=d.ly-d.y,v=dy/Math.max(1,Date.now()-d.t);d.sh.style.transition='';d.sh.style.transform='';if(ok&&(dy>90||(dy>40&&v>.5))&&SH.at(-1)===d.b){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))a.blur();shClose()}}
 document.addEventListener('touchend',()=>sdEnd(1),{passive:true});document.addEventListener('touchcancel',()=>sdEnd(1),{passive:true});
 function swGo(z,d){if(z=='ex'){if(!XS)return;const s=S_(XS.id),n=XS.j+d;if(!s||n<0||n>=s.ex.length)return;exNav(d);const t=SH.at(-1)&&SH.at(-1).querySelector('.fxb');if(t){t.classList.remove('swl','swr');void t.offsetWidth;t.classList.add(d>0?'swl':'swr')}return}
- const c=C();if(!c)return;const T=tabsFor(c).map(x=>x[0]),i=T.indexOf(curTab(c)),n=i+d;if(i<0||n<0||n>=T.length)return;setTab(T[n]);const a=g('app');if(a){a.classList.remove('swl','swr');void a.offsetWidth;a.classList.add(d>0?'swl':'swr')}}
+ const c=C();if(!c)return;const T=tabsFor(c).map(x=>x[0]),i=T.indexOf(curTab(c)),n=i+d;if(i==0&&n<0&&!window.PMODE&&HS.length){goBack();return}if(i<0||n<0||n>=T.length)return;setTab(T[n]);const a=g('app');if(a){a.classList.remove('swl','swr');void a.offsetWidth;a.classList.add(d>0?'swl':'swr')}}
 hbInit();
 sbBoot();applyAlias();tmB();R();window._sbNew?sbIn():initSync();bootChk();
 </script></body></html>
