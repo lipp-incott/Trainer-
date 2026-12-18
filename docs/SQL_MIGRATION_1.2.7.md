@@ -21,10 +21,12 @@ Policies, other triggers, other functions and all grants are unchanged (checked:
    2. New query: paste `sql/staging/lib127_verify_in_staging.sql`, Run. It **ends with an error on purpose** (undoes its test rows). You need `RESULT: 13 passed, 0 failed. ALL CHECKS PASSED`.
    3. Run `lib126_verify_in_staging.sql` again too; it should still report 10 passed (it does on the local PostgreSQL 16.15 with 1.2.7 installed; not yet run on Supabase).
    4. Load the 1.2.7 STAGING app build against staging and do the device checks in "Real-device checks" below.
-2. **Production**, only with the owner's approval and after step 1 passed:
-   1. Run `lib127_revision_guard.sql` in production.
-   2. Confirm: `select column_name from information_schema.columns where table_name='workout_logs' and column_name in ('rev','imported_rev');` returns 2 rows, and `select to_regprocedure('public.mark_log_imported_rev(uuid,text,bigint)');` is not empty.
-   3. Then publish the 1.2.7 app files.
+2. **Production**, only after ChatGPT approval and the owner's final go (staging skipped by D-012). LIVE project `clcgjcjitukirxtwhpay`; check the address bar.
+   - **A. Read-only check before:** paste `sql/production/lib127_preflight_readonly.sql`, Run, save the result. Stop if the 1.2.6 function line says MISSING.
+   - **B. Migration:** paste `sql/migrations/lib127_revision_guard.sql`, Run. Expect "Success. No rows returned".
+   - **C. Read-only check after:** paste `sql/production/lib127_postflight_readonly.sql`, Run. Every `ok` is true; `fingerprint` equals A's (no workout data or time changed); `rows marked re-check` equals A's `acked` (it can be lower only if a client saved in between). If anything is off: run `lib127_rollback.sql`, then A again (its fingerprint must equal the first one).
+   - **D.** Publish the 1.2.7 app files (index.html, client/app.html; client/index.html unchanged), then check their SHA-256 on GitHub Pages.
+   Both read-only scripts were run here around the migration and the rollback inside read-only transactions as a non-superuser owner: fingerprints identical, all checks true (`docs/1.2.7-review/raw/production_scripts_on_local.txt`, `sql/production/test_production_scripts.py`).
    The 1.2.6 app keeps working before and after the migration, and the 1.2.7 app works before and after it (it falls back to the 1.2.6 acknowledgement automatically), so the order is forgiving. Database first is still recommended: it closes the race for the 1.2.6 app copies that are still open.
 
 ## Staging verification plan (in this order; record each result in PROJECT_STATUS.md)

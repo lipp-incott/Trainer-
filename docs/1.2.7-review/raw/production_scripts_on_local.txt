@@ -1,0 +1,49 @@
+acked via the 1.2.6 function: 3
+                          item                           |                         value                         
+---------------------------------------------------------+-------------------------------------------------------
+ database                                                | tl_e2e
+ workout_logs rows                                       | 6
+ acked (re-check after 1.2.7)                            | 3
+ waiting                                                 | 3
+ fingerprint (data+times)                                | 7d45dacc2b2225e6231b88ecb66307e4
+ 1.2.6 function mark_log_imported(uuid,text,timestamptz) | mark_log_imported(uuid,text,timestamp with time zone)
+ legacy mark_log_imported(uuid,text)                     | granted
+ 1.2.7 already installed?                                | no
+(8 rows)
+
+ 
+                  item                  |                  value                  | ok 
+----------------------------------------+-----------------------------------------+----
+ fingerprint (data+times)               | 7d45dacc2b2225e6231b88ecb66307e4        | 
+ workout_logs rows                      | 6                                       | 
+ rows marked re-check (imported_rev 0)  | 3                                       | 
+ columns rev and imported_rev           | 2                                       | t
+ every row has a revision               | 0 without                               | t
+ mark_log_imported_rev installed        | mark_log_imported_rev(uuid,text,bigint) | t
+ signed-in users may call it            | true                                    | t
+ 1.2.6 function still callable          | true                                    | t
+ legacy 2-argument function retired     | true                                    | t
+ anonymous cannot call the new function | true                                    | t
+ rollback backup saved                  | 4                                       | t
+ private tables closed to the API       | true                                    | t
+ guard trigger on workout_logs          | 1                                       | t
+ row level security on workout_logs     | true                                    | t
+(14 rows)
+
+ 
+FINGERPRINT SAME: True
+ALL OK: True
+                          item                           |                         value                         
+---------------------------------------------------------+-------------------------------------------------------
+ database                                                | tl_e2e
+ workout_logs rows                                       | 6
+ acked (re-check after 1.2.7)                            | 3
+ waiting                                                 | 3
+ fingerprint (data+times)                                | 7d45dacc2b2225e6231b88ecb66307e4
+ 1.2.6 function mark_log_imported(uuid,text,timestamptz) | mark_log_imported(uuid,text,timestamp with time zone)
+ legacy mark_log_imported(uuid,text)                     | granted
+ 1.2.7 already installed?                                | no
+(8 rows)
+
+ 
+FINGERPRINT SAME AFTER ROLLBACK: True
