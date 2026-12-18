@@ -4,7 +4,19 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 
 ## Library 1.2.8 — in development (not released)
 
-### Phase 22A workout screen (2026-12-18, PR from `claude/phase22-a` into `release/1.2.8`, ready for review)
+### Phase 22B layout and accessibility (2026-12-18, PR from `claude/phase22-b` into `release/1.2.8`, ready for review; on top of 22A, merged)
+
+- Compact one-line client header (name, last session, options) on every client tab except Overview, which keeps the full profile card. Tapping it opens Overview.
+- Pinch zoom allowed (no `maximum-scale`).
+- Contrast: white-text buttons use the deeper red #d0404e→#c43846 (D-014.4); the RIR "2" button has dark text.
+- No text under 12 px (33 CSS/inline sizes raised; chart axis labels unchanged).
+- Bottom tabs are real buttons with `aria-current="page"`; set fields are named ("Set 2 reps", "Set 2 weight").
+- Sheets are modal dialogs (role, name, focus moves in and returns to what opened them); close buttons are named.
+- Error messages stay until dismissed with their ✕, and never block taps on the screen under them.
+- Not in this PR: B2 extra short-screen header rules and B7 reorder (see D-017).
+- Tests (on release/1.2.8 0cb6db2 + 22B, combined test kit): `python testkit/tests/run_all.py` 47 runs, 1,629 passed, 0 failed, every count matched, 0 unmocked requests; Phase 22 suite (TL_P22=A,B) 65 passed, 0 failed, Track C pending. Hashes index.html 3d9b1c7f…9d60, client/app.html 7f364f52…7b83.
+
+### Phase 22A workout screen (2026-12-18, PR 11, merged into `release/1.2.8`)
 
 Built from the approved prototype (ChatGPT-approved rev 2) on the released 1.2.7 files. Not published; ships only with the combined 1.2.8 release (D-013).
 - Rest timer docked in the logging sheet under the sets, so the next set, the time, Skip and Log Set are visible together (checked at 390×844, 375×667, 320×568 and 844×390; landscape uses a right-hand column). A mini timer in the sheet's top bar shows the time and jumps to the controls. Outside the logging sheet the 1.2.7 floating bar is unchanged.
