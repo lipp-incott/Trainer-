@@ -1,0 +1,25 @@
+# Phase 23B–C quality and coverage report
+
+Status: **first production batch ready for review; Phase 23 not fully complete.** Baseline release/1.2.8 @ 434b58aa310c6f90e75f11a9af54cd0fbfb353d9. D-007 remains pending. No app code, logged history, exercise identities, synchronization or production changed.
+
+## Audit
+Read ROADMAP, PROJECT_STATUS, DECISIONS, CHANGELOG, HANDOFF, trainer index and release branch. The repo documentation shows 876 base LX rows and 48 EXCAT additions; extracted and verified 924 distinct permanent IDs, no collisions. `exId` uses fedb slugs / tl IDs, not mutable numeric LX indexes. Existing photos load via gv icons and two-pose photo packs using lxImg(), lxHM() and data-ex; crossfade is not continuous exercise motion. EXMEDIA is empty. A requested root media-manifest.json returns 404. A full binary inventory/license audit of legacy packs was not possible in this pass, so no existing pixels, third-party clips or instructions are reproduced in our assets. D1 correction PR #5 and Phase 22 prototype PR #6 were open when inspected; coordinate on final release branch.
+
+Frequency priorities are engineering estimates from common gym movements and catalog alias prominence, not actual client usage (no client data accessed). All 924 IDs have a tracker row. No visual reuse across definitions; mapping shares only existing verified exact canonical aliases once Claude confirms intent. Do not auto-map across equipment, stance, grip, unilateral/bilateral, load path, range, tempo where visible, or distinct explosive/hold movements.
+
+## Completion
+| Status | Count | Release behavior |
+|---|---:|---|
+| Original MP4s rendered | 26 | 20 QC-pass candidates; 6 held for refinement |
+| QC-pass candidates | 20 | Only after D-007 and independent trainer review |
+| Review required | 6 | Never integrate; retained to support iteration |
+| Pending / no new video | 898 | Legacy correct still/text |
+| Total definition IDs | 924 | 100% tracked; 2.16% QC-pass candidate coverage |
+
+Render categories: barbell, dumbbell, kettlebell, cable, machine, bodyweight, plyometric, band, core stability, weightlifting assistance. Full Olympic lifts (snatch, clean, jerk), variants needing front/three-quarter views, most machines, mobility and resistance-band motions remain backlog. Static plank/dead-hang previews intentionally not passed off as animations. The six review-only assets need technique/visual refinements; see individual tracker notes. Schematic camera does not show all three planes. No claim of clinically validated biomechanics or footage of a real athlete.
+
+Priority next: refine six held assets; pullup, split squat/lunge, trap-bar deadlift, hip thrust, incline press, overhead variation, leg press/curl, face pull, rope extensions, chest supported row, mobility; then Olympic lifts using multi-phase rig with distinct receiving, turnover and recovery and independent weightlifting coach review. Never bulk-render approximate similar movements.
+
+## Executed QC
+Generated representative initial clips, visually reviewed contact sheets and corrected squat depth, bar paths, elbow positions, calf support and cable direction. Reviewed 26 rendered movements at start, intermediate and end poses from renderer; final decoder created contact sheet at 5 points per clip. Automated verification decoded 2,424 frames, validated duration, H.264 constrained baseline, 480×400, 24 fps, no audio, fast-start, JPEG poster, 150 KB/25 KB caps, start/end similarity, frame change, SHA-256 and one-to-one ID. All 26 passed these measurable gates. Visual concerns remain in six (not allowlisted); status QC-pass is producer judgment, not owner approval. `qc-results.json` records every produced clip's checks, motion/seam metric and note.
+No live device playback or actual trainer/client integration exercised. Local browser runner failed because browser executable is absent; test script retained. Check on genuine mobile devices if feasible, otherwise document automated browser-equivalent limitations. Owner approval required under D-007 before activation.

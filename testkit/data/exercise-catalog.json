@@ -1,0 +1,1128 @@
+{
+ "version": "1.1",
+ "note": "Trainer Log exercise catalog. ids are permanent. Media is NOT stored here (see media-manifest.json).",
+ "additions": [
+  {
+   "id": "tl:bulgarian-split-squat",
+   "name": "Bulgarian Split Squat",
+   "aliases": [
+    "rear foot elevated split squat",
+    "rfess"
+   ],
+   "equipment": "dumbbells, bench",
+   "eq": "dumbbell",
+   "pattern": "Squat, single leg",
+   "primary": [
+    "quadriceps",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "adductors"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Stand a stride in front of a bench and rest the top of your back foot on it.",
+    "Hold the dumbbells at your sides and keep your chest tall.",
+    "Lower straight down until your front thigh is about level with the floor.",
+    "Drive through the front foot to stand back up.",
+    "Finish all reps on one leg, then switch."
+   ]
+  },
+  {
+   "id": "tl:cossack-squat",
+   "name": "Cossack Squat",
+   "aliases": [],
+   "equipment": "bodyweight",
+   "eq": "body only",
+   "pattern": "Squat, lateral",
+   "primary": [
+    "quadriceps",
+    "glutes",
+    "adductors"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "strength",
+   "track": "bw",
+   "steps": [
+    "Take a very wide stance with your toes turned slightly out.",
+    "Sit your hips back and down over one foot while the other leg stays straight.",
+    "Lift the toes of the straight leg and keep the working heel flat.",
+    "Push back up through the middle and repeat to the other side."
+   ]
+  },
+  {
+   "id": "tl:heel-elevated-squat",
+   "name": "Heel-Elevated Squat",
+   "aliases": [
+    "heels elevated squat"
+   ],
+   "equipment": "barbell or dumbbells, heel wedge",
+   "eq": "barbell",
+   "pattern": "Squat",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes",
+    "adductors"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Set your heels on a wedge or small plates with feet about hip width.",
+    "Hold the load on your back or at your sides and brace.",
+    "Squat straight down, letting your knees travel well forward.",
+    "Stand up without letting the heels leave the wedge."
+   ]
+  },
+  {
+   "id": "tl:single-leg-hip-thrust",
+   "name": "Single-Leg Hip Thrust",
+   "aliases": [
+    "single leg hip thrust"
+   ],
+   "equipment": "bench",
+   "eq": "body only",
+   "pattern": "Hip extension",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "strength",
+   "track": "bw",
+   "steps": [
+    "Rest your upper back on the edge of a bench with one foot planted and the other leg lifted.",
+    "Brace and push the planted heel into the floor to lift your hips.",
+    "Pause with hips level and the glute squeezed.",
+    "Lower under control. Finish one side, then switch."
+   ]
+  },
+  {
+   "id": "tl:dumbbell-hip-thrust",
+   "name": "Dumbbell Hip Thrust",
+   "aliases": [],
+   "equipment": "dumbbell, bench",
+   "eq": "dumbbell",
+   "pattern": "Hip extension",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Sit with your upper back against a bench and a dumbbell held on your hips.",
+    "Plant both feet about hip width apart, knees bent.",
+    "Drive through your heels until your hips are level with your knees and shoulders.",
+    "Squeeze at the top, then lower under control."
+   ]
+  },
+  {
+   "id": "tl:nordic-hamstring-curl",
+   "name": "Nordic Hamstring Curl",
+   "aliases": [
+    "nordic curl",
+    "nordics"
+   ],
+   "equipment": "ankle anchor or GHD",
+   "eq": "other",
+   "pattern": "Knee flexion",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "glutes",
+    "calves"
+   ],
+   "force": "pull",
+   "mechanic": "isolation",
+   "level": "advanced",
+   "category": "strength",
+   "track": "bw",
+   "steps": [
+    "Kneel on a pad with your ankles held down firmly.",
+    "Keep a straight line from knees to shoulders.",
+    "Lean forward as slowly as you can, resisting with your hamstrings.",
+    "Catch yourself with your hands, then pull or push back to the start."
+   ]
+  },
+  {
+   "id": "tl:banded-lateral-walk",
+   "name": "Banded Lateral Walk",
+   "aliases": [
+    "band walk",
+    "lateral band walk",
+    "monster walk sideways"
+   ],
+   "equipment": "loop band",
+   "eq": "bands",
+   "pattern": "Hip abduction",
+   "primary": [
+    "abductors",
+    "glutes"
+   ],
+   "secondary": [],
+   "force": "",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "category": "strength",
+   "track": "bw",
+   "steps": [
+    "Put a loop band above your knees or around your ankles.",
+    "Sit into a quarter squat with feet hip width apart.",
+    "Step sideways, keeping tension on the band and your toes forward.",
+    "Take the same number of steps back the other way. Log steps per side as reps."
+   ]
+  },
+  {
+   "id": "tl:clamshells",
+   "name": "Clamshells",
+   "aliases": [
+    "clamshell",
+    "clam"
+   ],
+   "equipment": "bodyweight or loop band",
+   "eq": "body only",
+   "pattern": "Hip abduction",
+   "primary": [
+    "abductors",
+    "glutes"
+   ],
+   "secondary": [],
+   "force": "",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "category": "strength",
+   "track": "bw",
+   "steps": [
+    "Lie on your side with knees bent and hips stacked.",
+    "Keep your feet together and open the top knee upward.",
+    "Stop before your pelvis rolls back.",
+    "Lower slowly. Finish one side, then switch."
+   ]
+  },
+  {
+   "id": "tl:banded-terminal-knee-extension",
+   "name": "Banded Terminal Knee Extension",
+   "aliases": [
+    "tke",
+    "terminal knee extension"
+   ],
+   "equipment": "loop band",
+   "eq": "bands",
+   "pattern": "Knee extension",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [],
+   "force": "push",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "category": "strength",
+   "track": "bw",
+   "steps": [
+    "Anchor a loop band at knee height and step into it so it sits behind one knee.",
+    "Step back until the band pulls the knee slightly bent.",
+    "Straighten the knee fully against the band and squeeze the thigh.",
+    "Let the knee bend back slowly. Finish one side, then switch."
+   ]
+  },
+  {
+   "id": "tl:kettlebell-tibialis-raise",
+   "name": "Kettlebell Tibialis Raise",
+   "aliases": [
+    "tib raise",
+    "tibialis raise"
+   ],
+   "equipment": "kettlebell, bench",
+   "eq": "kettlebells",
+   "pattern": "Ankle dorsiflexion",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "force": "pull",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Sit on a bench with a kettlebell hooked over the front of one foot.",
+    "Rest your heel on the floor or the end of the bench.",
+    "Pull your toes up toward your shin as far as you can.",
+    "Lower slowly and repeat. (Works the front of the shin.)"
+   ]
+  },
+  {
+   "id": "tl:copenhagen-plank",
+   "name": "Copenhagen Plank",
+   "aliases": [
+    "copenhagen adduction",
+    "copenhagen"
+   ],
+   "equipment": "bench",
+   "eq": "body only",
+   "pattern": "Hip adduction, anti-lateral flexion",
+   "primary": [
+    "adductors"
+   ],
+   "secondary": [
+    "abdominals"
+   ],
+   "force": "static",
+   "mechanic": "isolation",
+   "level": "advanced",
+   "category": "strength",
+   "track": "tm",
+   "steps": [
+    "Lie on your side with your top leg resting on a bench and your elbow under your shoulder.",
+    "Lift your hips until your body forms a straight line.",
+    "Hold, keeping your hips high and level.",
+    "Lower with control and repeat on the other side. Log the hold time."
+   ]
+  },
+  {
+   "id": "tl:plate-loaded-glute-drive",
+   "name": "Plate-Loaded Glute Drive",
+   "aliases": [
+    "glute drive",
+    "hip thrust machine"
+   ],
+   "equipment": "hip thrust machine",
+   "eq": "machine",
+   "pattern": "Hip extension",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Load both sides evenly and sit with your upper back against the pad.",
+    "Set the hip pad across your hips and plant your feet.",
+    "Drive your hips up until they are level with your knees.",
+    "Pause, then lower under control."
+   ]
+  },
+  {
+   "id": "tl:landmine-press",
+   "name": "Landmine Press",
+   "aliases": [],
+   "equipment": "barbell in a landmine",
+   "eq": "barbell",
+   "pattern": "Push, vertical-angled",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "chest",
+    "triceps"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Hold the end of a landmine barbell at shoulder height.",
+    "Stand in a split or square stance and brace.",
+    "Press the bar up and forward until your arm is straight.",
+    "Lower it back to your shoulder under control."
+   ]
+  },
+  {
+   "id": "tl:chest-supported-db-row",
+   "name": "Chest-Supported Dumbbell Row",
+   "aliases": [
+    "chest supported dumbbell row",
+    "incline dumbbell row"
+   ],
+   "equipment": "dumbbells, incline bench",
+   "eq": "dumbbell",
+   "pattern": "Pull, horizontal",
+   "primary": [
+    "middle back",
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "shoulders"
+   ],
+   "force": "pull",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Lie face down on an incline bench with a dumbbell in each hand.",
+    "Let your arms hang straight down.",
+    "Row the dumbbells toward your hips, squeezing your shoulder blades.",
+    "Lower slowly to a full stretch."
+   ]
+  },
+  {
+   "id": "tl:neutral-grip-pull-up",
+   "name": "Neutral Grip Pull Up",
+   "aliases": [
+    "neutral grip pull ups",
+    "neutral grip pullup",
+    "hammer grip pull up"
+   ],
+   "equipment": "pull-up bar with parallel handles",
+   "eq": "body only",
+   "pattern": "Pull, vertical",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "middle back",
+    "forearms"
+   ],
+   "force": "pull",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "strength",
+   "track": "bw",
+   "steps": [
+    "Hang from parallel handles with palms facing each other.",
+    "Pull your chest toward the handles until your chin clears them.",
+    "Keep your ribs down and avoid swinging.",
+    "Lower all the way to straight arms."
+   ]
+  },
+  {
+   "id": "tl:negative-pull-up",
+   "name": "Negative Pull Up",
+   "aliases": [
+    "negative pull ups",
+    "eccentric pull up",
+    "pull up negative"
+   ],
+   "equipment": "pull-up bar, box",
+   "eq": "body only",
+   "pattern": "Pull, vertical",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "middle back",
+    "forearms"
+   ],
+   "force": "pull",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "bw",
+   "steps": [
+    "Use a box to get your chin above the bar.",
+    "Hold the top position briefly.",
+    "Lower yourself as slowly as you can to straight arms (3–5 seconds).",
+    "Step back up and repeat."
+   ]
+  },
+  {
+   "id": "tl:dead-hang",
+   "name": "Dead Hang",
+   "aliases": [
+    "bar hang"
+   ],
+   "equipment": "pull-up bar",
+   "eq": "body only",
+   "pattern": "Hang, grip",
+   "primary": [
+    "forearms"
+   ],
+   "secondary": [
+    "lats",
+    "shoulders"
+   ],
+   "force": "static",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "category": "strength",
+   "track": "tm",
+   "steps": [
+    "Grip the bar about shoulder width apart.",
+    "Lift your feet and hang with straight arms.",
+    "Keep breathing and hold. Log the hold time.",
+    "Step down with control."
+   ]
+  },
+  {
+   "id": "tl:paused-bench-press",
+   "name": "Paused Bench Press",
+   "aliases": [
+    "pause bench",
+    "pause bench press"
+   ],
+   "equipment": "barbell, bench",
+   "eq": "barbell",
+   "pattern": "Push, horizontal",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "shoulders"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Set up as for a normal bench press.",
+    "Lower the bar to your chest.",
+    "Hold it still on your chest for one to two seconds.",
+    "Press back up to straight arms."
+   ]
+  },
+  {
+   "id": "tl:pec-deck",
+   "name": "Pec Deck",
+   "aliases": [
+    "pec fly machine",
+    "butterfly machine"
+   ],
+   "equipment": "pec deck machine",
+   "eq": "machine",
+   "pattern": "Chest fly",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "shoulders"
+   ],
+   "force": "push",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Set the seat so the handles line up with the middle of your chest.",
+    "Start with arms open and elbows slightly bent.",
+    "Bring the handles together in front of your chest.",
+    "Open back slowly to a comfortable stretch."
+   ]
+  },
+  {
+   "id": "tl:single-arm-tricep-pushdown",
+   "name": "Single Arm Tricep Pushdown",
+   "aliases": [
+    "one arm tricep pushdown",
+    "single arm pushdown"
+   ],
+   "equipment": "cable, single handle",
+   "eq": "cable",
+   "pattern": "Elbow extension",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [],
+   "force": "push",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Hold a single handle on a high cable with your elbow at your side.",
+    "Push the handle down until your arm is straight.",
+    "Keep the elbow still throughout.",
+    "Let it rise slowly. Finish one arm, then switch."
+   ]
+  },
+  {
+   "id": "tl:plate-loaded-lateral-raise",
+   "name": "Plate-Loaded Lateral Raise",
+   "aliases": [
+    "plate loaded lateral raise machine"
+   ],
+   "equipment": "plate-loaded lateral raise machine",
+   "eq": "machine",
+   "pattern": "Shoulder abduction",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [],
+   "force": "push",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Set the seat so the machine's pivot lines up with your shoulders.",
+    "Load both sides evenly and rest your arms on the pads.",
+    "Raise your arms out to the sides to about shoulder height.",
+    "Lower slowly."
+   ]
+  },
+  {
+   "id": "tl:ring-row",
+   "name": "Ring Row",
+   "aliases": [
+    "rings row",
+    "trx row"
+   ],
+   "equipment": "gymnastic rings or suspension trainer",
+   "eq": "other",
+   "pattern": "Pull, horizontal",
+   "primary": [
+    "middle back",
+    "lats"
+   ],
+   "secondary": [
+    "biceps"
+   ],
+   "force": "pull",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "bw",
+   "steps": [
+    "Hold the rings and lean back with straight arms and a straight body.",
+    "Pull your chest up to the rings.",
+    "Squeeze your shoulder blades together at the top.",
+    "Lower slowly. Walk your feet forward to make it harder."
+   ]
+  },
+  {
+   "id": "tl:toes-to-bar",
+   "name": "Toes to Bar",
+   "aliases": [
+    "t2b",
+    "toes 2 bar"
+   ],
+   "equipment": "pull-up bar",
+   "eq": "body only",
+   "pattern": "Hip flexion",
+   "primary": [
+    "abdominals"
+   ],
+   "secondary": [
+    "lats",
+    "forearms"
+   ],
+   "force": "pull",
+   "mechanic": "compound",
+   "level": "advanced",
+   "category": "strength",
+   "track": "bw",
+   "steps": [
+    "Hang from a bar with straight arms.",
+    "Brace and lift your legs, reaching your toes to the bar.",
+    "Control the swing on the way down.",
+    "Reset and repeat."
+   ]
+  },
+  {
+   "id": "tl:bench-hollow-hold",
+   "name": "Bench Hollow Hold",
+   "aliases": [
+    "hollow hold on bench"
+   ],
+   "equipment": "bench",
+   "eq": "body only",
+   "pattern": "Anti-extension",
+   "primary": [
+    "abdominals"
+   ],
+   "secondary": [],
+   "force": "static",
+   "mechanic": "isolation",
+   "level": "intermediate",
+   "category": "strength",
+   "track": "tm",
+   "steps": [
+    "Lie on your back on a bench with legs out straight.",
+    "Press your lower back into the bench.",
+    "Lift your shoulders and legs slightly and reach your arms overhead.",
+    "Hold the position. Log the hold time."
+   ]
+  },
+  {
+   "id": "tl:db-overhead-carry",
+   "name": "Dumbbell Overhead Carry",
+   "aliases": [
+    "overhead carry",
+    "waiter carry"
+   ],
+   "equipment": "dumbbell",
+   "eq": "dumbbell",
+   "pattern": "Carry, overhead",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "abdominals",
+    "traps",
+    "triceps"
+   ],
+   "force": "static",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "strongman",
+   "track": "ds",
+   "steps": [
+    "Press a dumbbell overhead and lock your elbow.",
+    "Keep your ribs down and the weight over your shoulder.",
+    "Walk slowly for the set distance.",
+    "Lower the weight with control and switch arms. (Log distance; note the weight.)"
+   ]
+  },
+  {
+   "id": "tl:kettlebell-rack-hold",
+   "name": "Kettlebell Rack Hold",
+   "aliases": [
+    "rack hold",
+    "kettlebell front rack hold"
+   ],
+   "equipment": "kettlebell",
+   "eq": "kettlebells",
+   "pattern": "Carry, front rack (static)",
+   "primary": [
+    "abdominals"
+   ],
+   "secondary": [
+    "shoulders",
+    "forearms",
+    "middle back"
+   ],
+   "force": "static",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strongman",
+   "track": "tm",
+   "steps": [
+    "Clean the kettlebell to your shoulder so it rests on your forearm.",
+    "Stand tall with your wrist straight and elbow tucked.",
+    "Hold without leaning. Log the time and the weight.",
+    "Lower with control and switch sides."
+   ]
+  },
+  {
+   "id": "tl:sandbag-carry",
+   "name": "Sandbag Carry",
+   "aliases": [
+    "bear hug carry",
+    "sandbag bear hug carry"
+   ],
+   "equipment": "sandbag",
+   "eq": "other",
+   "pattern": "Carry, front",
+   "primary": [
+    "abdominals",
+    "middle back"
+   ],
+   "secondary": [
+    "quadriceps",
+    "glutes",
+    "biceps"
+   ],
+   "force": "static",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "strongman",
+   "track": "ds",
+   "steps": [
+    "Squat down, hug the sandbag to your chest and stand up.",
+    "Keep it tight to your body and brace.",
+    "Walk for the set distance.",
+    "Set it down by squatting, not bending over. (Log distance; note the weight.)"
+   ]
+  },
+  {
+   "id": "tl:wall-ball",
+   "name": "Wall Ball",
+   "aliases": [
+    "wall balls",
+    "wall ball shot"
+   ],
+   "equipment": "medicine ball, wall",
+   "eq": "medicine ball",
+   "pattern": "Squat and push",
+   "primary": [
+    "quadriceps",
+    "glutes"
+   ],
+   "secondary": [
+    "shoulders",
+    "triceps"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "plyometrics",
+   "track": "w",
+   "steps": [
+    "Hold the ball at your chest about an arm's length from a wall.",
+    "Squat down to at least parallel.",
+    "Stand up fast and throw the ball to the target.",
+    "Catch it and go straight into the next squat."
+   ]
+  },
+  {
+   "id": "tl:ski-erg",
+   "name": "SkiErg",
+   "aliases": [
+    "ski erg",
+    "skierg machine"
+   ],
+   "equipment": "ski ergometer",
+   "eq": "machine",
+   "pattern": "Pull, conditioning",
+   "primary": [
+    "lats",
+    "triceps"
+   ],
+   "secondary": [
+    "abdominals",
+    "glutes"
+   ],
+   "force": "pull",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "cardio",
+   "track": "ds",
+   "steps": [
+    "Stand facing the machine and hold the handles overhead.",
+    "Pull the handles down and hinge slightly at the hips.",
+    "Let the handles rise and stand tall again.",
+    "Keep a steady rhythm. Log distance and time."
+   ]
+  },
+  {
+   "id": "tl:machine-seated-crunch",
+   "name": "Machine Seated Crunch",
+   "aliases": [
+    "ab crunch machine",
+    "crunch machine"
+   ],
+   "equipment": "ab crunch machine",
+   "eq": "machine",
+   "pattern": "Spine flexion",
+   "primary": [
+    "abdominals"
+   ],
+   "secondary": [],
+   "force": "pull",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Sit in the machine and set the pads against your chest.",
+    "Brace and curl your ribs toward your hips.",
+    "Pause at the bottom.",
+    "Return slowly without letting the weight stack touch."
+   ]
+  }
+ ],
+ "merges": [
+  {
+   "from": "ab roller",
+   "to": "ab wheel",
+   "class": "True duplicate",
+   "status": "ready",
+   "note": "Same implement."
+  },
+  {
+   "from": "hip abductor",
+   "to": "abductor",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": "Same machine."
+  },
+  {
+   "from": "standing arnold press",
+   "to": "arnold press",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": "Standing usually moves a little less weight than seated. Low risk."
+  },
+  {
+   "from": "back fly",
+   "to": "rear delt fly",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "from": "delt fly",
+   "to": "rear delt fly",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": "Owner answered: rear delt fly."
+  },
+  {
+   "from": "deltoid fly",
+   "to": "rear delt fly",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": "Owner answered: rear delt fly."
+  },
+  {
+   "from": "barbell romanian deadlift",
+   "to": "romanian deadlift",
+   "class": "True duplicate",
+   "status": "ready",
+   "note": "The wagon RDL stays its own exercise."
+  },
+  {
+   "from": "barbell squat",
+   "to": "squat",
+   "class": "True duplicate",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "from": "hb squat",
+   "to": "squat",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": "High-bar. Owner said duplicate. Only a concern if 'squat' is usually low-bar."
+  },
+  {
+   "from": "squat band",
+   "to": "squat",
+   "class": "Potentially distinct exercise variation",
+   "status": "hold",
+   "note": "Band-resisted: logged bar weight understates the load, so mixing it into Squat can distort est. 1RM, PRs and the decline/plateau checks."
+  },
+  {
+   "from": "bent over barbell row",
+   "to": "bent over row",
+   "class": "True duplicate",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "from": "high cable row",
+   "to": "cable row",
+   "class": "Potentially distinct exercise variation",
+   "status": "hold",
+   "note": "Row to the upper chest works the upper back and rear delts at lower loads; merging can show a false drop in Cable Row."
+  },
+  {
+   "from": "low row",
+   "to": "cable row",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": "Owner answered: cable row."
+  },
+  {
+   "from": "cable twist",
+   "to": "pallof rotation",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": "Owner answered same. Worth a second look: a twist is rotation, a Pallof is anti-rotation."
+  },
+  {
+   "from": "calf extension",
+   "to": "calf raise",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "from": "flat machine press",
+   "to": "chest press",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "from": "chin ups",
+   "to": "chin up",
+   "class": "True duplicate",
+   "status": "ready",
+   "note": "Plural."
+  },
+  {
+   "from": "conv deadlift",
+   "to": "deadlift",
+   "class": "True duplicate",
+   "status": "ready",
+   "note": "Abbreviation."
+  },
+  {
+   "from": "curl up",
+   "to": "sit up",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": "Owner answered sit-up. A McGill curl-up is a different, smaller movement."
+  },
+  {
+   "from": "dips",
+   "to": "dip",
+   "class": "True duplicate",
+   "status": "ready",
+   "note": "Plural."
+  },
+  {
+   "from": "flat dumbbell press",
+   "to": "dumbbell press",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "from": "single arm dumbbell row",
+   "to": "dumbbell row",
+   "class": "Requires owner clarification",
+   "status": "hold",
+   "note": "Only a duplicate if 'Dumbbell Row' is also one arm at a time. If it is a two-arm row, loads are not comparable."
+  },
+  {
+   "from": "seated dumbbell shoulder press",
+   "to": "dumbbell shoulder press",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "from": "shoulder press",
+   "to": "dumbbell shoulder press",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": "Owner answered dumbbell. If any old entries were on a machine they will join the dumbbell history."
+  },
+  {
+   "from": "shrug",
+   "to": "dumbbell shrug",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": "If barbell shrugs were logged as 'shrug', loads will mix."
+  },
+  {
+   "from": "incline",
+   "to": "incline dumbbell press",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": "Owner answered."
+  },
+  {
+   "from": "incline press",
+   "to": "incline dumbbell press",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": "Owner answered."
+  },
+  {
+   "from": "incline bench",
+   "to": "incline bench press",
+   "class": "True duplicate",
+   "status": "ready",
+   "note": "Barbell."
+  },
+  {
+   "from": "incline pushup",
+   "to": "incline push up",
+   "class": "True duplicate",
+   "status": "ready",
+   "note": "Spelling."
+  },
+  {
+   "from": "inverted body row",
+   "to": "inverted row",
+   "class": "True duplicate",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "from": "lat pulldown machine",
+   "to": "lat pulldown",
+   "class": "True duplicate",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "from": "lat pulldown wide",
+   "to": "lat pulldown",
+   "class": "Potentially distinct exercise variation",
+   "status": "hold",
+   "note": "Grip width changes load and muscles; worth keeping separate if other grips are logged."
+  },
+  {
+   "from": "leg curl",
+   "to": "seated leg curl",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": "Owner answered seated. Lying Leg Curl stays separate."
+  },
+  {
+   "from": "leg curl machine",
+   "to": "seated leg curl",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": "Owner answered."
+  },
+  {
+   "from": "pullup",
+   "to": "pull up",
+   "class": "True duplicate",
+   "status": "ready",
+   "note": "Spelling."
+  },
+  {
+   "from": "tricep",
+   "to": "tricep extension",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": "Owner answered extension, not pushdown."
+  },
+  {
+   "from": "cable pulldown",
+   "to": "lat pullover",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": "Owner answered straight-arm. Note: 'cable pulldown' usually means lat pulldown elsewhere."
+  },
+  {
+   "from": "leg raise",
+   "to": "hanging leg raise",
+   "class": "Naming inconsistency",
+   "status": "ready",
+   "note": "Owner answered hanging / captain's chair."
+  },
+  {
+   "from": "knee raise",
+   "to": "hanging leg raise",
+   "class": "Potentially distinct exercise variation",
+   "status": "hold",
+   "note": "Bent knees make it much easier, so reps are not comparable. Suggest a separate 'Hanging Knee Raise'."
+  }
+ ],
+ "archive": [
+  "pull"
+ ]
+}

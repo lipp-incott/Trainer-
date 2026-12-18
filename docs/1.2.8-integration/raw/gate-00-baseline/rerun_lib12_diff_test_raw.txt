@@ -1,0 +1,21 @@
+PASS DIFF pr identical between Library 1.1 and 1.2 for exercises without variations
+PASS DIFF an identical between Library 1.1 and 1.2 for exercises without variations
+PASS DIFF ser identical between Library 1.1 and 1.2 for exercises without variations
+PASS DIFF sp identical between Library 1.1 and 1.2 for exercises without variations
+PASS DIFF pf identical between Library 1.1 and 1.2 for exercises without variations
+PASS DIFF ins identical between Library 1.1 and 1.2 for exercises without variations
+PASS DIFF h identical between Library 1.1 and 1.2 for exercises without variations
+PASS DIFF sum identical between Library 1.1 and 1.2 for exercises without variations
+PASS DIFF exp identical between Library 1.1 and 1.2 for exercises without variations
+PASS DIFF data not trivially empty (PRs, series, recommendations present)
+PASS DIFF names keep exactly as logged: no stray v or mg stamps on records without a variation
+PASS BLK Bird Dog opens with pictures blocked: name and steps visible, no page error
+PASS BLK Standing Cable Row opens with pictures blocked: name and steps visible, no page error
+PASS BLK Squat opens with pictures blocked: name and steps visible, no page error
+PASS BLK Cable Lat Pullover opens with pictures blocked: name and steps visible, no page error
+PASS SYNC v and pv are plain fields that survive save and restore
+PASS PICK picker offers "Add with details…" next to the quick-add row
+PASS LIB Exercise library update tools has a "Custom exercises" entry
+PASS ERR no page errors
+19 checks, 0 failed
+ALL PASS

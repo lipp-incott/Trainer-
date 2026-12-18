@@ -1,0 +1,6 @@
+tests/out/
+results/
+docs/screenshots/
+.venv/
+__pycache__/
+*.pyc

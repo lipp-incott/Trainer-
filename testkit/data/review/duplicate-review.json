@@ -1,0 +1,370 @@
+[
+  {
+    "recommendation": "Alias recommended",
+    "rows": [
+      309,
+      338
+    ],
+    "exercises": [
+      "Hammer Grip Incline DB Bench Press",
+      "Incline Dumbbell Bench With Palms Facing In"
+    ],
+    "family": "Incline neutral-grip dumbbell press",
+    "reason": "Identical source instructions; same setup and movement."
+  },
+  {
+    "recommendation": "Alias recommended",
+    "rows": [
+      638,
+      647
+    ],
+    "exercises": [
+      "Seated Flat Bench Leg Pull-In",
+      "Seated Leg Tucks"
+    ],
+    "family": "Seated bench knee tuck",
+    "reason": "Identical source instructions; keep supine #271 separate."
+  },
+  {
+    "recommendation": "Alias recommended",
+    "rows": [
+      289,
+      296
+    ],
+    "exercises": [
+      "Front Dumbbell Raise",
+      "Front Two-Dumbbell Raise"
+    ],
+    "family": "Dumbbell front raise",
+    "reason": "Both describe simultaneous bilateral raises; confirm no alternating variant."
+  },
+  {
+    "recommendation": "Alias recommended",
+    "rows": [
+      243,
+      637
+    ],
+    "exercises": [
+      "Dumbbell Shoulder Press",
+      "Seated Dumbbell Press"
+    ],
+    "family": "Seated dumbbell shoulder press",
+    "reason": "Both explicitly seated with back support. Standing #757 stays distinct."
+  },
+  {
+    "recommendation": "Alias recommended",
+    "rows": [
+      125,
+      826
+    ],
+    "exercises": [
+      "Cable Rope Overhead Triceps Extension",
+      "Triceps Overhead Extension with Rope"
+    ],
+    "family": "Overhead rope triceps extension",
+    "reason": "Both low-pulley rope overhead extension; confirm stance in animation."
+  },
+  {
+    "recommendation": "Alias recommended",
+    "rows": [
+      735,
+      876
+    ],
+    "exercises": [
+      "Split Squat with Dumbbells",
+      "Bulgarian Split Squat"
+    ],
+    "family": "Dumbbell Bulgarian split squat",
+    "reason": "Both describe a rear-foot-elevated dumbbell split squat."
+  },
+  {
+    "recommendation": "Alias recommended",
+    "rows": [
+      108,
+      894
+    ],
+    "exercises": [
+      "Butterfly",
+      "Pec Deck"
+    ],
+    "family": "Pec deck fly",
+    "reason": "Both describe seated machine fly; distinguish elbow-pad and handle machines if needed."
+  },
+  {
+    "recommendation": "Alias recommended",
+    "rows": [
+      274,
+      477,
+      881
+    ],
+    "exercises": [
+      "Floor Glute-Ham Raise",
+      "Natural Glute Ham Raise",
+      "Nordic Hamstring Curl"
+    ],
+    "family": "Nordic hamstring curl",
+    "reason": "All describe floor/kneeling ankle-anchored movements; #299 uses a GHD and remains separate."
+  },
+  {
+    "recommendation": "Alias recommended",
+    "rows": [
+      227,
+      335,
+      889
+    ],
+    "exercises": [
+      "Dumbbell Incline Row",
+      "Incline Bench Pull",
+      "Chest-Supported Dumbbell Row"
+    ],
+    "family": "Chest-supported dumbbell row",
+    "reason": "Both old entries describe incline-supported dumbbell rowing. Confirm elbow path and grip."
+  },
+  {
+    "recommendation": "Conditional overlap",
+    "rows": [
+      2,
+      905
+    ],
+    "exercises": [
+      "Ab Crunch Machine",
+      "Machine Seated Crunch"
+    ],
+    "family": "Seated machine abdominal crunch",
+    "reason": "Machine designs vary; verify resistance/pad arrangement before unifying."
+  },
+  {
+    "recommendation": "Conditional overlap",
+    "rows": [
+      79,
+      513
+    ],
+    "exercises": [
+      "Bent Over One-Arm Long Bar Row",
+      "One-Arm Long Bar Row"
+    ],
+    "family": "Single-arm landmine row",
+    "reason": "Same anchored-bar family; stance and loading geometry may vary."
+  },
+  {
+    "recommendation": "Conditional overlap",
+    "rows": [
+      355,
+      811,
+      897
+    ],
+    "exercises": [
+      "Inverted Row with Straps",
+      "Suspended Row",
+      "Ring Row"
+    ],
+    "family": "Suspension horizontal row",
+    "reason": "Straps versus rings may have different grip and stability; share family, retain equipment variants."
+  },
+  {
+    "recommendation": "Conditional overlap",
+    "rows": [
+      47,
+      63,
+      482
+    ],
+    "exercises": [
+      "Barbell Full Squat",
+      "Barbell Squat",
+      "Olympic Squat"
+    ],
+    "family": "Barbell back squat",
+    "reason": "Depth and bar placement may differ; preserve historical labels."
+  },
+  {
+    "recommendation": "Conditional overlap",
+    "rows": [
+      284,
+      294
+    ],
+    "exercises": [
+      "Front Barbell Squat",
+      "Front Squat (Clean Grip)"
+    ],
+    "family": "Barbell front squat",
+    "reason": "Grip varies; #294 is explicitly clean grip. Keep distinct where technique matters."
+  },
+  {
+    "recommendation": "Keep separate",
+    "rows": [
+      43,
+      72,
+      893
+    ],
+    "exercises": [
+      "Barbell Bench Press - Medium Grip",
+      "Bench Press - Powerlifting",
+      "Paused Bench Press"
+    ],
+    "family": "Barbell bench press family",
+    "reason": "Standard, competition setup and paused variations have meaningful programming differences."
+  },
+  {
+    "recommendation": "Keep separate",
+    "rows": [
+      58,
+      774
+    ],
+    "exercises": [
+      "Barbell Shoulder Press",
+      "Standing Military Press"
+    ],
+    "family": "Barbell shoulder press family",
+    "reason": "Seated versus standing."
+  },
+  {
+    "recommendation": "Keep separate",
+    "rows": [
+      735,
+      736
+    ],
+    "exercises": [
+      "Split Squat with Dumbbells",
+      "Split Squats"
+    ],
+    "family": "Split squat versus split jump",
+    "reason": "#736 instructs explosive jumping. Correct display name; never merge histories."
+  },
+  {
+    "recommendation": "Keep separate",
+    "rows": [
+      469,
+      882
+    ],
+    "exercises": [
+      "Monster Walk",
+      "Banded Lateral Walk"
+    ],
+    "family": "Band walk family",
+    "reason": "Monster walk is forward; lateral walk is sideways."
+  },
+  {
+    "recommendation": "Keep separate",
+    "rows": [
+      175,
+      844,
+      862,
+      490,
+      837
+    ],
+    "exercises": [
+      "Close-Grip Front Lat Pulldown",
+      "V-Bar Pulldown",
+      "Wide-Grip Lat Pulldown",
+      "One Arm Lat Pulldown",
+      "Underhand Cable Pulldowns"
+    ],
+    "family": "Lat pulldown family",
+    "reason": "Overhand widths, neutral V handle, single arm and underhand differ."
+  },
+  {
+    "recommendation": "Keep separate",
+    "rows": [
+      106,
+      48,
+      51,
+      299
+    ],
+    "exercises": [
+      "Butt Lift (Bridge)",
+      "Barbell Glute Bridge",
+      "Barbell Hip Thrust",
+      "Glute Ham Raise"
+    ],
+    "family": "Bridge / thrust / glute-ham raise",
+    "reason": "Floor bridge, loaded floor bridge, bench hip thrust and GHD knee flexion differ."
+  },
+  {
+    "recommendation": "Keep separate",
+    "rows": [
+      70,
+      850,
+      208,
+      209,
+      602
+    ],
+    "exercises": [
+      "Bench Dips",
+      "Weighted Bench Dip",
+      "Dips - Chest Version",
+      "Dips - Triceps Version",
+      "Ring Dips"
+    ],
+    "family": "Dip family",
+    "reason": "Bench, parallel-bar and ring versions differ in body support and loading."
+  },
+  {
+    "recommendation": "Keep separate",
+    "rows": [
+      109,
+      751
+    ],
+    "exercises": [
+      "Cable Chest Press",
+      "Standing Cable Chest Press"
+    ],
+    "family": "Cable chest press family",
+    "reason": "Seated vs standing."
+  },
+  {
+    "recommendation": "Keep separate",
+    "rows": [
+      133,
+      134
+    ],
+    "exercises": [
+      "Calf Press",
+      "Calf Press On The Leg Press Machine"
+    ],
+    "family": "Calf press family",
+    "reason": "Dedicated machine vs leg press."
+  },
+  {
+    "recommendation": "Keep separate",
+    "rows": [
+      578,
+      577,
+      46,
+      205
+    ],
+    "exercises": [
+      "Rack Pulls",
+      "Rack Pull with Bands",
+      "Barbell Deadlift",
+      "Deficit Deadlift"
+    ],
+    "family": "Deadlift family",
+    "reason": "Rack height, bands and deficit affect loading."
+  },
+  {
+    "recommendation": "Keep separate",
+    "rows": [
+      105,
+      750
+    ],
+    "exercises": [
+      "Bradford/Rocky Presses",
+      "Standing Bradford Press"
+    ],
+    "family": "Bradford press family",
+    "reason": "Seated versus standing."
+  },
+  {
+    "recommendation": "Keep separate",
+    "rows": [
+      480,
+      481
+    ],
+    "exercises": [
+      "Oblique Crunches",
+      "Oblique Crunches - On The Floor"
+    ],
+    "family": "Oblique crunch family",
+    "reason": "Supine vs side lying execution."
+  }
+]

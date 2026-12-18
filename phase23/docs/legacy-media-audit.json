@@ -1,0 +1,102 @@
+{
+  "catalogClientTrainerMatch": true,
+  "clientBlob": "a67df87b55e0e0aaf8106b4b0fea1520460c1aa4",
+  "packCount": 9,
+  "expected": 1752,
+  "actualNonempty": 1746,
+  "missing": [
+    {
+      "frame": "374a",
+      "name": "Kettlebell Halo"
+    },
+    {
+      "frame": "374b",
+      "name": "Kettlebell Halo"
+    },
+    {
+      "frame": "375a",
+      "name": "Kettlebell Halo with Overhead Extension"
+    },
+    {
+      "frame": "375b",
+      "name": "Kettlebell Halo with Overhead Extension"
+    },
+    {
+      "frame": "378a",
+      "name": "Kettlebell Overhead Triceps Extension"
+    },
+    {
+      "frame": "378b",
+      "name": "Kettlebell Overhead Triceps Extension"
+    }
+  ],
+  "gvMappedAliases": 141,
+  "gvDistinctMappedIcons": 111,
+  "packs": [
+    {
+      "pack": 0,
+      "sha": "bd40fdd0fdd1f1e2a3a52743850eea9f3978adba",
+      "keyCount": 200,
+      "contentLength": 1942097,
+      "error": null,
+      "nonempty": 200
+    },
+    {
+      "pack": 8,
+      "sha": "481f12e8c9ad4696b3666dbe7eff269b6e019947",
+      "keyCount": 152,
+      "contentLength": 1473289,
+      "error": null,
+      "nonempty": 152
+    },
+    {
+      "pack": 1,
+      "sha": "10f5b16cebf038aae5d7ab1bf88c012f4aaf73ec",
+      "keyCount": 200,
+      "nonempty": 200,
+      "contentLength": 1898505
+    },
+    {
+      "pack": 2,
+      "sha": "826d164ead2a7ddd93631962f0f4a31ac78f7e04",
+      "keyCount": 200,
+      "nonempty": 200,
+      "contentLength": 1921157
+    },
+    {
+      "pack": 3,
+      "sha": "cdf40898b13bef79be7484571842e6a0b3df716f",
+      "keyCount": 194,
+      "nonempty": 194,
+      "contentLength": 1753917
+    },
+    {
+      "pack": 4,
+      "sha": "94fa081df36c605db4b87482306537a82291d976",
+      "keyCount": 200,
+      "nonempty": 200,
+      "contentLength": 1977369
+    },
+    {
+      "pack": 5,
+      "sha": "ea99bc3effd33087a34be94a4c8b200706e947c2",
+      "keyCount": 200,
+      "nonempty": 200,
+      "contentLength": 1810109
+    },
+    {
+      "pack": 6,
+      "sha": "3bb95b6258caed57d8fb0c7dcb2597222b8003e4",
+      "keyCount": 200,
+      "nonempty": 200,
+      "contentLength": 1873581
+    },
+    {
+      "pack": 7,
+      "sha": "5b573e58545d53baf1b924440ea30a2b2612b53f",
+      "keyCount": 200,
+      "nonempty": 200,
+      "contentLength": 1927553
+    }
+  ]
+}
