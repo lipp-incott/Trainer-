@@ -1,0 +1,7 @@
+prototypes/*/frames/
+prototypes/*/*.blend
+prototypes/*/*.blend1
+prototypes/*/top.png
+prototypes/*/mid.png
+prototypes/*/bottom.png
+__pycache__/

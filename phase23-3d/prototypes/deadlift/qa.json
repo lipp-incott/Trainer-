@@ -1,0 +1,16 @@
+{
+  "exercise_id": "fedb:barbell-deadlift",
+  "frames": 80,
+  "joint_reach_max_m": 0.0008241888289137189,
+  "grip_target_max_m": 2.9802322387695312e-08,
+  "posed_bone_length_max_m": 0.0008252867987897372,
+  "character_vertices": 61602,
+  "character_faces": 61600,
+  "third_party_content": false,
+  "note": "Numerical kinematic checks, not anatomical validation or collision proof.",
+  "evaluated_grip_max_m": 5.960464477539063e-08,
+  "evaluated_ankle_drift_max_m": 0,
+  "loop_root_error_m": 0.0,
+  "bone_count": 17,
+  "fidelity_status": "original 3D sculpt prototype; human/coach visual validation pending"
+}

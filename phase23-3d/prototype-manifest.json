@@ -1,0 +1,60 @@
+{
+  "schema": "trainer-log-3d-review-v1",
+  "activation_allowed": false,
+  "assets": [
+    {
+      "exercise_id": "fedb:barbell-bench-press-medium-grip",
+      "version": "3d-v0.1",
+      "video": "prototypes/bench/bench-v0.1.mp4",
+      "poster": "prototypes/bench/bench-v0.1.jpg",
+      "format": "mp4/h264",
+      "bytes": 40767,
+      "sha256": "d80d55ed46848441eea78cfe97ed3cf9aa42a22fd3e8a9236ff60c7df74ca50b",
+      "poster_bytes": 14234,
+      "width": 512,
+      "height": 512,
+      "fps": 20,
+      "duration_seconds": 4,
+      "frames": 80,
+      "status": "prototype_hold",
+      "approved": false,
+      "qa": "prototypes/bench/qa.json"
+    },
+    {
+      "exercise_id": "fedb:barbell-squat",
+      "version": "3d-v0.1",
+      "video": "prototypes/squat/squat-v0.1.mp4",
+      "poster": "prototypes/squat/squat-v0.1.jpg",
+      "format": "mp4/h264",
+      "bytes": 57998,
+      "sha256": "a6b9344d47f5aebc2a4a9a9bda3bafdbf62d6afcb7e503b5ee6c999371373017",
+      "poster_bytes": 13577,
+      "width": 512,
+      "height": 512,
+      "fps": 20,
+      "duration_seconds": 4,
+      "frames": 80,
+      "status": "prototype_hold",
+      "approved": false,
+      "qa": "prototypes/squat/qa.json"
+    },
+    {
+      "exercise_id": "fedb:barbell-deadlift",
+      "version": "3d-v0.1",
+      "video": "prototypes/deadlift/deadlift-v0.1.mp4",
+      "poster": "prototypes/deadlift/deadlift-v0.1.jpg",
+      "format": "mp4/h264",
+      "bytes": 67831,
+      "sha256": "714cb9f495f16b26faa14405acd75ea7f9de8a3b8896b892f8edf4796f195049",
+      "poster_bytes": 10908,
+      "width": 512,
+      "height": 512,
+      "fps": 20,
+      "duration_seconds": 4,
+      "frames": 80,
+      "status": "prototype_hold",
+      "approved": false,
+      "qa": "prototypes/deadlift/qa.json"
+    }
+  ]
+}
