@@ -2,6 +2,15 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## Library 1.2.9 owner feedback — dashboards and client Home (2026-12-21, not released)
+
+- Personal records moved from Progress to History (coach: the client's Log tab), below the workout history. Same records, calculations, Timeline / By exercise views and date range.
+- Card order: long-press a card header (or tap "Reorder cards" at the end of the page) to drag cards, or use the arrow buttons; Reset to default. Works on trainer Home, client Overview / Progress / Targets / Log, and Home / Progress Summary / Progress Targets / History in the client app and My Training. Saved on the device per account and per dashboard.
+- The global search bars are gone from both apps, and the header is one row. Client search stays in Clients; exercise search stays in the Exercise Library, which now also finds exercises by their other names (only the global search did).
+- New client Home: today's workout (assigned, next, late, rest day, week done, nothing planned, resume, complete), a light muscle recovery preview from the shared engine, weekly activity from completed workouts, quick actions. Recent workout, program link and the options menu left Home; they are in Training / History / Profile.
+- Client app: new Profile tab (details, weekly goal, settings), replacing the menu button on Home.
+- No change to calculations, stored workouts, sync, backup or the database. Decision D-024.
+
 ## Library 1.2.9 update — true 3D heat-map character (2026-12-21)
 
 - Muscles card: the character is now a real 3D model (the owner's `Trainer-Log-Running-Rig.glb`, neutral rest pose, textures, shorts and shoes kept). One-finger horizontal drag turns it a full 360 degrees and it stays at the angle where it stops; it stays centred and upright; the label reads Front, Right side, Rear or Left side. Recovery and Training volume colours are painted on the muscles of the mesh itself, so they stay attached at every angle; tap a muscle on the body to select it; Front / Rear buttons and pinch zoom unchanged.

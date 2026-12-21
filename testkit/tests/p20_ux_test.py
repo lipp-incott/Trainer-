@@ -10,7 +10,7 @@ NAV="()=>[...document.querySelectorAll('#nv button, #nv a, #nv [role=tab]')].map
 def run(b,kind,w,h):
     ctx,pg,errs=open_app(b,B,kind,w,h);K='%s %dpx: '%(kind,w)
     pg.evaluate(SEED);pg.evaluate("()=>{const b=OWN().prg.blk;b.wn={'3':'Heavy triples'};b.goal='Build strength';OWN().sessions[2].pph='hyp';sv();R()}");pg.wait_for_timeout(600)
-    chk(K+'navigation unchanged: Home, Training, Progress, History only',pg.evaluate(NAV)=='home,training,progress,history',pg.evaluate(NAV))
+    chk(K+'navigation: Home, Training, Progress, History, and Profile in the client app (1.2.9)',pg.evaluate(NAV)=='home,training,progress,history'+('' if kind=='coach' else ',profile'),pg.evaluate(NAV))
     t=pg.evaluate("document.body.innerText")
     chk(K+'profile card shows phase, week, goal, weeks left and the timeline button',all(x in t for x in ['Week 3 of 8','Block 1','Build strength','weeks left','Timeline & weeks']),t[:300])
     shot=lambda n:pg.screenshot(path=str(OUT/('p201_%s_%d_%s.png'%(kind,w,n))))

@@ -23,9 +23,9 @@ with sync_playwright() as p:
     pg.evaluate("setTab('home')");pg.wait_for_timeout(300);t=ST();chk('Home shows Resume',('Resume workout' in t))
     pg.evaluate("()=>{ownC().sessions.at(-1).fin=true;sv();R()}");pg.wait_for_timeout(400);t=ST();chk('after finishing no Resume',('Resume' not in t) and 'complete' in t.lower())
     pg.evaluate("setTab('train')");pg.wait_for_timeout(400);t=ST();chk('Training: program, library',('Strength Block' in t) and 'Exercise library' in t);pg.screenshot(path=str(OUT/'cn_train.png'))
-    for sub,need in [('sum',['Progress report']),('str',['Strength progression']),('vol',['Training volume']),('rec',['Records']),('tgt',['Weekly'])]:
+    for sub,need in [('sum',['Progress report']),('str',['Strength progression']),('vol',['Training volume']),('tgt',['Weekly'])]:
         pg.evaluate("view.ps='%s';setTab('body')"%sub);pg.wait_for_timeout(400);tt=ST().lower();chk('Progress/%s'%sub,all(x.lower() in tt for x in need),tt[:150])
-    pg.evaluate("setTab('log')");pg.wait_for_timeout(400);t=ST();chk('History: calendar + repeat',('Calendar' in t) and 'Repeat this workout' in t);pg.screenshot(path=str(OUT/'cn_hist.png'))
+    pg.evaluate("setTab('log')");pg.wait_for_timeout(400);t=ST();chk('History: calendar + repeat',('Calendar' in t) and 'Repeat this workout' in t);chk('History: personal records (moved from Progress in 1.2.9)','Personal records' in t and 'Timeline' in t);pg.screenshot(path=str(OUT/'cn_hist.png'))
     pg.evaluate("setTab('home');cMenu()");pg.wait_for_timeout(400);t=pg.evaluate("document.querySelector('.sheet,.sh,[class*=sheet]').innerText")
     chk('menu: personal, no archive/delete',('Edit my details' in t) and 'Weekly goal' in t and all(x not in t for x in ['Archive','Delete','Status']),t[:300]);pg.evaluate("shClose()")
     # a real client keeps the old tabs and layout
