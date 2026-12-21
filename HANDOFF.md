@@ -47,6 +47,14 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-21, 1.2.9 owner feedback, combined (gestures D-023 + dashboards D-024)
+
+- Status: ready for final ChatGPT review, PR 23 (`claude/project-thread-1zf8qo` into `main`), contains PR 24. Do not merge without the owner's approval.
+- Review correction applied: a system touchcancel during an exercise drag (`dgC`) or card drag (`lyDrop`) discards the move; tested with real touch input (gestures129_test, dash129_test L9).
+- Tests: docs/1.2.9-owner-feedback/gate_combined.txt, 2,012 passed, 0 failed. Database suites not run (no SQL or sync change).
+- Needs a real iPhone: swipes in Safari and the home-screen app, over set fields with the keyboard open, from both screen edges; hold-and-drag of cards and exercises; the 3D body next to tab swipes.
+- For new code: take a touch with `gxCancel(name)`, listen for `gxclaim`, mark own-gesture areas `data-gesture="own"`. Rollback: main 9c7ca53, no SQL.
+
 ### 2026-12-18, Phase 22C for Library 1.2.8 (Claude 2)
 
 - Status: Ready for review (ChatGPT). Branch `claude/phase22-c` = PR 13 (22B) + 22C, PR into `release/1.2.8`. Not merged, not published.
