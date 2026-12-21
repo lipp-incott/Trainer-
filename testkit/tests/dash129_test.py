@@ -3,7 +3,7 @@ no global search bars, new client Home, tab purposes. Real apps, mocked Supabase
 TL_SHOTS=<dir> also saves screenshots."""
 from p20_common import *
 chk=Checks();srv,B=serve();SHOTS=os.environ.get('TL_SHOTS')
-DATA="""()=>{const c=OWN();const D=n=>{const d=new Date();d.setDate(d.getDate()-n);return ymd(d)};const S=(n,r,w)=>({n,s:'3',r:String(r),w:String(w),sl:[1,2,3].map(()=>({r:String(r),w:String(w),d:true}))});
+DATA="""()=>{pref.swipeOn=1;prefSave();const c=OWN();const D=n=>{const d=new Date();d.setDate(d.getDate()-n);return ymd(d)};const S=(n,r,w)=>({n,s:'3',r:String(r),w:String(w),sl:[1,2,3].map(()=>({r:String(r),w:String(w),d:true}))});
 c.sessions=[21,16,14,9,7,3,1].map((d,i)=>({id:'s'+i,date:D(d),name:i%2?'Pull':'Push',fin:true,ex:i%2?[S('Pendlay Row',8,100+i*5),S('Dumbbell Bicep Curl',10,25)]:[S('Barbell Bench Press - Medium Grip',8,120+i*5),S('Triceps Pushdown',12,40)]}));c.bw=[{d:D(30),w:'182'},{d:D(2),w:'180'}];
 c.prg={id:'pg1',name:'Strength Block',start:D(15),days:[{id:'d1',name:'Upper',ex:[{id:'e1',n:'Barbell Bench Press - Medium Grip',s:'4',r:'5',w:'140'},{id:'e2',n:'Pendlay Row',s:'3',r:'8',w:'110'},{id:'e3',n:'Dumbbell Bicep Curl',s:'3',r:'10',w:'25'},{id:'e4',n:'Triceps Pushdown',s:'3',r:'12',w:'40'}]}]};
 if(!window.PMODE&&!db.clients.some(x=>x.id=='c9'))db.clients.push({id:'c9',name:'Maya Chen',goal:'',inj:'',bw:[],gd:3,sessions:JSON.parse(JSON.stringify(c.sessions))});
@@ -49,7 +49,7 @@ with sync_playwright() as p:
         chk(K+'L6 dropping above the first card puts it on top',ev(KEYS)=='rec,today,week,qa' and not ev('!!LYD'),ev(KEYS));shot(pg,kind+'-3-dropped')
         chk(K+'L7 no tab change, sheet or workout was triggered by the drag',ev("curTab(C())=='home'&&!SH.length&&!C().sessions.some(s=>s.date==td())"))
         x,y=press(pg,cd,'rec',40);drag(pg,cd,x,y,150);T(cd,'touchEnd');pg.wait_for_timeout(350);chk(K+'L8 in reorder mode the handle drags at once',ev(KEYS)=='today,week,rec,qa',ev(KEYS))
-        x,y=press(pg,cd,'rec',40);drag(pg,cd,x,y,-130);T(cd,'touchCancel');pg.wait_for_timeout(350);chk(K+'L9 an interrupted drag puts the card back',ev(KEYS)=='today,week,rec,qa' and not ev('!!LYD'),ev(KEYS))
+        x,y=press(pg,cd,'rec',40);drag(pg,cd,x,y,-130);T(cd,'touchCancel');pg.wait_for_timeout(500);chk(K+'L9 an interrupted drag puts the card back',ev(KEYS)=='today,week,rec,qa' and not ev('!!LYD'),ev(KEYS))
         # accessible
         pg.focus('.lyc[data-k=rec] .lyb button[aria-label="Move Muscle recovery up"]');pg.keyboard.press('Enter');pg.wait_for_timeout(250);pg.keyboard.press('Enter');pg.wait_for_timeout(250)
         foc=ev("document.activeElement.getAttribute('aria-label')");chk(K+'L10 the arrow buttons move a card from the keyboard, keep focus and announce it',ev(KEYS)=='rec,today,week,qa' and foc=='Move Muscle recovery down' and ev("document.querySelector('.lys').textContent")=='Muscle recovery, position 1 of 4',(ev(KEYS),foc))
@@ -78,6 +78,13 @@ with sync_playwright() as p:
         # arbitration contract
         ev("window.gxCancel=()=>false");press(pg,cd,'week');a=ev('!!LYE||!!LYD');T(cd,'touchEnd');chk(K+'L26 no drag when the gesture layer already owns the touch',not a);ev("delete window.gxCancel")
         x,y=ev(HDR+"('week')");T(cd,'touchStart',(x,y));pg.wait_for_timeout(100);was=ev('!!LYP');ev("document.dispatchEvent(new CustomEvent('gxclaim',{detail:'x'}))");pg.wait_for_timeout(520);a=ev('!!LYE||!!LYD');T(cd,'touchEnd');chk(K+'L27 a swipe that wins the touch cancels the long press',was and not a)
+        # with swipes on (the whole suite runs that way): a swipe from a card header is a swipe, reorder mode has none
+        def swipe(k,dx):
+            x,y=ev(HDR+'(%s)'%json.dumps(k));T(cd,'touchStart',(x+(0 if dx>0 else 150),y))
+            for i in range(1,8):T(cd,'touchMove',(x+(0 if dx>0 else 150)+dx*i/7,y+i));pg.wait_for_timeout(16)
+            T(cd,'touchEnd');pg.wait_for_timeout(700)
+        ev("setTab('home')");swipe('rec',-140);chk(K+'L28 a sideways swipe that starts on a card header changes tab, no reordering',ev("curTab(C())")=='train' and not ev('!!LYE||!!LYD'),ev("[curTab(C()),LYE]"))
+        ev("setTab('home');lyOpen()");o=ev(KEYS);swipe('week',-140);chk(K+'L29 in reorder mode a sideways swipe changes neither the tab nor the order',ev("curTab(C())")=='home' and ev('LYE')=='home' and ev(KEYS)==o,(ev("curTab(C())"),ev(KEYS)));ev('lyDone()')
         # 6 home
         ev(DATA);pg.wait_for_timeout(200);t=tx();chk(K+'H1 Home offers the next workout with its exercises and a Start button',all(z in t for z in ['Upper','4 exercises · 13 sets','Barbell Bench Press','4 × 5','+1 more','Strength Block','Start workout']),t[:400])
         chk(K+'H2 recovery preview starts no 3D renderer and no second map',ev("document.querySelectorAll('.hmh .hmhf img').length==1&&!document.querySelector('.hmv')&&!document.querySelector('canvas')&&!HM3.gl"))

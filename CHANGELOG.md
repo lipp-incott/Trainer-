@@ -11,6 +11,18 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 - Client app: new Profile tab (details, weekly goal, settings), replacing the menu button on Home.
 - No change to calculations, stored workouts, sync, backup or the database. Decision D-024.
 
+## Library 1.2.9 owner feedback — gestures rebuilt (2026-12-21, ready for review, not released)
+
+- All touches now go through one recogniser: a touch gets one owner (swipe, pull down, scroll, 3D body, long-press drag, pinch) and keeps it until the finger lifts. Replaces three independent sets of listeners.
+- Active workout: swiping works from everywhere (set numbers, reps and weight fields, Add set, Warm-up, Log set, Log all, rest timer, empty space). Left = next exercise, right = previous, down = close. The tap that would follow a swipe is swallowed, so a swipe cannot press a button or open a field.
+- Main tabs: swiping works from everywhere, including header, tab bar, exercise rows, calendar and charts. The screen follows the finger, names the next tab, and springs back if released early or pulled back. Short quick flicks and curved thumb swipes count.
+- Swipe down also closes dialogs (as Cancel) and the hold menu. Swipe right goes Back on inner screens.
+- Changed on purpose: the iPhone home-screen app no longer treats the left/right screen edges as Back on main screens and in the workout. A right-thumb swipe that began at the edge used to close the workout instead of going to the next exercise.
+- Charts: a quick swipe changes tab; press, then slide, reads values. Strips that scroll sideways keep scrolling. No tab swipes while the page is zoomed in.
+- Still off by default (Settings > Workout). No change to workout data, calculations, storage, sync or database.
+- Tests: new gestures129_test (64, real touch input), 29 of its checks fail on the previous version (a few as knock-on failures); phase22_test expectations updated to the behaviour above (108, count unchanged). Not tested on a real iPhone.
+
+
 ## Library 1.2.9 update — true 3D heat-map character (2026-12-21)
 
 - Muscles card: the character is now a real 3D model (the owner's `Trainer-Log-Running-Rig.glb`, neutral rest pose, textures, shorts and shoes kept). One-finger horizontal drag turns it a full 360 degrees and it stays at the angle where it stops; it stays centred and upright; the label reads Front, Right side, Rear or Left side. Recovery and Training volume colours are painted on the muscles of the mesh itself, so they stay attached at every angle; tap a muscle on the body to select it; Front / Rear buttons and pinch zoom unchanged.

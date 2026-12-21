@@ -304,9 +304,9 @@ Copy this block for every milestone or transfer:
 ## 2026-12-21 — 1.2.9 owner feedback items 3 to 7: dashboards and client Home (D-024)
 
 - Status: ready for review, not merged to main, not published. Baseline main 9c7ca53 = rollback target (no SQL).
-- Changed: index.html, client/app.html (generated), testkit/tests/build_client_app.py (`tl_lay_` added to the storage keys renamed for the client app). New suite dash129_test (120), real touch events in both apps.
+- Changed: index.html, client/app.html (generated), testkit/tests/build_client_app.py (`tl_lay_` added to the storage keys renamed for the client app). New suite dash129_test (124), real touch events in both apps.
 - Use: a dashboard is `dash(id,[[key,label,html],…])`; an empty html hides the card. Give new cards a new stable key; do not reuse keys. The long press listens on the first `.lyh`, `.cdh`, `.sech` or `h2` of the card. Drag state is `window.LYD`; the gesture arbiter is asked through `gxCancel('reorder')` and answers with `gxclaim`.
 - Existing checks changed on purpose: Records are looked for in History instead of Progress (coachnav, navv2), the client app has a Profile tab (pers2, navv2, p20_ux), Home shows recovery instead of Recent workout (navv2), exercise search is tested in the Library instead of the removed global field (lib11, lib11_regress). No expected count was lowered.
-- Tests: full `run_all.py` on this work before the gesture merge: 1,941 passed, 0 failed, 53 runs, 0 unmocked Supabase requests (docs/1.2.9-dashboards/gate_run_all.txt). Linux, Chromium, mocked Supabase.
+- Tests: full `run_all.py` on this work before the gesture merge: 1,941 passed, 0 failed, 53 runs, 0 unmocked Supabase requests (docs/1.2.9-dashboards/gate_run_all.txt). Linux, Chromium, mocked Supabase. After merging the gesture branch (3bd88b2): dash129 124, gestures129 64, phase22 108, pers2 22, heatmap129 35, hm3d129 30, lib128_integration 17, isolation_audit 7, all passed. The combined full run (expected total 2,009) belongs to the gesture/integration thread.
 - Not run: real phones (long-press feel, iOS text selection while pressing, edge scrolling), VoiceOver/TalkBack, Windows, sql/e2e127 (no sync, SQL or stored-workout change).
 - Known limits: card order is per device (not synced, not in backups); the Home preview shows the front of the body only, rear muscles are in its list.
