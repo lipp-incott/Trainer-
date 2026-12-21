@@ -1,0 +1,32 @@
+PASS nothing 3D is downloaded before the heat map is shown (lazy)
+PASS opening Progress loads the 3D character and shows it in place of the flat map
+PASS model and texture come from the app folder (no CDN)
+PASS the mesh is the decimated rest-pose body with every app muscle mapped
+PASS added download stays small for phones (model < 800 KB, texture < 250 KB, decoder < 40 KB)
+PASS pixel ratio is capped (backing size <= 2x the shown size, <= 2048)
+PASS renders on demand: no animation loop runs while nothing moves
+PASS at front, side, back and in-between angles each muscle is painted on its own part of the mesh (picked and read back from the render)
+PASS the label follows the angle: Front, Right side, Rear, Left side
+PASS the character stays centred and upright while turning (centre within 6%, head and feet at the same height)
+PASS the side view is a real side view, not a squeezed picture (still about a third of the front area)
+PASS one-finger drag rotates and the character stays at the angle where it stops (no snapping back to front/rear)
+PASS rotating never changes the client tab or screen (swipes on)
+PASS a rotate does not select a muscle
+PASS dragging further keeps turning past 360 degrees (full turn)
+PASS the viewer is excluded from tab swipes and swipe-down and allows vertical page scroll
+PASS tapping the chest on the 3D body selects Chest
+PASS the selected muscle stays bright and the others are dimmed
+PASS re-rendering the card keeps the same WebGL canvas (no new context per update)
+PASS pinch zoom still works and renders sharper (bigger backing canvas)
+PASS Training volume mode paints the same 3D body with the volume colours
+PASS leaving the heat map frees the GPU (context released, canvas removed)
+PASS coming back shows the 3D body again without downloading it again
+PASS the Muscle recovery card on the Workout tab shows the 3D body too
+PASS without WebGL the existing flat map is shown and nothing 3D is downloaded
+PASS if the model cannot be downloaded the flat map stays and can still be tapped
+PASS fallback map selection still works
+PASS a character manifest (HM_ART) still replaces the built-in character
+PASS client app build carries the 3D viewer with paths one folder up
+PASS no page errors
+30 checks: 0 failed
+ALL PASSED

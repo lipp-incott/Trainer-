@@ -1,0 +1,12 @@
+Trainer Log verification results
+python 3.13.18 on Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39, playwright 1.63.0
+
+suite                      result  passed  failed  expected   secs
+isolation_audit            PASS         7       0         7      0  Static audit: no real credentials, every test goes through the network guard, only mocked hosts
+guard_selftest             PASS         6       0         6      2  Network guard blocks unmocked Supabase and other hosts
+phase22_test               PASS       108       0       108    115  Phase 22 invariants (sync code, stored data) and acceptance checks for the built tracks, coach and client app
+
+TOTAL: 121 checks passed, 0 failed across 3 runs; 0 suite(s) not passing
+Requests to Supabase that were not mocked: 0 (must be 0)
+Other external requests blocked by the guard: 54 (fonts etc., harmless)
+RESULT: ALL PASSED
