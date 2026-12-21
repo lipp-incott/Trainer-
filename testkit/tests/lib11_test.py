@@ -103,9 +103,9 @@ def run(b,kind):
     if kind=='coach':
         ev("go('lib')");pg.wait_for_timeout(300);t=ev("document.body.innerText")
         chk(K+'N8 library subtitle still counts logged exercises only (2), never-logged rows say "Not logged yet"',('2 exercises in your logs' in t),t[:200])
-        ev("go('hub',0,0,{});g('q').value='nordic';R()");pg.wait_for_timeout(300);t=ev("document.body.innerText")
-        chk(K+'N9 the top search finds an addition nobody has logged',('Natural Glute Ham Raise' in t),t[:300])
-        ev("g('q').value='';R()")
+        ev("go('lib');LQ='nordic';R()");pg.wait_for_timeout(300);t=ev("document.body.innerText")
+        chk(K+'N9 the library search finds (by its other name) an addition nobody has logged',('Natural Glute Ham Raise' in t),t[:300])
+        ev("LQ='';go('hub',0,0,{})")
         ev("()=>{const c=TC();c.prg={id:'pp',name:'P',start:td(),days:[{id:'dd',name:'A',ex:[]}]};sv()}")
         ok=ev("()=>{try{PE_={k:'c',i:-1,d:0,x:-1,cid:TC().id};const D=pgDay();if(!D)return 'noday';pgPick('',null);addX('Landmine Press');return pgDay().ex.map(e=>e.n).join('|')}catch(e){return 'ERR '+e.message}}")
         chk(K+'N10 program builder can add an addition (Landmine Press)',ok=='Landmine Press' or 'Landmine Press' in str(ok),ok)
