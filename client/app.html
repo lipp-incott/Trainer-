@@ -1785,11 +1785,13 @@ function rmXm(id,j){const e=ES(id,j);ask('Remove "'+(e.n||'this exercise')+'" fr
 let LPt,LPf=0,DG=null,TS=0;
 function lpS(ev,id,j){if(ev.type=='touchstart')TS=Date.now();else if(Date.now()-TS<700||ev.button)return;LPf=0;clearTimeout(LPt);const el=ev.currentTarget,pt=ev.touches?ev.touches[0]:ev;DG={id,j,el,y0:pt.clientY,x0:pt.clientX,on:0,to:j};
 LPt=setTimeout(()=>{if(!DG||!gxCancel('hold'))return;DG.on=1;LPf=1;if(navigator.vibrate)try{navigator.vibrate(25)}catch(e){}el.style.cssText+=';position:relative;z-index:5;background:var(--c,#2a2c3a);border-radius:14px;box-shadow:0 8px 24px #0009;opacity:.95;transition:none';DG.rows=[...(el.closest('.sb')||g('app')).querySelectorAll('.xr[data-j]')];DG.rows.forEach(r=>{if(r!==el)r.style.transition='transform .15s'});DG.h=el.getBoundingClientRect().height},380);
-document.addEventListener('touchmove',dgM,{passive:false});document.addEventListener('mousemove',dgM);document.addEventListener('touchend',dgE);document.addEventListener('touchcancel',dgE);document.addEventListener('mouseup',dgE)}
+document.addEventListener('touchmove',dgM,{passive:false});document.addEventListener('mousemove',dgM);document.addEventListener('touchend',dgE);document.addEventListener('touchcancel',dgC);document.addEventListener('mouseup',dgE)}
 function dgM(ev){if(!DG)return;const pt=ev.touches?ev.touches[0]:ev,dy=pt.clientY-DG.y0;if(!DG.on){if(Math.abs(dy)>8||Math.abs(pt.clientX-DG.x0)>8){clearTimeout(LPt);dgX()}return}
 if(ev.cancelable)ev.preventDefault();if(Math.abs(dy)>6)DG.mv=1;DG.el.style.transform='translateY('+dy+'px)';const n=DG.rows.length,j=DG.j;let to=Math.max(0,Math.min(n-1,j+Math.round(dy/DG.h)));DG.to=to;DG.rows.forEach((r,i)=>{if(r===DG.el)return;r.style.transform=(j<to&&i>j&&i<=to)?'translateY('+(-DG.h)+'px)':(j>to&&i<j&&i>=to)?'translateY('+DG.h+'px)':''})}
 function dgE(){clearTimeout(LPt);if(!DG)return;const d=DG;dgX();DG=null;if(d.on){LPf=1;setTimeout(()=>LPf=0,400);if(!d.mv){const rc=d.el.getBoundingClientRect();R();shR();ctxM(d.id,d.j,rc);return}if(d.to!=d.j){const a=S_(d.id).ex,[m]=a.splice(d.j,1);a.splice(d.to,0,m);gpClean(S_(d.id));sv()}R();shR()}}
-function dgX(){document.removeEventListener('touchmove',dgM);document.removeEventListener('mousemove',dgM);document.removeEventListener('touchend',dgE);document.removeEventListener('touchcancel',dgE);document.removeEventListener('mouseup',dgE);if(DG&&!DG.on)DG=null;else if(DG){DG.rows&&DG.rows.forEach(r=>{r.style.transform='';r.style.transition=''})}}
+/* the system took the touch away (call, notification, app switch): put the exercise back, save nothing, open nothing */
+function dgC(){clearTimeout(LPt);if(!DG)return;const d=DG;dgX();DG=null;if(d.on){LPf=1;setTimeout(()=>LPf=0,400);R();shR()}}
+function dgX(){document.removeEventListener('touchmove',dgM);document.removeEventListener('mousemove',dgM);document.removeEventListener('touchend',dgE);document.removeEventListener('touchcancel',dgC);document.removeEventListener('mouseup',dgE);if(DG&&!DG.on)DG=null;else if(DG){DG.rows&&DG.rows.forEach(r=>{r.style.transform='';r.style.transition=''})}}
 function lpE(){clearTimeout(LPt)}
 function xTap(id,j){if(LPf){LPf=0;return}exS(id,j)}
 function delX(id,j,keep){const e=ES(id,j);ask('Remove "'+(e.n||'this exercise')+'" from this workout?',null,()=>{S_(id).ex.splice(j,1);sv();if(!keep)shClose();R();shR();toast('Exercise removed')})}
@@ -2982,7 +2984,7 @@ function finQ(id){const s=S_(id);if(!s)return;const W=e=>(e.sl||[]).filter(y=>!y
 const msg=[emp.length?`${emp.length} ${emp.length>1?'exercises have':'exercise has'} no completed sets.`:'',...wo.map(e=>`${esc(e.n||'Exercise')} has only warm-up sets done (0 of ${W(e).length} working sets).`),...part.map(e=>`${esc(e.n||'Exercise')} has ${dn(e)} of ${W(e).length} sets done.`),...wuo.map(e=>`${esc(e.n||'Exercise')} has warm-up sets left.`)].filter(Boolean).join(' '),canRm=emp.length&&emp.length<s.ex.length;
 sheet('Finish this workout?',()=>`<div class="p22f"><p>${msg}</p><div class="mlist"><button class="p" id="fq-keep" onclick="shClose()">Keep logging<small>Go back to the workout</small></button><button id="fq-rm" onclick="finRm('${id}')" ${canRm?'':'disabled'}>Remove empty exercises<small>${canRm?'Removes '+esc(emp.map(e=>e.n||'Exercise').join(', '))+'. Exercises with any logged set, warm-ups included, are kept. Then finishes.':emp.length?'Every exercise is empty':'No exercises are empty'}</small></button><button id="fq-any" onclick="shClose();finS('${id}')">Finish anyway<small>Saves the workout as it is</small></button></div></div>`);setTimeout(()=>{const k=g('fq-keep');if(k)k.focus()},60)}
 function finRm(id){const s=S_(id);if(!s)return;const keep=s.ex.filter(e=>!(e.sl&&!e.sl.some(y=>y.d)));if(!keep.length)return;s.ex=keep;gpClean(s);sv();shClose();finS(id)}
-function p22SetG(row){const sw=(on,f)=>`<div class="seg"><button class="${on?'on':''}" onclick="${f}(1)">On</button><button class="${on?'':'on'}" onclick="${f}(0)">Off</button></div>`;return`<div class="sg"><div class="sgt">Workout</div><div class="card lst">${row('clock','#e9b44c','Keep screen on','While a workout is open on screen'+(('wakeLock' in navigator)?'':' (not supported in this browser)'),sw(!pref.wakeOff,'wakeSet'))}${row('chart','#ff8f99','RIR question','After each logged set: how many more reps (reps in reserve)',sw(!pref.rpeOff,'rpeSetS'))}${row('swap','#7da7ff','Swipe gestures','Left or right: next or previous tab or exercise. Down: close a pop-up. Every swipe also has a button',sw(!!pref.swipeOn,'swipeSet'))}</div></div>`}
+function p22SetG(row){const sw=(on,f)=>`<div class="seg"><button class="${on?'on':''}" onclick="${f}(1)">On</button><button class="${on?'':'on'}" onclick="${f}(0)">Off</button></div>`;return`<div class="sg"><div class="sgt">Workout</div><div class="card lst">${row('clock','#e9b44c','Keep screen on','While a workout is open on screen'+(('wakeLock' in navigator)?'':' (not supported in this browser)'),sw(!pref.wakeOff,'wakeSet'))}${row('chart','#ff8f99','RIR question','After each logged set: how many more reps (reps in reserve)',sw(!pref.rpeOff,'rpeSetS'))}${row('swap','#7da7ff','Swipe gestures','Left or right: next or previous tab or exercise. Down: close a pop-up. Every swipe also has a button',sw(swOn(),'swipeSet'))}</div></div>`}
 function rpeSetS(on){rpeSet(on?0:1,1)}
 function wakeSet(on){if(on)delete pref.wakeOff;else pref.wakeOff=1;prefSave();wakeSync();shR()}
 let WL=null,WLQ=null;
@@ -3054,7 +3056,9 @@ function hbInit(){try{if(history.state&&history.state.tl===1)history.replaceStat
 function hbWant(){return SH.length>0||HS.length>0||!!document.querySelector('.dlgb')}
 function hbSync(){if(HBB||HBT)return;try{if(hbWant()){history.pushState({tl:1},'');HBT=true}}catch(e){}}
 addEventListener('popstate',()=>{if(!HBT)return;HBT=false;if(hbWant()){HBB=1;try{goBack()}finally{HBB=0}}hbSync()});
-function swipeSet(on){if(on)pref.swipeOn=1;else delete pref.swipeOn;prefSave();gxSync();shR();toast(on?'Swipe gestures are on. Every swipe also has a button.':'Swipe gestures are off.','info')}
+/* on unless the person switched it off (owner, 2026-12-21); swipeOn is still written so an older version reads the same choice */
+const swOn=()=>!pref.swipeOff;
+function swipeSet(on){if(on){pref.swipeOn=1;delete pref.swipeOff}else{delete pref.swipeOn;pref.swipeOff=1}prefSave();gxSync();shR();toast(on?'Swipe gestures are on. Every swipe also has a button.':'Swipe gestures are off.','info')}
 /* 1.2.9 gesture arbitration: ONE recogniser for every touch. A touch sequence (finger down to finger up) gets exactly one owner:
      ''        undecided (a tap, unless it moves)
      'x'       horizontal swipe: next/previous tab or exercise (or Back)      'down'  pull a sheet, dialog or menu down to close it
@@ -3071,7 +3075,7 @@ const gxApp=()=>{try{return navigator.standalone===true||matchMedia('(display-mo
 const gxDrag=()=>!!((typeof DG!='undefined'&&DG&&DG.on)||window.LYD);
 /* a page zoomed in with two fingers is panned with one: swipes wait until it is back to normal size */
 const gxZoom=()=>!!(window.visualViewport&&visualViewport.scale>1.02);
-function gxSync(){document.documentElement.classList.toggle('gx',!!pref.swipeOn&&!gxZoom())}
+function gxSync(){document.documentElement.classList.toggle('gx',swOn()&&!gxZoom())}
 if(window.visualViewport)visualViewport.addEventListener('resize',gxSync);
 /* the layer on top decides what a swipe means, not the element under the finger */
 function gxLayer(){const d=[...document.querySelectorAll('.dlgb')].at(-1);if(d)return{k:'dlg',el:d,box:d.querySelector('.dlg'),close:()=>d.remove()};
@@ -3107,7 +3111,7 @@ function gxDraw(G){const p=G.P.at(-1),el=gxBox(G.L,G.o);if(!el)return;if(G.o=='d
  const dx=p[1]-G.x,d=dx<0?1:-1,N=gxNav(G.L,d,G.edge),m=Math.sign(dx)*Math.max(0,Math.abs(dx)-GXSLOP);if(G.L.k=='sheet'&&!N)return;
  el.style.translate=(N?m:m*.22).toFixed(1)+'px 0px';gxPill(N,d,(Math.abs(dx)-GXSLOP)/(GXMIN-GXSLOP),gxDone(G))}
 function gxStart(e){if(e.touches.length>1){gxAbort('multi');return}gxAbort();GXC=0;let t=e.target;if(t&&t.nodeType!=1)t=t.parentElement;if(!t)return;
- const p=e.touches[0],now=performance.now(),L=gxLayer(),on=!!pref.swipeOn&&!gxZoom();
+ const p=e.touches[0],now=performance.now(),L=gxLayer(),on=swOn()&&!gxZoom();
  const G=GX={t,L,o:'',x:p.clientX,y:p.clientY,t0:now,P:[[now,p.clientX,p.clientY]],ev:e};
  if(gxDrag()||t.closest(GXOWN))G.o='own';
  /* only a browser with its own Back swipe keeps the left edge; the home-screen app has no such gesture */

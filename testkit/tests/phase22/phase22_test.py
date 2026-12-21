@@ -255,9 +255,9 @@ with sync_playwright() as p:
     chk('ACC','B','B4 no visible text under 12 px (logging sheet; now %d elements)'%small,small==0)
     G.evaluate("toast('Couldn\\'t sync','err')");G.wait_for_timeout(5000)
     chk('ACC','B','B8 error toasts stay until dismissed (still visible after 5 s)',G.evaluate("!!document.querySelector('.toast.err')"))
-    # ================= ACC Track C (gestures OFF by default, D-010.3) =================
+    # ================= ACC Track C (gestures ON by default since 1.2.9, owner 2026-12-21) =================
     C=page()
-    chk('ACC','C','C0 swipe gestures are off by default (no gesture setting on in pref)',C.evaluate("!pref.swipeOn"))
+    chk('ACC','C','C0 swipe gestures are on by default (no gesture setting stored)',C.evaluate("swOn()&&!('swipeOn' in pref)&&!('swipeOff' in pref)"))
     C.evaluate("xTap('s1',0)");C.wait_for_timeout(300)
     n0=C.evaluate("SH.length")
     C.evaluate("history.back()");C.wait_for_timeout(600)
@@ -273,9 +273,9 @@ with sync_playwright() as p:
           el.dispatchEvent(new TouchEvent('touchmove',{bubbles:true,cancelable:true,touches:[mk(X0+x1/2,Y0+y1/2)],changedTouches:[mk(X0+x1/2,Y0+y1/2)]}));
           el.dispatchEvent(new TouchEvent('touchend',{bubbles:true,cancelable:true,touches:[],changedTouches:[mk(X0+x1,Y0+y1)]}));return 'ok'}"""
         sw=lambda pg,sel,dx,dy=0,x0=None,y0=None:pg.evaluate(SWJS,[sel,x0,y0,dx,dy])
-        S=page();S.evaluate("setTab('overview')");S.wait_for_timeout(300)
+        S=page();S.evaluate("swipeSet(0);setTab('overview')");S.wait_for_timeout(300)
         sw(S,'.pfh',-120);S.wait_for_timeout(300)
-        chk('ACC','C','C0 with gestures off (default) a swipe does nothing',S.evaluate("curTab(C())")=='overview',S.evaluate("curTab(C())"))
+        chk('ACC','C','C0 with gestures off a swipe does nothing',S.evaluate("curTab(C())")=='overview',S.evaluate("curTab(C())"))
         S.evaluate("swipeSet(1)");S.wait_for_timeout(200)
         chk('ACC','C','C0 the Settings switch turns swipes on and is saved on the device',S.evaluate("JSON.parse(localStorage.getItem('tlp')).swipeOn===1"))
         S.evaluate("while(SH.length)shClose();document.querySelectorAll('.toast').forEach(t=>t.remove())");S.wait_for_timeout(200)
@@ -382,7 +382,7 @@ with sync_playwright() as p:
         K.evaluate(EDGE,[10,140,False]);K.wait_for_timeout(400)
         chk('ACC','C','C10 with gestures off, the left-edge swipe does nothing',K.evaluate("view.t")=='client',K.evaluate("view.t"))
         # C6 phone Back
-        H=page();H.evaluate("xTap('s1',0)");H.wait_for_timeout(300);H.evaluate("moreX('s1',0)");H.wait_for_timeout(300)
+        H=page();H.evaluate("swipeSet(0);document.querySelectorAll('.toast').forEach(t=>t.remove());xTap('s1',0)");H.wait_for_timeout(300);H.evaluate("moreX('s1',0)");H.wait_for_timeout(300)
         H.evaluate("history.back()");H.wait_for_timeout(500)
         a=H.evaluate("SH.length")
         H.evaluate("history.back()");H.wait_for_timeout(500)
@@ -393,7 +393,7 @@ with sync_playwright() as p:
         H.evaluate("go('client','c1');xTap('s1',0)");H.wait_for_timeout(300);H.evaluate("shClose()");H.wait_for_timeout(400)
         H.evaluate("history.back()");H.wait_for_timeout(500)
         chk('ACC','C','C6 after closing a sheet with its own button, one Back press goes back one screen (no dead press)',H.evaluate("view.t")!='client' and H.url.startswith(B+APP),H.evaluate("view.t"))
-        chk('ACC','C','C6 phone Back works with gestures off (it is not a swipe setting)',H.evaluate("!pref.swipeOn"))
+        chk('ACC','C','C6 phone Back works with gestures off (it is not a swipe setting)',H.evaluate("!swOn()"))
     else:
         chk('ACC','C','C1-C6 swipe and phone Back checks (run with TL_P22 including C)',False,'track C not built')
     chk('INV','','no page errors in any run',not errs,errs[:5])

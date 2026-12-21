@@ -19,8 +19,9 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 - Swipe down also closes dialogs (as Cancel) and the hold menu. Swipe right goes Back on inner screens.
 - Changed on purpose: the iPhone home-screen app no longer treats the left/right screen edges as Back on main screens and in the workout. A right-thumb swipe that began at the edge used to close the workout instead of going to the next exercise.
 - Charts: a quick swipe changes tab; press, then slide, reads values. Strips that scroll sideways keep scrolling. No tab swipes while the page is zoomed in.
-- Still off by default (Settings > Workout). No change to workout data, calculations, storage, sync or database.
-- Tests: new gestures129_test (64, real touch input), 29 of its checks fail on the previous version (a few as knock-on failures); phase22_test expectations updated to the behaviour above (108, count unchanged). Not tested on a real iPhone.
+- An exercise drag that the phone interrupts (call, notification) is now discarded; before, the half-finished move was saved.
+- On by default for everyone (owner decision, 2026-12-21); Settings > Workout switches them off, and that choice is kept. No change to workout data, calculations, storage, sync or database.
+- Tests: new gestures129_test (67, real touch input), 29 of its first 64 checks fail on the previous version (a few as knock-on failures); phase22_test expectations updated to the behaviour above (108, count unchanged). Not tested on a real iPhone.
 
 
 ## Library 1.2.9 update — true 3D heat-map character (2026-12-21)

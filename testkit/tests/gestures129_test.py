@@ -132,6 +132,11 @@ with sync_playwright() as p:
     rst();P.wait_for_timeout(200);x,y=P.evaluate(CEN,'.xr[data-j="0"]');o0=P.evaluate("S_('s1').ex.map(e=>e.n)")
     h=P.evaluate("document.querySelector('.xr[data-j=\"0\"]').getBoundingClientRect().height")
     P.evaluate("y=>scrollTo(0,y)",max(0,y-300));P.wait_for_timeout(100);x,y=P.evaluate(CEN,'.xr[data-j="0"]')
+    st="localStorage.getItem('trainerlog1')";s0=P.evaluate(st);F.ev('touchStart',(x,y));P.wait_for_timeout(520)
+    for i in range(1,9):F.ev('touchMove',(x,y+h*1.1*i/8));P.wait_for_timeout(16)
+    mid=P.evaluate("DG&&DG.on&&DG.to");F.ev('touchCancel');P.wait_for_timeout(400)
+    chk('an exercise drag interrupted by the system (touchcancel) is discarded: same order on screen and in storage, nothing opened',mid==1 and P.evaluate("S_('s1').ex.map(e=>e.n)")==o0 and P.evaluate(st)==s0 and P.evaluate("DG===null&&!g('cxo')&&SH.length==0&&[...document.querySelectorAll('.xr[data-j]')].every(r=>!r.style.transform)"),[mid,P.evaluate("S_('s1').ex.map(e=>e.n)")[:2]])
+    F.ev('touchStart',(x,y));P.wait_for_timeout(520);F.ev('touchCancel');P.wait_for_timeout(300);chk('a hold interrupted before any drag opens no menu',P.evaluate("!g('cxo')&&DG===null&&SH.length==0"))
     F.swipe(x,y,60,h*1.1,hold=520,steps=8);o1=P.evaluate("S_('s1').ex.map(e=>e.n)")
     chk('hold and drag still reorders exercises, and moving sideways while dragging never changes tab',o1==[o0[1],o0[0]]+o0[2:] and tab()=='workout' and P.evaluate("SH.length")==0,[o1[:2],tab()])
     x,y=P.evaluate(CEN,'.xr[data-j="1"]');F.swipe(x,y,-140,0);chk('a quick swipe over an exercise row changes tab and does not open or move the exercise',tab()=='body' and P.evaluate("SH.length")==0 and P.evaluate("S_('s1').ex.map(e=>e.n)")==o1,tab())
@@ -175,6 +180,9 @@ with sync_playwright() as p:
     chk('with the Settings switch off no swipe does anything',a=='workout' and P.evaluate("SH.length")==1 and not P.evaluate("document.documentElement.classList.contains('gx')"),a)
     P.evaluate("while(SH.length)shClose()");P.wait_for_timeout(300)
     chk('turning the switch on needs no reload',P.evaluate("swipeSet(1);document.documentElement.classList.contains('gx')"))
+    # ---- on by default, and an explicit Off is kept ----
+    N,G2=coach(pref={'mig1':1});G2.swipe(300,300,-120,0);a=N.evaluate("[curTab(C()),pref.swipeOn||0]");N.evaluate("swipeSet(0)");N.reload();N.wait_for_timeout(900);N.evaluate("go('client','c1');setTab('workout')");G2.swipe(300,300,-120,0)
+    chk('swipes are on by default; switching them off is remembered after a reload',a==['body',0] and N.evaluate("curTab(C())")=='workout',[a,N.evaluate("curTab(C())")]);N.context.close()
     # ---- 7. small and landscape phones ----
     for w,h in ((320,568),(844,390)):
         P,F=coach(w,h);F.swipe(w-15,h*.6,-120,0);a=P.evaluate("curTab(C())");P.evaluate("setTab('workout');xTap('s1',1)");P.wait_for_timeout(400);F.swipe(w*.7,h*.7,-120,0)
