@@ -2,6 +2,11 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## Library 1.2.9 hotfix — heat map character (2026-12-21)
+
+- Muscles card front view: the flat vector body is replaced by a static front-facing render of the owner's anatomical character (rest pose of `Trainer-Log-Running-Rig.glb`, silver muscles, dark shorts and shoes), `media/heatmap/front-v1.webp` (600x960, 47 KB, transparent). Muscle regions refitted to the character and drawn over it (multiply, clipped to the silhouette); colours, tapping, selection, recovery/volume modes, rotation, zoom and Rear view unchanged (Rear is still the vector map). No 3D, animation, calculation, data or DB changes.
+- Owner approved pushing straight to production without staging or regression. Targeted check run: heatmap129_test 35/0. Rollback: main 55371f8.
+
 ## Library 1.2.9 candidate — gestures (draft, not released)
 
 - Muscles card (Progress): Recovery / Training volume switch. Recovery colours the body by estimated fatigue (grey no data, green low, yellow mild, orange recovering, red high) and tapping a muscle shows status, last trained, direct and indirect sets, trend, contributing exercises and recent workouts. Volume uses a blue scale with Workout, 7, 14 and 30 day periods (Month, 3 months, All, Custom kept) and names muscles with little or no work.

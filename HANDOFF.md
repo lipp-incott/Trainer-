@@ -283,3 +283,11 @@ Copy this block for every milestone or transfer:
 - Tests: `testkit/tests/heatmap129_test.py` (35, recEst stubbed for colour checks), phase22 108.
 - Swap the character: set `HM_ART` (inline) or `HM_ART_URL` (JSON) in index.html; manifest = `{views:[{id,label,a,img,w,h,regions:{chest:["x y x y …"],…}}]}` using the 13 MORD keys. Real artwork needs per-view muscle regions drawn on it.
 - Not verifiable here: real-phone feel of rotate/pinch, iOS Safari pointer behaviour.
+
+## 2026-12-21 — 1.2.9 heat map character hotfix
+
+- Status: Released to main by owner instruction (no staging, no full regression). Baseline main 55371f8 (rollback target).
+- Changed: index.html (HMF constant + hmFront(); front view of the fallback map only), client/app.html (regenerated with testkit/tests/build_client_app.py), new media/heatmap/front-v1.webp.
+- How the image was made: three.js r170 GLTFLoader in headless Chromium, bind/rest pose (no animation applied), orthographic front camera, 1000x1600 frame, downscaled to 600x960 WebP q80. Regions: built-in front polygons (BA) mapped per limb segment onto the rendered joint positions; viewBox 0 0 1000 1600.
+- Tests run: testkit/tests/heatmap129_test.py 35 checks, 0 failed (Linux, Chromium, mocked Supabase); screenshots checked visually. Not run: full gate, E2E, real phones.
+- Next: Rear view still uses the vector map; a rear render needs the same treatment if wanted. Interactive 3D stays planned.
