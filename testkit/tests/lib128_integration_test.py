@@ -99,7 +99,7 @@ with sync_playwright() as p:
     # ---------- a 1.2.7-shaped store boots unchanged ----------
     db=seed();E=page(man(),{'mig1':1});s127=json.dumps(db['clients'][0]['sessions'],sort_keys=True)
     chk('I15 a 1.2.7 store opens in the combined 1.2.8 app with every session, exercise and set unchanged',json.dumps(E.evaluate("JSON.parse(localStorage.getItem('trainerlog1')).clients[0].sessions"),sort_keys=True)==s127)
-    chk('I16 defaults on a 1.2.7 device: swipes off, offline cache off, no clip plays by itself',E.evaluate("!pref.swipeOn") and E.evaluate(ACTIVE)==0 and E.evaluate("MXCFG.autoplay")==False and E.evaluate("caches.has('tl-media-v1')")==False,[E.evaluate("pref.swipeOn"),E.evaluate("MXCFG.autoplay")])
+    chk('I16 defaults on a 1.2.7 device: swipes on (1.2.9 default), offline cache off, no clip plays by itself',E.evaluate("swOn()") and E.evaluate(ACTIVE)==0 and E.evaluate("MXCFG.autoplay")==False and E.evaluate("caches.has('tl-media-v1')")==False,[E.evaluate("pref.swipeOn"),E.evaluate("MXCFG.autoplay")])
     chk('I17 no JavaScript errors in any run',not errs,errs[:5])
     b.close()
 print('%d checks: %d failed'%(len(H.res),sum(1 for r in H.res if r.startswith('FAIL'))))

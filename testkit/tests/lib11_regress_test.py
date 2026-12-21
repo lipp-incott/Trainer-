@@ -21,7 +21,7 @@ o.mus=names.map(n=>JSON.stringify(mus(n)));o.eq=names.map(n=>eqOf(n));o.ec=names
 o.lib=JSON.stringify(libData().filter(x=>x.u).map(x=>[x.n,x.u,[...x.c].length,x.last]).sort());
 o.series=names.slice(0,120).map(n=>JSON.stringify(exSeries(c,n)));o.prs=JSON.stringify(prAll(c));
 pickS(c.sessions[0].id,'',null);o.pd=JSON.stringify(PD.filter(x=>x.u).map(x=>[x.n,x.u,x.c,x.e,x.m]).sort());shClose();
-o.srch=['squat','row','press','curl'].map(q=>{g('q').value=q;R();const t=document.getElementById('app').innerText;g('q').value='';R();return t.split('\\n').filter(l=>/squat|row|press|curl/i.test(l)).filter(l=>!(typeof CATA!='undefined'&&CATA.some(x=>x.name==l.trim()))).join('|')});
+o.srch=['squat','row','press','curl'].map(q=>{LQ=q;const t=libF().filter(x=>x.u&&x.n.toLowerCase().includes(q)).map(x=>x.n).sort();LQ='';return t.join('|')});
 o.norm=names.map(n=>norm(n));o.perf=names.slice(0,60).map(n=>{const X=pfExs(c,n);return JSON.stringify([X.sess.length,X.mode,pfTrend(X).st])});
 return JSON.stringify(o)}"""
 def run(b,url):

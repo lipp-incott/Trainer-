@@ -2,6 +2,28 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## Library 1.2.9 owner feedback — dashboards and client Home (2026-12-21, not released)
+
+- Personal records moved from Progress to History (coach: the client's Log tab), below the workout history. Same records, calculations, Timeline / By exercise views and date range.
+- Card order: long-press a card header (or tap "Reorder cards" at the end of the page) to drag cards, or use the arrow buttons; Reset to default. Works on trainer Home, client Overview / Progress / Targets / Log, and Home / Progress Summary / Progress Targets / History in the client app and My Training. Saved on the device per account and per dashboard.
+- The global search bars are gone from both apps, and the header is one row. Client search stays in Clients; exercise search stays in the Exercise Library, which now also finds exercises by their other names (only the global search did).
+- New client Home: today's workout (assigned, next, late, rest day, week done, nothing planned, resume, complete), a light muscle recovery preview from the shared engine, weekly activity from completed workouts, quick actions. Recent workout, program link and the options menu left Home; they are in Training / History / Profile.
+- Client app: new Profile tab (details, weekly goal, settings), replacing the menu button on Home.
+- No change to calculations, stored workouts, sync, backup or the database. Decision D-024.
+
+## Library 1.2.9 owner feedback — gestures rebuilt (2026-12-21, ready for review, not released)
+
+- All touches now go through one recogniser: a touch gets one owner (swipe, pull down, scroll, 3D body, long-press drag, pinch) and keeps it until the finger lifts. Replaces three independent sets of listeners.
+- Active workout: swiping works from everywhere (set numbers, reps and weight fields, Add set, Warm-up, Log set, Log all, rest timer, empty space). Left = next exercise, right = previous, down = close. The tap that would follow a swipe is swallowed, so a swipe cannot press a button or open a field.
+- Main tabs: swiping works from everywhere, including header, tab bar, exercise rows, calendar and charts. The screen follows the finger, names the next tab, and springs back if released early or pulled back. Short quick flicks and curved thumb swipes count.
+- Swipe down also closes dialogs (as Cancel) and the hold menu. Swipe right goes Back on inner screens.
+- Changed on purpose: the iPhone home-screen app no longer treats the left/right screen edges as Back on main screens and in the workout. A right-thumb swipe that began at the edge used to close the workout instead of going to the next exercise.
+- Charts: a quick swipe changes tab; press, then slide, reads values. Strips that scroll sideways keep scrolling. No tab swipes while the page is zoomed in.
+- An exercise drag that the phone interrupts (call, notification) is now discarded; before, the half-finished move was saved.
+- On by default for everyone (owner decision, 2026-12-21); Settings > Workout switches them off, and that choice is kept. No change to workout data, calculations, storage, sync or database.
+- Tests: new gestures129_test (67, real touch input), 29 of its first 64 checks fail on the previous version (a few as knock-on failures); phase22_test expectations updated to the behaviour above (108, count unchanged). Not tested on a real iPhone.
+
+
 ## Library 1.2.9 update — true 3D heat-map character (2026-12-21)
 
 - Muscles card: the character is now a real 3D model (the owner's `Trainer-Log-Running-Rig.glb`, neutral rest pose, textures, shorts and shoes kept). One-finger horizontal drag turns it a full 360 degrees and it stays at the angle where it stops; it stays centred and upright; the label reads Front, Right side, Rear or Left side. Recovery and Training volume colours are painted on the muscles of the mesh itself, so they stay attached at every angle; tap a muscle on the body to select it; Front / Rear buttons and pinch zoom unchanged.

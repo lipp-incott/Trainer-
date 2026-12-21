@@ -7,7 +7,7 @@ if ROOT is None:sys.exit('Project not found. Set TL_ROOT to the folder with inde
 SRC=str(ROOT/'index.html');OUT=str(ROOT/'client'/'app.html')
 s=open(SRC,encoding='utf-8',newline='').read();i=s.rfind('<script');head,js=s[:i],s[i:]
 # 1 separate storage from the coach app (same web origin)
-for k in ['tl_owner','tl_stash_','tl_cf','tl_sbuid','tl_snaps','tl_snapmig','tl_bh','tl_corrupt_old','tl_corrupt_at','tl_corrupt','tl_dirty','tl_pubh_','trainerlog1']:
+for k in ['tl_owner','tl_stash_','tl_cf','tl_sbuid','tl_snaps','tl_snapmig','tl_bh','tl_corrupt_old','tl_corrupt_at','tl_corrupt','tl_dirty','tl_pubh_','tl_lay_','trainerlog1']:
     js=js.replace("'"+k+"'","'tlc"+k[2:]+"'" if k.startswith('tl_') else "'tlcapp1'")
 js=js.replace("'tl_sb'","'tlc_sb'").replace("'tlp'","'tlcp'")
 # 2 picture folders live one level up
@@ -28,7 +28,6 @@ js=js.replace("sv=()=>svNow();","sv=()=>{svNow();window.cxKick&&cxKick()};")
 a='<div class="sech"><h3>Next up</h3>';assert js.count(a)==1;js=js.replace(a,"${window.cxCard?cxCard(c):''}"+a)
 a="${c&&c.prg?c.prg.days.map((d,k)=>row(";assert js.count(a)==1;js=js.replace(a,"${window.cxRows?cxRows():''}"+a)
 a='${stPill(c,1)}';assert js.count(a)==1;js=js.replace(a,"${window.PMODE?'':stPill(c,1)}")
-js=js.replace('Search clients & exercises','Search exercises')
 a='<button class="stc" onclick="soloS()"><span class="si">${ic(\'plus\',20)}</span><div class="lt"><b>Invite someone to use the app</b><span class="m">For their own workouts, not as your client</span></div></button>'
 assert js.count(a)==1;js=js.replace(a,'')
 
@@ -54,7 +53,6 @@ for a,b in [("Client details","My details"),("Client since ","Member since "),('
  ("'<option value=\"\">Choose client…</option>'","'<option value=\"\">Choose…</option>'"),
  ("(all clients, history, library, search)","(history, library, search)"),("${nC} clients · ${nS} workouts","${nS} workouts"),("Export client list (.csv)","Export profile (.csv)")]:
     js=js.replace(a,b)
-js=js.replace("'Search '+((C()||{}).name||'client')+'’s exercises'","'Search exercises'")
 R1("L.sort((a,b)=>b.u-a.u||a.n.localeCompare(b.n))","L.sort((a,b)=>b.u-a.u||(b.g||0)-(a.g||0)||a.n.localeCompare(b.n))")
 # 4 overrides before the boot line
 # the start-up line, found by its first and last calls so that new start-up steps do not break the build

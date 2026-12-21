@@ -52,7 +52,9 @@
   "scenario_check": 50,
   "workflow_test": 23,
   "heatmap129_test": 35,
-  "hm3d129_test": 30
+  "hm3d129_test": 30,
+  "dash129_test": 124,
+  "gestures129_test": 67
  },
- "total": 1821
+ "total": 2012
 }

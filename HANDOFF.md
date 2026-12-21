@@ -47,6 +47,14 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-21, 1.2.9 owner feedback, combined (gestures D-023 + dashboards D-024)
+
+- Status: ready for final ChatGPT review, PR 23 (`claude/project-thread-1zf8qo` into `main`), contains PR 24. Do not merge without the owner's approval.
+- Review correction applied: a system touchcancel during an exercise drag (`dgC`) or card drag (`lyDrop`) discards the move; tested with real touch input (gestures129_test, dash129_test L9).
+- Tests: docs/1.2.9-owner-feedback/gate_combined.txt, 2,012 passed, 0 failed. Database suites not run (no SQL or sync change).
+- Needs a real iPhone: swipes in Safari and the home-screen app, over set fields with the keyboard open, from both screen edges; hold-and-drag of cards and exercises; the 3D body next to tab swipes.
+- For new code: take a touch with `gxCancel(name)`, listen for `gxclaim`, mark own-gesture areas `data-gesture="own"`. Rollback: main 9c7ca53, no SQL.
+
 ### 2026-12-18, Phase 22C for Library 1.2.8 (Claude 2)
 
 - Status: Ready for review (ChatGPT). Branch `claude/phase22-c` = PR 13 (22B) + 22C, PR into `release/1.2.8`. Not merged, not published.
@@ -300,3 +308,13 @@ Copy this block for every milestone or transfer:
 - Tests (Linux, Chromium 158 headless with software WebGL, mocked Supabase): hm3d129_test 30/30 (incl. muscles picked and read back from the render at 0/45/90/180/270/315 degrees; a mutation that shifts the colours by one muscle fails it). Full `run_all.py`: 1,820 passed, 1 failed (phase22 INV stored-data); that check failed identically on live main fdc7e36 because its pinned fixture contains the workout date 2026-12-18. Fixed: the scripted workout's date is stored as `<today>` (everything else still compared exactly); phase22 rerun 108/108, isolation_audit + guard_selftest pass. Expected total 1,821. Client app parity (build_client_app) and release_check pass. Raw: docs/1.2.9-hm3d/raw/, screenshots docs/1.2.9-hm3d/shots/.
 - heatmap129_test now sets window.HM3OFF=1 and tests the 2D fallback (unchanged 35 checks).
 - Not run: sql/e2e127 end-to-end (no sync, SQL or stored-data change); real phones (iPhone Safari/Android Chrome WebGL speed, memory, touch feel), VoiceOver; Windows run-tests.ps1.
+
+## 2026-12-21 — 1.2.9 owner feedback items 3 to 7: dashboards and client Home (D-024)
+
+- Status: ready for review, not merged to main, not published. Baseline main 9c7ca53 = rollback target (no SQL).
+- Changed: index.html, client/app.html (generated), testkit/tests/build_client_app.py (`tl_lay_` added to the storage keys renamed for the client app). New suite dash129_test (124), real touch events in both apps.
+- Use: a dashboard is `dash(id,[[key,label,html],…])`; an empty html hides the card. Give new cards a new stable key; do not reuse keys. The long press listens on the first `.lyh`, `.cdh`, `.sech` or `h2` of the card. Drag state is `window.LYD`; the gesture arbiter is asked through `gxCancel('reorder')` and answers with `gxclaim`.
+- Existing checks changed on purpose: Records are looked for in History instead of Progress (coachnav, navv2), the client app has a Profile tab (pers2, navv2, p20_ux), Home shows recovery instead of Recent workout (navv2), exercise search is tested in the Library instead of the removed global field (lib11, lib11_regress). No expected count was lowered.
+- Tests: full `run_all.py` on this work before the gesture merge: 1,941 passed, 0 failed, 53 runs, 0 unmocked Supabase requests (docs/1.2.9-dashboards/gate_run_all.txt). Linux, Chromium, mocked Supabase. After merging the gesture branch (3bd88b2): dash129 124, gestures129 64, phase22 108, pers2 22, heatmap129 35, hm3d129 30, lib128_integration 17, isolation_audit 7, all passed. The combined full run (expected total 2,009) belongs to the gesture/integration thread.
+- Not run: real phones (long-press feel, iOS text selection while pressing, edge scrolling), VoiceOver/TalkBack, Windows, sql/e2e127 (no sync, SQL or stored-workout change).
+- Known limits: card order is per device (not synced, not in backups); the Home preview shows the front of the body only, rear muscles are in its list.
