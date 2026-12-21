@@ -51,7 +51,8 @@
   "reliab_test": 9,
   "scenario_check": 50,
   "workflow_test": 23,
-  "heatmap129_test": 35
+  "heatmap129_test": 35,
+  "hm3d129_test": 30
  },
- "total": 1791
+ "total": 1821
 }

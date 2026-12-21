@@ -2,6 +2,8 @@
 muscle selection, gesture isolation, swappable character, coach Workout tab + client Training tab card.
 Runs the real coach app with mocked Supabase. recEst is stubbed where exact colours are checked, so the UI is
 tested independently of the recovery engine (the engine has its own suite).
+Since the 3D character (hm3d129_test) this suite runs with window.HM3OFF=1, i.e. it tests the 2D map that is
+kept as the fallback when WebGL or the model is unavailable.
 TL_SHOTS=<dir> also saves screenshots."""
 import sys,os,json
 from pathlib import Path
@@ -36,6 +38,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(**({'executable_path':exe} if exe else {}));errs=[]
     def page(db=None,pref=None,w=390,h=844):
         ctx=b.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True,device_scale_factor=2 if SHOTS else 1);ctx.route('https://clcgjcjitukirxtwhpay.supabase.co/**',handler)
+        ctx.add_init_script('window.HM3OFF=1')  # 2D map (the fallback when WebGL is missing); the 3D viewer has hm3d129_test
         pg=ctx.new_page();pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('dialog',lambda d:d.accept());pg.goto(B+'index.html')
         pg.evaluate('([d,pf])=>{localStorage.clear();localStorage.setItem("trainerlog1",JSON.stringify(d));localStorage.setItem("tlp",JSON.stringify(pf))}',[db or seed(),pref or {'mig1':1,'swipeOn':1}]);pg.reload();pg.wait_for_timeout(800)
         pg.evaluate("go('client','c1');setTab('body')");pg.wait_for_timeout(300);return pg

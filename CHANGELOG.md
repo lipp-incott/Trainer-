@@ -2,6 +2,13 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## Library 1.2.9 update — true 3D heat-map character (2026-12-21)
+
+- Muscles card: the character is now a real 3D model (the owner's `Trainer-Log-Running-Rig.glb`, neutral rest pose, textures, shorts and shoes kept). One-finger horizontal drag turns it a full 360 degrees and it stays at the angle where it stops; it stays centred and upright; the label reads Front, Right side, Rear or Left side. Recovery and Training volume colours are painted on the muscles of the mesh itself, so they stay attached at every angle; tap a muscle on the body to select it; Front / Rear buttons and pinch zoom unchanged.
+- Phones: the 3D files download only when the map is first shown (model 601 KB, texture 122 KB, decoder 27 KB, all served from the app's own folder), rendering happens only when something changes, pixel ratio capped at 2, and GPU memory is released when the map leaves the screen.
+- If WebGL or a file is unavailable the previous flat map is shown (no error). No change to recovery or volume calculations, stored data, sync or the database. Decision D-022.
+- Files: index.html (patch `tools/lib129_hm3d_patch.py` + `tools/lib129_hm3d.js`), client/app.html (regenerated), new media/heatmap/body-v1.bin, body-v1.webp, meshopt_decoder.js; model build `tools/hm3d_build.mjs` + `tools/hm3d_rules.json`; tests `testkit/tests/hm3d129_test.py` (30) and heatmap129_test now runs on the 2D fallback.
+
 ## Library 1.2.9 hotfix — heat map character (2026-12-21)
 
 - Muscles card front view: the flat vector body is replaced by a static front-facing render of the owner's anatomical character (rest pose of `Trainer-Log-Running-Rig.glb`, silver muscles, dark shorts and shoes), `media/heatmap/front-v1.webp` (600x960, 47 KB, transparent). Muscle regions refitted to the character and drawn over it (multiply, clipped to the silhouette); colours, tapping, selection, recovery/volume modes, rotation, zoom and Rear view unchanged (Rear is still the vector map). No 3D, animation, calculation, data or DB changes.

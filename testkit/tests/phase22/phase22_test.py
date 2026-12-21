@@ -82,6 +82,9 @@ with sync_playwright() as p:
         if A.locator('button',has_text=t).count():A.locator('button',has_text=t).first.click()
     A.evaluate("while(SH.length)shClose()");A.wait_for_timeout(300)
     st=norm(A.evaluate("JSON.parse(localStorage.getItem('trainerlog1'))"))
+    # the scripted workout is logged today: its calendar date is stored as <today> so the pinned result does not expire
+    # (it was pinned on 2026-12-18 and failed on every later day; everything else is compared exactly)
+    today=A.evaluate("td()");st=json.loads(json.dumps(st).replace('"date": "%s"'%today,'"date": "<today>"'))
     sf=FIX/'scripted_workout_store.json'
     if PIN:sf.write_text(json.dumps(st,indent=1,sort_keys=True),encoding='utf-8')
     exp=json.loads(sf.read_text(encoding='utf-8')) if sf.exists() else None

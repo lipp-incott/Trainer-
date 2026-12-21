@@ -1,6 +1,10 @@
 # Trainer Log — Project status
 
-Last updated: 2026-12-18 (1.2.7 released; 1.2.8 integration branch created; Phase 22A merged, 22B and 22C ready for review)
+Last updated: 2026-12-21 (1.2.9 live with the true 3D heat-map character, D-022)
+
+**Live now: Library 1.2.9** (released 2026-12-18, PR 21) + 2026-12-21 heat-map updates: front image hotfix (fdc7e36), then the real 3D character (D-022; HANDOFF 2026-12-21). Rollback for the 3D update: main fdc7e36, no SQL. Not verified on real phones.
+
+The sections below are the earlier history.
 
 ## Current baseline
 
