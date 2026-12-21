@@ -152,6 +152,10 @@ with sync_playwright() as p:
     c=P.evaluate("""()=>{const L=['str','bw','vol','tgt'];for(const s of [...document.querySelectorAll('svg[onpointermove]')]){s.scrollIntoView({block:'center'});const r=s.getBoundingClientRect();if(r.width>100)return[r.left+r.width*.7,r.top+r.height/2]}const d=document.createElement('div');d.innerHTML='<svg onpointermove="window.__pm=1" style="width:300px;height:120px;touch-action:pan-y"></svg>';g('app').prepend(d);scrollTo(0,0);const r=d.firstChild.getBoundingClientRect();return[r.left+200,r.top+60]}""")
     F.swipe(c[0],c[1],-120,0,hold=350);chk('press, then slide on a chart reads its values and does not change tab',tab()=='body',tab())
     F.swipe(c[0],c[1],-120,0);chk('a quick swipe over a chart changes tab',tab()=='targets',tab())
+    P.evaluate("while(SH.length)shClose();xTap('s1',0)");P.wait_for_timeout(400);F.ev('touchStart',(200,500))
+    for i in range(1,7):F.ev('touchMove',(200,500+20*i));P.wait_for_timeout(16)
+    a=P.evaluate("[SH[0].querySelector('.sh').style.translate,document.querySelector('.fxb').style.translate]");F.ev('touchCancel');P.wait_for_timeout(300)
+    chk('pulling down moves the whole exercise screen with the finger and it springs back if interrupted',a==['0px 112px',''] and P.evaluate("SH.length==1&&SH[0].querySelector('.sh').style.translate==''"),a);P.evaluate("while(SH.length)shClose();setTab('body')")
     # ---- 5. hooks for the card reordering ----
     rst();P.evaluate("window.__c=[];document.addEventListener('gxclaim',e=>__c.push(e.detail))")
     F.ev('touchStart',(300,300));r1=P.evaluate("gxCancel('reorder')")

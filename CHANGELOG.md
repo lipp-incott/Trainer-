@@ -11,7 +11,7 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 - Changed on purpose: the iPhone home-screen app no longer treats the left/right screen edges as Back on main screens and in the workout. A right-thumb swipe that began at the edge used to close the workout instead of going to the next exercise.
 - Charts: a quick swipe changes tab; press, then slide, reads values. Strips that scroll sideways keep scrolling. No tab swipes while the page is zoomed in.
 - Still off by default (Settings > Workout). No change to workout data, calculations, storage, sync or database.
-- Tests: new gestures129_test (63, real touch input), on the previous version 29 of its checks fail; phase22_test expectations updated to the behaviour above (108, count unchanged). Not tested on a real iPhone.
+- Tests: new gestures129_test (64, real touch input), 29 of its checks fail on the previous version (a few as knock-on failures); phase22_test expectations updated to the behaviour above (108, count unchanged). Not tested on a real iPhone.
 
 ## Library 1.2.9 update — true 3D heat-map character (2026-12-21)
 

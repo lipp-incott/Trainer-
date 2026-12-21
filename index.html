@@ -3038,7 +3038,7 @@ function gxNav(L,d,edge){if(L.k=='ex'){const s=S_(XS.id),n=XS.j+d;return s&&s.ex
  const i=window.PMODE?-1:SWT.indexOf(view.t);if(i>=0){const t=SWT[i+d];return t?{l:SWTL[t],f:()=>go(t)}:null}
  return d<0&&view.t!='imp'?back:null}
 const SWT=['hub','home','cal'],SWTL={hub:'Home',home:'Clients',cal:'Calendar'};
-const gxBox=L=>L.k=='ex'?(SH.at(-1)&&SH.at(-1).querySelector('.fxb')):L.k=='page'?g('app'):L.box;
+const gxBox=(L,o)=>o=='down'?L.box:L.k=='ex'?(SH.at(-1)&&SH.at(-1).querySelector('.fxb')):L.k=='page'?g('app'):L.box;
 function gxTop(t,end){for(let e=t;e&&e!==end;e=e.parentElement){if(e.scrollTop>0&&e.scrollHeight>e.clientHeight+1)return false}return true}
 function gxStrip(t){for(let e=t;e&&e!==document.body;e=e.parentElement){if(e.scrollWidth>e.clientWidth+8&&!e.matches('.sb,#app')&&/auto|scroll/.test(getComputedStyle(e).overflowX))return true}return false}
 function gxText(t){return t===document.activeElement&&(t.tagName=='TEXTAREA'||(t.tagName=='INPUT'&&t.scrollWidth>t.clientWidth+2))}
@@ -3046,7 +3046,7 @@ function gxPill(N,d,p,arm){let e=g('gxp');if(!N||p<=0){if(e)e.remove();return}if
  e.className=(d>0?'r':'l')+(arm?' on':'');if(e.textContent!==N.l)e.textContent=N.l;e.style.opacity=Math.min(1,p)}
 function gxSnap(el,from){if(!el)return;el.style.translate='';if(from&&el.animate&&!gxCalm())el.animate([{translate:from},{translate:'0px 0px'}],{duration:180,easing:'cubic-bezier(.2,.8,.2,1)'})}
 /* give the touch up without doing anything; the content slides back */
-function gxAbort(o){const G=GX;if(!G)return;if(G.o=='x'||G.o=='down'){const el=gxBox(G.L);gxSnap(el,el&&el.style.translate);gxPill()}G.o=o||'native'}
+function gxAbort(o){const G=GX;if(!G)return;if(G.o=='x'||G.o=='down'){const el=gxBox(G.L,G.o);gxSnap(el,el&&el.style.translate);gxPill()}G.o=o||'native'}
 function gxCancel(name){const G=GX;if(!G)return true;if(G.o&&G.o!='own'&&!G.h)return false;G.o=name||'hold';G.h=1;return true}
 window.gxCancel=gxCancel;
 function gxClaim(G,o){G.o=o;try{clearTimeout(LPt);lpBx();if(DG&&!DG.on)dgX()}catch(e){}document.dispatchEvent(new CustomEvent('gxclaim',{detail:o}))}
@@ -3054,7 +3054,7 @@ function gxVel(G,k){const n=G.P.at(-1),f=[...G.P].reverse().find(p=>n[0]-p[0]>=6
 /* would lifting the finger now complete the gesture? far enough, or a short quick flick; pulling back cancels */
 function gxDone(G){const a=G.o=='x'?1:2,m=G.P.at(-1)[a]-(a==1?G.x:G.y),s=Math.sign(m),v=gxVel(G,a)*s,n=Math.abs(m);if(a==2&&m<=0)return false;if(v<-.25||(a==1&&n<1.1*Math.abs(G.P.at(-1)[2]-G.y)))return false;
  return a==1?n>=GXMIN||(n>=GXFLICK&&v>=.25):n>=GXDOWN||(n>=30&&v>=.45)}
-function gxDraw(G){const p=G.P.at(-1),el=gxBox(G.L);if(!el)return;if(G.o=='down'){el.style.translate='0px '+Math.max(0,p[2]-G.y-GXSLOP)+'px';return}
+function gxDraw(G){const p=G.P.at(-1),el=gxBox(G.L,G.o);if(!el)return;if(G.o=='down'){el.style.translate='0px '+Math.max(0,p[2]-G.y-GXSLOP)+'px';return}
  const dx=p[1]-G.x,d=dx<0?1:-1,N=gxNav(G.L,d,G.edge),m=Math.sign(dx)*Math.max(0,Math.abs(dx)-GXSLOP);if(G.L.k=='sheet'&&!N)return;
  el.style.translate=(N?m:m*.22).toFixed(1)+'px 0px';gxPill(N,d,(Math.abs(dx)-GXSLOP)/(GXMIN-GXSLOP),gxDone(G))}
 function gxStart(e){if(e.touches.length>1){gxAbort('multi');return}gxAbort();GXC=0;let t=e.target;if(t&&t.nodeType!=1)t=t.parentElement;if(!t)return;
@@ -3076,7 +3076,7 @@ function gxMove(e){const G=GX;if(!G||G.ev===e)return;G.ev=e;if(G.o&&G.o!='x'&&G.
  if(e.cancelable)e.preventDefault();gxDraw(G)}
 function gxEnd(e){const G=GX;if(!G||G.ev===e||e.touches.length)return;G.ev=e;GX=null;['touchmove','touchend','touchcancel'].forEach(k=>G.t.removeEventListener(k,k=='touchmove'?gxMove:gxEnd));
  if(G.h){GXC=performance.now();return}if(G.o!='x'&&G.o!='down')return;GXC=performance.now();if(e.cancelable)e.preventDefault();
- const p=e.changedTouches[0],el=gxBox(G.L),from=el&&el.style.translate;if(p)G.P.push([GXC,p.clientX,p.clientY]);gxPill();
+ const p=e.changedTouches[0],el=gxBox(G.L,G.o),from=el&&el.style.translate;if(p)G.P.push([GXC,p.clientX,p.clientY]);gxPill();
  const dx=G.P.at(-1)[1]-G.x,d=dx<0?1:-1,N=G.o=='x'?gxNav(G.L,d,G.edge):null,same=gxLayer().el===G.L.el;
  if(e.type=='touchcancel'||!same||gxDrag()||!gxDone(G)||(G.o=='x'&&!N)){gxSnap(el,from);return}
  const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))a.blur();
