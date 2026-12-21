@@ -567,9 +567,9 @@ button.p{background:linear-gradient(180deg,#d0404e,#c43846)}
 .toast.stay .tx{pointer-events:auto;flex:none;width:36px;height:36px;min-height:0;padding:0;margin:-6px -8px -6px 4px;border-radius:50%;background:rgba(255,255,255,.12);border:0;color:inherit;font-size:15px;font-style:normal;box-shadow:none}
 
 /* Phase 22C (Library 1.2.8) */
-@media (prefers-reduced-motion:no-preference){.swl{animation:swl .18s ease-out}.swr{animation:swr .18s ease-out}}
-@keyframes swl{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}
-@keyframes swr{from{transform:translateX(-24px);opacity:.6}to{transform:none;opacity:1}}
+/* 1.2.9 gestures: the browser keeps vertical scrolling and pinch zoom, horizontal movement belongs to the app */
+html.gx{overflow-x:hidden}html.gx body,.gx .bd,.gx .sb{touch-action:pan-y pinch-zoom}.gx .sh.full .sb{overflow-x:hidden}
+#gxp{position:fixed;top:50%;z-index:80;max-width:44vw;padding:10px 14px;margin-top:-20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:999px;background:var(--s3);color:var(--t2);font-size:14px;font-weight:650;box-shadow:var(--sh2);pointer-events:none}#gxp.r{right:10px}#gxp.l{left:10px}#gxp.on{background:var(--a);color:#fff}
 .bd,.sh,.sh .sb{overscroll-behavior:contain}.sh .hd2{touch-action:none}.hmv{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden;margin:10px -6px 0;border-radius:16px;background:radial-gradient(ellipse at 50% 38%,#2b2d3b 0,#15161e 78%)}
 .hmv.zm{touch-action:none}.hmst{position:relative;height:min(58vh,430px)}.hmd .hmst{height:min(42vh,300px)}
 .hmr{position:absolute;inset:8px 0;transform-origin:50% 50%;will-change:transform}
@@ -1778,7 +1778,7 @@ function restBtn(id,j){const n=ES(id,j).n;sheet('Rest timer',()=>{const r=restE(
 let WHT;function whS(w){clearTimeout(WHT);const i=Math.max(0,Math.min(RV5.length-1,Math.round(w.scrollTop/44)));w.querySelectorAll('.wi').forEach((x,k)=>x.classList.toggle('on',k==i+2));WHT=setTimeout(()=>{const n=w.dataset.n,R0={...(pref.rest||{})};R0[n]={...restOf(n),[w.dataset.k]:RV5[i]};pref.rest=R0;if(XS&&w.dataset.k=='w'){const q=S_(XS.id)&&S_(XS.id).ex[XS.j];if(q&&q.n==n)delete q.rest}try{localStorage.setItem('tlcp',JSON.stringify(pref))}catch(e){}sv()},150)}
 function restGo(e,x){const r=restE(e);rt(x&&x.wu?r.u:r.w,e.n)}
 let SPX=null;
-let LBt=0,LBf=0;function lpB(id,j,k,el){clearTimeout(LBt);LBf=0;LBt=setTimeout(()=>{LBf=1;if(navigator.vibrate)try{navigator.vibrate(25)}catch(e){}setTap(id,j,k,el)},450)}
+let LBt=0,LBf=0;function lpB(id,j,k,el){clearTimeout(LBt);LBf=0;LBt=setTimeout(()=>{if(!gxCancel('hold'))return;LBf=1;if(navigator.vibrate)try{navigator.vibrate(25)}catch(e){}setTap(id,j,k,el)},450)}
 function lpBx(){clearTimeout(LBt)}
 function setTapC(id,j,k,el){if(LBf){LBf=0;return}setTap(id,j,k,el)}
 function setTap(id,j,k,el){SPX={id,j,k,rc:el?el.getBoundingClientRect():null};CX=null;spR()}
@@ -1799,7 +1799,7 @@ function renX(id,j){const a=ES(id,j).n;ask('Rename “'+a+'” everywhere (histo
 function rmXm(id,j){const e=ES(id,j);ask('Remove "'+(e.n||'this exercise')+'" from this workout?',null,()=>{S_(id).ex.splice(j,1);sv();shClose();shClose();toast('Exercise removed')})}
 let LPt,LPf=0,DG=null,TS=0;
 function lpS(ev,id,j){if(ev.type=='touchstart')TS=Date.now();else if(Date.now()-TS<700||ev.button)return;LPf=0;clearTimeout(LPt);const el=ev.currentTarget,pt=ev.touches?ev.touches[0]:ev;DG={id,j,el,y0:pt.clientY,x0:pt.clientX,on:0,to:j};
-LPt=setTimeout(()=>{if(!DG)return;DG.on=1;LPf=1;if(navigator.vibrate)try{navigator.vibrate(25)}catch(e){}el.style.cssText+=';position:relative;z-index:5;background:var(--c,#2a2c3a);border-radius:14px;box-shadow:0 8px 24px #0009;opacity:.95;transition:none';DG.rows=[...(el.closest('.sb')||g('app')).querySelectorAll('.xr[data-j]')];DG.rows.forEach(r=>{if(r!==el)r.style.transition='transform .15s'});DG.h=el.getBoundingClientRect().height},380);
+LPt=setTimeout(()=>{if(!DG||!gxCancel('hold'))return;DG.on=1;LPf=1;if(navigator.vibrate)try{navigator.vibrate(25)}catch(e){}el.style.cssText+=';position:relative;z-index:5;background:var(--c,#2a2c3a);border-radius:14px;box-shadow:0 8px 24px #0009;opacity:.95;transition:none';DG.rows=[...(el.closest('.sb')||g('app')).querySelectorAll('.xr[data-j]')];DG.rows.forEach(r=>{if(r!==el)r.style.transition='transform .15s'});DG.h=el.getBoundingClientRect().height},380);
 document.addEventListener('touchmove',dgM,{passive:false});document.addEventListener('mousemove',dgM);document.addEventListener('touchend',dgE);document.addEventListener('touchcancel',dgE);document.addEventListener('mouseup',dgE)}
 function dgM(ev){if(!DG)return;const pt=ev.touches?ev.touches[0]:ev,dy=pt.clientY-DG.y0;if(!DG.on){if(Math.abs(dy)>8||Math.abs(pt.clientX-DG.x0)>8){clearTimeout(LPt);dgX()}return}
 if(ev.cancelable)ev.preventDefault();if(Math.abs(dy)>6)DG.mv=1;DG.el.style.transform='translateY('+dy+'px)';const n=DG.rows.length,j=DG.j;let to=Math.max(0,Math.min(n-1,j+Math.round(dy/DG.h)));DG.to=to;DG.rows.forEach((r,i)=>{if(r===DG.el)return;r.style.transform=(j<to&&i>j&&i<=to)?'translateY('+(-DG.h)+'px)':(j>to&&i<j&&i>=to)?'translateY('+DG.h+'px)':''})}
@@ -2981,7 +2981,7 @@ function finQ(id){const s=S_(id);if(!s)return;const W=e=>(e.sl||[]).filter(y=>!y
 const msg=[emp.length?`${emp.length} ${emp.length>1?'exercises have':'exercise has'} no completed sets.`:'',...wo.map(e=>`${esc(e.n||'Exercise')} has only warm-up sets done (0 of ${W(e).length} working sets).`),...part.map(e=>`${esc(e.n||'Exercise')} has ${dn(e)} of ${W(e).length} sets done.`),...wuo.map(e=>`${esc(e.n||'Exercise')} has warm-up sets left.`)].filter(Boolean).join(' '),canRm=emp.length&&emp.length<s.ex.length;
 sheet('Finish this workout?',()=>`<div class="p22f"><p>${msg}</p><div class="mlist"><button class="p" id="fq-keep" onclick="shClose()">Keep logging<small>Go back to the workout</small></button><button id="fq-rm" onclick="finRm('${id}')" ${canRm?'':'disabled'}>Remove empty exercises<small>${canRm?'Removes '+esc(emp.map(e=>e.n||'Exercise').join(', '))+'. Exercises with any logged set, warm-ups included, are kept. Then finishes.':emp.length?'Every exercise is empty':'No exercises are empty'}</small></button><button id="fq-any" onclick="shClose();finS('${id}')">Finish anyway<small>Saves the workout as it is</small></button></div></div>`);setTimeout(()=>{const k=g('fq-keep');if(k)k.focus()},60)}
 function finRm(id){const s=S_(id);if(!s)return;const keep=s.ex.filter(e=>!(e.sl&&!e.sl.some(y=>y.d)));if(!keep.length)return;s.ex=keep;gpClean(s);sv();shClose();finS(id)}
-function p22SetG(row){const sw=(on,f)=>`<div class="seg"><button class="${on?'on':''}" onclick="${f}(1)">On</button><button class="${on?'':'on'}" onclick="${f}(0)">Off</button></div>`;return`<div class="sg"><div class="sgt">Workout</div><div class="card lst">${row('clock','#e9b44c','Keep screen on','While a workout is open on screen'+(('wakeLock' in navigator)?'':' (not supported in this browser)'),sw(!pref.wakeOff,'wakeSet'))}${row('chart','#ff8f99','RIR question','After each logged set: how many more reps (reps in reserve)',sw(!pref.rpeOff,'rpeSetS'))}${row('swap','#7da7ff','Swipe gestures','Swipe between tabs and between exercises. Off until checked on your phone; every swipe also has a button',sw(!!pref.swipeOn,'swipeSet'))}</div></div>`}
+function p22SetG(row){const sw=(on,f)=>`<div class="seg"><button class="${on?'on':''}" onclick="${f}(1)">On</button><button class="${on?'':'on'}" onclick="${f}(0)">Off</button></div>`;return`<div class="sg"><div class="sgt">Workout</div><div class="card lst">${row('clock','#e9b44c','Keep screen on','While a workout is open on screen'+(('wakeLock' in navigator)?'':' (not supported in this browser)'),sw(!pref.wakeOff,'wakeSet'))}${row('chart','#ff8f99','RIR question','After each logged set: how many more reps (reps in reserve)',sw(!pref.rpeOff,'rpeSetS'))}${row('swap','#7da7ff','Swipe gestures','Left or right: next or previous tab or exercise. Down: close a pop-up. Every swipe also has a button',sw(!!pref.swipeOn,'swipeSet'))}</div></div>`}
 function rpeSetS(on){rpeSet(on?0:1,1)}
 function wakeSet(on){if(on)delete pref.wakeOff;else pref.wakeOff=1;prefSave();wakeSync();shR()}
 let WL=null,WLQ=null;
@@ -2996,7 +2996,7 @@ function p22Defer(){if(P22U>0||!p22Typing())return false;if(p22FPv()!==P22FP)ret
 function p22Flush(){clearTimeout(P22PT);if(!P22PD)return;P22U++;try{if(p22Typing()){R();P22PT=setTimeout(p22Flush,10000)}else{P22PD=0;R();shR()}}finally{P22U--}}
 document.addEventListener('input',()=>{P22FP=p22FPv()});
 document.addEventListener('focusout',()=>setTimeout(()=>{if(P22PD&&!p22Typing())p22Flush()},0));
-function p22After(){P22FP=p22FPv();if(RBE)rbDock();wakeSync();hbSync()}
+function p22After(){P22FP=p22FPv();if(RBE)rbDock();wakeSync();hbSync();gxSync()}
 /* ---- Phase 22B (Library 1.2.8): compact client header ---- */
 function pfMini(c){const q=cStats(c);return`<div class="pfmini"><button class="pfmb" onclick="setTab('overview')" aria-label="${esc(c.name)}. Open profile">${cav(c,32,14)}<span class="lt"><b>${esc(c.name)}</b><span class="m">${q.la?'Last session '+rl(q.la):'No sessions yet'}</span></span></button><button class="ib" aria-label="Client options" onclick="cMenu()">${ic('more',20)}</button></div>${c.ar?`<div class="arb">${ic('archive',16)}<span>Archived ${fmt(c.ar)}. History is kept.</span><button onclick="cRestore()">Restore</button></div>`:''}`}
 /* ---- Phase 22C (Library 1.2.8): swipe gestures (off by default) and phone Back ---- */
@@ -3005,30 +3005,89 @@ function hbInit(){try{if(history.state&&history.state.tl===1)history.replaceStat
 function hbWant(){return SH.length>0||HS.length>0||!!document.querySelector('.dlgb')}
 function hbSync(){if(HBB||HBT)return;try{if(hbWant()){history.pushState({tl:1},'');HBT=true}}catch(e){}}
 addEventListener('popstate',()=>{if(!HBT)return;HBT=false;if(hbWant()){HBB=1;try{goBack()}finally{HBB=0}}hbSync()});
-function swipeSet(on){if(on)pref.swipeOn=1;else delete pref.swipeOn;prefSave();shR();toast(on?'Swipe gestures are on. Every swipe also has a button.':'Swipe gestures are off.','info')}
-let SW=null;const SWEDGE=24,SWEDGER=12,SWMIN=50,SWRATIO=1.7;
-const SWNO='input,textarea,select,video,audio,[contenteditable],[data-noswipe],[data-gesture="own"],#rb,.rbm,.wh,.exs,.dlgb,#cxo,.toast,nav';
-function swZone(t){if(!pref.swipeOn)return null;if(document.querySelector('.dlgb')||g('cxo')||(typeof DG!='undefined'&&DG&&DG.on))return null;if(t.closest(SWNO))return null;
- const top=SH.at(-1);if(top){if(!top.contains(t))return null;if(XS&&top.querySelector('.sh.full .fxft')&&t.closest('.fxtop,.fxb')&&!t.closest('.fsets,.fsh,.fadr,.fxft'))return 'ex';return null}
- const app=g('app');if(!app||!app.contains(t))return null;if(['hub','home','cal'].includes(view.t)&&!window.PMODE)return t.closest('.cal,.chart,[draggable],.xr')?null:'top';if(view.t!='client'||!C())return null;
- if(t.closest('.xr,.addx,.cal,.chart,[draggable]'))return null;return 'tab'}
-function swEval(p,end){const w=SW;if(!w)return;const dx=p.clientX-w.x,dy=p.clientY-w.y;if(Math.abs(dx)>=SWMIN&&Math.abs(dx)>=SWRATIO*Math.abs(dy)){SW=null;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))a.blur();if(w.z=='back'){if(dx*(w.e||1)>0)goBack();return}if(w.z=='top')swTop(dx<0?1:-1);else swGo(w.z,dx<0?1:-1);return}
- if(Math.abs(dy)>30&&Math.abs(dy)>Math.abs(dx))SW=null;else if(end)SW=null}
-document.addEventListener('touchstart',e=>{SW=null;if(!pref.swipeOn||e.touches.length!==1)return;const p=e.touches[0];if((p.clientX<=SWEDGE||p.clientX>=innerWidth-SWEDGE)&&swEdgeBack()&&!g('cxo')&&!(typeof DG!='undefined'&&DG&&DG.on)&&hbWant()){SW={z:'back',e:p.clientX<=SWEDGE?1:-1,x:p.clientX,y:p.clientY,lx:p.clientX,ly:p.clientY};return}if(p.clientX<=SWEDGE||p.clientX>=innerWidth-SWEDGER)return;const z=swZone(e.target);if(z)SW={z,x:p.clientX,y:p.clientY,lx:p.clientX,ly:p.clientY}},{passive:true});
-document.addEventListener('touchmove',e=>{if(!SW)return;if(e.touches.length!==1){SW=null;return}const p=e.touches[0];SW.lx=p.clientX;SW.ly=p.clientY;swEval(p,0)},{passive:true});
-document.addEventListener('touchcancel',()=>{if(SW)swEval({clientX:SW.lx,clientY:SW.ly},1)},{passive:true});
-document.addEventListener('touchend',e=>{if(!SW||!pref.swipeOn){SW=null;return}swEval(e.changedTouches[0],1)},{passive:true});
-function swEdgeBack(){return navigator.standalone===true}
-const SWT=['hub','home','cal'];function swTop(d){const i=SWT.indexOf(view.t),n=i+d;if(i<0||n<0||n>=SWT.length)return;go(SWT[n]);const a=g('app');if(a){a.classList.remove('swl','swr');void a.offsetWidth;a.classList.add(d>0?'swl':'swr')}}
-/* swipe down to close the top sheet or pop-up (same Settings switch) */
-let SD=null;const SDNO='input,textarea,select,video,audio,[contenteditable],[data-noswipe],[data-gesture="own"],.wh,.exs,#rb,.fsets,.fadr,.dlgb,#cxo';
-function sdTop(t,sh){for(let e=t;e&&e!==sh.parentNode;e=e.parentElement){if(e.scrollTop>0&&e.scrollHeight>e.clientHeight+1)return false}return true}
-document.addEventListener('touchstart',e=>{SD=null;if(!pref.swipeOn||e.touches.length!==1||!SH.length||document.querySelector('.dlgb')||g('cxo'))return;const b=SH.at(-1),sh=b.querySelector('.sh'),t=e.target;if(!sh||!sh.contains(t)||t.closest(SDNO)||!sdTop(t,sh))return;const p=e.touches[0];SD={b,sh,x:p.clientX,y:p.clientY,ly:p.clientY,t:Date.now(),on:0}},{passive:true});
-document.addEventListener('touchmove',e=>{const d=SD;if(!d)return;if(e.touches.length!==1){sdEnd(0);return}const p=e.touches[0],dy=p.clientY-d.y,dx=p.clientX-d.x;d.ly=p.clientY;if(!d.on){if(dy>10&&dy>1.5*Math.abs(dx)){d.on=1;SW=null;d.sh.style.transition='none'}else if(Math.abs(dx)>12||dy<-10){SD=null;return}}if(d.on)d.sh.style.transform='translateY('+Math.max(0,dy)+'px)'},{passive:true});
-function sdEnd(ok){const d=SD;SD=null;if(!d||!d.on)return;const dy=d.ly-d.y,v=dy/Math.max(1,Date.now()-d.t);d.sh.style.transition='';d.sh.style.transform='';if(ok&&(dy>90||(dy>40&&v>.5))&&SH.at(-1)===d.b){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))a.blur();shClose()}}
-document.addEventListener('touchend',()=>sdEnd(1),{passive:true});document.addEventListener('touchcancel',()=>sdEnd(1),{passive:true});
-function swGo(z,d){if(z=='ex'){if(!XS)return;const s=S_(XS.id),n=XS.j+d;if(!s||n<0||n>=s.ex.length)return;exNav(d);const t=SH.at(-1)&&SH.at(-1).querySelector('.fxb');if(t){t.classList.remove('swl','swr');void t.offsetWidth;t.classList.add(d>0?'swl':'swr')}return}
- const c=C();if(!c)return;const T=tabsFor(c).map(x=>x[0]),i=T.indexOf(curTab(c)),n=i+d;if(i==0&&n<0&&!window.PMODE&&HS.length){goBack();return}if(i<0||n<0||n>=T.length)return;setTab(T[n]);const a=g('app');if(a){a.classList.remove('swl','swr');void a.offsetWidth;a.classList.add(d>0?'swl':'swr')}}
+function swipeSet(on){if(on)pref.swipeOn=1;else delete pref.swipeOn;prefSave();gxSync();shR();toast(on?'Swipe gestures are on. Every swipe also has a button.':'Swipe gestures are off.','info')}
+/* 1.2.9 gesture arbitration: ONE recogniser for every touch. A touch sequence (finger down to finger up) gets exactly one owner:
+     ''        undecided (a tap, unless it moves)
+     'x'       horizontal swipe: next/previous tab or exercise (or Back)      'down'  pull a sheet, dialog or menu down to close it
+     'native'  scrolling                                                      'own'   the touched element runs its own gesture (3D body, player, wheels)
+     'multi'   a second finger (pinch zoom)                                   other   a long press or card drag that called gxCancel(name)
+   Whoever owns it keeps it until the finger lifts; the click that would follow a swipe or a long press is swallowed.
+   Hooks: gxCancel(name) takes the running touch for a long press or drag (false: a swipe, scroll or pinch already has it, do not start).
+   Event 'gxclaim' on document (detail 'x' or 'down'): a swipe has won, drop pending long-press timers. data-gesture="own" opts an element out.
+   While DG.on or window.LYD is set (drag running) or body has class lyon (reorder mode), tab swipes are off. */
+let GX=null,GXC=0;
+const GXSLOP=8,GXMIN=44,GXFLICK=18,GXDOWN=80,GXOWN='[data-gesture="own"],[data-noswipe],[contenteditable],video,audio,input[type=range],.wh';
+const gxCalm=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+const gxApp=()=>{try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}catch(e){return false}};
+const gxDrag=()=>!!((typeof DG!='undefined'&&DG&&DG.on)||window.LYD);
+/* a page zoomed in with two fingers is panned with one: swipes wait until it is back to normal size */
+const gxZoom=()=>!!(window.visualViewport&&visualViewport.scale>1.02);
+function gxSync(){document.documentElement.classList.toggle('gx',!!pref.swipeOn&&!gxZoom())}
+if(window.visualViewport)visualViewport.addEventListener('resize',gxSync);
+/* the layer on top decides what a swipe means, not the element under the finger */
+function gxLayer(){const d=[...document.querySelectorAll('.dlgb')].at(-1);if(d)return{k:'dlg',el:d,box:d.querySelector('.dlg'),close:()=>d.remove()};
+ const c=g('cxo');if(c)return{k:'menu',el:c,box:c.querySelector('.cxm'),close:ctxX};
+ const b=SH.at(-1);if(b)return{k:XS&&b.querySelector('.sh.full .fxft')?'ex':'sheet',el:b,box:b.querySelector('.sh'),close:shClose};
+ return{k:'page',el:document.body}}
+/* where a swipe in direction d (1 = finger moves left = next, -1 = previous) leads: {l:label, f:action} or null */
+function gxNav(L,d,edge){if(L.k=='ex'){const s=S_(XS.id),n=XS.j+d;return s&&s.ex[n]?{l:s.ex[n].n||'Exercise',f:()=>exNav(d)}:null}
+ if(L.k=='sheet')return edge&&d<0?{l:'Close',f:shClose}:null;
+ if(L.k!='page'||loading||document.body.classList.contains('lyon'))return null;const q=g('q');if(q&&q.value.trim())return null;
+ const back=HS.length?{l:'Back',f:goBack}:null;
+ if(view.t=='client'){const c=C();if(!c)return null;const T=tabsFor(c),i=T.findIndex(x=>x[0]==curTab(c)),t=T[i+d];if(i>=0&&t)return{l:t[2],f:()=>setTab(t[0])};return i==0&&d<0&&!window.PMODE?back:null}
+ const i=window.PMODE?-1:SWT.indexOf(view.t);if(i>=0){const t=SWT[i+d];return t?{l:SWTL[t],f:()=>go(t)}:null}
+ return d<0&&view.t!='imp'?back:null}
+const SWT=['hub','home','cal'],SWTL={hub:'Home',home:'Clients',cal:'Calendar'};
+const gxBox=L=>L.k=='ex'?(SH.at(-1)&&SH.at(-1).querySelector('.fxb')):L.k=='page'?g('app'):L.box;
+function gxTop(t,end){for(let e=t;e&&e!==end;e=e.parentElement){if(e.scrollTop>0&&e.scrollHeight>e.clientHeight+1)return false}return true}
+function gxStrip(t){for(let e=t;e&&e!==document.body;e=e.parentElement){if(e.scrollWidth>e.clientWidth+8&&!e.matches('.sb,#app')&&/auto|scroll/.test(getComputedStyle(e).overflowX))return true}return false}
+function gxText(t){return t===document.activeElement&&(t.tagName=='TEXTAREA'||(t.tagName=='INPUT'&&t.scrollWidth>t.clientWidth+2))}
+function gxPill(N,d,p,arm){let e=g('gxp');if(!N||p<=0){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='gxp';e.setAttribute('aria-hidden','true');document.body.appendChild(e)}
+ e.className=(d>0?'r':'l')+(arm?' on':'');if(e.textContent!==N.l)e.textContent=N.l;e.style.opacity=Math.min(1,p)}
+function gxSnap(el,from){if(!el)return;el.style.translate='';if(from&&el.animate&&!gxCalm())el.animate([{translate:from},{translate:'0px 0px'}],{duration:180,easing:'cubic-bezier(.2,.8,.2,1)'})}
+/* give the touch up without doing anything; the content slides back */
+function gxAbort(o){const G=GX;if(!G)return;if(G.o=='x'||G.o=='down'){const el=gxBox(G.L);gxSnap(el,el&&el.style.translate);gxPill()}G.o=o||'native'}
+function gxCancel(name){const G=GX;if(!G)return true;if(G.o&&G.o!='own'&&!G.h)return false;G.o=name||'hold';G.h=1;return true}
+window.gxCancel=gxCancel;
+function gxClaim(G,o){G.o=o;try{clearTimeout(LPt);lpBx();if(DG&&!DG.on)dgX()}catch(e){}document.dispatchEvent(new CustomEvent('gxclaim',{detail:o}))}
+function gxVel(G,k){const n=G.P.at(-1),f=[...G.P].reverse().find(p=>n[0]-p[0]>=60)||G.P[0];return(n[k]-f[k])/Math.max(16,n[0]-f[0])}
+/* would lifting the finger now complete the gesture? far enough, or a short quick flick; pulling back cancels */
+function gxDone(G){const a=G.o=='x'?1:2,m=G.P.at(-1)[a]-(a==1?G.x:G.y),s=Math.sign(m),v=gxVel(G,a)*s,n=Math.abs(m);if(a==2&&m<=0)return false;if(v<-.25||(a==1&&n<1.1*Math.abs(G.P.at(-1)[2]-G.y)))return false;
+ return a==1?n>=GXMIN||(n>=GXFLICK&&v>=.25):n>=GXDOWN||(n>=30&&v>=.45)}
+function gxDraw(G){const p=G.P.at(-1),el=gxBox(G.L);if(!el)return;if(G.o=='down'){el.style.translate='0px '+Math.max(0,p[2]-G.y-GXSLOP)+'px';return}
+ const dx=p[1]-G.x,d=dx<0?1:-1,N=gxNav(G.L,d,G.edge),m=Math.sign(dx)*Math.max(0,Math.abs(dx)-GXSLOP);if(G.L.k=='sheet'&&!N)return;
+ el.style.translate=(N?m:m*.22).toFixed(1)+'px 0px';gxPill(N,d,(Math.abs(dx)-GXSLOP)/(GXMIN-GXSLOP),gxDone(G))}
+function gxStart(e){if(e.touches.length>1){gxAbort('multi');return}gxAbort();GXC=0;let t=e.target;if(t&&t.nodeType!=1)t=t.parentElement;if(!t)return;
+ const p=e.touches[0],now=performance.now(),L=gxLayer(),on=!!pref.swipeOn&&!gxZoom();
+ const G=GX={t,L,o:'',x:p.clientX,y:p.clientY,t0:now,P:[[now,p.clientX,p.clientY]],ev:e};
+ if(gxDrag()||t.closest(GXOWN))G.o='own';
+ /* only a browser with its own Back swipe keeps the left edge; the home-screen app has no such gesture */
+ G.edge=G.x<=24&&gxApp();G.cx=on&&!(G.x<=20&&!gxApp())&&!gxText(t)&&!gxStrip(t);
+ G.cd=on&&L.k!='page'&&!(t.tagName=='TEXTAREA'&&gxText(t))&&gxTop(t,L.el);G.chart=!!t.closest('svg[onpointermove]');
+ /* a redraw can remove the touched element; its events then no longer reach the window, so listen on it too */
+ t.addEventListener('touchmove',gxMove,{passive:false});t.addEventListener('touchend',gxEnd,{passive:false});t.addEventListener('touchcancel',gxEnd)}
+function gxMove(e){const G=GX;if(!G||G.ev===e)return;G.ev=e;if(G.o&&G.o!='x'&&G.o!='down')return;if(e.touches.length!==1){gxAbort('multi');return}if(gxDrag()){gxAbort('drag');return}
+ const p=e.touches[0],now=performance.now();G.P.push([now,p.clientX,p.clientY]);if(G.P.length>12)G.P.shift();
+ if(!G.o){const dx=p.clientX-G.x,dy=p.clientY-G.y,ax=Math.abs(dx),ay=Math.abs(dy);if(Math.max(ax,ay)<GXSLOP)return;
+  if(ax<1.2*ay&&ax>ay&&ax<18)return;
+  if(!e.cancelable){G.o='native';return}
+  if(ax>=1.2*ay){if(!G.cx||(G.chart&&now-G.t0>220)){G.o='native';return}G.L=gxLayer();gxClaim(G,'x')}
+  else if(dy>0&&G.cd){G.L=gxLayer();gxClaim(G,'down')}else{G.o='native';return}}
+ if(e.cancelable)e.preventDefault();gxDraw(G)}
+function gxEnd(e){const G=GX;if(!G||G.ev===e||e.touches.length)return;G.ev=e;GX=null;['touchmove','touchend','touchcancel'].forEach(k=>G.t.removeEventListener(k,k=='touchmove'?gxMove:gxEnd));
+ if(G.h){GXC=performance.now();return}if(G.o!='x'&&G.o!='down')return;GXC=performance.now();if(e.cancelable)e.preventDefault();
+ const p=e.changedTouches[0],el=gxBox(G.L),from=el&&el.style.translate;if(p)G.P.push([GXC,p.clientX,p.clientY]);gxPill();
+ const dx=G.P.at(-1)[1]-G.x,d=dx<0?1:-1,N=G.o=='x'?gxNav(G.L,d,G.edge):null,same=gxLayer().el===G.L.el;
+ if(e.type=='touchcancel'||!same||gxDrag()||!gxDone(G)||(G.o=='x'&&!N)){gxSnap(el,from);return}
+ const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))a.blur();
+ if(G.o=='down'){G.L.close();return}
+ if(G.L.k=='sheet'){N.f();return}
+ if(el)el.style.translate='';N.f();const b=gxBox(gxLayer());if(b&&b.animate&&!gxCalm())b.animate([{translate:(d>0?1:-1)*Math.min(140,innerWidth*.3)+'px 0px',opacity:.35},{translate:'0px 0px',opacity:1}],{duration:200,easing:'cubic-bezier(.2,.8,.2,1)'})}
+addEventListener('touchstart',gxStart,{capture:true,passive:true});
+addEventListener('touchmove',gxMove,{capture:true,passive:false});
+addEventListener('touchend',gxEnd,{capture:true,passive:false});addEventListener('touchcancel',gxEnd,true);
+addEventListener('pointerdown',()=>{GXC=0},true);
+addEventListener('click',e=>{if(GXC&&e.isTrusted&&performance.now()-GXC<400){e.preventDefault();e.stopImmediatePropagation()}GXC=0},true);
 /* 1.2.9 muscle heatmap: swappable character, rotation, pinch zoom, recovery + volume modes */
 let HM_ART=null;const HM_ART_URL='';let HMLD=0;
 function hmArt(){if(HM_ART_URL&&!HMLD){HMLD=1;fetch(HM_ART_URL).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.views)&&j.views.length){HM_ART=j;R()}}).catch(()=>{})}return HM_ART&&HM_ART.views&&HM_ART.views.length?HM_ART:null}
