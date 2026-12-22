@@ -47,6 +47,13 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-22, program spreadsheet import: contract handoff to ChatGPT (D-026, proposed)
+
+- Status: documentation only, no app or database change. Baseline main febb673. Handoff: docs/program-import/HANDOFF_CHATGPT.md.
+- Checked by running the app locally in Chromium: weekly edits are cleared on assignment, sets 0 becomes 3, text weights are dropped in a block, and which sample exercise names match. The sample's 98 percentage loads were recalculated and equal the saved values. No regression run (no code changed).
+- The repository is public: do not commit the client's workbook or its numbers.
+- Next: ChatGPT confirms the contract, the owner approves `blk.wd`, then the engine and the app side can be built in parallel.
+
 ### 2026-12-21, new heat-map character from model202.blend (D-025)
 
 - Status: approved by the owner on 2026-12-21 (face kept, not blurred) and released with PR 25. Baseline main 9f18093 = rollback target (no SQL).
