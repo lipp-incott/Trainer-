@@ -47,6 +47,15 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-22, 1.4.0 release candidate: PR 33 + 34 + 35 (data safety thread)
+
+- Branch `claude/project-thread-vca9ab`, merged from 463db4b (33), 161f4cf (34), d694bea (35). Further 1.4.0 fixes go on this branch, not on the three old ones.
+- Every local save goes through `svTry`: `tabMerge` (another tab's version, compared with the last state both knew, `STH` and `tl_tab`), then `svRaw`. A new code path that saves must use `sv()` or `svTry()`, never write the data key itself. Code that builds a new state from `db` and hands it to `applyDb` calls `tabMerge()` first (see `impGo`).
+- Status: `SVF` = not stored here, `ACKF` = cloud confirmation not recorded; `stat` never shows "Synced" with either set.
+- `sv()` in the client app now returns the result, as in the coach app (build_client_app.py). Sync fingerprint re-pinned for `sbSub` and `impGo`.
+- Evidence: docs/1.4.0-rc/gate.txt. Not tested: real iPhone, live Supabase, WebKit, Windows.
+- Next: ChatGPT's review, owner's approval, then merge this PR only and close 33, 34 and 35. IndexedDB is 1.4.1. Rollback: main c8d3669, no SQL; the older app leaves `tl_del`, `tl_tab`, `ownId` and packed recovery copies alone.
+
 ### 2026-12-22, 1.4.0 Axis redesign (D-030)
 
 - Status: ready for ChatGPT's final review. Do not merge or publish before it. Branch `claude/project-thread-p6r9lq`, which continues `release/1.4.0-axis` (a2466db). Baseline and rollback: main c8d3669, no SQL.

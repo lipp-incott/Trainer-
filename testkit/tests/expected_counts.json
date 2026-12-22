@@ -10,7 +10,7 @@
   "coachnav_test": 17,
   "core_test": 20,
   "dash129_test": 124,
-  "data_safety_test": 124,
+  "data_safety_test": 126,
   "edit_test": 11,
   "exercise_merge_ui_test": 80,
   "followup2_test": 17,
@@ -64,5 +64,5 @@
   "start_week_test": 42,
   "workflow_test": 23
  },
- "total": 2753
+ "total": 2755
 }

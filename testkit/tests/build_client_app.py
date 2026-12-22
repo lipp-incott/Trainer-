@@ -7,7 +7,7 @@ if ROOT is None:sys.exit('Project not found. Set TL_ROOT to the folder with inde
 SRC=str(ROOT/'index.html');OUT=str(ROOT/'client'/'app.html')
 s=open(SRC,encoding='utf-8',newline='').read();i=s.rfind('<script');head,js=s[:i],s[i:]
 # 1 separate storage from the coach app (same web origin)
-for k in ['tl_owner','tl_stash_','tl_cf','tl_sbuid','tl_snaps','tl_snapmig','tl_bh','tl_corrupt_old','tl_corrupt_at','tl_corrupt','tl_dirty','tl_del','tl_pubh_','tl_lay_','trainerlog1']:
+for k in ['tl_owner','tl_stash_','tl_cf','tl_sbuid','tl_snaps','tl_snapmig','tl_bh','tl_corrupt_old','tl_corrupt_at','tl_corrupt','tl_dirty','tl_del','tl_tab','tl_pubh_','tl_lay_','trainerlog1']:
     js=js.replace("'"+k+"'","'tlc"+k[2:]+"'" if k.startswith('tl_') else "'tlcapp1'")
 js=js.replace("'tl_sb'","'tlc_sb'").replace("'tlp'","'tlcp'")
 # 2 picture folders live one level up

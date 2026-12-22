@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-18 (1.2.7 released; 1.2.8 combined release planned)
 
-## Next update after 1.4.0: larger on-device storage (asked for by the owner 2026-12-22, design not approved yet)
+## 1.4.1, next update after 1.4.0: larger on-device storage (asked for by the owner 2026-12-22, design not approved yet)
 
 Problem: all app data and recovery copies sit in localStorage. WebKit allows 5 MB per site and counts two bytes per character once a value holds one character outside Latin-1, so an account stops saving on an iPhone near 2.5M characters. PR 35 (D-032) packs large recovery copies and removes the immediate failure; it does not raise the limit.
 

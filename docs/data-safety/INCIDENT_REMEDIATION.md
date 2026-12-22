@@ -1,6 +1,6 @@
 # Personal profile and sync safety (PR 34)
 
-Status: complete on the branch, waiting for ChatGPT's review and the owner's approval. Not merged, not published. No SQL, no database change.
+Status: part of the 1.4.0 release candidate, waiting for ChatGPT's review and the owner's approval. Not merged, not published. No SQL, no database change.
 
 ## Incident
 
@@ -34,6 +34,7 @@ One account had two personal training documents in the cloud. The coach app show
 
 Additions only; an older app version ignores them:
 - `tl_del` / `tlc_del` on the device: ids of deletions not yet confirmed.
+- `tl_tab` / `tlc_tab` on the device: id, ancestry (last 60 ids), length and account of the stored state, so that tabs can tell who has seen what.
 - `ownId` in the synced settings, only after "Show this one".
 - `dl` in the parked data of a second account on the device.
 
@@ -44,19 +45,16 @@ Workouts, calculations, backup format and cloud records are unchanged.
 - Deletions made offline with the old version and not yet synced when the new version starts come back once.
 - If a template or weigh-in was deleted on one device while the same list was edited on another, it can come back. Kept on purpose: extra data instead of lost data.
 - Two existing profiles stay two until the person decides. The apps offer no joining of two existing profiles.
-- Two open tabs: the older tab still asks for a reload; the other tab's version is kept as a recovery copy before it is written over.
+- Two open tabs: the older tab still asks for a reload, but nothing is lost if it goes on.
 
-## Integration with PR 33 (Axis)
+## Final review by ChatGPT, three findings
 
-Trial merge done locally, not pushed. Conflicts: `index.html` in the Settings data row and `hubV0`, `run_all.py`, `expected_counts.json`; `client/app.html` is rebuilt. Take the Axis side and then:
-1. Settings data row: keep the `window.SNAPERR` text of this PR.
-2. Replace the three `db.clients.find(x=>x.own)` (`hubV0`, `axResumeBar`, `axTools`) with `ownPick()`. The last two do not conflict, so Git gives no warning.
-3. Keep both sides' suites and recount the total, then run `build_client_app.py`.
+1. **Repeated saves from two tabs could replace newer workouts.** The recovery copy taken at most every 10 minutes is gone. Before every save, sync, restore and account switch the app combines what the other tab stored: changes made only there are taken over, a workout changed in both keeps both versions, a deletion made there is respected. A workout that is missing there without a deletion and was never confirmed by the cloud is kept. Browsers show one tab's write to another with a small delay; a save that was written over in that moment is taken in again as soon as it arrives (found in the first full run under load, now tested).
+2. **Overwrite when recovery storage fails.** If the other version cannot be stored, or the combined data does not fit, the save is refused, the stored data stays as it is and the app says so. The change stays open in that tab and is tried again with the next save. "Replace everything" and restoring a recovery copy need a verified copy of the current data first.
+3. **False "Synced".** Shown only when the data is stored here, its fingerprints are stored and the pending mark is cleared. Otherwise "Not saved" or "Not synced", Settings says "waiting to sync", and it is tried again every 20 seconds.
 
-## Integration with PR 35 (merge backup error)
-
-Not tried out, only compared. Both change the lines around `snap` and `snapAuto`, and both keep working side by side by design: take `snap`, `snapPut`, `snapDrop` and `bkSafe` from PR 35 and `snapAuto` from this PR. The one merged second resolves this and runs `data_safety_test` and `backup_quota_test` on the result.
+Limits: if two tabs save within that delay and the one written over is closed before the other can react, the browser's delivery of the change decides; this was tested with the tab closed at once and nothing was lost. Settings (not workouts) changed in two open tabs still follow the last tab that saved. If the phone has no room and the tab is closed, a change that could be neither stored nor uploaded is lost; the app asks for a backup export before that.
 
 ## Tests
 
-`testkit/tests/data_safety_test.py`: 70 checks, both real apps in Chromium, a mocked cloud with revision checks and account separation. Results: `raw/`.
+`testkit/tests/data_safety_test.py`: 126 checks, both real apps in Chromium, a mocked cloud with revision checks and account separation. Results: `raw/`.

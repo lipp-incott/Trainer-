@@ -204,41 +204,55 @@ with sync_playwright() as pw:
         full=lambda d,keys='',rm='':d.ev(FAIL,[keys,rm])
         pill=lambda d:d.ev("document.getElementById('sy').textContent.trim()")
         raw=lambda d:json.loads(d.ev('k=>localStorage.getItem(k)',d.K));rs=lambda d:sorted(x['id'] for x in raw(d)['clients'][0]['sessions'])
+        def until(d,f,ms=6000):
+            """tabs learn of each other's writes with a small delay: wait for the settled state, then report it"""
+            for _ in range(ms//100):
+                if f():return True
+                d.wait(100)
+            return f()
+        note=lambda d,i:next((x.get('note') for x in raw(d)['clients'][0]['sessions'] if x['id']==i),None)
         def two(ss):
             C=Cloud();C.put('A','client','p',P('p',ss));d=Dev(C,app);d.wait();e=d.tab();e.wait();C.offline=True;return C,d,e
         # ---- finding 1
         C,d,e=two([S('s1',D(-5)),S('s2',D(-4)),S('s3',D(-3))])
         for i in range(1,4):e.add('p',S('e%d'%i,D(0)));d.add('p',S('d%d'%i,D(0)))
         want=['d1','d2','d3','e1','e2','e3','s1','s2','s3']
-        chk(t('F1 two tabs save in turn, six times in a row: every workout is stored'),rs(d)==want,rs(d))
+        chk(t('F1 two tabs save in turn, six times in a row: every workout is stored'),until(d,lambda:rs(d)==want),rs(d))
         e.ev("()=>{db.clients[0].sessions.find(x=>x.id=='s1').note='tab two';sv()}");d.ev("()=>{db.clients[0].sessions.find(x=>x.id=='s2').note='tab one';sv()}")
-        n={x['id']:x.get('note') for x in raw(d)['clients'][0]['sessions']};chk(t('F1 different workouts edited in two tabs: both edits are stored'),n['s1']=='tab two' and n['s2']=='tab one',n)
+        until(d,lambda:note(d,'s1')=='tab two' and note(d,'s2')=='tab one');n={x['id']:x.get('note') for x in raw(d)['clients'][0]['sessions']};chk(t('F1 different workouts edited in two tabs: both edits are stored'),n['s1']=='tab two' and n['s2']=='tab one',n)
         e.ev("()=>{db.clients[0].sessions.find(x=>x.id=='e1').note='newer unsynced edit';sv()}");d.ev("()=>{db.clients[0].sessions.find(x=>x.id=='d1').note='z';sv()}")
-        n={x['id']:x.get('note') for x in raw(d)['clients'][0]['sessions']};chk(t('F1 a newer edit of a workout that was never synced is taken over, not replaced'),n['e1']=='newer unsynced edit' and not d.ev('cfList().length'),(n,d.ev('cfList()')))
+        until(d,lambda:note(d,'e1')=='newer unsynced edit');n={x['id']:x.get('note') for x in raw(d)['clients'][0]['sessions']};chk(t('F1 a newer edit of a workout that was never synced is taken over, not replaced'),n['e1']=='newer unsynced edit' and not d.ev('cfList().length'),(n,d.ev('cfList()')))
         e.ev("()=>{const x=db.clients[0].sessions.find(x=>x.id=='s3');x.note='from two';sv()}");d.ev("()=>{const x=db.clients[0].sessions.find(x=>x.id=='s3');x.note='from one';sv()}")
-        cf=d.ev('cfList()');n={x['id']:x.get('note') for x in raw(d)['clients'][0]['sessions']}
-        chk(t('F1 same workout edited in both tabs: one is stored, the other is in Sync conflicts'),n['s3']=='from one' and [x['v'].get('note') for x in cf]==['from two'],(n['s3'],cf))
+        until(d,lambda:d.ev('cfList().length')==1);cf=d.ev('cfList()');n={x['id']:x.get('note') for x in raw(d)['clients'][0]['sessions']}
+        chk(t('F1 same workout edited in both tabs: one is stored, the other is in Sync conflicts'),sorted([n['s3'],*(x['v'].get('note') for x in cf)])==['from one','from two'],(n['s3'],cf))
         e.ev("()=>{const c=db.clients[0];c.sessions=c.sessions.filter(x=>x.id!='s2');sv()}");d.add('p',S('d4',D(0)))
-        chk(t('F1 a workout deleted in the other tab is not brought back'),'s2' not in rs(d) and 'd4' in rs(d),rs(d))
+        chk(t('F1 a workout deleted in the other tab is not brought back'),until(d,lambda:'s2' not in rs(d) and 'd4' in rs(d)),rs(d))
         d.ev("()=>{window._keep=db.clients[0];window._ks=_keep.sessions}");e.add('p',S('e4',D(0)));d.add('p',S('d5',D(0)))
-        chk(t('F1 the open client stays the same object while the other tab is taken in'),d.ev("_keep===db.clients[0]&&_ks===db.clients[0].sessions&&_ks.some(x=>x.id=='e4')"))
+        chk(t('F1 the open client stays the same object while the other tab is taken in'),until(d,lambda:d.ev("_keep===db.clients[0]&&_ks===db.clients[0].sessions&&_ks.some(x=>x.id=='e4')")))
         e.add('p',S('e5',D(0)));d.ev("x=>{db.clients[0].sessions.push(x);flushSv()}",S('typed',D(0)))
-        chk(t('F1 leaving the older tab keeps its last change and the other tab’s'),{'typed','e5'}<=set(rs(d)),rs(d))
+        chk(t('F1 leaving the older tab keeps its last change and the other tab’s'),until(d,lambda:{'typed','e5'}<=set(rs(d))),rs(d))
         d.crash();e.crash();C.offline=False;d.open(3000);want=sorted(set(want+['d4','d5','e4','e5','typed'])-{'s2'})
         chk(t('F1 after both tabs are gone everything reaches the cloud'),sid(C,'A','p')==want,sid(C,'A','p'));d.close()
+        # the same, with the delay between tabs made visible: this tab saves without having seen the other one's save
+        C,d,e=two([S('s1',D(-5)),S('s2',D(-4))])
+        d.ev("()=>{window._tm=tabMerge;tabMerge=()=>{delScan();return{}};window._evs=[];window._rec=x=>_evs.push(x);window.addEventListener('storage',_rec)}")
+        e.ev("x=>{const c=db.clients[0];c.sessions.find(x=>x.id=='s1').note='two';c.sessions=c.sessions.filter(x=>x.id!='s2');c.sessions.push(x);sv()}",S('e1',D(0)));d.wait(400);d.add('p',S('d1',D(0)));lost='e1' not in rs(d)
+        e.crash();d.ev("()=>{tabMerge=window._tm;window.removeEventListener('storage',_rec)}")
+        d.ev("()=>_evs.forEach(x=>window.dispatchEvent(new StorageEvent('storage',{key:x.key,newValue:x.newValue,oldValue:x.oldValue,storageArea:localStorage})))");d.wait(400)
+        chk(t('F1 written over before it was visible: taken in again when it arrives, edit and deletion included'),lost and rs(d)==['d1','e1','s1'] and note(d,'s1')=='two',(lost,rs(d),note(d,'s1')));d.close()
         # ---- finding 2
-        C,d,e=two([S('s1',D(-5))]);full(d,'_cf$');e.ev("()=>{db.clients[0].sessions[0].note='from two';sv()}");before=d.ev('k=>localStorage.getItem(k)',d.K)
+        C,d,e=two([S('s1',D(-5))]);full(d,'_cf$');e.ev("()=>{db.clients[0].sessions[0].note='from two';sv()}");until(d,lambda:note(d,'s1')=='from two');before=d.ev('k=>localStorage.getItem(k)',d.K)
         ok=d.ev("()=>{db.clients[0].sessions[0].note='from one';return sv()}");d.wait(300)
         chk(t('F2 no room to keep the other version: the save is refused and the stored one is untouched'),ok is False and d.ev('k=>localStorage.getItem(k)',d.K)==before)
         chk(t('F2 ...and the person is told, with this change still open here'),'no room to keep both' in d.ev("document.body.innerText") and pill(d)=='Not saved' and d.ev("db.clients[0].sessions[0].note")=='from one',pill(d))
         C.offline=False;d.sync();chk(t('F2 ...the sync does not overwrite it either'),d.ev('k=>localStorage.getItem(k)',d.K)==before and pill(d)!='Synced',(pill(d),d.ev('window.SBERR')));C.offline=True
         full(d);ok=d.ev("sv()");chk(t('F2 with room again both versions are kept'),ok is True and raw(d)['clients'][0]['sessions'][0]['note']=='from one' and [x['v']['note'] for x in d.ev('cfList()')]==['from two'],d.ev('cfList()'))
-        e.add('p',S('e1',D(0)));full(d,'^'+d.K+'$');before=d.ev('k=>localStorage.getItem(k)',d.K);d.add('p',S('d1',D(0)))
+        e.add('p',S('e1',D(0)));until(d,lambda:'e1' in rs(d));full(d,'^'+d.K+'$');before=d.ev('k=>localStorage.getItem(k)',d.K);d.add('p',S('d1',D(0)))
         chk(t('F2 no room for the combined data: the other tab’s workout stays stored, this one stays open'),d.ev('k=>localStorage.getItem(k)',d.K)==before and d.ev("db.clients[0].sessions.some(x=>x.id=='d1')"))
         full(d);d.ev("sv()");chk(t('F2 ...and both are stored when there is room, without a false deletion'),rs(d)==['d1','e1','s1'] and d.ls('del') is None,(rs(d),d.ls('del')))
         full(d,'_snaps');before=d.ev('k=>localStorage.getItem(k)',d.K);r=d.ev("()=>applyDb({clients:[{id:'p',name:'X',own:true,goal:'',inj:'',bw:[],sessions:[]}],tpl:[]},null,'Backup restored')")
         chk(t('F2 restoring over unsynced workouts needs a stored recovery copy, otherwise nothing changes'),r is False and d.ev('k=>localStorage.getItem(k)',d.K)==before and len(d.ev("db.clients[0].sessions"))==3)
-        full(d);e.add('p',S('e2',D(0)));r=d.ev("()=>{const u=acctStash('ZZ');return u&&JSON.parse(JSON.parse(localStorage.getItem(STK+'ZZ')).db).clients[0].sessions.map(x=>x.id).sort()}")
+        full(d);e.add('p',S('e2',D(0)));until(d,lambda:'e2' in rs(d));r=d.ev("()=>{const u=acctStash('ZZ');return u&&JSON.parse(JSON.parse(localStorage.getItem(STK+'ZZ')).db).clients[0].sessions.map(x=>x.id).sort()}")
         chk(t('F2 parking an account includes what another tab stored'),r==['d1','e1','e2','s1'],r);d.close()
         # ---- finding 3
         C=Cloud();C.put('A','client','p',P('p',[S('s1',D(-5))]));d=Dev(C,app);d.wait();chk(t('F3 normal: Synced'),pill(d)=='Synced' and not d.ev('syncPending()'),pill(d))
