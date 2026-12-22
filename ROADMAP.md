@@ -2,6 +2,22 @@
 
 Last updated: 2026-12-18 (1.2.7 released; 1.2.8 combined release planned)
 
+## 1.4.1, next update after 1.4.0: larger on-device storage (asked for by the owner 2026-12-22, design not approved yet)
+
+Problem: all app data and recovery copies sit in localStorage. WebKit allows 5 MB per site and counts two bytes per character once a value holds one character outside Latin-1, so an account stops saving on an iPhone near 2.5M characters. PR 35 (D-032) packs large recovery copies and removes the immediate failure; it does not raise the limit.
+
+Proposed direction: move the data and the recovery copies of both apps to IndexedDB.
+
+Must hold:
+- One-time move that is verified by reading everything back. The localStorage original stays until the new copy is proven, and a failed or interrupted move leaves the app working on the old data.
+- Saving before the phone closes or suspends the app is as safe as today. localStorage writes are immediate and IndexedDB writes are not.
+- Coach app and client app stay separate, and accounts stay separate. Backup file format, restore, cloud data and workout data are unchanged. No SQL.
+- Two open tabs, an old cached version next to a new one, and rollback after new workouts were logged each have a defined result.
+- "Not saved" warning and backup export keep working if the new storage is unavailable.
+
+Order: after PR 33, PR 34 and PR 35 are settled, because they touch the same save code.
+Split: ChatGPT reviews the design first and the finished PR last; Claude writes the design note, builds and tests, also in real WebKit. The owner approves the storage change before it is built and the release before it is published.
+
 ## Library 1.2.8 — combined major feature release (owner direction, 2026-12-18)
 
 1.2.7 is live and stays unchanged. Everything below ships together as **one** release, 1.2.8. Nothing is published in between.

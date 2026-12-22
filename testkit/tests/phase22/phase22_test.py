@@ -66,7 +66,7 @@ with sync_playwright() as p:
     if PIN:ff.write_text(json.dumps(fp,indent=1,sort_keys=True),encoding='utf-8')
     pinned=json.loads(ff.read_text(encoding='utf-8')) if ff.exists() else None
     diff=None if pinned is None else {k:(pinned.get(k),fp.get(k)) for k in set(pinned)|set(fp) if pinned.get(k)!=fp.get(k)}
-    chk('INV','','sync code (%d clg*/im*/sb* definitions) is byte-identical to the pinned 1.2.7 fingerprint'%len(fp),pinned is not None and not diff,diff if pinned else 'no fixture; run with --pin on the reviewed release')
+    chk('INV','','sync code (%d clg*/im*/sb* definitions) is byte-identical to the pinned reviewed fingerprint (1.2.7 + PR 34 data safety)'%len(fp),pinned is not None and not diff,diff if pinned else 'no fixture; run with --pin on the reviewed release')
     for j in range(3):
         A.evaluate("j=>xTap('s1',j)",j);A.wait_for_timeout(400)
         for k in range(3):
@@ -283,7 +283,7 @@ with sync_playwright() as p:
         chk('ACC','C','C1 swipe left on the client page goes to the next tab',S.evaluate("curTab(C())")=='workout',S.evaluate("curTab(C())"))
         sw(S,'.xr',120);S.wait_for_timeout(300)
         chk('ACC','C','C1 on the live Workout tab a swipe over an exercise row changes tab too (1.2.9; it never opens the exercise)',S.evaluate("curTab(C())")=='overview' and S.evaluate("SH.length")==0)
-        S.evaluate("setTab('workout')");S.wait_for_timeout(200);sw(S,'.wsum',120);S.wait_for_timeout(300)
+        S.evaluate("setTab('workout')");S.wait_for_timeout(200);sw(S,'.axpg',120);S.wait_for_timeout(300)
         chk('ACC','C','C1 on the live Workout tab the header strip swipes back to Overview',S.evaluate("curTab(C())")=='overview',S.evaluate("curTab(C())"))
         sw(S,'.pfh',-120,0,10);S.wait_for_timeout(300)
         chk('ACC','C','C2 in a browser a swipe starting in the left 20 px screen edge is left to the browser (no tab change)',S.evaluate("curTab(C())")=='overview')
@@ -306,7 +306,7 @@ with sync_playwright() as p:
         chk('ACC','C','C3 swipe right on the exercise header goes back',S.evaluate("XS.j")==0)
         S.evaluate("while(SH.length)shClose();rtHide()");S.wait_for_timeout(300)
         S.evaluate("(()=>{const s=S_('s1').ex[0];window.__ro=JSON.stringify(S_('s1').ex.map(e=>e.n))})()")
-        sw(S,'.wsum',-120);S.wait_for_timeout(300)
+        sw(S,'.axpg',-120);S.wait_for_timeout(300)
         chk('ACC','C','C5 swipes change only the screen: the workout data is untouched',S.evaluate("JSON.stringify(S_('s1').ex.map(e=>e.n))==window.__ro"))
         # 1.2.9 consistency fixes (owner found swipes inconsistent on 1.2.8)
         STEP="""([sel,steps,wait,cancel])=>new Promise(res=>{const el=document.querySelector(sel);if(!el)return res('missing');const r=el.getBoundingClientRect(),X=r.left+r.width/2,Y=r.top+Math.min(r.height/2,20);
@@ -319,12 +319,12 @@ with sync_playwright() as p:
         chk('ACC','C','C7 on a live Workout tab the area outside the exercise rows counts (muscles card)',Q.evaluate("curTab(C())")=='overview',Q.evaluate("curTab(C())"))
         Q.evaluate(STEP,['.pfh',[[-20,0],[-40,0],[-80,0]],450,False]);Q.wait_for_timeout(300)
         chk('ACC','C','C7 a slow swipe (about 1.4 s) still counts',Q.evaluate("curTab(C())")=='workout',Q.evaluate("curTab(C())"))
-        Q.evaluate(STEP,['.wsum',[[25,6],[70,14]],30,True]);Q.wait_for_timeout(300)
+        Q.evaluate(STEP,['.axpg',[[25,6],[70,14]],30,True]);Q.wait_for_timeout(300)
         chk('ACC','C','C7 a touch the system cancels does nothing (1.2.9: the browser no longer cancels swipes to scroll, see gestures129_test)',Q.evaluate("curTab(C())")=='workout',Q.evaluate("curTab(C())"));Q.evaluate("setTab('overview')");Q.wait_for_timeout(200)
         Q.evaluate(STEP,['.pfh',[[-20,10],[-40,40],[-60,60]],30,False]);Q.wait_for_timeout(300)
         chk('ACC','C','C7 a mostly vertical move is still scrolling, not a swipe',Q.evaluate("curTab(C())")=='overview')
         Q.evaluate("setTab('workout')");Q.wait_for_timeout(200);Q.evaluate(STEP,['.xr',[[-40,0],[-120,0]],30,False]);Q.wait_for_timeout(300)
-        chk('ACC','C','C7 exercise rows swipe too (1.2.9)',Q.evaluate("curTab(C())")=='body' and Q.evaluate("SH.length")==0);Q.evaluate("setTab('workout')");Q.wait_for_timeout(200)
+        chk('ACC','C','C7 exercise rows swipe too (1.2.9)',Q.evaluate("curTab(C())")=='log' and Q.evaluate("SH.length")==0);Q.evaluate("setTab('workout')");Q.wait_for_timeout(200)
         Q.evaluate("xTap('s1',0)");Q.wait_for_timeout(400)
         Q.evaluate(STEP,['.sh.full .xa',[[-40,0],[-120,0]],30,False]);Q.wait_for_timeout(400)
         chk('ACC','C','C7 in the logging sheet the whole area above the sets swipes exercises (tool buttons row)',Q.evaluate("XS.j")==1,Q.evaluate("XS.j"))
@@ -356,7 +356,7 @@ with sync_playwright() as p:
         D.evaluate(STEP,['#app',[[-40,0],[-120,0]],30,False]);D.wait_for_timeout(400)
         chk('ACC','C','C9 swipe left on Home goes to Clients',D.evaluate("view.t")=='home',D.evaluate("view.t"))
         D.evaluate(STEP,['#app',[[-40,0],[-120,0]],30,False]);D.wait_for_timeout(400)
-        chk('ACC','C','C9 swipe left on Clients goes to Calendar',D.evaluate("view.t")=='cal',D.evaluate("view.t"))
+        chk('ACC','C','C9 swipe left on Clients goes to Programs (1.4.0 tabs)',D.evaluate("view.t")=='prg',D.evaluate("view.t"))
         # 1.2.9: one-thumb Back swipes
         EDGE="""([x0,dx,cancel])=>new Promise(res=>{const el=document.elementFromPoint(x0,300)||document.body;const mk=(x,y)=>new Touch({identifier:1,target:el,clientX:x,clientY:y});const ev=(k,x,t)=>el.dispatchEvent(new TouchEvent(k,{bubbles:true,cancelable:true,touches:t?[mk(x,300)]:[],changedTouches:[mk(x,300)]}));
           ev('touchstart',x0,1);let i=1;const st=()=>{if(i<=4){ev('touchmove',x0+dx*i/4,1);i++;setTimeout(st,30)}else{ev(cancel?'touchcancel':'touchend',x0+dx,0);res('ok')}};setTimeout(st,30)})"""

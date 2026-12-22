@@ -14,7 +14,7 @@ function harness(path){
  let db={clients:[{id:'c1',sessions:[{id:'s1',date:'2025-01-01',fin:true,ex:[{n:'CG Bench',s:'2',r:'5',w:'185',note:'Pause at chest',sl:[{w:'185',r:'5',d:true},{w:'185',r:'5',d:true}]}]},{id:'s2',date:'2025-02-01',fin:true,ex:[{n:'Bench Press',w:'225',sl:[{w:'225',r:'5',d:true}]}]}],prg:{blk:{wd:{1:{d1:{ex:[{n:'CG Bench',w:'175'}]}}}}},pgh:[{days:[{ex:[{n:'CG Bench'}]}]}],tm:[{id:'m1',n:'CG Bench',w:225,d:'2025-01-01'}]}],tpl:[{days:[{ex:[{n:'CG Bench'}]}]}]};
  const td=()=> '2026-12-22',exCanEdit=()=>true,exRetired=()=>false,isA=n=>(pref.arch||[]).includes(n),isF=n=>(pref.fav||[]).includes(n),xtOf=()=> 'w',lxFind=()=>1,gmI=()=>null;
  const vKeyOf=n=>exKey(alT(n)),vOpts=n=>[['paused','Paused'],['close-grip','Close Grip'],['wide-grip','Wide Grip'],...((pref.vx||{})[vKeyOf(n)]||[]).map(x=>[x.id,x.l])];
- const bkD=()=>({chk:JSON.stringify([db,pref])});let backup=[];function snap(why){backup=[{why,h:bkD().chk,d:JSON.stringify(db)}]}const snaps=()=>backup,bkSafe=()=>true;
+ const bkD=()=>({chk:JSON.stringify([db,pref])});let backup=[];function snap(why){backup=[{why,h:bkD().chk,d:JSON.stringify(db)}]}const snaps=()=>backup,bkSafe=()=>true,snapDrop=()=>false;
  function svTry(){return !badSave}function sv(){saved++}function R(){}function shR(){}
  function alT(n){let t=n;for(let i=0;i<8;i++){const q=Object.entries(pref.alias||{}).find(([a])=>exKey(a)===exKey(t));if(!q||q[1]===t)break;t=q[1]}return t}function norm(n){return alT(n)}
  `,ctx);

@@ -33,16 +33,16 @@ with sync_playwright() as p:
     def shot(n):pg.screenshot(path=str(OUT/n))
     pg.wait_for_timeout(500)
     nv=lambda:pg.evaluate("document.getElementById('nv').innerText.replace(/\\s+/g,' ').toLowerCase()")
-    chk('bottom bar is Home Training Progress History Profile',nv().split()==['home','training','progress','history','profile'],nv())
+    chk('bottom bar is Today Training History Progress Profile (1.4.0)',nv().split()==['today','training','history','progress','profile'],nv())
     pg.evaluate("""()=>{const c=ensureOwn();const D=n=>{const d=new Date();d.setDate(d.getDate()-n);return ymd(d)};const set=(r,w)=>({r:String(r),w:String(w),d:true});
     c.prg={id:'pg1',name:'Strength Block',days:[{id:'d1',name:'Push Day',ex:[{n:'Bench',s:'3',r:'5',w:'100'}]},{id:'d2',name:'Pull Day',ex:[{n:'Barbell Row',s:'3',r:'8',w:'80'}]}]};
     c.sessions=[{id:'a1',date:D(9),name:'Push Day',fin:true,pid:'pg1',pdi:'d1',ex:[{n:'Bench',s:'3',r:'5',w:'100',sl:[set(5,100),set(5,100),set(5,100)]}]},{id:'a2',date:D(2),name:'Push Day',fin:true,pid:'pg1',pdi:'d1',ex:[{n:'Bench',s:'3',r:'5',w:'105',sl:[set(5,105),set(5,105),set(5,105)]}]}];
     view={t:'client',id:c.id,tab:'home'};sv();R()}""");pg.wait_for_timeout(600)
     t=ST();tl=t.lower();chk('Home: greeting, assigned workout with its program, recovery, week (1.2.9)',('Sam' in t) and ('up next' in tl) and ('Pull Day' in t) and 'this week' in tl and 'muscle recovery' in tl and 'Strength Block' in t,t[:500]);shot('n_home.png')
     # start the program workout from Home -> lands in Training with logging page
-    pg.evaluate("pStart('p1')");pg.wait_for_timeout(600);t=ST();chk('start from Home opens logging in Training',('Pull Day' in t or 'Barbell Row' in t) and 'Finish workout' in t and pg.evaluate("curTab(C())")=='train',t[:300]);shot('n_logging.png')
+    pg.evaluate("pStart('p1')");pg.wait_for_timeout(600);t=ST();chk('start from Home opens logging in Training',('Pull Day' in t or 'Barbell Row' in t) and 'Finish' in t and pg.evaluate("!!axFocus()") and pg.evaluate("curTab(C())")=='train',t[:300]);shot('n_logging.png')
     pg.evaluate("setTab('home')");pg.wait_for_timeout(400);t=ST();chk('Home shows In progress + Resume',('Resume workout' in t) and 'in progress' in t.lower(),t[:300])
-    pg.evaluate("()=>{ensureOwn().sessions.at(-1).fin=true;sv();R()}");pg.wait_for_timeout(400);t=ST();chk('after finishing, Home says complete and no Resume',('Workout complete' in t) and 'Resume' not in t,t[:300])
+    pg.evaluate("()=>{const s=ensureOwn().sessions.at(-1);s.ex[0].sl[0].d=true;s.fin=true;sv();R()}");pg.wait_for_timeout(400);t=ST();chk('after finishing, Home says complete and no Resume',('Workout complete' in t) and 'Resume' not in t,t[:300])
     pg.evaluate("setTab('train')");pg.wait_for_timeout(500);t=ST();chk('Training: program, workouts, library',('Strength Block' in t) and ('Push Day' in t) and ('Exercise library' in t) and 'Start workout' in t,t[:500]);shot('n_train.png')
     # progress sub-sections
     for sub,need in [('sum',['Progress report','Training consistency']),('str',['Strength progression']),('vol',['Training volume']),('tgt',['Weekly'])]:

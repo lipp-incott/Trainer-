@@ -1,0 +1,43 @@
+Same scenarios on three builds (synthetic data, Chromium, mocked cloud). FAIL = data lost. 'late load' did not leak in this scenario on any build.
+
+== main
+FAIL coach stale local copy does not delete cloud workouts  -> ['s1']
+FAIL coach app killed right after save keeps the workout  -> (['s1'], {'p': ['s1']})
+PASS coach two profiles with a conflicting workout both stay
+PASS coach late load of A does not enter B
+FAIL coach other tab workout kept  -> ['s1']
+PASS coach storage full still uploads
+FAIL client stale local copy does not delete cloud workouts  -> ['s1']
+FAIL client app killed right after save keeps the workout  -> (['s1'], {'p': ['s1']})
+FAIL client two profiles with a conflicting workout both stay  -> (['a'], {'a': ['x']})
+PASS client late load of A does not enter B
+FAIL client other tab workout kept  -> ['s1']
+PASS client storage full still uploads
+
+== draft
+FAIL coach stale local copy does not delete cloud workouts  -> ['s1']
+PASS coach app killed right after save keeps the workout
+PASS coach two profiles with a conflicting workout both stay
+PASS coach late load of A does not enter B
+FAIL coach other tab workout kept  -> ['s1']
+FAIL coach storage full still uploads  -> ['s1']
+FAIL client stale local copy does not delete cloud workouts  -> ['s1']
+PASS client app killed right after save keeps the workout
+PASS client two profiles with a conflicting workout both stay
+PASS client late load of A does not enter B
+FAIL client other tab workout kept  -> ['s1']
+FAIL client storage full still uploads  -> ['s1']
+
+== now
+PASS coach stale local copy does not delete cloud workouts
+PASS coach app killed right after save keeps the workout
+PASS coach two profiles with a conflicting workout both stay
+PASS coach late load of A does not enter B
+PASS coach other tab workout kept
+PASS coach storage full still uploads
+PASS client stale local copy does not delete cloud workouts
+PASS client app killed right after save keeps the workout
+PASS client two profiles with a conflicting workout both stay
+PASS client late load of A does not enter B
+PASS client other tab workout kept
+PASS client storage full still uploads

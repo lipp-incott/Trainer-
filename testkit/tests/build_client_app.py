@@ -7,7 +7,7 @@ if ROOT is None:sys.exit('Project not found. Set TL_ROOT to the folder with inde
 SRC=str(ROOT/'index.html');OUT=str(ROOT/'client'/'app.html')
 s=open(SRC,encoding='utf-8',newline='').read();i=s.rfind('<script');head,js=s[:i],s[i:]
 # 1 separate storage from the coach app (same web origin)
-for k in ['tl_owner','tl_stash_','tl_cf','tl_sbuid','tl_snaps','tl_snapmig','tl_bh','tl_corrupt_old','tl_corrupt_at','tl_corrupt','tl_dirty','tl_pubh_','tl_lay_','trainerlog1']:
+for k in ['tl_owner','tl_stash_','tl_cf','tl_sbuid','tl_snaps','tl_snapmig','tl_bh','tl_corrupt_old','tl_corrupt_at','tl_corrupt','tl_dirty','tl_del','tl_tab','tl_pubh_','tl_lay_','trainerlog1']:
     js=js.replace("'"+k+"'","'tlc"+k[2:]+"'" if k.startswith('tl_') else "'tlcapp1'")
 js=js.replace("'tl_sb'","'tlc_sb'").replace("'tlp'","'tlcp'")
 # 2 picture folders live one level up
@@ -24,7 +24,7 @@ js=js.replace('<span class="pfk">Client profile</span><button class="ib" aria-la
 # settings: drop the Clients section
 a=js.index('<div class="sg"><div class="sgt">Clients</div>');b=js.index('openImp()")}</div></div>',a)+len('openImp()")}</div></div>')
 js=js[:a]+js[b:]
-js=js.replace("sv=()=>svNow();","sv=()=>{svNow();window.cxKick&&cxKick()};")
+js=js.replace("sv=()=>svNow();","sv=()=>{const ok=svNow();window.cxKick&&cxKick();return ok};")
 a='<div class="sech"><h3>Next up</h3>';assert js.count(a)==1;js=js.replace(a,"${window.cxCard?cxCard(c):''}"+a)
 a="${c&&c.prg?c.prg.days.map((d,k)=>pgWx(c.prg)&&!pgAt(c.prg,pgWk(c),d).ex.length?'':row(";assert js.count(a)==1;js=js.replace(a,"${window.cxRows?cxRows():''}"+a)
 a='${stPill(c,1)}';assert js.count(a)==1;js=js.replace(a,"${window.PMODE?'':stPill(c,1)}")

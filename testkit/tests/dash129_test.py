@@ -94,16 +94,16 @@ with sync_playwright() as p:
         pg.click('.hmh .more');pg.wait_for_timeout(500);top=ev("document.querySelector('.lyc[data-k=mus]').getBoundingClientRect().top");chk(K+'H6 Recovery details opens the full card in Progress',ev("curTab(C())")=='body' and ev("view.ps")=='tgt' and 0<=top<200,top)
         ev("setTab('home')");pg.click('.phero button.p');pg.wait_for_timeout(500);chk(K+'H7 Start workout creates today\'s workout and opens it',ev("curTab(C())")=='train' and ev("C().sessions.filter(s=>s.date==td()).length")==1)
         ev("setTab('home')");t=tx();chk(K+'H8 an active workout shows Resume','Resume workout' in t and 'In progress'.upper() in t.upper() and 'Start workout' not in t);pg.click('.phero button.p');pg.wait_for_timeout(300);chk(K+'H9 Resume opens it, no second workout',ev("curTab(C())")=='train' and ev("C().sessions.filter(s=>s.date==td()).length")==1)
-        ev("C().sessions.at(-1).fin=true;sv();setTab('home')");chk(K+'H10 a finished workout shows complete','Workout complete' in tx() and 'Resume' not in tx())
+        ev("C().sessions.at(-1).ex[0].sl[0].d=true;C().sessions.at(-1).fin=true;sv();setTab('home')");chk(K+'H10 a finished workout shows complete','Workout complete' in tx() and 'Resume' not in tx())
         ev("()=>{const c=C();c.sessions=[];c.prg=null;sv();R()}");t=tx();chk(K+'H11 a new user sees a clear start, no empty data','Ready to train?' in t and 'Log a workout to see your estimate' in t,t[:500])
         w0=ev("C().bw.length");ev("qBw()");pg.fill('#mi','181.4');pg.click('#mo');pg.wait_for_timeout(200);chk(K+'H12 Log weight adds a weigh-in and changes no other',ev("C().bw.length")==w0+1 and ev("C().bw.some(x=>x.d==td()&&x.w=='181.4')"));ev("qBw()");pg.fill('#mi','abc');pg.click('#mo');pg.wait_for_timeout(200);chk(K+'H13 text that is not a weight is refused',ev("C().bw.length")==w0+1)
         # 7 tabs
-        nav=ev("tabsFor(C()).map(x=>x[2]).join()");chk(K+'N1 tabs',nav==('Home,Training,Progress,History,Profile' if kind=='client' else 'Home,Training,Progress,History'),nav)
+        nav=ev("tabsFor(C()).map(x=>x[2]).join()");chk(K+'N1 tabs',nav=='Today,Training,History,Progress,Profile',nav)
         if kind=='client':
             pg.click("#nv a:has-text('Profile')");pg.wait_for_timeout(300);t=tx();chk(K+'N2 Profile holds account and preferences only',all(z in t for z in ['sam@x.com','My details','Weekly goal','Settings']) and 'Library' not in t and 'lient' not in t,t);pg.click("text=Settings");pg.wait_for_timeout(300);chk(K+'N3 Settings opens from Profile',ev("SH.length")==1);ev('shClose()');pg.wait_for_timeout(300)
         else:
-            ev("go('hub')");chk(K+'C1 trainer Home cards',ev(KEYS).startswith('kpi,qa,today') and ev(KEYS).endswith('act,sc'),ev(KEYS))
-            for tab,ks in [('overview','sum,next,prg,pr,pg,det'),('body','rpt,pf,cns,str,load,mus,cmp,bw,pkg'),('targets','wk,mt'),('log','ms,cal,list,rec')]:
+            ev("go('hub')");chk(K+'C1 trainer Home cards',ev(KEYS).startswith('next,kpi,today,qa') and ev(KEYS).endswith('act'),ev(KEYS))
+            for tab,ks in [('overview','sum,next,prg,pr,pg'),('body','rpt,pf,cns,str,load,mus,cmp,bw,pkg'),('targets','wk,mt'),('log','ms,cal,list,rec')]:
                 ev("go('client','c9');setTab('%s')"%tab);chk(K+'C2 client '+tab+' cards',ev(KEYS)==ks,ev(KEYS))
             ev("lyOpen()");ev("document.querySelector('.lyc[data-k=rec] .lyb button').click()");ev("lyDone()");ev("go('client',OWN().id);setTab('hist')");chk(K+'C3 the client Log and My Training keep separate orders',ev(KEYS).endswith('rec') or ev(KEYS)=='cal,rec',ev(KEYS))
             ev("go('home')");pg.fill('#clq','may');pg.wait_for_timeout(200);chk(K+'C4 client search still works in Clients','Maya Chen' in tx());pg.fill('#clq','zzz');pg.wait_for_timeout(200);chk(K+'C5 ...and filters','No clients found' in tx());ev("clUpd('')")
@@ -116,7 +116,7 @@ with sync_playwright() as p:
     ev(RX,[['Upper',2]]);t=tx();chk('coached P3 a day without a planned workout is a rest day with the next one named','Rest day' in t and 'Next: Upper' in t and 'Start it early' in t,t);shot(pg,'coached-rest')
     ev(RX,[['Missed',-1],['Upper',2]]);t=tx();chk('coached P4 a missed workout is offered first','Missed' in t and 'PLANNED FOR YESTERDAY' in t.upper(),t)
     ev(RX,[['Any',None]]);t=tx();chk('coached P5 workouts without a date show as Up next','UP NEXT' in t.upper() and 'Any' in t,t)
-    ev(RX,[['Done',0],['Next week',None,2]]);ev("()=>{const c=C();c.sessions=[{id:'d',date:ymd(new Date(Date.now()-864e5)),name:'Done',fin:true,ex:[],prx:{k:'k0',v:1}}];R()}");t=tx();chk('coached P6 when the week is done the next one is named','workouts are done' in t and 'Next week' in t,t)
+    ev(RX,[['Done',0],['Next week',None,2]]);ev("()=>{const c=C();c.sessions=[{id:'d',date:ymd(new Date(Date.now()-864e5)),name:'Done',fin:true,ex:[{n:'Lateral Raise',s:'1',r:'12',w:'15',sl:[{r:'12',w:'15',d:true}]}],prx:{k:'k0',v:1}}];R()}");t=tx();chk('coached P6 when the week is done the next one is named','workouts are done' in t and 'Next week' in t,t)
     ev(RX,[]);t=tx();chk('coached P7 nothing planned is said plainly','No workout planned' in t and 'Start a workout anyway' in t,t)
     chk('coached E1 no page errors',not errs,errs);b.close()
 sys.exit(chk.done())
