@@ -42,7 +42,7 @@ with sync_playwright() as p:
     # start the program workout from Home -> lands in Training with logging page
     pg.evaluate("pStart('p1')");pg.wait_for_timeout(600);t=ST();chk('start from Home opens logging in Training',('Pull Day' in t or 'Barbell Row' in t) and 'Finish' in t and pg.evaluate("!!axFocus()") and pg.evaluate("curTab(C())")=='train',t[:300]);shot('n_logging.png')
     pg.evaluate("setTab('home')");pg.wait_for_timeout(400);t=ST();chk('Home shows In progress + Resume',('Resume workout' in t) and 'in progress' in t.lower(),t[:300])
-    pg.evaluate("()=>{ensureOwn().sessions.at(-1).fin=true;sv();R()}");pg.wait_for_timeout(400);t=ST();chk('after finishing, Home says complete and no Resume',('Workout complete' in t) and 'Resume' not in t,t[:300])
+    pg.evaluate("()=>{const s=ensureOwn().sessions.at(-1);s.ex[0].sl[0].d=true;s.fin=true;sv();R()}");pg.wait_for_timeout(400);t=ST();chk('after finishing, Home says complete and no Resume',('Workout complete' in t) and 'Resume' not in t,t[:300])
     pg.evaluate("setTab('train')");pg.wait_for_timeout(500);t=ST();chk('Training: program, workouts, library',('Strength Block' in t) and ('Push Day' in t) and ('Exercise library' in t) and 'Start workout' in t,t[:500]);shot('n_train.png')
     # progress sub-sections
     for sub,need in [('sum',['Progress report','Training consistency']),('str',['Strength progression']),('vol',['Training volume']),('tgt',['Weekly'])]:

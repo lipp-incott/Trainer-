@@ -21,7 +21,7 @@ with sync_playwright() as p:
     t=ST();chk('Home: greeting, up next, week, recent, program',('good' in t.lower()) and 'up next' in t.lower() and 'this week' in t.lower() and 'Strength Block' in t and 'My Training,' not in t,t[:400]);pg.screenshot(path=str(OUT/'cn_home.png'))
     pg.evaluate("pStart('p1')");pg.wait_for_timeout(600);t=ST();chk('start opens logging in Training',('Pull Day' in t) and 'Finish' in t and pg.evaluate("!!axFocus()") and pg.evaluate("curTab(C())")=='train',t[:200])
     pg.evaluate("setTab('home')");pg.wait_for_timeout(300);t=ST();chk('Home shows Resume',('Resume workout' in t))
-    pg.evaluate("()=>{ownC().sessions.at(-1).fin=true;sv();R()}");pg.wait_for_timeout(400);t=ST();chk('after finishing no Resume',('Resume' not in t) and 'complete' in t.lower())
+    pg.evaluate("()=>{const s=ownC().sessions.at(-1);s.ex[0].sl[0].d=true;s.fin=true;sv();R()}");pg.wait_for_timeout(400);t=ST();chk('after finishing no Resume',('Resume' not in t) and 'complete' in t.lower())
     pg.evaluate("setTab('train')");pg.wait_for_timeout(400);t=ST();chk('Training: program, library',('Strength Block' in t) and 'Exercise library' in t);pg.screenshot(path=str(OUT/'cn_train.png'))
     for sub,need in [('sum',['Progress report']),('str',['Strength progression']),('vol',['Training volume']),('tgt',['Weekly'])]:
         pg.evaluate("view.ps='%s';setTab('body')"%sub);pg.wait_for_timeout(400);tt=ST().lower();chk('Progress/%s'%sub,all(x.lower() in tt for x in need),tt[:150])
