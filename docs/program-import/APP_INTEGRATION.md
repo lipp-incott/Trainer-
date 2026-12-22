@@ -54,7 +54,7 @@ Client program > More > Update reference weights (also in Block & phases, and fo
 
 - `python tools/catalog-display/embed.py` writes the changed names and the helpers of `presentation.mjs` into the marked block of index.html (`--check` compares). Then rebuild the client app.
 - `exN(name)` is for visible text only, `exN2` for lists where two exercises could show the same words. Never use them for `data-n`, option values, keys, queries or stored data.
-- `exLab`: a typed standard name resolves to the logged exercise with the original name; without history nothing is changed.
+- `exLab`: a typed standard name resolves to its catalog exercise, with or without history ("Bench Press" is stored as "Barbell Bench Press - Medium Grip"). Names the account already has win: logged, custom, planned, alias targets (`exKept`). Short names the app already ties to the same catalog entry (Squat, Deadlift and others in `XM`) stay as typed.
 - `piCsr`: chest-supported rows always ask. `pgDT` / `dayTitle`: Day N per week over the workouts that exist, only when `blk.imp` is set.
 - `wkGrid`, `wkBar`, `wkProg`, `pgWkS` (coach) and `cxWkS` (client) draw the weeks. Progress = distinct finished week + day pairs.
 - Sync functions: only two view functions changed (`imSum`, the second `imH`, both show names); their fingerprints in testkit/tests/phase22/fixtures were updated. All other pinned sync functions are byte-identical.

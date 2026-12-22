@@ -59,3 +59,47 @@ Requests to Supabase that were not mocked: 0 (must be 0)
   pers_test                  PASS      9 passed   0 failed  (expected 9)  8s
   followup2_test             PASS     17 passed   0 failed  (expected 17)  73s
 Requests to Supabase that were not mocked: 0 (must be 0)
+
+After the last correction (exLab, typed names without history): the 37 affected suites, 1,509 checks passed, 0 failed.
+
+  lib129_recovery_test       PASS     18 passed   0 failed  (expected 18)  5s
+  phase22_test               PASS    108 passed   0 failed  (expected 108)  119s
+  lib126_test                PASS     37 passed   0 failed  (expected 37)  46s
+  lib122_test                PASS     76 passed   0 failed  (expected 76)  11s
+  lib121_test                PASS     51 passed   0 failed  (expected 51)  8s
+  lib11_regress_test         PASS     18 passed   0 failed  (expected 18)  5s
+  workflow_test              PASS     23 passed   0 failed  (expected 23)  21s
+  pers2_test                 PASS     22 passed   0 failed  (expected 22)  24s
+  p5auto_test                PASS     25 passed   0 failed  (expected 25)  43s
+Requests to Supabase that were not mocked: 0 (must be 0)
+  isolation_audit            PASS      7 passed   0 failed  (expected 7)  0s
+  lib128_test                PASS     10 passed   0 failed  (expected 10)  2s
+  lib128_mus_test            PASS      7 passed   0 failed  (expected 7)  2s
+  lib125_test                PASS     24 passed   0 failed  (expected 24)  72s
+  lib122_sync_test           PASS     26 passed   0 failed  (expected 26)  65s
+  lib12_test                 PASS     73 passed   0 failed  (expected 73)  14s
+  lib11_screens              PASS     24 passed   0 failed  (expected 24)  36s
+  edit_test                  PASS     11 passed   0 failed  (expected 11)  12s
+  followup_test              PASS     27 passed   0 failed  (expected 27)  78s
+  acct_test                  PASS     38 passed   0 failed  (expected 38)  130s
+Requests to Supabase that were not mocked: 0 (must be 0)
+  program_import_test        PASS    136 passed   0 failed  (expected 136)  118s
+  lib129_fixes_test          PASS     10 passed   0 failed  (expected 10)  8s
+  lib128_media_test          PASS     45 passed   0 failed  (expected 45)  88s
+  lib124_test                PASS     63 passed   0 failed  (expected 63)  123s
+  lib122_isolation_test      PASS     17 passed   0 failed  (expected 17)  11s
+  lib12_diff_test            PASS     19 passed   0 failed  (expected 19)  8s
+  scenario_check             PASS     50 passed   0 failed  (expected 50)  37s
+  coachnav_test              PASS     17 passed   0 failed  (expected 17)  8s
+  followup2_test             PASS     17 passed   0 failed  (expected 17)  73s
+Requests to Supabase that were not mocked: 0 (must be 0)
+  catalog_display_test       PASS    126 passed   0 failed  (expected 126)  59s
+  lib128_integration_test    PASS     17 passed   0 failed  (expected 17)  33s
+  lib127_test                PASS     51 passed   0 failed  (expected 51)  136s
+  lib123_test                PASS     28 passed   0 failed  (expected 28)  51s
+  lib121_roundtrip_test      PASS     45 passed   0 failed  (expected 45)  33s
+  lib11_test                 PASS    183 passed   0 failed  (expected 183)  33s
+  core_test                  PASS     20 passed   0 failed  (expected 20)  18s
+  pers_test                  PASS      9 passed   0 failed  (expected 9)  8s
+  p2pub_test                 PASS     31 passed   0 failed  (expected 31)  32s
+Requests to Supabase that were not mocked: 0 (must be 0)

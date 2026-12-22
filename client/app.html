@@ -2322,8 +2322,11 @@ const exNq=t=>String(t==null?'':t).replace(/“([^”]+)”/g,(m,n)=>'“'+exN(n
 /* in a list where another exercise of this account shows the same words, the original name is added */
 let CDU=null,CDS=null;
 function exN2(n){const d=exN(n),U=usedNames();if(CDU!==U){CDU=U;CDS=new Map;U.forEach(u=>{const q=exN(u);CDS.set(q,CDS.has(q)?'':u)})}const o=CDS.get(d);return d!==n&&(cxOwn(exKey(d))||(o!=null&&o!==n))?d+' ('+n+')':d}
-/* a typed display name leads to the exercise that already has the history, never away from an existing name */
-function exLab(n){const k=exKey(n),h=CDL.get(k);if(!h||cxOwn(k)||usedNames().has(n))return n;const q=exKey(h.n);let t='';for(const u of usedNames()){const z=exKey(u);if(z===k)return u;if(z===q)t=u}return t||n}
+/* the name as this account already has it outside the logs: programs, templates, the trainer's plan, aliases and exercise settings */
+function exKept(n){const k=exKey(n);let r='';const hit=x=>{if(!r&&x&&exKey(x)===k)r=x};exWalk([db.tpl,db.clients.map(c=>[c.prg,c.pgh])],e=>hit(e.n),'');if(typeof CXA!='undefined')CXA.rx.forEach(w=>(w.exercises||[]).forEach(e=>hit(e&&e.n)));Object.values(pref.alias||{}).forEach(hit);['fav','arch'].forEach(f=>(pref[f]||[]).forEach(hit));['exmap','mus','gmap'].forEach(f=>Object.keys(pref[f]||{}).forEach(hit));return r}
+/* a typed standard name leads to its catalog exercise, so one exercise has one record. First the names this account already has: logged, custom, planned.
+   Short names the app already ties to that same catalog entry (XM: Squat, Deadlift...) stay as they are */
+function exLab(n){const k=exKey(n),h=CDL.get(k);if(!h||cxOwn(k)||usedNames().has(n))return n;const q=exKey(h.n);let t='';for(const u of usedNames()){const z=exKey(u);if(z===k)return u;if(z===q)t=u}return t||exKept(n)||(k===q||XM[k]===h.i?n:norm(h.n))}
 const catTrack=n=>{const x=CATNK[exKey(n)];return x?x.track:''};
 /* permanent catalog ids (definitions). Built-in entries: fedb:<slug>, additions: tl:<slug> */
 function exId(n){const i=lxFind(n);if(i==null)return null;if(i<LXN0)return'fedb:'+LX[i][0].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const x=CATA.find(y=>y.name===LX[i][0]);return x?x.id:null}

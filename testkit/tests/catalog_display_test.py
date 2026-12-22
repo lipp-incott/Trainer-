@@ -39,6 +39,15 @@ def run(b,kind,w,h):
         pg.fill('#pq',q);pg.wait_for_timeout(200);res.append(E("[document.querySelectorAll('#pl [data-n=\"Dumbbell Incline Row\"]').length>0,document.querySelectorAll('#pl .pkadd').length,document.getElementById('pl').innerText.includes('Incline Dumbbell Row')]"))
     chk(K+'B3 the picker finds it by the new and by the old name, and offers no duplicate',res==[[True,0,True]]*2,res)
     E("while(SH.length)shClose()")
+    # ---------- H fresh account: a typed standard name is the catalog exercise from the first workout on
+    f0=E("()=>{window.__b=[JSON.stringify(db),JSON.stringify(pref)];db.clients.forEach(c=>{c.sessions=[];delete c.prg;delete c.pgh});db.tpl=[];pref.fav=[];USN=null;OWN().sessions.push({id:'n1',date:td(),name:'New',ex:[]});view={t:'client',id:OWN().id,tab:'train'};R();pickS('n1','a');return usedNames().size}");pg.wait_for_timeout(300)
+    pg.fill('#pq','Bench Press');pg.wait_for_timeout(200);E("addX('Bench Press')");pg.wait_for_timeout(200);E("while(SH.length)shClose()")
+    r=E("(()=>{const e=OWN().sessions[0].ex[0];return[e.n,exId(e.n),exN(e.n)]})()");E("OWN().sessions[0].ex.push({n:norm('Barbell Bench Press - Medium Grip'),s:'1',r:'5',w:'1'},{n:norm('bench press'),s:'1',r:'5',w:'1'});USN=null")
+    chk(K+'H1 fresh account: typing Bench Press stores the catalog exercise, shown as Bench Press; every spelling lands in one record',f0==0 and r==['Barbell Bench Press - Medium Grip','fedb:barbell-bench-press-medium-grip','Bench Press'] and E("new Set(OWN().sessions[0].ex.map(e=>e.n)).size")==1,(f0,r))
+    r=E("(()=>{OWN().sessions=[];USN=null;const o=[];db.tpl=[{id:'q',name:'T',ex:[{n:'Bench Press',s:'3',r:'5',w:'1'}]}];o.push(norm('bench press'));db.tpl=[];pref.alias={...(pref.alias||{}),'My Bench':'Bench Press'};o.push(norm('My Bench'),norm('Bench Press'));delete pref.alias['My Bench'];pref.alias={...pref.alias};o.push(norm('Bench Press'));const c0=pref.cx;pref.cx={...(c0||{}),zz:{id:'zz',name:'Bench Press',eq:'barbell',pri:['chest'],sec:[],vars:[]}};cxSync();USN=null;o.push(norm('Bench Press'));if(c0)pref.cx=c0;else delete pref.cx;const x=CATNK['bench press'];delete CATNK['bench press'];delete CATK['bench press'];delete XM['bench press'];o.push(norm('Squat'),norm('Deadlift'));return o})()")
+    chk(K+'H2 a name that is planned, an alias target or a custom exercise stays; Squat and Deadlift behave as before',r==['Bench Press','Bench Press','Bench Press','Barbell Bench Press - Medium Grip','Bench Press','Squat','Deadlift'],r)
+    r=E("[...CDL].filter(([k,h])=>h&&XM[k]!==h.i&&!CATK[k]).filter(([k,h])=>exKey(norm(exN(h.n)))!==exKey(norm(h.n))).map(([k,h])=>[h.n,norm(exN(h.n)),norm(h.n)])");chk(K+'H3 the same holds for every standard name',r==[],r)
+    E("()=>{db=JSON.parse(__b[0]);pref=JSON.parse(__b[1]);USN=null;MUC.clear();LXC=null;sv();R()}");pg.wait_for_timeout(200)
     # ---------- D
     bad=[];seen=[0];walk=lambda n:(pg.wait_for_timeout(120),seen.__setitem__(0,seen[0]+1),[bad.append((n,x)) for x in OLD if x in E(SEEN).replace('Bench Press (Barbell Bench Press - Medium Grip)','')])
     E("go('hub')") if kind=='client' else E("go('client',OWN().id)")

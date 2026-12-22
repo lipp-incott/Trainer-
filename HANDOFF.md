@@ -51,7 +51,7 @@ Copy this block for every milestone or transfer:
 
 - Status: built on claude/project-thread-awzazc, waiting for the owner's visual approval. Not merged, not published, no SQL.
 - Where: index.html, client_overrides.js (client card), tools/catalog-display/ (ChatGPT's source plus embed.py). How it works: docs/program-import/APP_INTEGRATION.md, last section.
-- Tests: 2,264 passed, 0 failed, 54 suites (docs/program-import/raw/gate.txt), new suite catalog_display_test. Tests that expected the old labels or timeline were adapted.
+- Tests: 2,264 passed, 0 failed, 54 suites (docs/program-import/raw/gate.txt); after the last correction (typed names without history) the 37 affected suites: 1,509 passed, 0 failed. New suite catalog_display_test. Tests that expected the old labels or timeline were adapted.
 - Not verified: a real iPhone, the owner's workbook, Windows, VoiceOver, live Supabase.
 - Rollback: main febb673.
 

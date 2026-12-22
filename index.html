@@ -2322,8 +2322,11 @@ const exNq=t=>String(t==null?'':t).replace(/“([^”]+)”/g,(m,n)=>'“'+exN(n
 /* in a list where another exercise of this account shows the same words, the original name is added */
 let CDU=null,CDS=null;
 function exN2(n){const d=exN(n),U=usedNames();if(CDU!==U){CDU=U;CDS=new Map;U.forEach(u=>{const q=exN(u);CDS.set(q,CDS.has(q)?'':u)})}const o=CDS.get(d);return d!==n&&(cxOwn(exKey(d))||(o!=null&&o!==n))?d+' ('+n+')':d}
-/* a typed display name leads to the exercise that already has the history, never away from an existing name */
-function exLab(n){const k=exKey(n),h=CDL.get(k);if(!h||cxOwn(k)||usedNames().has(n))return n;const q=exKey(h.n);let t='';for(const u of usedNames()){const z=exKey(u);if(z===k)return u;if(z===q)t=u}return t||n}
+/* the name as this account already has it outside the logs: programs, templates, the trainer's plan, aliases and exercise settings */
+function exKept(n){const k=exKey(n);let r='';const hit=x=>{if(!r&&x&&exKey(x)===k)r=x};exWalk([db.tpl,db.clients.map(c=>[c.prg,c.pgh])],e=>hit(e.n),'');if(typeof CXA!='undefined')CXA.rx.forEach(w=>(w.exercises||[]).forEach(e=>hit(e&&e.n)));Object.values(pref.alias||{}).forEach(hit);['fav','arch'].forEach(f=>(pref[f]||[]).forEach(hit));['exmap','mus','gmap'].forEach(f=>Object.keys(pref[f]||{}).forEach(hit));return r}
+/* a typed standard name leads to its catalog exercise, so one exercise has one record. First the names this account already has: logged, custom, planned.
+   Short names the app already ties to that same catalog entry (XM: Squat, Deadlift...) stay as they are */
+function exLab(n){const k=exKey(n),h=CDL.get(k);if(!h||cxOwn(k)||usedNames().has(n))return n;const q=exKey(h.n);let t='';for(const u of usedNames()){const z=exKey(u);if(z===k)return u;if(z===q)t=u}return t||exKept(n)||(k===q||XM[k]===h.i?n:norm(h.n))}
 const catTrack=n=>{const x=CATNK[exKey(n)];return x?x.track:''};
 /* permanent catalog ids (definitions). Built-in entries: fedb:<slug>, additions: tl:<slug> */
 function exId(n){const i=lxFind(n);if(i==null)return null;if(i<LXN0)return'fedb:'+LX[i][0].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const x=CATA.find(y=>y.name===LX[i][0]);return x?x.id:null}
@@ -3432,7 +3435,7 @@ function piRead(o){const fatal=[],D={name:'',unit:'lb',notes:[],refs:[],weeks:[]
 const PIMOD=['paused','pause','low bar','high bar','seated','standing','close grip','wide grip','neutral grip','underhand','conventional','banded','single arm','half kneeling'];
 /* the spelling the coach already logs wins, so records stay in one place */
 function piCan(n){const a=alT(n);if(a!==n)return a;const k=exKey(n);for(const u of usedNames())if(exKey(u)===k)return u;return norm(n)}
-function piHit(b){const a=alT(b),k=exKey(b);if(a!==b){const v=exImpl(b);return{n:a,v:vOpts(a).some(o=>o[0]===v)?v:''}}for(const u of usedNames())if(exKey(u)===k)return{n:u,v:''};if(CATK[k])return{n:piCan(CATK[k].name),v:MV[k]||''};const lb=exLab(b);if(lb!==b)return{n:lb,v:''};return lxFind(b)!=null?{n:piCan(b),v:''}:null}
+function piHit(b){const a=alT(b),k=exKey(b);if(a!==b){const v=exImpl(b);return{n:a,v:vOpts(a).some(o=>o[0]===v)?v:''}}for(const u of usedNames())if(exKey(u)===k)return{n:u,v:''};if(CATK[k])return{n:piCan(CATK[k].name),v:MV[k]||''};const lb=exLab(b);if(lb!==b&&(usedNames().has(lb)||CDH.normalizedText(exN(lb))===CDH.normalizedText(b)))return{n:lb,v:''};return lxFind(b)!=null?{n:piCan(b),v:''}:null}
 /* a sheet that says "chest supported row" does not say which implement: the coach picks it, nothing is guessed */
 const piCsr=b=>/\bchest supported\b.*\brows?\b|\brows?\b.*\bchest supported\b/.test(exKey(b));
 function piCsrQ(b){const o=[],k=exKey(b);for(const u of usedNames())if(exKey(u)===k)o.push({n:u,v:'',l:'Your logged exercise: '+u});
@@ -3552,7 +3555,7 @@ function piUse(j,i){const x=PI.names[j],q=x&&x.sug[i];if(q){x.to=q.cx?{t:'cx',n:
 function piClr(j){const x=PI.names[j];if(!x)return;x.to=null;if(!x.sug.length&&x.base)x.sug=(q=>q.ok?[{n:q.ok.n,v:q.ok.v},...q.sug]:q.sug)(piMatch(x.base));shR()}
 function piVar(j,v){const x=PI.names[j];if(x&&x.to){x.to.v=v;shR()}}
 function piSkip(j){PI.names[j].to={t:'skip'};shR()}
-function piCx(j){const x=PI.names[j];ask('Name of the new exercise',x.base,n=>{n=String(n||'').trim().replace(/\s+/g,' ').slice(0,80);if(!n)return;const h=piHit(n);if(h){x.to={t:'use',n:h.n,v:h.v};toast('Already in the library: '+exN(h.n))}else x.to={t:'cx',n};shR()},{ok:'Use this name'})}
+function piCx(j){const x=PI.names[j];ask('Name of the new exercise',x.base,n=>{n=String(n||'').trim().replace(/\s+/g,' ').slice(0,80);if(!n)return;const lb=exLab(n),h=piHit(n)||(lb!==n?{n:lb,v:''}:null);if(h){x.to={t:'use',n:h.n,v:h.v};toast('Already in the library: '+exN(h.n))}else x.to={t:'cx',n};shR()},{ok:'Use this name'})}
 function piOptS(i,v){PI.optS[i]=v;shR()}
 function piAck(i,v){PI.D.iss[i].ack=v;shR()}
 function piRef(j,v){const f=PI.D.refs[j],n=+String(v).trim(),x=n>0&&n<=2000?String(n):'';if(v&&!x)toast('Enter a weight in lb','err');if(x===f.inp&&!v===!x)return;f.inp=x;setTimeout(()=>{if(PI&&PI.D)shR()},0)}
