@@ -190,6 +190,12 @@ with sync_playwright() as pw:
         chk('upload of A still open while B signs in: B saves normally, no mixing',sid(C,'B','b1')==['y1'] and C.ids('B')==['b1'] and 'b1' not in C.ids('A'),(C.docs.get('B',{}).keys(),d.sids()))
         chk('recovery copies are kept per account',all('b1' not in [c['id'] for c in json.loads(x['d'])['clients']] for x in json.loads(d.ls('snaps_A') or '[]')) and all('c1' not in [c['id'] for c in json.loads(x['d'])['clients']] for x in json.loads(d.ls('snaps_B') or '[]')))
         chk('A waits on the device with its data and pending mark',(lambda s:s['d']=='1' and any(c['id']=='c1' for c in json.loads(s['db'])['clients']))(json.loads(d.ls('stash_A'))));d.close()
+        # switching accounts while the device cannot store the new state
+        C=Cloud();C.put('A','client','c1',Cl('c1',[S('s1',D(-5))]));C.put('B','client','b1',Cl('b1',[]));d=Dev(C);d.wait();before=d.ev('localStorage.getItem(K)')
+        d.ev("()=>{sbOut()}");d.wait(300);d.ev("s=>{localStorage.setItem('tl_sb',s);initSync()}",json.dumps(sess('B')));d.wait(900)
+        d.ev("()=>{window._si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==K)throw new DOMException('full','QuotaExceededError');return window._si.call(this,k,v)}}");d.ev("acctGo('keep')");d.wait(500)
+        chk('account switch without room: the device stays with account A, complete and unmixed',json.loads(d.ls('owner'))['u']=='A' and d.ev('localStorage.getItem(K)')==before and d.ev("db.clients[0].id")=='c1' and 'Nothing was changed' in d.ev('document.body.innerText'),(d.ls('owner'),d.sids()))
+        d.crash();d.open(2000);chk('...and nothing of A reaches B',C.ids('B')==['b1'] and C.ids('A')==['c1'],(C.ids('B'),C.ids('A')));d.close()
         # daily copy
         C=Cloud();d=Dev(C,db={'clients':[Cl('c1',[])],'tpl':[]});d.wait();d.ev("()=>{localStorage.removeItem(snapKey());SNA={k:'',t:0,x:0};sv()}")
         chk('saving makes the daily recovery copy when it is due',d.ev("snaps().filter(x=>x.k=='au').length")==1)
@@ -240,6 +246,27 @@ with sync_playwright() as pw:
         e.crash();d.ev("()=>{tabMerge=window._tm;window.removeEventListener('storage',_rec)}")
         d.ev("()=>_evs.forEach(x=>window.dispatchEvent(new StorageEvent('storage',{key:x.key,newValue:x.newValue,oldValue:x.oldValue,storageArea:localStorage})))");d.wait(400)
         chk(t('F1 written over before it was visible: taken in again when it arrives, edit and deletion included'),lost and rs(d)==['d1','e1','s1'] and note(d,'s1')=='two',(lost,rs(d),note(d,'s1')));d.close()
+        # ---- review of PR 36: the record about the stored state (tl_tab) cannot be written, the workout data can
+        W="([i,w])=>{const x=db.clients[0].sessions.find(x=>x.id==i);x.ex[0].sl[0].w=w;x.ex[0].w=w;return sv()}"
+        wt=lambda d,i:next(x['ex'][0]['sl'][0]['w'] for x in raw(d)['clients'][0]['sessions'] if x['id']==i)
+        kept=lambda d,i,w:wt(d,i)==w or w in [x['v']['ex'][0]['sl'][0]['w'] for x in d.ev('cfList()') if x.get('s')==i]
+        C,d,e=two([S('s1',D(-5),'100'),S('s2',D(-4),'200')]);e.add('p',S('e0',D(0)));until(d,lambda:'e0' in rs(d));d.add('p',S('d0',D(0)));until(e,lambda:'d0' in rs(e));e.ev('sv()');until(d,lambda:d.ev("localStorage.getItem(TWK)")==e.ev("localStorage.getItem(TWK)"));d.ev('sv()');until(e,lambda:d.ev("localStorage.getItem(TWK)")==e.ev("localStorage.getItem(TWK)"))
+        n0=len(d.ev('k=>localStorage.getItem(k)',d.K));full(e,'_tab$');ok=e.ev(W,['s1','105']);until(d,lambda:wt(d,'s1')=='105');n1=len(d.ev('k=>localStorage.getItem(k)',d.K))
+        chk(t('P36 record not stored, data stored: same length, and the old record is gone'),ok is True and n0==n1 and d.ls('tab') is None,(ok,n0,n1,d.ls('tab')))
+        d.ev(W,['s2','205']);d.wait(300);chk(t('P36 ...the other tab does not write over the new weight unseen: both weights are kept'),wt(d,'s2')=='205' and kept(d,'s1','105'),(wt(d,'s1'),wt(d,'s2'),d.ev('cfList()')))
+        d.crash();e.crash();C.offline=False;d.open(3000);g={x['id']:x['ex'][0]['sl'][0]['w'] for x in C.get('A','p')['sessions']}
+        chk(t('P36 ...also after a restart and sync'),g['s2']=='205' and (g['s1']=='105' or kept(d,'s1','105')) and len(g)==4,(g,d.ev('cfList()')));d.close()
+        C,d,e=two([S('s1',D(-5),'100'),S('s2',D(-4),'200')]);d.ev('sv()');until(e,lambda:e.ls('tab') is not None);e.ev('sv()');until(d,lambda:d.ls('tab')==e.ls('tab'));d.ev('sv()');until(e,lambda:d.ls('tab')==e.ls('tab'))
+        before=d.ev('k=>localStorage.getItem(k)',d.K);full(e,'_tab$','_tab$');ok=e.ev(W,['s1','105']);e.wait(300)
+        chk(t('P36 old record can be neither replaced nor removed: the save is refused and said so'),ok is False and d.ev('k=>localStorage.getItem(k)',d.K)==before and pill(e)=='Not saved' and 'could not be saved' in e.ev('document.body.innerText'),(ok,pill(e)))
+        d.ev(W,['s2','205']);until(e,lambda:wt(e,'s2')=='205');full(e);ok=e.ev('sv()');until(d,lambda:wt(d,'s1')=='105')
+        chk(t('P36 ...and both weights are stored once it works again'),ok is True and wt(d,'s1')=='105' and wt(d,'s2')=='205',(ok,wt(d,'s1'),wt(d,'s2')))
+        chk(t('P36 a record is accepted only for its own content, not for other content of the same length'),d.ev("(()=>{const r=localStorage.getItem(K),x=r.replace('105','106');return !!tabMeta(r)&&x.length===r.length&&x!==r&&tabMeta(x)===null})()"));d.close()
+        C,d,e=two([S('s1',D(-5),'100'),S('s2',D(-4),'200')]);d.ev('sv()');until(e,lambda:e.ls('tab') is not None);e.ev('sv()');until(d,lambda:d.ls('tab')==e.ls('tab'));full(e,'_tab$')
+        d.ev("()=>{window._tm=tabMerge;tabMerge=()=>{delScan();return{}};window._evs=[];window._rec=x=>_evs.push(x);window.addEventListener('storage',_rec)}")
+        e.ev(W,['s1','105']);d.wait(400);d.ev(W,['s2','205']);lost=wt(d,'s1')=='100';e.crash();d.ev("()=>{tabMerge=window._tm;window.removeEventListener('storage',_rec)}")
+        d.ev("()=>_evs.forEach(x=>window.dispatchEvent(new StorageEvent('storage',{key:x.key,newValue:x.newValue,oldValue:x.oldValue,storageArea:localStorage})))");d.wait(400)
+        chk(t('P36 written over before it was visible, without a record: taken in when it arrives'),lost and wt(d,'s2')=='205' and kept(d,'s1','105'),(lost,wt(d,'s1'),d.ev('cfList()')));d.close()
         # ---- finding 2
         C,d,e=two([S('s1',D(-5))]);full(d,'_cf$');e.ev("()=>{db.clients[0].sessions[0].note='from two';sv()}");until(d,lambda:note(d,'s1')=='from two');before=d.ev('k=>localStorage.getItem(k)',d.K)
         ok=d.ev("()=>{db.clients[0].sessions[0].note='from one';return sv()}");d.wait(300)

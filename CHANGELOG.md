@@ -6,7 +6,7 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 
 One build of the Axis redesign (PR 33), data safety (PR 34) and the merge backup fix (PR 35); each has its own entry below. After ChatGPT's final review of PR 34:
 - Two open tabs: before every save the app takes in what the other tab stored. A workout changed in both keeps both versions (the other one is in Sync conflicts).
-- If there is no room to keep both versions, nothing is written over and the app says so. A restore needs a stored recovery copy of the current data first.
+- If there is no room to keep both versions, nothing is written over and the app says so. The same goes for switching accounts. A restore needs a stored recovery copy of the current data first.
 - "Synced" is shown only when the data is stored on this device and the cloud confirmation is recorded. Otherwise "Not saved" or "Not synced", with a new try every 20 seconds.
 - The move to IndexedDB is not included; it is planned for 1.4.1.
 

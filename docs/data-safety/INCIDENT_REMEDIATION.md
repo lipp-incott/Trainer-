@@ -34,7 +34,7 @@ One account had two personal training documents in the cloud. The coach app show
 
 Additions only; an older app version ignores them:
 - `tl_del` / `tlc_del` on the device: ids of deletions not yet confirmed.
-- `tl_tab` / `tlc_tab` on the device: id, ancestry (last 60 ids), length and account of the stored state, so that tabs can tell who has seen what.
+- `tl_tab` / `tlc_tab` on the device: id, ancestry (last 60 ids), content fingerprint and account of the stored state, so that tabs can tell who has seen what.
 - `ownId` in the synced settings, only after "Show this one".
 - `dl` in the parked data of a second account on the device.
 
@@ -53,8 +53,12 @@ Workouts, calculations, backup format and cloud records are unchanged.
 2. **Overwrite when recovery storage fails.** If the other version cannot be stored, or the combined data does not fit, the save is refused, the stored data stays as it is and the app says so. The change stays open in that tab and is tried again with the next save. "Replace everything" and restoring a recovery copy need a verified copy of the current data first.
 3. **False "Synced".** Shown only when the data is stored here, its fingerprints are stored and the pending mark is cleared. Otherwise "Not saved" or "Not synced", Settings says "waiting to sync", and it is tried again every 20 seconds.
 
+Review of PR 36, one finding: when `tl_tab` could not be written but the workout data could, the old record still seemed to fit newer data of the same length, and another tab ignored that data. Reproduced and fixed. The record now carries a 53-bit fingerprint of the whole content and is read back after writing. If it cannot be stored the old one is removed, and the other tab then treats the data as a version of unknown origin: everything is combined, a workout that differs is kept in both versions. If the old record cannot be removed either, the save is refused and the app says so.
+
+Found while checking this: a switch to another account whose data could not be stored left the old data on the device under the new account. The switch now stores the data first and is called off if that fails.
+
 Limits: if two tabs save within that delay and the one written over is closed before the other can react, the browser's delivery of the change decides; this was tested with the tab closed at once and nothing was lost. Settings (not workouts) changed in two open tabs still follow the last tab that saved. If the phone has no room and the tab is closed, a change that could be neither stored nor uploaded is lost; the app asks for a backup export before that.
 
 ## Tests
 
-`testkit/tests/data_safety_test.py`: 126 checks, both real apps in Chromium, a mocked cloud with revision checks and account separation. Results: `raw/`.
+`testkit/tests/data_safety_test.py`: 142 checks, both real apps in Chromium, a mocked cloud with revision checks and account separation. Results: `raw/`.
