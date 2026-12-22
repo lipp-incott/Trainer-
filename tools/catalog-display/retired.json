@@ -1,0 +1,1206 @@
+{
+  "schema": "tl-retired-catalog/1",
+  "catalogBase": "414bc9f",
+  "entries": [
+    {
+      "id": "fedb:3-4-sit-up",
+      "name": "3/4 Sit-Up",
+      "display": "3/4 Sit-Up"
+    },
+    {
+      "id": "fedb:advanced-kettlebell-windmill",
+      "name": "Advanced Kettlebell Windmill",
+      "display": "Advanced Kettlebell Windmill"
+    },
+    {
+      "id": "fedb:alternate-incline-dumbbell-curl",
+      "name": "Alternate Incline Dumbbell Curl",
+      "display": "Alternating Incline Dumbbell Curl"
+    },
+    {
+      "id": "fedb:alternating-cable-shoulder-press",
+      "name": "Alternating Cable Shoulder Press",
+      "display": "Alternating Cable Shoulder Press"
+    },
+    {
+      "id": "fedb:alternating-deltoid-raise",
+      "name": "Alternating Deltoid Raise",
+      "display": "Alternating Deltoid Raise"
+    },
+    {
+      "id": "fedb:alternating-floor-press",
+      "name": "Alternating Floor Press",
+      "display": "Alternating Floor Press"
+    },
+    {
+      "id": "fedb:alternating-renegade-row",
+      "name": "Alternating Renegade Row",
+      "display": "Alternating Renegade Row"
+    },
+    {
+      "id": "fedb:anti-gravity-press",
+      "name": "Anti-Gravity Press",
+      "display": "Anti-Gravity Press"
+    },
+    {
+      "id": "fedb:around-the-worlds",
+      "name": "Around The Worlds",
+      "display": "Around The Worlds"
+    },
+    {
+      "id": "fedb:atlas-stone-trainer",
+      "name": "Atlas Stone Trainer",
+      "display": "Atlas Stone Trainer"
+    },
+    {
+      "id": "fedb:band-good-morning-pull-through",
+      "name": "Band Good Morning (Pull Through)",
+      "display": "Band Good Morning (Pull Through)"
+    },
+    {
+      "id": "fedb:barbell-full-squat",
+      "name": "Barbell Full Squat",
+      "display": "Full-Depth Barbell Squat"
+    },
+    {
+      "id": "fedb:barbell-guillotine-bench-press",
+      "name": "Barbell Guillotine Bench Press",
+      "display": "Barbell Guillotine Bench Press"
+    },
+    {
+      "id": "fedb:barbell-incline-shoulder-raise",
+      "name": "Barbell Incline Shoulder Raise",
+      "display": "Incline Barbell Shoulder Raise"
+    },
+    {
+      "id": "fedb:barbell-rollout-from-bench",
+      "name": "Barbell Rollout from Bench",
+      "display": "Barbell Rollout from Bench"
+    },
+    {
+      "id": "fedb:barbell-shrug-behind-the-back",
+      "name": "Barbell Shrug Behind The Back",
+      "display": "Behind-the-Back Barbell Shrug"
+    },
+    {
+      "id": "fedb:barbell-side-split-squat",
+      "name": "Barbell Side Split Squat",
+      "display": "Barbell Side Split Squat"
+    },
+    {
+      "id": "fedb:bear-crawl-sled-drags",
+      "name": "Bear Crawl Sled Drags",
+      "display": "Bear Crawl Sled Drags"
+    },
+    {
+      "id": "fedb:behind-head-chest-stretch",
+      "name": "Behind Head Chest Stretch",
+      "display": "Behind-Head Chest Stretch"
+    },
+    {
+      "id": "fedb:bench-dips",
+      "name": "Bench Dips",
+      "display": "Bench Dips"
+    },
+    {
+      "id": "fedb:bench-jump",
+      "name": "Bench Jump",
+      "display": "Bench Jump"
+    },
+    {
+      "id": "fedb:bench-press-powerlifting",
+      "name": "Bench Press - Powerlifting",
+      "display": "Powerlifting Bench Press"
+    },
+    {
+      "id": "fedb:bench-press-with-bands",
+      "name": "Bench Press - With Bands",
+      "display": "Band-Resisted Bench Press"
+    },
+    {
+      "id": "fedb:bench-press-with-chains",
+      "name": "Bench Press with Chains",
+      "display": "Chain Bench Press"
+    },
+    {
+      "id": "fedb:bench-sprint",
+      "name": "Bench Sprint",
+      "display": "Bench Sprint"
+    },
+    {
+      "id": "fedb:bent-over-dumbbell-rear-delt-raise-with-head-on-bench",
+      "name": "Bent Over Dumbbell Rear Delt Raise With Head On Bench",
+      "display": "Bench-Supported Dumbbell Rear Delt Raise"
+    },
+    {
+      "id": "fedb:bent-over-one-arm-long-bar-row",
+      "name": "Bent Over One-Arm Long Bar Row",
+      "display": "Bent Over One-Arm Long Bar Row"
+    },
+    {
+      "id": "fedb:bent-over-two-arm-long-bar-row",
+      "name": "Bent Over Two-Arm Long Bar Row",
+      "display": "Bent Over Two-Arm Long Bar Row"
+    },
+    {
+      "id": "fedb:bent-over-two-dumbbell-row-with-palms-in",
+      "name": "Bent Over Two-Dumbbell Row With Palms In",
+      "display": "Neutral-Grip Bent-Over Dumbbell Row"
+    },
+    {
+      "id": "fedb:bent-press",
+      "name": "Bent Press",
+      "display": "Bent Press"
+    },
+    {
+      "id": "fedb:bent-arm-barbell-pullover",
+      "name": "Bent-Arm Barbell Pullover",
+      "display": "Bent-Arm Barbell Pullover"
+    },
+    {
+      "id": "fedb:bent-arm-dumbbell-pullover",
+      "name": "Bent-Arm Dumbbell Pullover",
+      "display": "Bent-Arm Dumbbell Pullover"
+    },
+    {
+      "id": "fedb:bent-knee-hip-raise",
+      "name": "Bent-Knee Hip Raise",
+      "display": "Bent-Knee Hip Raise"
+    },
+    {
+      "id": "fedb:body-tricep-press",
+      "name": "Body Tricep Press",
+      "display": "Bodyweight Triceps Press"
+    },
+    {
+      "id": "fedb:body-up",
+      "name": "Body-Up",
+      "display": "Body-Up"
+    },
+    {
+      "id": "fedb:bodyweight-flyes",
+      "name": "Bodyweight Flyes",
+      "display": "Bodyweight Flyes"
+    },
+    {
+      "id": "fedb:bosu-ball-cable-crunch-with-side-bends",
+      "name": "Bosu Ball Cable Crunch With Side Bends",
+      "display": "BOSU Cable Crunch with Side Bend"
+    },
+    {
+      "id": "fedb:bottoms-up-clean-from-the-hang-position",
+      "name": "Bottoms-Up Clean From The Hang Position",
+      "display": "Bottoms-Up Clean From The Hang Position"
+    },
+    {
+      "id": "fedb:box-squat-with-bands",
+      "name": "Box Squat with Bands",
+      "display": "Band-Resisted Box Squat"
+    },
+    {
+      "id": "fedb:box-squat-with-chains",
+      "name": "Box Squat with Chains",
+      "display": "Chain Box Squat"
+    },
+    {
+      "id": "fedb:bradford-rocky-presses",
+      "name": "Bradford/Rocky Presses",
+      "display": "Bradford/Rocky Presses"
+    },
+    {
+      "id": "fedb:cable-iron-cross",
+      "name": "Cable Iron Cross",
+      "display": "Cable Iron Cross"
+    },
+    {
+      "id": "fedb:cable-judo-flip",
+      "name": "Cable Judo Flip",
+      "display": "Cable Judo Flip"
+    },
+    {
+      "id": "fedb:calf-raise-on-a-dumbbell",
+      "name": "Calf Raise On A Dumbbell",
+      "display": "Calf Raise On A Dumbbell"
+    },
+    {
+      "id": "fedb:car-deadlift",
+      "name": "Car Deadlift",
+      "display": "Car Deadlift"
+    },
+    {
+      "id": "fedb:car-drivers",
+      "name": "Car Drivers",
+      "display": "Car Drivers"
+    },
+    {
+      "id": "fedb:chain-handle-extension",
+      "name": "Chain Handle Extension",
+      "display": "Chain Handle Extension"
+    },
+    {
+      "id": "fedb:chain-press",
+      "name": "Chain Press",
+      "display": "Chain Press"
+    },
+    {
+      "id": "fedb:chair-squat",
+      "name": "Chair Squat",
+      "display": "Chair Squat"
+    },
+    {
+      "id": "fedb:chest-push-multiple-response",
+      "name": "Chest Push (multiple response)",
+      "display": "Chest Push (multiple response)"
+    },
+    {
+      "id": "fedb:chest-push-single-response",
+      "name": "Chest Push (single response)",
+      "display": "Chest Push (single response)"
+    },
+    {
+      "id": "fedb:chest-push-from-3-point-stance",
+      "name": "Chest Push from 3 point stance",
+      "display": "Three-Point Stance Chest Push"
+    },
+    {
+      "id": "fedb:chest-push-with-run-release",
+      "name": "Chest Push with Run Release",
+      "display": "Running Chest Push"
+    },
+    {
+      "id": "fedb:clock-push-up",
+      "name": "Clock Push-Up",
+      "display": "Clock Push-Up"
+    },
+    {
+      "id": "fedb:close-grip-ez-bar-curl",
+      "name": "Close-Grip EZ Bar Curl",
+      "display": "Close-Grip EZ-Bar Curl"
+    },
+    {
+      "id": "fedb:close-grip-ez-bar-curl-with-band",
+      "name": "Close-Grip EZ-Bar Curl with Band",
+      "display": "Band-Resisted Close-Grip EZ-Bar Curl"
+    },
+    {
+      "id": "fedb:close-grip-ez-bar-press",
+      "name": "Close-Grip EZ-Bar Press",
+      "display": "Close-Grip EZ-Bar Press"
+    },
+    {
+      "id": "fedb:close-grip-push-up-off-of-a-dumbbell",
+      "name": "Close-Grip Push-Up off of a Dumbbell",
+      "display": "Close-Grip Push-Up off of a Dumbbell"
+    },
+    {
+      "id": "fedb:close-grip-standing-barbell-curl",
+      "name": "Close-Grip Standing Barbell Curl",
+      "display": "Standing Close-Grip Barbell Curl"
+    },
+    {
+      "id": "fedb:cocoons",
+      "name": "Cocoons",
+      "display": "Cocoons"
+    },
+    {
+      "id": "fedb:cross-over-with-bands",
+      "name": "Cross Over - With Bands",
+      "display": "Cross Over - With Bands"
+    },
+    {
+      "id": "fedb:crucifix",
+      "name": "Crucifix",
+      "display": "Crucifix"
+    },
+    {
+      "id": "fedb:crunch-hands-overhead",
+      "name": "Crunch - Hands Overhead",
+      "display": "Overhead Crunch"
+    },
+    {
+      "id": "fedb:crunch-legs-on-exercise-ball",
+      "name": "Crunch - Legs On Exercise Ball",
+      "display": "Stability Ball Elevated-Leg Crunch"
+    },
+    {
+      "id": "fedb:deadlift-with-bands",
+      "name": "Deadlift with Bands",
+      "display": "Band Deadlift"
+    },
+    {
+      "id": "fedb:deadlift-with-chains",
+      "name": "Deadlift with Chains",
+      "display": "Chain Deadlift"
+    },
+    {
+      "id": "fedb:decline-close-grip-bench-to-skull-crusher",
+      "name": "Decline Close-Grip Bench To Skull Crusher",
+      "display": "Decline Close-Grip Bench to Skullcrusher"
+    },
+    {
+      "id": "fedb:decline-dumbbell-triceps-extension",
+      "name": "Decline Dumbbell Triceps Extension",
+      "display": "Decline Dumbbell Triceps Extension"
+    },
+    {
+      "id": "fedb:decline-oblique-crunch",
+      "name": "Decline Oblique Crunch",
+      "display": "Decline Oblique Crunch"
+    },
+    {
+      "id": "fedb:double-kettlebell-alternating-hang-clean",
+      "name": "Double Kettlebell Alternating Hang Clean",
+      "display": "Double Kettlebell Alternating Hang Clean"
+    },
+    {
+      "id": "fedb:double-leg-butt-kick",
+      "name": "Double Leg Butt Kick",
+      "display": "Double Leg Butt Kick"
+    },
+    {
+      "id": "fedb:drop-push",
+      "name": "Drop Push",
+      "display": "Drop Push"
+    },
+    {
+      "id": "fedb:dumbbell-lying-one-arm-rear-lateral-raise",
+      "name": "Dumbbell Lying One-Arm Rear Lateral Raise",
+      "display": "Lying Single-Arm Dumbbell Rear Delt Raise"
+    },
+    {
+      "id": "fedb:dumbbell-lying-rear-lateral-raise",
+      "name": "Dumbbell Lying Rear Lateral Raise",
+      "display": "Lying Dumbbell Rear Delt Raise"
+    },
+    {
+      "id": "fedb:dumbbell-one-arm-upright-row",
+      "name": "Dumbbell One-Arm Upright Row",
+      "display": "Single-Arm Dumbbell Upright Row"
+    },
+    {
+      "id": "fedb:dumbbell-raise",
+      "name": "Dumbbell Raise",
+      "display": "Dumbbell Raise"
+    },
+    {
+      "id": "fedb:dumbbell-seated-box-jump",
+      "name": "Dumbbell Seated Box Jump",
+      "display": "Dumbbell Seated Box Jump"
+    },
+    {
+      "id": "fedb:dumbbell-tricep-extension-pronated-grip",
+      "name": "Dumbbell Tricep Extension -Pronated Grip",
+      "display": "Pronated Dumbbell Triceps Extension"
+    },
+    {
+      "id": "fedb:elbow-to-knee",
+      "name": "Elbow to Knee",
+      "display": "Elbow to Knee"
+    },
+    {
+      "id": "fedb:elbows-back",
+      "name": "Elbows Back",
+      "display": "Elbows Back"
+    },
+    {
+      "id": "fedb:extended-range-one-arm-kettlebell-floor-press",
+      "name": "Extended Range One-Arm Kettlebell Floor Press",
+      "display": "Extended-ROM Single-Arm Kettlebell Floor Press"
+    },
+    {
+      "id": "fedb:flat-bench-leg-pull-in",
+      "name": "Flat Bench Leg Pull-In",
+      "display": "Flat Bench Leg Pull-In"
+    },
+    {
+      "id": "fedb:flexor-incline-dumbbell-curls",
+      "name": "Flexor Incline Dumbbell Curls",
+      "display": "Flexor Incline Dumbbell Curls"
+    },
+    {
+      "id": "fedb:floor-press-with-chains",
+      "name": "Floor Press with Chains",
+      "display": "Chain Floor Press"
+    },
+    {
+      "id": "fedb:forward-drag-with-press",
+      "name": "Forward Drag with Press",
+      "display": "Forward Drag with Press"
+    },
+    {
+      "id": "fedb:freehand-jump-squat",
+      "name": "Freehand Jump Squat",
+      "display": "Freehand Jump Squat"
+    },
+    {
+      "id": "fedb:frog-hops",
+      "name": "Frog Hops",
+      "display": "Frog Hops"
+    },
+    {
+      "id": "fedb:frog-sit-ups",
+      "name": "Frog Sit-Ups",
+      "display": "Frog Sit-Ups"
+    },
+    {
+      "id": "fedb:front-cone-hops-or-hurdle-hops",
+      "name": "Front Cone Hops (or hurdle hops)",
+      "display": "Front Cone Hop"
+    },
+    {
+      "id": "fedb:front-incline-dumbbell-raise",
+      "name": "Front Incline Dumbbell Raise",
+      "display": "Incline Dumbbell Front Raise"
+    },
+    {
+      "id": "fedb:front-raise-and-pullover",
+      "name": "Front Raise And Pullover",
+      "display": "Front Raise And Pullover"
+    },
+    {
+      "id": "fedb:front-two-dumbbell-raise",
+      "name": "Front Two-Dumbbell Raise",
+      "display": "Front Two-Dumbbell Raise"
+    },
+    {
+      "id": "fedb:gironda-sternum-chins",
+      "name": "Gironda Sternum Chins",
+      "display": "Gironda Sternum Chins"
+    },
+    {
+      "id": "fedb:gorilla-chin-crunch",
+      "name": "Gorilla Chin/Crunch",
+      "display": "Gorilla Chin/Crunch"
+    },
+    {
+      "id": "fedb:hanging-bar-good-morning",
+      "name": "Hanging Bar Good Morning",
+      "display": "Hanging Bar Good Morning"
+    },
+    {
+      "id": "fedb:heavy-bag-thrust",
+      "name": "Heavy Bag Thrust",
+      "display": "Heavy Bag Thrust"
+    },
+    {
+      "id": "fedb:hip-lift-with-band",
+      "name": "Hip Lift with Band",
+      "display": "Hip Lift with Band"
+    },
+    {
+      "id": "fedb:hyperextensions-with-no-hyperextension-bench",
+      "name": "Hyperextensions With No Hyperextension Bench",
+      "display": "Hyperextensions With No Hyperextension Bench"
+    },
+    {
+      "id": "fedb:incline-dumbbell-flyes-with-a-twist",
+      "name": "Incline Dumbbell Flyes - With A Twist",
+      "display": "Incline Dumbbell Fly with Twist"
+    },
+    {
+      "id": "fedb:incline-inner-biceps-curl",
+      "name": "Incline Inner Biceps Curl",
+      "display": "Incline Inner Biceps Curl"
+    },
+    {
+      "id": "fedb:incline-push-up-close-grip",
+      "name": "Incline Push-Up Close-Grip",
+      "display": "Close-Grip Incline Push-Up"
+    },
+    {
+      "id": "fedb:incline-push-up-depth-jump",
+      "name": "Incline Push-Up Depth Jump",
+      "display": "Incline Push-Up Depth Jump"
+    },
+    {
+      "id": "fedb:incline-push-up-medium",
+      "name": "Incline Push-Up Medium",
+      "display": "Medium-Grip Incline Push-Up"
+    },
+    {
+      "id": "fedb:incline-push-up-reverse-grip",
+      "name": "Incline Push-Up Reverse Grip",
+      "display": "Reverse-Grip Incline Push-Up"
+    },
+    {
+      "id": "fedb:incline-push-up-wide",
+      "name": "Incline Push-Up Wide",
+      "display": "Wide-Grip Incline Push-Up"
+    },
+    {
+      "id": "fedb:iron-cross",
+      "name": "Iron Cross",
+      "display": "Iron Cross"
+    },
+    {
+      "id": "fedb:iron-crosses-stretch",
+      "name": "Iron Crosses (stretch)",
+      "display": "Iron Crosses (stretch)"
+    },
+    {
+      "id": "fedb:isometric-chest-squeezes",
+      "name": "Isometric Chest Squeezes",
+      "display": "Isometric Chest Squeezes"
+    },
+    {
+      "id": "fedb:isometric-wipers",
+      "name": "Isometric Wipers",
+      "display": "Isometric Wipers"
+    },
+    {
+      "id": "fedb:janda-sit-up",
+      "name": "Janda Sit-Up",
+      "display": "Janda Sit-Up"
+    },
+    {
+      "id": "fedb:keg-load",
+      "name": "Keg Load",
+      "display": "Keg Load"
+    },
+    {
+      "id": "fedb:kettlebell-dead-clean",
+      "name": "Kettlebell Dead Clean",
+      "display": "Kettlebell Dead Clean"
+    },
+    {
+      "id": "fedb:kettlebell-halo-with-overhead-extension",
+      "name": "Kettlebell Halo with Overhead Extension",
+      "display": "Kettlebell Halo with Overhead Extension"
+    },
+    {
+      "id": "fedb:kettlebell-pass-between-the-legs",
+      "name": "Kettlebell Pass Between The Legs",
+      "display": "Kettlebell Pass Between The Legs"
+    },
+    {
+      "id": "fedb:kettlebell-pirate-ships",
+      "name": "Kettlebell Pirate Ships",
+      "display": "Kettlebell Pirate Ships"
+    },
+    {
+      "id": "fedb:kettlebell-seesaw-press",
+      "name": "Kettlebell Seesaw Press",
+      "display": "Kettlebell Seesaw Press"
+    },
+    {
+      "id": "fedb:kettlebell-turkish-get-up-squat-style",
+      "name": "Kettlebell Turkish Get-Up (Squat style)",
+      "display": "Kettlebell Turkish Get-Up (Squat)"
+    },
+    {
+      "id": "fedb:kneeling-arm-drill",
+      "name": "Kneeling Arm Drill",
+      "display": "Kneeling Arm Drill"
+    },
+    {
+      "id": "fedb:kneeling-cable-triceps-extension",
+      "name": "Kneeling Cable Triceps Extension",
+      "display": "Kneeling Cable Triceps Extension"
+    },
+    {
+      "id": "fedb:kneeling-single-arm-high-pulley-row",
+      "name": "Kneeling Single-Arm High Pulley Row",
+      "display": "Kneeling Single-Arm High Cable Row"
+    },
+    {
+      "id": "fedb:kneeling-squat",
+      "name": "Kneeling Squat",
+      "display": "Kneeling Squat"
+    },
+    {
+      "id": "fedb:leg-over-floor-press",
+      "name": "Leg-Over Floor Press",
+      "display": "Leg-Over Floor Press"
+    },
+    {
+      "id": "fedb:london-bridges",
+      "name": "London Bridges",
+      "display": "London Bridges"
+    },
+    {
+      "id": "fedb:looking-at-ceiling",
+      "name": "Looking At Ceiling",
+      "display": "Looking At Ceiling"
+    },
+    {
+      "id": "fedb:lunge-sprint",
+      "name": "Lunge Sprint",
+      "display": "Lunge Sprint"
+    },
+    {
+      "id": "fedb:lying-cambered-barbell-row",
+      "name": "Lying Cambered Barbell Row",
+      "display": "Lying Cambered Barbell Row"
+    },
+    {
+      "id": "fedb:lying-close-grip-bar-curl-on-high-pulley",
+      "name": "Lying Close-Grip Bar Curl On High Pulley",
+      "display": "Lying High Cable Close-Grip Curl"
+    },
+    {
+      "id": "fedb:lying-close-grip-barbell-triceps-extension-behind-the-head",
+      "name": "Lying Close-Grip Barbell Triceps Extension Behind The Head",
+      "display": "Lying Close-Grip Overhead Barbell Triceps Extension"
+    },
+    {
+      "id": "fedb:lying-close-grip-barbell-triceps-press-to-chin",
+      "name": "Lying Close-Grip Barbell Triceps Press To Chin",
+      "display": "Lying Close-Grip Barbell Triceps Press to Chin"
+    },
+    {
+      "id": "fedb:lying-face-down-plate-neck-resistance",
+      "name": "Lying Face Down Plate Neck Resistance",
+      "display": "Lying Face Down Plate Neck Resistance"
+    },
+    {
+      "id": "fedb:lying-face-up-plate-neck-resistance",
+      "name": "Lying Face Up Plate Neck Resistance",
+      "display": "Lying Face Up Plate Neck Resistance"
+    },
+    {
+      "id": "fedb:lying-high-bench-barbell-curl",
+      "name": "Lying High Bench Barbell Curl",
+      "display": "Lying High Bench Barbell Curl"
+    },
+    {
+      "id": "fedb:lying-supine-dumbbell-curl",
+      "name": "Lying Supine Dumbbell Curl",
+      "display": "Lying Supine Dumbbell Curl"
+    },
+    {
+      "id": "fedb:lying-triceps-press",
+      "name": "Lying Triceps Press",
+      "display": "Lying Triceps Press"
+    },
+    {
+      "id": "fedb:mixed-grip-chin",
+      "name": "Mixed Grip Chin",
+      "display": "Mixed-Grip Chin-Up"
+    },
+    {
+      "id": "fedb:moving-claw-series",
+      "name": "Moving Claw Series",
+      "display": "Moving Claw Series"
+    },
+    {
+      "id": "fedb:narrow-stance-hack-squats",
+      "name": "Narrow Stance Hack Squats",
+      "display": "Narrow-Stance Hack Squat"
+    },
+    {
+      "id": "fedb:narrow-stance-leg-press",
+      "name": "Narrow Stance Leg Press",
+      "display": "Narrow-Stance Leg Press"
+    },
+    {
+      "id": "fedb:narrow-stance-squats",
+      "name": "Narrow Stance Squats",
+      "display": "Narrow-Stance Squat"
+    },
+    {
+      "id": "fedb:neck-press",
+      "name": "Neck Press",
+      "display": "Neck Press"
+    },
+    {
+      "id": "fedb:oblique-crunches-on-the-floor",
+      "name": "Oblique Crunches - On The Floor",
+      "display": "Floor Oblique Crunch"
+    },
+    {
+      "id": "fedb:olympic-squat",
+      "name": "Olympic Squat",
+      "display": "Olympic Squat"
+    },
+    {
+      "id": "fedb:one-arm-against-wall",
+      "name": "One Arm Against Wall",
+      "display": "One Arm Against Wall"
+    },
+    {
+      "id": "fedb:one-arm-pronated-dumbbell-triceps-extension",
+      "name": "One Arm Pronated Dumbbell Triceps Extension",
+      "display": "Single-Arm Pronated Dumbbell Triceps Extension"
+    },
+    {
+      "id": "fedb:one-arm-supinated-dumbbell-triceps-extension",
+      "name": "One Arm Supinated Dumbbell Triceps Extension",
+      "display": "Single-Arm Supinated Dumbbell Triceps Extension"
+    },
+    {
+      "id": "fedb:one-leg-barbell-squat",
+      "name": "One Leg Barbell Squat",
+      "display": "One Leg Barbell Squat"
+    },
+    {
+      "id": "fedb:one-arm-high-pulley-cable-side-bends",
+      "name": "One-Arm High-Pulley Cable Side Bends",
+      "display": "Single-Arm High Cable Side Bend"
+    },
+    {
+      "id": "fedb:one-arm-kettlebell-military-press-to-the-side",
+      "name": "One-Arm Kettlebell Military Press To The Side",
+      "display": "One-Arm Kettlebell Military Press To The Side"
+    },
+    {
+      "id": "fedb:one-arm-kettlebell-para-press",
+      "name": "One-Arm Kettlebell Para Press",
+      "display": "One-Arm Kettlebell Para Press"
+    },
+    {
+      "id": "fedb:one-arm-kettlebell-split-jerk",
+      "name": "One-Arm Kettlebell Split Jerk",
+      "display": "Single-Arm Kettlebell Split Jerk"
+    },
+    {
+      "id": "fedb:one-arm-kettlebell-split-snatch",
+      "name": "One-Arm Kettlebell Split Snatch",
+      "display": "Single-Arm Kettlebell Split Snatch"
+    },
+    {
+      "id": "fedb:one-arm-open-palm-kettlebell-clean",
+      "name": "One-Arm Open Palm Kettlebell Clean",
+      "display": "One-Arm Open Palm Kettlebell Clean"
+    },
+    {
+      "id": "fedb:one-arm-side-deadlift",
+      "name": "One-Arm Side Deadlift",
+      "display": "One-Arm Side Deadlift"
+    },
+    {
+      "id": "fedb:open-palm-kettlebell-clean",
+      "name": "Open Palm Kettlebell Clean",
+      "display": "Open Palm Kettlebell Clean"
+    },
+    {
+      "id": "fedb:otis-up",
+      "name": "Otis-Up",
+      "display": "Otis-Up"
+    },
+    {
+      "id": "fedb:pelvic-tilt-into-bridge",
+      "name": "Pelvic Tilt Into Bridge",
+      "display": "Pelvic Tilt Into Bridge"
+    },
+    {
+      "id": "fedb:plyo-kettlebell-pushups",
+      "name": "Plyo Kettlebell Pushups",
+      "display": "Plyo Kettlebell Pushups"
+    },
+    {
+      "id": "fedb:power-stairs",
+      "name": "Power Stairs",
+      "display": "Power Stairs"
+    },
+    {
+      "id": "fedb:press-sit-up",
+      "name": "Press Sit-Up",
+      "display": "Press Sit-Up"
+    },
+    {
+      "id": "fedb:push-press-behind-the-neck",
+      "name": "Push Press - Behind the Neck",
+      "display": "Behind-Neck Push Press"
+    },
+    {
+      "id": "fedb:push-up-wide",
+      "name": "Push-Up Wide",
+      "display": "Wide-Grip Push-Up"
+    },
+    {
+      "id": "fedb:push-ups-with-feet-on-an-exercise-ball",
+      "name": "Push-Ups With Feet On An Exercise Ball",
+      "display": "Stability Ball Feet-Elevated Push-Up"
+    },
+    {
+      "id": "fedb:pushups-close-and-wide-hand-positions",
+      "name": "Pushups (Close and Wide Hand Positions)",
+      "display": "Alternating Close/Wide Push-Up"
+    },
+    {
+      "id": "fedb:pyramid",
+      "name": "Pyramid",
+      "display": "Pyramid"
+    },
+    {
+      "id": "fedb:rack-delivery",
+      "name": "Rack Delivery",
+      "display": "Rack Delivery"
+    },
+    {
+      "id": "fedb:rear-leg-raises",
+      "name": "Rear Leg Raises",
+      "display": "Rear Leg Raises"
+    },
+    {
+      "id": "fedb:return-push-from-stance",
+      "name": "Return Push from Stance",
+      "display": "Return Push from Stance"
+    },
+    {
+      "id": "fedb:reverse-band-bench-press",
+      "name": "Reverse Band Bench Press",
+      "display": "Reverse Band Bench Press"
+    },
+    {
+      "id": "fedb:reverse-band-box-squat",
+      "name": "Reverse Band Box Squat",
+      "display": "Reverse Band Box Squat"
+    },
+    {
+      "id": "fedb:reverse-band-deadlift",
+      "name": "Reverse Band Deadlift",
+      "display": "Reverse Band Deadlift"
+    },
+    {
+      "id": "fedb:reverse-band-power-squat",
+      "name": "Reverse Band Power Squat",
+      "display": "Reverse Band Power Squat"
+    },
+    {
+      "id": "fedb:reverse-band-sumo-deadlift",
+      "name": "Reverse Band Sumo Deadlift",
+      "display": "Reverse Band Sumo Deadlift"
+    },
+    {
+      "id": "fedb:reverse-flyes-with-external-rotation",
+      "name": "Reverse Flyes With External Rotation",
+      "display": "Reverse Fly with External Rotation"
+    },
+    {
+      "id": "fedb:reverse-grip-bent-over-rows",
+      "name": "Reverse Grip Bent-Over Rows",
+      "display": "Reverse-Grip Bent-Over Row"
+    },
+    {
+      "id": "fedb:reverse-grip-triceps-pushdown",
+      "name": "Reverse Grip Triceps Pushdown",
+      "display": "Reverse Grip Triceps Pushdown"
+    },
+    {
+      "id": "fedb:reverse-plate-curls",
+      "name": "Reverse Plate Curls",
+      "display": "Reverse Plate Curl"
+    },
+    {
+      "id": "fedb:rocket-jump",
+      "name": "Rocket Jump",
+      "display": "Rocket Jump"
+    },
+    {
+      "id": "fedb:rocking-standing-calf-raise",
+      "name": "Rocking Standing Calf Raise",
+      "display": "Rocking Standing Calf Raise"
+    },
+    {
+      "id": "fedb:rocky-pull-ups-pulldowns",
+      "name": "Rocky Pull-Ups/Pulldowns",
+      "display": "Rocky Pull-Ups/Pulldowns"
+    },
+    {
+      "id": "fedb:seated-bent-over-one-arm-dumbbell-triceps-extension",
+      "name": "Seated Bent-Over One-Arm Dumbbell Triceps Extension",
+      "display": "Seated Single-Arm Bent-Over Dumbbell Triceps Extension"
+    },
+    {
+      "id": "fedb:seated-bent-over-rear-delt-raise",
+      "name": "Seated Bent-Over Rear Delt Raise",
+      "display": "Seated Bent-Over Rear Delt Raise"
+    },
+    {
+      "id": "fedb:seated-bent-over-two-arm-dumbbell-triceps-extension",
+      "name": "Seated Bent-Over Two-Arm Dumbbell Triceps Extension",
+      "display": "Seated Two-Arm Bent-Over Dumbbell Triceps Extension"
+    },
+    {
+      "id": "fedb:seated-biceps",
+      "name": "Seated Biceps",
+      "display": "Seated Biceps"
+    },
+    {
+      "id": "fedb:seated-close-grip-concentration-barbell-curl",
+      "name": "Seated Close-Grip Concentration Barbell Curl",
+      "display": "Seated Close-Grip Concentration Barbell Curl"
+    },
+    {
+      "id": "fedb:seated-dumbbell-inner-biceps-curl",
+      "name": "Seated Dumbbell Inner Biceps Curl",
+      "display": "Seated Dumbbell Inner Biceps Curl"
+    },
+    {
+      "id": "fedb:seated-flat-bench-leg-pull-in",
+      "name": "Seated Flat Bench Leg Pull-In",
+      "display": "Seated Flat Bench Leg Pull-In"
+    },
+    {
+      "id": "fedb:seated-front-deltoid",
+      "name": "Seated Front Deltoid",
+      "display": "Seated Front Deltoid"
+    },
+    {
+      "id": "fedb:seated-one-arm-dumbbell-palms-down-wrist-curl",
+      "name": "Seated One-Arm Dumbbell Palms-Down Wrist Curl",
+      "display": "Seated Single-Arm Pronated Dumbbell Wrist Curl"
+    },
+    {
+      "id": "fedb:seated-one-arm-dumbbell-palms-up-wrist-curl",
+      "name": "Seated One-Arm Dumbbell Palms-Up Wrist Curl",
+      "display": "Seated Single-Arm Supinated Dumbbell Wrist Curl"
+    },
+    {
+      "id": "fedb:seated-two-arm-palms-up-low-pulley-wrist-curl",
+      "name": "Seated Two-Arm Palms-Up Low-Pulley Wrist Curl",
+      "display": "Seated Two-Arm Supinated Cable Wrist Curl"
+    },
+    {
+      "id": "fedb:see-saw-press-alternating-side-press",
+      "name": "See-Saw Press (Alternating Side Press)",
+      "display": "Alternating See-Saw Press"
+    },
+    {
+      "id": "fedb:shotgun-row",
+      "name": "Shotgun Row",
+      "display": "Shotgun Row"
+    },
+    {
+      "id": "fedb:shoulder-raise",
+      "name": "Shoulder Raise",
+      "display": "Shoulder Raise"
+    },
+    {
+      "id": "fedb:side-to-side-chins",
+      "name": "Side To Side Chins",
+      "display": "Side To Side Chins"
+    },
+    {
+      "id": "fedb:single-dumbbell-raise",
+      "name": "Single Dumbbell Raise",
+      "display": "Single Dumbbell Raise"
+    },
+    {
+      "id": "fedb:single-leg-butt-kick",
+      "name": "Single Leg Butt Kick",
+      "display": "Single Leg Butt Kick"
+    },
+    {
+      "id": "fedb:single-arm-linear-jammer",
+      "name": "Single-Arm Linear Jammer",
+      "display": "Single-Arm Linear Jammer"
+    },
+    {
+      "id": "fedb:single-leg-stride-jump",
+      "name": "Single-Leg Stride Jump",
+      "display": "Single-Leg Stride Jump"
+    },
+    {
+      "id": "fedb:sled-overhead-backward-walk",
+      "name": "Sled Overhead Backward Walk",
+      "display": "Sled Overhead Backward Walk"
+    },
+    {
+      "id": "fedb:sled-overhead-triceps-extension",
+      "name": "Sled Overhead Triceps Extension",
+      "display": "Sled Overhead Triceps Extension"
+    },
+    {
+      "id": "fedb:sled-reverse-flye",
+      "name": "Sled Reverse Flye",
+      "display": "Sled Reverse Flye"
+    },
+    {
+      "id": "fedb:smith-machine-behind-the-back-shrug",
+      "name": "Smith Machine Behind the Back Shrug",
+      "display": "Behind-the-Back Smith Shrug"
+    },
+    {
+      "id": "fedb:smith-machine-close-grip-bench-press",
+      "name": "Smith Machine Close-Grip Bench Press",
+      "display": "Smith Close-Grip Bench Press"
+    },
+    {
+      "id": "fedb:smith-machine-decline-press",
+      "name": "Smith Machine Decline Press",
+      "display": "Smith Decline Bench Press"
+    },
+    {
+      "id": "fedb:smith-machine-hang-power-clean",
+      "name": "Smith Machine Hang Power Clean",
+      "display": "Smith Hang Power Clean"
+    },
+    {
+      "id": "fedb:speed-band-overhead-triceps",
+      "name": "Speed Band Overhead Triceps",
+      "display": "Speed Band Overhead Triceps"
+    },
+    {
+      "id": "fedb:squat-with-bands",
+      "name": "Squat with Bands",
+      "display": "Squat with Bands"
+    },
+    {
+      "id": "fedb:squat-with-chains",
+      "name": "Squat with Chains",
+      "display": "Chain Squat"
+    },
+    {
+      "id": "fedb:squat-with-plate-movers",
+      "name": "Squat with Plate Movers",
+      "display": "Squat with Plate Movers"
+    },
+    {
+      "id": "fedb:squats-with-bands",
+      "name": "Squats - With Bands",
+      "display": "Squats - With Bands"
+    },
+    {
+      "id": "fedb:standing-alternating-dumbbell-press",
+      "name": "Standing Alternating Dumbbell Press",
+      "display": "Standing Alternating Dumbbell Shoulder Press"
+    },
+    {
+      "id": "fedb:standing-barbell-press-behind-neck",
+      "name": "Standing Barbell Press Behind Neck",
+      "display": "Behind-Neck Standing Barbell Press"
+    },
+    {
+      "id": "fedb:standing-bradford-press",
+      "name": "Standing Bradford Press",
+      "display": "Standing Bradford Press"
+    },
+    {
+      "id": "fedb:standing-dumbbell-straight-arm-front-delt-raise-above-head",
+      "name": "Standing Dumbbell Straight-Arm Front Delt Raise Above Head",
+      "display": "Standing Dumbbell Straight-Arm Front Delt Raise Above Head"
+    },
+    {
+      "id": "fedb:standing-olympic-plate-hand-squeeze",
+      "name": "Standing Olympic Plate Hand Squeeze",
+      "display": "Standing Olympic Plate Hand Squeeze"
+    },
+    {
+      "id": "fedb:standing-one-arm-dumbbell-curl-over-incline-bench",
+      "name": "Standing One-Arm Dumbbell Curl Over Incline Bench",
+      "display": "Standing Single-Arm Incline-Supported Dumbbell Curl"
+    },
+    {
+      "id": "fedb:standing-palms-up-barbell-behind-the-back-wrist-curl",
+      "name": "Standing Palms-Up Barbell Behind The Back Wrist Curl",
+      "display": "Behind-the-Back Supinated Barbell Wrist Curl"
+    },
+    {
+      "id": "fedb:standing-towel-triceps-extension",
+      "name": "Standing Towel Triceps Extension",
+      "display": "Standing Towel Triceps Extension"
+    },
+    {
+      "id": "fedb:step-mill",
+      "name": "Step Mill",
+      "display": "Step Mill"
+    },
+    {
+      "id": "fedb:straight-bar-bench-mid-rows",
+      "name": "Straight Bar Bench Mid Rows",
+      "display": "Straight Bar Bench Mid Rows"
+    },
+    {
+      "id": "fedb:straight-raises-on-incline-bench",
+      "name": "Straight Raises on Incline Bench",
+      "display": "Straight Raises on Incline Bench"
+    },
+    {
+      "id": "fedb:stride-jump-crossover",
+      "name": "Stride Jump Crossover",
+      "display": "Stride Jump Crossover"
+    },
+    {
+      "id": "fedb:sumo-deadlift-with-bands",
+      "name": "Sumo Deadlift with Bands",
+      "display": "Band Sumo Deadlift"
+    },
+    {
+      "id": "fedb:sumo-deadlift-with-chains",
+      "name": "Sumo Deadlift with Chains",
+      "display": "Chain Sumo Deadlift"
+    },
+    {
+      "id": "fedb:supine-chest-throw",
+      "name": "Supine Chest Throw",
+      "display": "Supine Chest Throw"
+    },
+    {
+      "id": "fedb:supine-one-arm-overhead-throw",
+      "name": "Supine One-Arm Overhead Throw",
+      "display": "Supine Single-Arm Overhead Throw"
+    },
+    {
+      "id": "fedb:supine-two-arm-overhead-throw",
+      "name": "Supine Two-Arm Overhead Throw",
+      "display": "Supine Two-Arm Overhead Throw"
+    },
+    {
+      "id": "fedb:upper-back-leg-grab",
+      "name": "Upper Back-Leg Grab",
+      "display": "Upper Back-Leg Grab"
+    },
+    {
+      "id": "fedb:weighted-bench-dip",
+      "name": "Weighted Bench Dip",
+      "display": "Weighted Bench Dip"
+    },
+    {
+      "id": "fedb:weighted-sit-ups-with-bands",
+      "name": "Weighted Sit-Ups - With Bands",
+      "display": "Weighted Sit-Ups - With Bands"
+    },
+    {
+      "id": "fedb:weighted-squat",
+      "name": "Weighted Squat",
+      "display": "Weighted Squat"
+    },
+    {
+      "id": "fedb:wide-stance-barbell-squat",
+      "name": "Wide Stance Barbell Squat",
+      "display": "Wide-Stance Barbell Squat"
+    },
+    {
+      "id": "fedb:wide-stance-stiff-legs",
+      "name": "Wide Stance Stiff Legs",
+      "display": "Wide Stance Stiff Legs"
+    },
+    {
+      "id": "fedb:wide-grip-barbell-bench-press",
+      "name": "Wide-Grip Barbell Bench Press",
+      "display": "Wide-Grip Bench Press"
+    },
+    {
+      "id": "fedb:wide-grip-decline-barbell-bench-press",
+      "name": "Wide-Grip Decline Barbell Bench Press",
+      "display": "Wide-Grip Decline Barbell Bench Press"
+    },
+    {
+      "id": "fedb:wide-grip-decline-barbell-pullover",
+      "name": "Wide-Grip Decline Barbell Pullover",
+      "display": "Wide-Grip Decline Barbell Pullover"
+    },
+    {
+      "id": "fedb:wide-grip-pulldown-behind-the-neck",
+      "name": "Wide-Grip Pulldown Behind The Neck",
+      "display": "Wide-Grip Pulldown Behind The Neck"
+    },
+    {
+      "id": "fedb:wide-grip-rear-pull-up",
+      "name": "Wide-Grip Rear Pull-Up",
+      "display": "Wide-Grip Rear Pull-Up"
+    },
+    {
+      "id": "fedb:wide-grip-standing-barbell-curl",
+      "name": "Wide-Grip Standing Barbell Curl",
+      "display": "Wide-Grip Standing Barbell Curl"
+    },
+    {
+      "id": "tl:wagon-romanian-deadlift",
+      "name": "Wagon Romanian Deadlift",
+      "display": "Wagon Romanian Deadlift"
+    }
+  ]
+}
