@@ -1,0 +1,93 @@
+1.4.0 release candidate, test record 2026-12-22. Linux, Chromium, mocked cloud, network guard on.
+
+Final files (SHA-256):
+8def1099a00261a6fe57d8fb3282b535f354a3da3691f90e36e63e6a7ae97784  index.html
+7942f398c74c397f4ee4604c740fd9de4979f5c7b92298e0240e0280d5e36dd5  client/app.html
+6f7ca487c0102d673dc81291773937c7fc957a73102c781e01c9000efdda8fc1  client/index.html
+
+== combined full regression (four isolated copies side by side): 62 suites, 2,751 passed, 2 failed
+      FAIL B5 storage fails after the first of two workouts in a bulk import: exactly the saved one is marked, the other stays pending and unmarked  -> (2, [], 'Nothing new to import.')
+      FAIL R4 full storage: the user is told and the old photo is kept  -> Photo updated
+  acct_test                  PASS     38 passed   0 failed  (expected 38)  89s
+  axis140_fixes_test         PASS    110 passed   0 failed  (expected 110)  84s
+  axis140_test               PASS     83 passed   0 failed  (expected 83)  65s
+  backup_quota_test          PASS     36 passed   0 failed  (expected 36)  16s
+  catalog_display_test       PASS    126 passed   0 failed  (expected 126)  67s
+  coachnav_test              PASS     17 passed   0 failed  (expected 17)  9s
+  core_test                  PASS     20 passed   0 failed  (expected 20)  19s
+  dash129_test               PASS    124 passed   0 failed  (expected 124)  52s
+  data_safety_test           PASS    126 passed   0 failed  (expected 126)  293s
+  edit_test                  PASS     11 passed   0 failed  (expected 11)  12s
+  exercise_merge_ui_test     PASS     80 passed   0 failed  (expected 80)  81s
+  followup2_test             PASS     17 passed   0 failed  (expected 17)  56s
+  followup_test              PASS     27 passed   0 failed  (expected 27)  53s
+  gestures129_test           PASS     67 passed   0 failed  (expected 67)  283s
+  guard_selftest             PASS      6 passed   0 failed  (expected 6)  3s
+  heatmap129_test            PASS     35 passed   0 failed  (expected 35)  13s
+  hm3d129_test               PASS     34 passed   0 failed  (expected 34)  29s
+  isolation_audit            PASS      7 passed   0 failed  (expected 7)  0s
+  lib11_regress_test         PASS     18 passed   0 failed  (expected 18)  5s
+  lib11_screens              PASS     24 passed   0 failed  (expected 24)  36s
+  lib11_test                 PASS    183 passed   0 failed  (expected 183)  34s
+  lib121_roundtrip_test      PASS     45 passed   0 failed  (expected 45)  33s
+  lib121_test                PASS     51 passed   0 failed  (expected 51)  8s
+  lib122_isolation_test      PASS     17 passed   0 failed  (expected 17)  11s
+  lib122_sync_test           PASS     26 passed   0 failed  (expected 26)  65s
+  lib122_test                PASS     76 passed   0 failed  (expected 76)  11s
+  lib123_test                PASS     28 passed   0 failed  (expected 28)  51s
+  lib124_test                FAIL     62 passed   1 failed  (expected 63)  124s
+  lib125_test                PASS     24 passed   0 failed  (expected 24)  72s
+  lib126_test                PASS     37 passed   0 failed  (expected 37)  47s
+  lib127_test                PASS     51 passed   0 failed  (expected 51)  136s
+  lib128_integration_test    PASS     17 passed   0 failed  (expected 17)  34s
+  lib128_media_test          PASS     45 passed   0 failed  (expected 45)  90s
+  lib128_mus_test            PASS      7 passed   0 failed  (expected 7)  2s
+  lib128_test                PASS     10 passed   0 failed  (expected 10)  2s
+  lib129_fixes_test          PASS     10 passed   0 failed  (expected 10)  8s
+  lib129_recovery_test       PASS     18 passed   0 failed  (expected 18)  5s
+  lib12_diff_test            PASS     19 passed   0 failed  (expected 19)  9s
+  lib12_test                 PASS     73 passed   0 failed  (expected 73)  15s
+  media_manifest_test        PASS     16 passed   0 failed  (expected 16)  0s
+  navv2_test                 PASS     17 passed   0 failed  (expected 17)  11s
+  p20_regress_test           PASS     10 passed   0 failed  (expected 10)  10s
+  p20_ux_test                PASS     68 passed   0 failed  (expected 68)  34s
+  p21_regress_test           PASS     16 passed   0 failed  (expected 16)  5s
+  p21_ux_test                PASS     26 passed   0 failed  (expected 26)  23s
+  p2pub_test                 PASS     31 passed   0 failed  (expected 31)  33s
+  p5auto_test                PASS     25 passed   0 failed  (expected 25)  44s
+  pers2_test                 PASS     22 passed   0 failed  (expected 22)  24s
+  pers_test                  PASS      9 passed   0 failed  (expected 9)  8s
+  phase20_1_test             PASS     70 passed   0 failed  (expected 70)  30s
+  phase20_test               PASS     68 passed   0 failed  (expected 68)  23s
+  phase21_1_test             PASS     93 passed   0 failed  (expected 93)  18s
+  phase21_test               PASS     97 passed   0 failed  (expected 97)  18s
+  phase22_test               PASS    108 passed   0 failed  (expected 108)  120s
+  progdash_test              PASS     11 passed   0 failed  (expected 11)  11s
+  program_import_test        PASS    136 passed   0 failed  (expected 136)  122s
+  reliab_test                FAIL      8 passed   1 failed  (expected 9)  7s
+  scenario_check             PASS     50 passed   0 failed  (expected 50)  37s
+  start_week_test            PASS     42 passed   0 failed  (expected 42)  47s
+  workflow_test              PASS     23 passed   0 failed  (expected 23)  22s
+      FAIL B5 storage fails after the first of two workouts in a bulk import: exactly the saved one is marked, the other stays pending and unmarked  -> (2, [], 'Nothing new to import.')
+      FAIL R4 full storage: the user is told and the old photo is kept  -> Photo updated
+
+Both failures came from one shortcut added in this work: a save was skipped when the stored text was already identical. No data was wrong (in both cases the data was stored), but the checks count writes. The shortcut was removed instead of changing the tests. That one line is the only app change after the full run; the suites around saving were repeated on the final files:
+  data_safety_test           PASS    126 passed   0 failed  (expected 126)  283s
+  lib124_test                PASS     63 passed   0 failed  (expected 63)  124s
+  reliab_test                PASS      9 passed   0 failed  (expected 9)  7s
+  acct_test                  PASS     38 passed   0 failed  (expected 38)  90s
+  backup_quota_test          PASS     36 passed   0 failed  (expected 36)  17s
+  lib127_test                PASS     51 passed   0 failed  (expected 51)  136s
+  lib125_test                PASS     24 passed   0 failed  (expected 24)  73s
+  lib122_test                PASS     76 passed   0 failed  (expected 76)  11s
+  exercise_merge_ui_test     PASS     80 passed   0 failed  (expected 80)  76s
+  phase22_test               PASS    108 passed   0 failed  (expected 108)  119s
+  lib126_test                PASS     37 passed   0 failed  (expected 37)  46s
+
+== end to end on the final files, PostgreSQL 16 + PostgREST 12.2.3 (sql/e2e127, TL_NEW = this branch)
+E2E 1.2.7: 44 passed, 0 failed, 44 checks
+
+== random two-tab run: 12 runs of 30 adds, edits and deletions in alternating tabs, offline, then both closed; 6 of them repeated on the final files
+0 workouts lost, 0 deleted workouts back
+
+== node --test testkit/tests/*.test.mjs: 8 passed, 0 failed. release_check: clean. Client app rebuilds identically.
