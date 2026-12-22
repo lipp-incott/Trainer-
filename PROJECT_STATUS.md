@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-22 (program import + standard names, week grid and Day labels: approved by the owner and released with PR 27, D-027, D-028)
 
+**Released 2026-12-22 with the owner's approval: start a program in any week** (assign and Change week). Rollback: main 083e9ed, no SQL.
+
 **Released 2026-12-22 with the owner's approval: PR 29** (exercise merge as a variation, shorter catalog, one muscle model) with the review corrections. Rollback: main 414bc9f, no SQL.
 
 **Live now: Library 1.2.9** (released 2026-12-18, PR 21) + 2026-12-21 heat-map updates: front image hotfix (fdc7e36), then the real 3D character (D-022; HANDOFF 2026-12-21). Rollback for the 3D update: main fdc7e36, no SQL. Not verified on real phones.

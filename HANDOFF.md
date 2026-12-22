@@ -47,6 +47,12 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-22, start a program in any week (D-029)
+
+- index.html: `pgRaw`, `pgAssign` (week grid + date), `pgCurS`/`pgCurGo` (Change week on the program card), `pgPut(..., wk)`. Client: `cxCur` in client_overrides.js.
+- Test: testkit/tests/start_week_test.py (42). Copy to another client and "Use again" still start in week 1; use Change week afterwards.
+- Rollback: main 083e9ed, no SQL. Not tested on a real iPhone.
+
 ### 2026-12-22, review of PR 29 (exercise merge, catalog, muscle model)
 
 - Status: visuals and release approved by the owner on 2026-12-22, released with PR 29. Baseline main 414bc9f = rollback target, no SQL.

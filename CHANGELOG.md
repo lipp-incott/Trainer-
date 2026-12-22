@@ -2,6 +2,13 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## Start a program in any week (2026-12-22, owner request)
+
+- Assigning a program with more than one week asks "Start in week" next to the start date. The chosen week begins on that date; the weeks before it are skipped, not marked as done.
+- Program card > Change week: pick the week the client is in now. Logged workouts, the plan and the start date stay; only the existing week offset (`blk.wo`) changes. Before, this was only at the bottom of Timeline > Week details.
+- With a start date in the future, both apps stay on the chosen week until that date.
+- A client with the app sees the new week after the coach shares the program again; the app says so. No SQL.
+
 ## Exercise merge as a variation, muscle model, shorter catalog (2026-12-22, released with PR 29)
 
 - Merge screens rebuilt: pick source and destination, same exercise or a variation, review what moves, undo from Merge history. 241 catalog entries leave the pickers; their history, programs and records stay. Muscle pictures use the approved body-v2 character everywhere.
