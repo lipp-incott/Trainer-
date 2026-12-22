@@ -53,6 +53,10 @@ Trial merge done locally, not pushed. Conflicts: `index.html` in the Settings da
 2. Replace the three `db.clients.find(x=>x.own)` (`hubV0`, `axResumeBar`, `axTools`) with `ownPick()`. The last two do not conflict, so Git gives no warning.
 3. Keep both sides' suites and recount the total, then run `build_client_app.py`.
 
+## Integration with PR 35 (merge backup error)
+
+Not tried out, only compared. Both change the lines around `snap` and `snapAuto`, and both keep working side by side by design: take `snap`, `snapPut`, `snapDrop` and `bkSafe` from PR 35 and `snapAuto` from this PR. The one merged second resolves this and runs `data_safety_test` and `backup_quota_test` on the result.
+
 ## Tests
 
 `testkit/tests/data_safety_test.py`: 70 checks, both real apps in Chromium, a mocked cloud with revision checks and account separation. Results: `raw/`.

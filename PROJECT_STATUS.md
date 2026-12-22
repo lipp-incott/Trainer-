@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-22 (program import + standard names, week grid and Day labels: approved by the owner and released with PR 27, D-027, D-028)
 
-**Waiting for ChatGPT's review, not released: PR 34, personal profile and sync safety** (D-032). Data-loss fix and release blocker for 1.4.0. No SQL. Evidence: docs/data-safety/.
+**Waiting for ChatGPT's review, not released: PR 34, personal profile and sync safety** (D-033). Data-loss fix and release blocker for 1.4.0. No SQL. Evidence: docs/data-safety/.
 
 **Released 2026-12-22 with the owner's approval: start a program in any week** (assign and Change week). Rollback: main 083e9ed, no SQL.
 
