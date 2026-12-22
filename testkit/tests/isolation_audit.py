@@ -6,7 +6,7 @@ from paths import ROOT,HERE
 from p20_common import Checks
 chk=Checks()
 PKG=HERE.parent;files=sorted(HERE.glob('*.py'))+sorted((PKG/'tools').glob('*'))
-KNOWN='clcgjcjitukirxtwhpay.supabase.co';ALLOWED={'127.0.0.1','localhost',KNOWN,'fonts.googleapis.com','fonts.gstatic.com','www.w3.org','example.com'}
+KNOWN='clcgjcjitukirxtwhpay.supabase.co';ALLOWED={'127.0.0.1','localhost',KNOWN,'fonts.googleapis.com','fonts.gstatic.com','www.w3.org','schemas.openxmlformats.org','example.com'}  # the last three are names in XML and examples, never fetched
 txt={f:f.read_text(encoding='utf-8',errors='replace') for f in files if f.suffix in('.py','.js')}
 chk('A1 no service-role / secret key anywhere in the tests or tools',not [f.name for f,t in txt.items() if re.search(r'service_role|sb_secret_|eyJ[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{20,}',t) and f.name not in('isolation_audit.py','release_check.py')],'')
 pw=[f for f,t in txt.items() if f.suffix=='.py' and 'sync_playwright' in t and f.name not in('netguard.py','run_all.py','p20_common.py','paths.py')]

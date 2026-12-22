@@ -47,6 +47,14 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-22, program spreadsheet import, app side (D-027)
+
+- Status: ready for ChatGPT review. Branch `claude/project-thread-awzazc`, baseline main febb673 = rollback target (no SQL). Do not merge without the owner's approval.
+- Changed: index.html (import block, `pgWx`/`pgAt`/`pgWd*` helpers for exact weeks, copy/assign/resize/publish/repair paths), client/app.html (generated, without the importer), build_client_app.py, new `tools/program-import/` (ChatGPT's engine 0.1.0, unmodified), new suite program_import_test.
+- For new code: read a day with `pgAt(program, week, day)`, never `day.ex`, when the program may have exact weeks.
+- Tests: Full regression 2,138 checks across 53 suites pass: 2,137 at once, and 1 (the audit's list of allowed hosts did not know the XML namespace used by the new test workbook) after fixing that list and rerunning the suite. 124 of them are new for the import. docs/program-import/raw/gate.txt. Engine's own tests 15 of 15 (Node 22). WebKitGTK 2.52: import, save, assign and recalculation passed (raw/webkit_check.py); this is Safari's engine family, not iOS Safari.
+- Not run: the owner's real workbook (Claude does not have it), a real iPhone (file picker, keyboard, Files app), Windows, VoiceOver, sql/e2e127 (no SQL or sync change).
+
 ### 2026-12-21, new heat-map character from model202.blend (D-025)
 
 - Status: approved by the owner on 2026-12-21 (face kept, not blurred) and released with PR 25. Baseline main 9f18093 = rollback target (no SQL).

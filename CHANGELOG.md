@@ -2,6 +2,13 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## Program spreadsheet import (2026-12-22, ready for review, not released)
+
+- Programs > Import reads an .xlsx or .csv plan on the device, matches exercises, shows every week for checking and editing, and saves it as a library program. Saving is blocked until every open item is settled.
+- Imported programs keep the exact sets, reps and weights of every week through assigning, copying, resizing and sharing. The program editor gets a week selector for them, and assigning asks for a start date.
+- Update reference weights: the coach enters a new squat, bench or other reference and recalculates chosen future workouts. Started, finished and past workouts and hand-set weights never change.
+- Programs made in the app work as before. No database change. Decision D-027.
+
 ## Library 1.2.9 update — new 3D heat-map character, model202 (2026-12-21, approved by the owner, released with PR 25)
 
 - The heat map shows the owner's `model202.blend`: full-body grey anatomical figure with front and rear muscle fibres, neutral standing pose, no animation. Viewer, one-finger 360 degree rotation, tap, zoom, colours, recovery and volume calculations are unchanged.
