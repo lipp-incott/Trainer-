@@ -1,4 +1,4 @@
-After the glute correction, app commit 9033b22. Only suites that touch the heat map were rerun; the full run in gate_combined.txt is on the version before it.
+After the glute and chin corrections, app commit 5e9b9fa. Only suites that touch the heat map were rerun; the full run in gate_combined.txt is on the version before them.
   release_check PASS (clean)
   isolation_audit            PASS      7 passed   0 failed  (expected 7)  0s
   hm3d129_test               PASS     34 passed   0 failed  (expected 34)  31s
