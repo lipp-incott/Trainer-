@@ -55,6 +55,7 @@ Copy this block for every milestone or transfer:
 - Tests: docs/1.2.9-heatmap-model202/raw/.
 - Not verified: real iPhone or Android (speed, memory, touch feel, stored copy in the home-screen app), VoiceOver, Windows, sql/e2e127 (no sync or database change).
 - Owner correction 2026-12-21: the seat stuck out as a shelf in the side view (already so in the .blend). `reshape_seat()` in the build scales its depth to the `SEAT` profile (0.192 m to 0.152 m behind the hip axis at the peak); the glute / quad colour border on the outer hip is one curve (`HIP`). Only suites touching the heat map were rerun after it (raw/after_seat_fix.txt).
+- Owner correction 2026-12-21 (second): the chin was set back in the .blend; `reshape_face()` moves the middle of the face to the `FACE` profile (chin, lips, under the jaw, nose tip). `--soft-face` builds a blurred-face variant, shown to the owner as an option, not shipped.
 - Known limits: the source pictures are front and rear projections, so fibres are smooth or stretched on the exact side of the thigh, arm and torso; the feet have no fibre detail in the source.
 
 ### 2026-12-21, 1.2.9 owner feedback, combined (gestures D-023 + dashboards D-024)

@@ -8,7 +8,7 @@ Neutral standing pose, no skeleton and no animation. Steps:
   4. write a .glb: quantized + meshopt-compressed geometry, WebP texture, PNG mask (value = 18 * muscle number)
      referenced from materials[0].extras.muscleMask
 The .blend is opened with scripts disabled. Needs Python with: bpy numpy pillow xatlas meshoptimizer
-Usage: python tools/hm3d_build.py model202.blend media/heatmap/body-v2.glb [triangles] [texture] [mask]
+Usage: python tools/hm3d_build.py model202.blend media/heatmap/body-v2.glb [triangles] [texture] [mask] [--soft-face]
 """
 import io
 import json
@@ -23,8 +23,10 @@ import numpy as np
 import xatlas
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
+SOFT = '--soft-face' in sys.argv
+sys.argv = [a for a in sys.argv if a != '--soft-face']
 SRC, OUT = sys.argv[1:3]
 TRIS, TS, MS = (int(a) for a in (sys.argv[3:] + ['60000', '2048', '1024'][len(sys.argv) - 3:]))
 MORD = ['chest', 'delts', 'tri', 'bi', 'fore', 'lats', 'traps', 'lback', 'abs', 'quads', 'hams', 'glutes', 'calves']
@@ -95,7 +97,43 @@ def reshape_seat(me):
     me.update()
 
 
+# Face profile (owner, 2026-12-21): in the .blend the chin is set back and runs straight into the throat.
+# height -> how far forward the middle of the face reaches; heights follow the features in the front picture.
+FACE = {1.535: .0705, 1.542: .078, 1.548: .088, 1.554: .097, 1.560: .1025, 1.567: .1045, 1.574: .103, 1.583: .100, 1.590: .1025,
+        1.596: .1045, 1.602: .1035, 1.608: .105, 1.614: .1085, 1.620: .120, 1.626: .1255, 1.632: .1215, 1.638: .118}
+
+
+def ease(a, lo, hi):
+    t = np.clip((a - lo) / (hi - lo), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def reshape_face(me):
+    c = read(me.vertices, 'co', len(me.vertices) * 3).reshape(-1, 3)
+    x, y, z = c.T
+    zs = np.arange(1.530, 1.6431, .002)
+    now = np.array([-y[(np.abs(x) < .006) & (np.abs(z - h) < .003)].min() for h in zs])
+    d = (np.interp(zs, list(FACE), list(FACE.values())) - now) * np.minimum(ease(zs, 1.530, 1.538), 1 - ease(zs, 1.636, 1.643))
+    g = np.exp(-.5 * (np.arange(-4, 5) / 1.2) ** 2)
+    d = np.convolve(np.pad(d, 4, 'edge'), g / g.sum(), 'valid')
+    nose = ease(z, 1.604, 1.614)  # the nose is narrow, the chin is wide
+    w = (1 - nose) * (1 - ease(np.abs(x), .012, .050)) + nose * (1 - ease(np.abs(x), .006, .022))
+    move = (y < -.03) & (z > zs[0]) & (z < zs[-1]) & (np.abs(x) < .05)
+    c[move, 1] -= (np.interp(z, zs, d) * w)[move]
+    if SOFT:  # mannequin face: the relief of eyes, nose and mouth is averaged over about 8 mm
+        f = np.flatnonzero((y < -.04) & (z > 1.54) & (z < 1.73) & (np.abs(x) < .06))
+        q = c[f]
+        m = (1 - ease(np.hypot(q[:, 0] / .048, (q[:, 2] - 1.64) / .072), .7, 1.0)).astype(np.float32)
+        o = q[:, 1].copy()
+        for i in np.flatnonzero(m):
+            e = np.exp(-((q[:, 0] - q[i, 0]) ** 2 + (q[:, 2] - q[i, 2]) ** 2) / (2 * .008 ** 2))
+            c[f[i], 1] = o[i] + m[i] * ((e * o).sum() / e.sum() - o[i])
+    me.vertices.foreach_set('co', c.ravel())
+    me.update()
+
+
 reshape_seat(hi.data)
+reshape_face(hi.data)
 sink(hi.data)
 
 
@@ -184,6 +222,19 @@ def regions(view):
     b.colorspace_settings.name = 'Non-Color'
     return b
 
+
+if SOFT:  # and their drawing in the front picture is blurred; the muscle lines around the face stay
+    front = bpy.data.images['ref.png']
+    f = TMP / 'face.png'
+    f.write_bytes(front.packed_file.data)
+    pic = Image.open(f).convert('RGB')
+    yy, xx = np.mgrid[:pic.height, :pic.width]
+    m = Image.fromarray(np.uint8(255 * (1 - ease(np.hypot((xx - 512) / 45, (yy - 142) / 66), .72, 1.0))))
+    pic.paste(pic.filter(ImageFilter.GaussianBlur(9)), (0, 0), m)
+    pic.save(f)
+    for n in hi.data.materials[0].node_tree.nodes:
+        if n.type == 'TEX_IMAGE' and n.image == front:
+            n.image = bpy.data.images.load(str(f))
 
 mat = hi.data.materials[0]
 nt = mat.node_tree
