@@ -23,7 +23,9 @@ def scenario(b,url):
     pg.goto(B+url);pg.wait_for_timeout(1500)
     st={}
     st['grid']=json.loads(pg.evaluate(GRID))
-    pg.evaluate(STAGE1);pg.wait_for_timeout(400);st['assigned']=json.loads(pg.evaluate(NORM))
+    pg.evaluate(STAGE1);pg.wait_for_timeout(400);
+    # a block now asks for the week and the start date; week 1 and today are preselected and must give the same result as before Phase 20
+    pg.evaluate("(()=>{const x=[...document.querySelectorAll('.sh button')].find(x=>x.innerText=='Assign program');x&&x.click()})()");pg.wait_for_timeout(400);st['assigned']=json.loads(pg.evaluate(NORM))
     pg.evaluate("startP(0,2)");pg.wait_for_timeout(500);st['started']=json.loads(pg.evaluate(NORM))
     pg.evaluate("()=>{const c=ownC();c.sessions.at(-1).fin=true;sv();R()}")
     pg.evaluate("pgAssign(window.__B,ownC().id)");pg.wait_for_timeout(300);pg.evaluate("(()=>{const m=document.querySelector('#mo');m&&m.click()})()");pg.wait_for_timeout(400);st['replaced']=json.loads(pg.evaluate(NORM))
