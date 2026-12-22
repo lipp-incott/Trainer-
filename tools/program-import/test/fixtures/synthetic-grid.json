@@ -1,0 +1,407 @@
+{
+  "file": "synthetic.xlsx",
+  "sheets": [
+    {
+      "name": "Start here",
+      "cells": {
+        "A1": {
+          "v": "SYNTHETIC Strength Program",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "A2": {
+          "v": "Units",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "B2": {
+          "v": "pounds",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "A3": {
+          "v": "Squat",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "B3": {
+          "v": "250",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "A4": {
+          "v": "OPTIONAL FOURTH DAY",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "A5": {
+          "v": "Exercise",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "B5": {
+          "v": "Sets × reps",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "C5": {
+          "v": "% reference",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "D5": {
+          "v": "Target lb",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "E5": {
+          "v": "RPE cap",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "F5": {
+          "v": "Rest",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "G5": {
+          "v": "Actual lb / reps",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "H5": {
+          "v": "Actual RPE",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "I5": {
+          "v": "Notes",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "A6": {
+          "v": "Shoulder press — omit",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "B6": {
+          "v": "Already scheduled",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "A7": {
+          "v": "Cable row",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "B7": {
+          "v": "2×12",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "D7": {
+          "v": "Select",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "E7": {
+          "v": "7",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "F7": {
+          "v": "60 sec",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "I7": {
+          "v": "Optional technique",
+          "f": null,
+          "t": "str",
+          "z": null
+        }
+      },
+      "merges": []
+    },
+    {
+      "name": "Program",
+      "cells": {
+        "A1": {
+          "v": "WEEK 1 · VOLUME",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "A2": {
+          "v": "MONDAY · coached · Date: ______",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "A3": {
+          "v": "Exercise",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "B3": {
+          "v": "Sets × reps",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "C3": {
+          "v": "% reference",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "D3": {
+          "v": "Target lb",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "E3": {
+          "v": "RPE cap",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "F3": {
+          "v": "Rest",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "G3": {
+          "v": "Actual lb / reps",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "H3": {
+          "v": "Actual RPE",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "I3": {
+          "v": "Notes",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "A4": {
+          "v": "Low-bar squat",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "B4": {
+          "v": "4×5",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "C4": {
+          "v": 0.73,
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "D4": {
+          "v": 185,
+          "f": "=ROUND('Start here'!$B$3*C4/5,0)*5",
+          "t": "str",
+          "z": null
+        },
+        "E4": {
+          "v": "7",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "F4": {
+          "v": "3–4 min",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "G4": {
+          "v": "200",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "I4": {
+          "v": "Brace",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "A5": {
+          "v": "Ab wheel",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "B5": {
+          "v": "2×6–10",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "D5": {
+          "v": "BW",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "E5": {
+          "v": "7",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "F5": {
+          "v": "60 sec",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "I5": {
+          "v": "Control",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "A6": {
+          "v": "WEEK 2 · RECOVERY",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "A7": {
+          "v": "MONDAY · coached · Date: 2/4",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "A8": {
+          "v": "Exercise",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "B8": {
+          "v": "Sets × reps",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "C8": {
+          "v": "% reference",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "D8": {
+          "v": "Target lb",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "E8": {
+          "v": "RPE cap",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "F8": {
+          "v": "Rest",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "G8": {
+          "v": "Actual lb / reps",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "H8": {
+          "v": "Actual RPE",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "I8": {
+          "v": "Notes",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "A9": {
+          "v": "Low-bar squat — single",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "B9": {
+          "v": "Build to 1×1",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "D9": {
+          "v": "Select",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "E9": {
+          "v": "8–9",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "F9": {
+          "v": "3–5 min",
+          "f": null,
+          "t": "str",
+          "z": null
+        },
+        "I9": {
+          "v": "Technique",
+          "f": null,
+          "t": "str",
+          "z": null
+        }
+      },
+      "merges": []
+    }
+  ]
+}

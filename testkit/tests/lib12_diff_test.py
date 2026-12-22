@@ -29,6 +29,7 @@ def get(b,url):
 with sync_playwright() as p:
     b=p.chromium.launch()
     c0,p0,r0=get(b,B+'_before11.html');c1,p1,r1=get(b,B+'index.html')
+    for k in('ins','sum'):r0[k]=json.loads(json.dumps(r0[k],ensure_ascii=False).replace('Pull Up','Pull-Up')) # the catalog's standard name on screen; every other value stays compared as it is
     for k in r0:chk('DIFF %s identical between Library 1.1 and 1.2 for exercises without variations'%k,r0[k]==r1[k],(str(r0[k])[:200],str(r1[k])[:200]))
     chk('DIFF data not trivially empty (PRs, series, recommendations present)',len(r1['pr'])>5 and len(r1['an'])==6 and len(r1['ser'][0])==12,[len(r1['pr']),len(r1['an'])])
     # existing names in unmigrated history still show the same

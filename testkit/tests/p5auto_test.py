@@ -182,7 +182,7 @@ with sync_playwright() as p:
     chk('link saved as coached',C.evaluate("JSON.parse(localStorage.getItem('tlc_link')).coach")==True)
     C.evaluate("setTab('train')");C.wait_for_timeout(400);t=T(C);C.evaluate("setTab('home')");C.wait_for_timeout(300);tq=T(C);C.evaluate("setTab('train')");C.wait_for_timeout(300);chk('personal app shows Qian and trainer program',('Qian' in tq) and 'From your trainer' in t and 'Strength Block' in t,t[:500])
     chk('joined notice shown once',C.evaluate("localStorage.getItem('tlc_joined')")is None)
-    chk('current week highlighted',('Week 2 · now' in t),t[:600])
+    chk('current week highlighted',('Week 2 of ' in t and 'Current week' in t),t[:600])
     C.screenshot(path=str(OUT/'p5_client_home.png'))
     # start Push from the trainer's plan
     C.click("button.stc:has-text('Push')");C.wait_for_timeout(800)
@@ -198,7 +198,7 @@ with sync_playwright() as p:
     # body weight + goal
     C.evaluate("()=>{const c=db.clients[0];c.bw.push({d:'%s',w:'181.5'});c.gd=4;c.goal='Get stronger';sv()}"%today.isoformat());C.wait_for_timeout(3500)
     chk('shared state uploaded',('L1' in M.cs) and M.cs['L1']['data']['bw'][-1]['w']=='181.5' and M.cs['L1']['data']['gd']==4,M.cs)
-    chk('private fields not uploaded',all(k in ('bw','gd','tg','goal') for k in M.cs['L1']['data']) )
+    chk('private fields not uploaded',all(k in ('bw','gd','tg','goal','op') for k in M.cs['L1']['data']) )
     # coach sees it automatically
     A.evaluate("clgFetch()");A.wait_for_timeout(2500)
     ss=A.evaluate("db.clients[0].sessions");s=next((x for x in ss if x['id']=='cl_'+lg[0]['id']),None)

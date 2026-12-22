@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Program import browser smoke test</title>
+<h1>Local program import smoke test</h1><p>Choose a workbook. Only aggregate counts are displayed. No files are uploaded or saved.</p>
+<input id="file" type="file" accept=".xlsx,.csv"><pre id="result"></pre>
+<script type="module">
+import {readProgramFile} from '../reader.js';
+import {interpretProgram} from '../engine.js';
+const result=document.querySelector('#result');
+document.querySelector('#file').addEventListener('change',async e=>{
+ try{
+ const g=await readProgramFile(e.target.files[0]),p=interpretProgram(g),days=p.weeks.flatMap(w=>w.days),rows=days.flatMap(d=>d.rows),percent=rows.filter(r=>r.load.kind==='percent');
+ result.textContent=JSON.stringify({weeks:p.weeks.length,days:days.length,rows:rows.length,percent:percent.length,cacheMatches:percent.filter(r=>r.load.value===r.load.cached).length,optionalDays:p.optionalDays.length,errors:p.issues.filter(i=>i.level==='error').length,warnings:p.issues.filter(i=>i.level==='warn').length},null,2);
+ }catch(e){result.textContent='Import failed: '+e.message}
+});
+</script></html>

@@ -9,7 +9,7 @@ def run(b,kind):
     pg.evaluate(SEED);pg.wait_for_timeout(600)
     pg.evaluate("()=>{const b=OWN().prg.blk;delete b.goal;delete b.wn;sv();R()}")
     t=ST();chk(K+'M1 old block (no goal/notes) renders profile card',('Block 1' in t) and 'weeks left' in t and 'Strength Block' in t,t[:400])
-    pg.evaluate("pgTl(OWN().id)");pg.wait_for_timeout(500);t=SHT();chk(K+'M3 timeline sheet shows block and legend',('Block 1' in t) and 'progression paused' in t,t[:300]);pg.evaluate("shClose()")
+    pg.evaluate("pgTl(OWN().id);document.querySelector('.wko').open=true");pg.wait_for_timeout(500);t=SHT();chk(K+'M3 timeline sheet shows block and legend',('Block 1' in t) and 'progression paused' in t,t[:300]);pg.evaluate("shClose()")
     pg.evaluate("pgWeek(OWN().id,2)");pg.wait_for_timeout(500);t=SHT();chk(K+'M4 week view has focus field and exercises',('focus for this week' in t.lower()) and 'Bench' in t,t[:300]);pg.evaluate("shClose()")
     old=json.loads(open(FIX/'coach-before-phase20.html',encoding='utf-8').read().split('const PHT=')[1].split(';\n')[0].replace("'",'"').replace('{n:','{"n":').replace(',s:',',"s":').replace(',c:',',"c":').replace(',d:',',"d":').replace(',nop:',',"nop":').replace('vp:','"vp":').replace('ip:','"ip":').replace('rp:','"rp":').replace('rir:','"rir":').replace('rest:','"rest":').replace('hyp:','"hyp":').replace(',str:',',"str":').replace(',end:',',"end":').replace(',pow:',',"pow":').replace(',dl:',',"dl":').replace(',rec:',',"rec":')) if False else None
     base_old=json.loads(pg.evaluate("JSON.stringify(Object.fromEntries(['hyp','str','end','pow','dl','rec'].map(k=>[k,PHT[k]])))"))

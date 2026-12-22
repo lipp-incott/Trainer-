@@ -2,6 +2,21 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## Standard exercise names, week grid, Day 1/2/3 (2026-12-22, released with PR 27)
+
+- 292 of the 924 catalog exercises show a clearer standard name in both apps. Only the display changes: stored names, ids, aliases, variations, history, records and pictures stay. The coach's own names stay as written. Search finds the new and the old name.
+- A chest-supported row in a spreadsheet is never matched by itself. The coach picks cable, machine, dumbbell or barbell, a library exercise, a custom one, or leaves it out.
+- The coloured timeline is replaced by a week grid in both apps: Week X of Y, phase, finished workouts counted from real logs, tap a week, Previous / Next at the thumb. More than 16 weeks are shown in pages.
+- Imported workouts are called Day 1, Day 2, Day 3 with the training focus below. The name from the file, its weekday and the planned date stay stored.
+- Importer, exact weeks, recalculation and their protections are unchanged. No database change. Decision D-028.
+
+## Program spreadsheet import (2026-12-22, released with PR 27)
+
+- Programs > Import reads an .xlsx or .csv plan on the device, matches exercises, shows every week for checking and editing, and saves it as a library program. Saving is blocked until every open item is settled.
+- Imported programs keep the exact sets, reps and weights of every week through assigning, copying, resizing and sharing. The program editor gets a week selector for them, and assigning asks for a start date.
+- Update reference weights: the coach enters a new squat, bench or other reference and recalculates chosen future workouts. Started, finished and past workouts (also earlier days of this week) and hand-set weights never change; the cloud is checked first, and without an answer nothing is recalculated or shared.
+- Programs made in the app work as before. No database change. Decision D-027.
+
 ## Library 1.2.9 update — new 3D heat-map character, model202 (2026-12-21, approved by the owner, released with PR 25)
 
 - The heat map shows the owner's `model202.blend`: full-body grey anatomical figure with front and rear muscle fibres, neutral standing pose, no animation. Viewer, one-finger 360 degree rotation, tap, zoom, colours, recovery and volume calculations are unchanged.

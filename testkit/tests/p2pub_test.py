@@ -136,13 +136,13 @@ with sync_playwright() as p:
     def cpage(email,pw):
         pg=newpage(B+'client/index.html');pg.fill('#em',email);pg.fill('#pw',pw);pg.click('button.pr');pg.wait_for_timeout(3500);return pg
     C=cpage('qian@x.com','qianpass12')
-    C.evaluate("setTab('train')");C.wait_for_timeout(400);t=T(C);chk('client app shows program and current week',('From your trainer' in t) and 'Strength Block' in t and 'Week 2 · now' in t,t[:400])
+    C.evaluate("setTab('train')");C.wait_for_timeout(400);t=T(C);chk('client app shows program and current week',('From your trainer' in t) and 'Strength Block' in t and 'Week 2 of ' in t and 'Current week' in t,t[:400])
     chk('current week workouts listed',('Push' in t) and 'Pull' in t)
     chk('phase pill and goal shown',('Hypertrophy' in t) and 'Build volume' in t,t[:500])
     chk('upcoming session shown, old and cancelled not',('Upper body' in t) and 'Old' not in t and 'Cancelled' not in t,t[:700])
     chk('client never sees private data',('PRIVATE' not in t) and 'knee' not in t and 'SECRET' not in t)
     C.screenshot(path=str(OUT/'pub_client_home.png'))
-    C.click("button:has-text('Week 3')");C.wait_for_timeout(300);C.click("button.stc:has-text('Push')");C.wait_for_timeout(700)
+    C.click("button[aria-label='Next week']");C.wait_for_timeout(300);C.click("button.stc:has-text('Push')");C.wait_for_timeout(700)
     s0=C.evaluate("db.clients[0].sessions.at(-1)");chk('week 3 workout started with week 3 weights',s0['ex'][0]['n']=='Bench Press' and s0['ex'][0]['sl'][-1]['w']=='110',s0 and s0['ex'][0]['sl'])
     chk('notes and superset kept',s0['ex'][0]['note']=='Pause on chest' and s0['ex'][0]['rest']==90 and s0['ex'][1].get('gp')=='gA',s0['ex'][:2])
     # republish: change a workout
@@ -150,7 +150,7 @@ with sync_playwright() as p:
     chk('coach sees unshared changes warning',('program changes that are not shared yet' in T(A)),T(A)[-300:])
     A.click("button:has-text('Share latest changes')");A.wait_for_timeout(400);A.click("button:has-text('Share now')");A.wait_for_timeout(1200)
     chk('republish: only changed workouts are new (4 pull days)',len(M.calls)==2 and sum(1 for r in M.rows if r['version']==2)==4 and sum(1 for r in M.rows if not r['superseded'])==8,[ (r['key'],r['version'],r['superseded']) for r in M.rows][:12])
-    C.evaluate("cxLoadRx()");C.wait_for_timeout(1200);C.evaluate("ensureOwn().sessions.forEach(x=>{x.fin=true});go('hub');setTab('train')");C.wait_for_timeout(500);C.click("button:has-text('Week 2')");C.wait_for_timeout(300);C.click("button.stc:has-text('Pull')");C.wait_for_timeout(700)
+    C.evaluate("cxLoadRx()");C.wait_for_timeout(1200);C.evaluate("ensureOwn().sessions.forEach(x=>{x.fin=true});go('hub');setTab('train')");C.wait_for_timeout(500);C.click("button[aria-label='Previous week']");C.wait_for_timeout(300);C.click("button.stc:has-text('Pull')");C.wait_for_timeout(700)
     s1=C.evaluate("db.clients[0].sessions.at(-1)");chk('client sees updated weight after refresh',s1['ex'][0]['n']=='Squat' and s1['ex'][0]['sl'][-1]['w']=='145',s1['ex'])
     # stop sharing
     A.evaluate("shClose();invS()");A.wait_for_timeout(900);A.click("button:has-text('Stop sharing the program')");A.wait_for_timeout(400);A.click(".dlgb button:has-text('Stop sharing')");A.wait_for_timeout(1000)

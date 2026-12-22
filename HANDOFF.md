@@ -47,6 +47,22 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-22, standard names, week grid, Day labels (PR 28 into PR 27, D-028)
+
+- Status: approved by the owner on 2026-12-22 and released with PR 27. No SQL.
+- Where: index.html, client_overrides.js (client card), tools/catalog-display/ (ChatGPT's source plus embed.py). How it works: docs/program-import/APP_INTEGRATION.md, last section.
+- Tests: final run 2,276 passed, 0 failed, 54 suites (docs/program-import/raw/gate.txt). New suite catalog_display_test. Tests that expected the old labels or timeline were adapted.
+- Not verified: a real iPhone, the owner's workbook, Windows, VoiceOver, live Supabase.
+- Rollback: main febb673.
+
+### 2026-12-22, program spreadsheet import, app side (D-027)
+
+- Status: approved by ChatGPT and the owner, released with PR 27 on 2026-12-22. Hashes, publishing steps and rollback: docs/program-import/RELEASE.md. Test version: tools/program-import/build_test_version.py. Branch `claude/project-thread-awzazc`, baseline main febb673 = rollback target (no SQL). Do not merge without the owner's approval.
+- Changed: index.html (import block, `pgWx`/`pgAt`/`pgWd*` helpers for exact weeks, copy/assign/resize/publish/repair paths), client/app.html (generated, without the importer), build_client_app.py, new `tools/program-import/` (ChatGPT's engine 0.1.0, unmodified), new suite program_import_test.
+- For new code: read a day with `pgAt(program, week, day)`, never `day.ex`, when the program may have exact weeks.
+- Tests: full regression after the review corrections, 2,150 checks across 53 suites, 0 failed; 136 of them are the import suite (K: past dates, L: stale client state). docs/program-import/raw/gate.txt. Engine's own tests 15 of 15 (Node 22). WebKitGTK 2.52: import, save, assign and recalculation passed again on the corrected build (raw/webkit_check.py); this is Safari's engine family, not iOS Safari.
+- Not run: the owner's real workbook (Claude does not have it), a real iPhone (file picker, keyboard, Files app), Windows, VoiceOver, sql/e2e127 (no SQL change).
+
 ### 2026-12-21, new heat-map character from model202.blend (D-025)
 
 - Status: approved by the owner on 2026-12-21 (face kept, not blurred) and released with PR 25. Baseline main 9f18093 = rollback target (no SQL).
@@ -62,7 +78,7 @@ Copy this block for every milestone or transfer:
 
 - Status: ready for final ChatGPT review, PR 23 (`claude/project-thread-1zf8qo` into `main`), contains PR 24. Do not merge without the owner's approval.
 - Review correction applied: a system touchcancel during an exercise drag (`dgC`) or card drag (`lyDrop`) discards the move; tested with real touch input (gestures129_test, dash129_test L9).
-- Tests: docs/1.2.9-owner-feedback/gate_combined.txt, 2,012 passed, 0 failed. Database suites not run (no SQL or sync change).
+- Tests: docs/1.2.9-owner-feedback/gate_combined.txt, 2,012 passed, 0 failed. Database suites not run (no SQL change).
 - Needs a real iPhone: swipes in Safari and the home-screen app, over set fields with the keyboard open, from both screen edges; hold-and-drag of cards and exercises; the 3D body next to tab swipes.
 - For new code: take a touch with `gxCancel(name)`, listen for `gxclaim`, mark own-gesture areas `data-gesture="own"`. Rollback: main 9c7ca53, no SQL.
 

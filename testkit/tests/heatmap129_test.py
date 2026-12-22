@@ -63,7 +63,7 @@ with sync_playwright() as p:
     shot(P,'01-recovery')
     P.evaluate("document.querySelector('.hmvw[data-v=front] polygon[data-k=chest]').dispatchEvent(new MouseEvent('click',{bubbles:true}))");P.wait_for_timeout(250)
     t=P.locator('#rr_chest .mdet').inner_text() if P.locator('#rr_chest .mdet').count() else ''
-    chk('tapping a muscle on the map selects it and shows status, last trained, direct/indirect sets, trend, exercises and workouts',P.evaluate("HM.rs")=='chest' and all(x.lower() in t.lower() for x in ['High fatigue','Last trained','3 direct · 0 indirect sets','Fatigue rising','Barbell Bench Press','recent workouts']),t)
+    chk('tapping a muscle on the map selects it and shows status, last trained, direct/indirect sets, trend, exercises and workouts',P.evaluate("HM.rs")=='chest' and all(x.lower() in t.lower() for x in ['High fatigue','Last trained','3 direct · 0 indirect sets','Fatigue rising','Bench Press','recent workouts']),t)
     chk('the selected muscle is outlined and the others are dimmed',P.evaluate("document.querySelector('.hmvw polygon[data-k=chest]').getAttribute('stroke')")=='#fff' and P.evaluate("document.querySelector('.hmvw polygon[data-k=quads]').getAttribute('opacity')")=='.38')
     shot(P,'02-selected')
     P.evaluate("document.querySelector('#rr_chest .mrb').click()");P.wait_for_timeout(200)

@@ -46,6 +46,7 @@
   "phase21_1_test": 93,
   "phase21_test": 97,
   "phase22_test": 108,
+  "program_import_test": 136,
   "progdash_test": 11,
   "release_check": 1,
   "reliab_test": 9,
@@ -54,7 +55,8 @@
   "heatmap129_test": 35,
   "hm3d129_test": 34,
   "dash129_test": 124,
-  "gestures129_test": 67
+  "gestures129_test": 67,
+  "catalog_display_test": 126
  },
- "total": 2012
+ "total": 2278
 }
