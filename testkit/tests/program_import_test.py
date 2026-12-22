@@ -206,6 +206,27 @@ with sync_playwright() as p:
     E("pgTl('c1')");pg.wait_for_timeout(200);chk('I8 a tested max or profile change never recalculates by itself',E("(()=>{const a=JSON.stringify(db.clients[0].prg);db.clients[0].tm=[{n:'Squat',w:500,d:td()}];sv();return JSON.stringify(db.clients[0].prg)===a})()"));E("while(SH.length)shClose()")
     chk('I9 starting the next block copies the exact weeks and their percentage data',E("(()=>{const p=db.clients[0].prg,a=%s(p);pgNextBlk('c1');pgNbGo();const q=db.clients[0].prg;return q.id!==p.id&&JSON.stringify(%s(q))===JSON.stringify(a)&&db.clients[0].pgh.at(-1).id===p.id})()"%(sig,sig)));pg.wait_for_timeout(300)
     E("pgRefS('',1)");pg.wait_for_timeout(500);pg.fill("input[aria-label='New Deadlift in lb']",'400');pg.dispatch_event("input[aria-label='New Deadlift in lb']",'change');pg.wait_for_timeout(300);chk('I10 a library program: all weeks can be recalculated','Recalculate 16 workouts' in T(),T()[-200:])
+    # ---------- J both real apps: share, client starts, coach recalculates, shares again ----------
+    lib=tpl()[1];M.pws['coach@x.com']='coachpass1';M.pws['ana@x.com']='anapass123';sc=sess('coach@x.com');M.coach.add('uid-1');sess('ana@x.com')
+    M.links['k']={'id':'L1','coach':'uid-1','local':'c1','name':'Ana Test','auth':None,'status':'invited'};M.toks['ct']='L1'
+    def app(url,init=None,args=None):
+        c=b.new_context(viewport={'width':390,'height':844});c.route('https://clcgjcjitukirxtwhpay.supabase.co/**',handler);q=c.new_page();q.on('pageerror',lambda e:errs.append(str(e)));q.goto(B+url)
+        if init:q.evaluate(init,args);q.reload()
+        q.wait_for_timeout(900);return q
+    A=app('index.html','([d,s])=>{localStorage.clear();localStorage.setItem("trainerlog1",JSON.stringify(d));localStorage.setItem("tlp",JSON.stringify({mig1:1}));localStorage.setItem("tl_sb",JSON.stringify({at:s.access_token,rt:s.refresh_token,exp:Date.now()+3600000,uid:"uid-1",email:"coach@x.com"}))}',[{'clients':[{'id':'c1','name':'Ana Test','goal':'','inj':'','nt':'','bw':[],'sessions':[]}],'tpl':[lib]},sc])
+    A.evaluate("()=>{const t=db.tpl[0];pgPut('c1',t.name,t.days,t.id,t.blk,1)}");A.wait_for_timeout(300)
+    def share():
+        A.evaluate("()=>{while(SH.length)shClose();view={t:'client',id:'c1',tab:'train'};R();invS()}");A.wait_for_timeout(1000);A.click("button:has-text('Share program with client'),button:has-text('Share latest changes')");A.wait_for_timeout(300);A.click("button:has-text('Share now')");A.wait_for_timeout(1200)
+    share();call=M.calls[-1];s0=json.dumps(call)
+    chk('J1 shared through the real button: 48 workouts, no import data or reference values',len(call['p_items'])==48 and '"imp"' not in s0 and '"refs"' not in s0 and 'Program!' not in s0 and 'per hand' not in s0)
+    C=app('client/index.html');C.evaluate("localStorage.setItem('tlc_inv','ct')");C.reload();C.wait_for_timeout(600);C.fill('#em','ana@x.com');C.fill('#pw','anapass123');C.click('button.pr');C.wait_for_timeout(3500);C.evaluate("setTab('train')");C.wait_for_timeout(600)
+    rx="(k,i)=>{const L=cxRowsWk(k);const r=L.find(x=>x.day_name.startsWith('Monday'));return r.exercises[i].w}";w1=C.evaluate("(%s)(1,0)"%rx);w9=C.evaluate("(%s)(9,0)"%rx)
+    chk('J2 the client app shows different numbers per week',C.evaluate("CXA.rx.length")==48 and w1!=w9 and w1==call['p_items'][0]['exercises'][0]['w'],(w1,w9))
+    C.evaluate("startRx(cxRowsWk(1).find(x=>x.day_name.startsWith('Monday')).key)");C.wait_for_timeout(400);mine="JSON.stringify(ensureOwn().sessions.find(s=>s.prx))";m0=C.evaluate(mine)
+    A.evaluate("()=>{while(SH.length)shClose();pgRefS('c1',-1)}");A.wait_for_timeout(600);A.fill("input[aria-label='New Squat in lb']",'340');A.dispatch_event("input[aria-label='New Squat in lb']",'change');A.wait_for_timeout(300);A.click('#prgo');A.wait_for_timeout(200);A.click(".dlgb button:has-text('Recalculate')");A.wait_for_timeout(500)
+    C.evaluate("cxLoadRx()");C.wait_for_timeout(500);chk('J3 nothing reaches the client until the coach shares again',C.evaluate("(%s)(9,0)"%rx)==w9)
+    share();C.evaluate("cxLoadRx()");C.wait_for_timeout(800);n9=C.evaluate("(%s)(9,0)"%rx)
+    chk('J4 after sharing, future workouts show the new weights; the workout open on the client phone keeps its old ones',float(n9)>float(w9) and C.evaluate(mine)==m0,(w9,n9))
     chk('Z1 no JavaScript errors',not errs,errs[:5])
     b.close()
 print('%d checks: %d failed'%(len(H.res),sum(1 for x in H.res if x.startswith('FAIL'))))
