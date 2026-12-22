@@ -2,6 +2,7 @@
  "note": "passing checks expected per suite (written by run_all.py --write-expected)",
  "suites": {
   "acct_test": 38,
+  "backup_quota_test": 36,
   "build_client_app": 1,
   "catalog_display_test": 126,
   "coachnav_test": 17,

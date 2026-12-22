@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-22 (program import + standard names, week grid and Day labels: approved by the owner and released with PR 27, D-027, D-028)
 
+**Ready for the owner's approval: merge backup on a large account** (D-032). Based on main c8d3669, not merged, not published.
+
 **Released 2026-12-22 with the owner's approval: start a program in any week** (assign and Change week). Rollback: main 083e9ed, no SQL.
 
 **Released 2026-12-22 with the owner's approval: PR 29** (exercise merge as a variation, shorter catalog, one muscle model) with the review corrections. Rollback: main 414bc9f, no SQL.
