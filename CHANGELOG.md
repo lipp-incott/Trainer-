@@ -2,6 +2,12 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## Exercise merge as a variation, muscle model, shorter catalog (PR 29, not released)
+
+- Merge screens rebuilt: pick source and destination, same exercise or a variation, review what moves, undo from Merge history. 241 catalog entries leave the pickers; their history, programs and records stay. Muscle pictures use the approved body-v2 character everywhere.
+- Review corrections: a client workout logged under the old name is compared with its own plan again after a merge (it was compared with the standard exercise); a late workout under a name from the library update keeps its variation after a merge; "Undo last merge" is now "Undo last rename" with the names; the review step opens at the top; 44 px buttons; variation names in any script.
+- No SQL.
+
 ## Standard exercise names, week grid, Day 1/2/3 (2026-12-22, released with PR 27)
 
 - 292 of the 924 catalog exercises show a clearer standard name in both apps. Only the display changes: stored names, ids, aliases, variations, history, records and pictures stay. The coach's own names stay as written. Search finds the new and the old name.
