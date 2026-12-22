@@ -2,6 +2,18 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## 1.4.0 Axis redesign (2026-12-22, ready for ChatGPT's final review, not released)
+
+- New look in both apps and the client login page: graphite and mint, dark only, system font (no request to Google Fonts any more).
+- Coach tabs: Today, Clients, Programs, Library, More. Calendar opens from Today and More. My Training, imports, name merging, backup and Settings are under More.
+- An open client has its own bar: All clients, the client's name, and Overview, Training, Log, Progress, Details. The bar stays reachable under summaries, editors and history. Leaving a form with unsaved text asks first. Targets is inside Progress. Archive, delete and status are in Details.
+- Personal tabs (My Training and the client app): Today, Training, History, Progress, Profile.
+- Workout screen: sets are logged on the page, with last time next to each set. Pause, Add exercise and Finish are at the bottom. Pause shows the tabs again and changes nothing in the workout; Resume is offered on the other pages. A tap on the name still opens the full logger.
+- Add exercises: several at once, kept while searching and filtering, reviewed in order before adding. Also in the program editor. Replace is still one tap.
+- A repeated workout shows its planned sets before it is opened (it said "0 of 0 sets"), and the workout page counts volume only from finished sets.
+- Fixed, also on the live version: moving from reps to weight within 30 ms could put the weight into the reps field. The delayed "select all" of the first field took the focus back.
+- Unchanged: stored data, calculations, sync, backup and restore, exercise names and history. No SQL. Decision D-030.
+
 ## Start a program in any week (2026-12-22, owner request)
 
 - Assigning a program with more than one week asks "Start in week" next to the start date. The chosen week begins on that date; the weeks before it are skipped, not marked as done.

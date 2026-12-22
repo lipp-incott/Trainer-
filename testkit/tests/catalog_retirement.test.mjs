@@ -27,7 +27,7 @@ for(const path of ['index.html','client/app.html']){
   assert.deepEqual(Array.from(vm.runInContext("libF().map(x=>x.n)",env)),['Bench Press','Incline Bench Press']);
   assert(src.includes('PD.filter(x=>!exRetired(x.n)'));
   assert(src.includes('const ex=q&&!exRetired(PQ)&&!emHidden(PQ)'));
-  assert(src.includes('PSEL=PSEL.filter(n=>!exRetired(n)'));
+  assert(src.includes('const L=PSEL.filter(n=>!exRetired(n)'));
   assert(src.includes('if(exRetired(n)||exRetired(norm(n)))'));
   assert(src.includes("if(['quads','hams','glutes','calves'].includes(k))return'legs'"));
   if(path==='index.html'){

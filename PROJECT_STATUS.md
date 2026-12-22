@@ -1,6 +1,8 @@
 # Trainer Log — Project status
 
-Last updated: 2026-12-22 (program import + standard names, week grid and Day labels: approved by the owner and released with PR 27, D-027, D-028)
+Last updated: 2026-12-22 (1.4.0 Axis ready for review; program import + standard names, week grid and Day labels: approved by the owner and released with PR 27, D-027, D-028)
+
+**Ready for ChatGPT's final review 2026-12-22: 1.4.0 Axis redesign** (D-030), branch `claude/project-thread-p6r9lq` (continues `release/1.4.0-axis`), draft PR into `main`. Not merged, not published. No SQL. Tests: docs/1.4.0-axis/gate.txt. Not tested: a real iPhone, live Supabase, Windows. Rollback after a release: main c8d3669.
 
 **Released 2026-12-22 with the owner's approval: start a program in any week** (assign and Change week). Rollback: main 083e9ed, no SQL.
 

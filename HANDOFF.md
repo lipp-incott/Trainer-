@@ -47,6 +47,17 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-22, 1.4.0 Axis redesign (D-030)
+
+- Status: ready for ChatGPT's final review. Do not merge or publish before it. Branch `claude/project-thread-p6r9lq`, which continues `release/1.4.0-axis` (a2466db). Baseline and rollback: main c8d3669, no SQL.
+- Changed: index.html, client/app.html (generated), client/index.html (colours only). Styles: the block "1.4.0 Axis" at the end of the style sheet. Code: the block starting at `AXV`: `axScope` (which client is open), `axFocus` (is the workout screen showing), `axDock` (draws the bottom bar), `axWork` / `axX` (workout page), `axTrain`, `axDet`, `axNext`, `axMoreV`; the picker is `pickS`, `pkNew`, `pkRev`, `pkAdd`.
+- For new code: read the open workout with `axOpen(c)`; call `axI(id,j)` before writing to a set, because an untouched exercise has no `sl` yet; count sets with `axCnt(s)`.
+- Tests: new suite axis140_test (71). Suites that named the old tabs, the old Finish button or one-tap adding were adapted: gestures129, phase22, dash129, p20_ux, pers, pers2, navv2, coachnav, workflow, edit, lib12, heatmap129, catalog_retirement.test.mjs. No check was removed. lib122_isolation_test now waits for a running background check; it failed now and then on main too.
+- Results: docs/1.4.0-axis/gate.txt. Screens: docs/1.4.0-axis/.
+- The phase22_test failure noted under PR 29 (weight stored in the reps field) is explained and fixed: `fx()` selected the field 30 ms later and took the focus back.
+- Not verified: a real iPhone (safe areas, keyboard over the bottom bar, swipe feel, home-screen app), VoiceOver, live Supabase, Windows.
+- The design package with its README was attached in the earlier chat and is not in this repository or the project files. This thread worked from the owner's written list and the code on the branch.
+
 ### 2026-12-22, start a program in any week (D-029)
 
 - index.html: `pgRaw`, `pgAssign` (week grid + date), `pgCurS`/`pgCurGo` (Change week on the program card), `pgPut(..., wk)`. Client: `cxCur` in client_overrides.js.
@@ -59,7 +70,7 @@ Copy this block for every milestone or transfer:
 - Corrections on `claude/project-thread-vzav0o`, PR into the PR 29 branch. Code: `emPv` (reads a stored empty prescription as the merged variation, stored data untouched), `applyAlias` (finds the journal that made the alias), `exUndo`, `emValue`, `emReview`.
 - Tests: docs/pr29-review/gate.txt. New suite exercise_merge_ui_test (80, real touch, both apps, 390 and 320 px). lib11_test U1 and lib11_regress_test G1 follow the new wording and the Legs category.
 - Known limits: a client phone keeps the old name in its own history, so its Close Grip records there start fresh; a client correction to a workout holding both exercises waits for review; exercises with records stamped by an earlier merge or library update cannot be merged again.
-- Open, also on main: phase22_test sometimes stores the weight in the reps field on fast scripted typing. Cause not established.
+- phase22_test sometimes stored the weight in the reps field on fast scripted typing. Cause found and fixed in 1.4.0 (D-030).
 - Not verified: a real iPhone, VoiceOver, Windows, live Supabase, the owner's own data.
 
 ### 2026-12-22, standard names, week grid, Day labels (PR 28 into PR 27, D-028)
