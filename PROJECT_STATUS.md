@@ -4,6 +4,8 @@ Last updated: 2026-12-22 (1.4.0 Axis ready for review; program import + standard
 
 **Ready for ChatGPT's final review 2026-12-22: 1.4.0 Axis redesign** (D-030), branch `claude/project-thread-p6r9lq` (continues `release/1.4.0-axis`), draft PR into `main`. Not merged, not published. No SQL. Tests: docs/1.4.0-axis/gate.txt. Not tested: a real iPhone, live Supabase, Windows. Rollback after a release: main c8d3669.
 
+**Waiting for ChatGPT's review, not released: PR 34, personal profile and sync safety** (D-033). Data-loss fix and release blocker for 1.4.0. No SQL. Evidence: docs/data-safety/.
+
 **Released 2026-12-22 with the owner's approval: start a program in any week** (assign and Change week). Rollback: main 083e9ed, no SQL.
 
 **Released 2026-12-22 with the owner's approval: PR 29** (exercise merge as a variation, shorter catalog, one muscle model) with the review corrections. Rollback: main 414bc9f, no SQL.
