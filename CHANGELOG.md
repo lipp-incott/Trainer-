@@ -10,6 +10,7 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 - Personal tabs (My Training and the client app): Today, Training, History, Progress, Profile.
 - Workout screen: sets are logged on the page, with last time next to each set. Pause, Add exercise and Finish are at the bottom. Pause shows the tabs again and changes nothing in the workout; Resume is offered on the other pages. A tap on the name still opens the full logger.
 - Add exercises: several at once, kept while searching and filtering, reviewed in order before adding. Also in the program editor. Replace is still one tap.
+- The picker works with a keyboard and a screen reader: Enter or Space selects, the state and the number selected are announced, each star names its exercise, and the focus stays in place when the list changes.
 - A repeated workout shows its planned sets before it is opened (it said "0 of 0 sets"), and the workout page counts volume only from finished sets.
 - Fixed, also on the live version: moving from reps to weight within 30 ms could put the weight into the reps field. The delayed "select all" of the first field took the focus back.
 - Unchanged: stored data, calculations, sync, backup and restore, exercise names and history. No SQL. Decision D-030.

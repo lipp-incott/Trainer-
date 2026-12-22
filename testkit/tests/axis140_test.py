@@ -94,6 +94,31 @@ with sync_playwright() as p:
     ev("pickS(axOpen(C()).id)");W(350);ev("document.querySelectorAll('#pl .pkr')[3].click()");pg.fill('#pq','Zottman Twist Special');W(200);pg.click('#pl .pkadd');W(150);chk('D12 a new name joins the selection instead of closing the picker',ev('PSEL.length')==2 and ev('SH.length')==1);n0=ev("axOpen(C()).ex.length");pg.locator('#pkft button').click();W(400);chk('D13 and is added with the rest',ev("axOpen(C()).ex.length")==n0+2)
     ev("exS(axOpen(C()).id,0)");W(400);n0=ev("axOpen(C()).ex.length");pg.click('.fxadd');W(400);ev("[...document.querySelectorAll('#pl .pkr')].slice(4,6).forEach(e=>e.click())");pg.locator('#pkft button').click();W(450);chk('D14 from the full logger: several at once, then the first new one opens',ev("axOpen(C()).ex.length")==n0+2 and ev('XS.j')==n0)
     ev("repl(axOpen(C()).id,XS.j)");W(400);ev("document.querySelectorAll('#pl .pkr')[7].click()");W(400);chk('D15 Replace is still one tap and adds nothing',ev("axOpen(C()).ex.length")==n0+2 and ev('SH.length')==1);close()
+    # picker with keyboard and screen reader: only keys from here on, state read from the browser's own accessibility tree
+    cdp=ctx.new_cdp_session(pg);K=pg.keyboard.press
+    def ax():  # what a screen reader gets for the focused control
+        o=cdp.send('Runtime.evaluate',{'expression':'document.activeElement'})['result'];x=cdp.send('Accessibility.getPartialAXTree',{'objectId':o['objectId'],'fetchRelatives':False})['nodes'][0]
+        return x['role']['value'],x['name']['value'],{q['name']:q['value'].get('value') for q in x.get('properties',[])}.get('pressed')
+    ev("C().sessions.push({id:'kb',date:td(),name:'K',ex:[]});sv();pickS('kb')");W(450);foc=lambda:ev("(e=>[e.className,(e.closest('[data-n]')||{dataset:{}}).dataset.n||''])(document.activeElement)")
+    pg.focus('#pq');n=0
+    while 'pki' not in foc()[0] and n<30:K('Tab');n+=1
+    n1=foc()[1];r=ax();chk('K1 Tab reaches the first exercise: a button named after it, not pressed',r[0]=='button' and ev("n=>exN(n)",n1) in r[1] and str(r[2])=='false',(n,r))
+    y0=ev("document.querySelector('.axpk .sb').scrollTop");K('Space');W(80);r=ax();chk('K2 Space selects it, says pressed, keeps the focus and does not scroll the list',str(r[2])=='true' and foc()[1]==n1 and ev('PSEL.join()')==n1 and ev("document.querySelector('.axpk .sb').scrollTop")==y0,(r,foc()))
+    live="document.getElementById('pklv').textContent";m1=ev(live);ev("window.__lv=document.getElementById('pklv')");K('Tab');r=ax();chk('K3 the star is its own button with the exercise in its name',r[0]=='button' and r[1]=='Favorite '+ev("n=>exN(n)",n1) and str(r[2])=='false' and ev('PSEL.length')==1,r)
+    K('Enter');W(250);f=foc();chk('K4 Enter on the star marks a favorite, leaves the selection alone and keeps the focus on that star',ev("n=>isF(n)",n1) and ev('PSEL.join()')==n1 and 'stb' in f[0] and f[1]==n1 and str(ax()[2])=='true',f);K('Enter');W(250)
+    K('Tab');n2=foc()[1];K('Enter');W(80);chk('K5 Enter selects the next one; the count is announced in one lasting status region',n2 not in ('',n1) and ev('PSEL.length')==2 and m1=='1 selected' and ev(live)=='2 selected' and ev("window.__lv===document.getElementById('pklv')&&__lv.getAttribute('role')=='status'"),(m1,ev(live)))
+    pg.locator('#pkt button',has_text='Selected').focus();K('Enter');W(120);chk('K6 opening the review keeps the focus on its tab',ax()[1].startswith('Selected') and str(ax()[2])=='true',ax())
+    pg.locator('.pkrw button').first.focus();K('Enter');W(120);chk('K7 removing one in the review moves the focus to the next one',ev('PSEL.join()')==n2 and foc()[1]==n2,foc());K('Enter');W(120);chk('K8 removing the last one leaves the focus inside the picker',ev("!PSEL.length&&!!document.activeElement.closest('.axpk')&&document.activeElement.tagName=='BUTTON'"),foc())
+    pg.locator('#pkt button',has_text='All').focus();K('Enter');W(120)
+    pg.locator('.pkch button',has_text='Legs').focus();K('Enter');W(150);chk('K9 a filter says it is on and keeps the focus',ax()[1]=='Legs' and str(ax()[2])=='true',ax())
+    pg.fill('#pq','Keyboard Special Lift');W(200);n=0
+    while 'pkadd' not in foc()[0] and n<30:K('Tab');n+=1
+    K('Space');W(150);r=ax();chk('K10 a new name can be selected with the keyboard and keeps the focus',ev('PSEL.join()')=='Keyboard Special Lift' and r[0]=='button' and str(r[2])=='true',r)
+    pg.locator('#pkft button').focus();K('Enter');W(400);chk('K11 Enter on the Add button adds it once',ev("S_('kb').ex.map(e=>e.n).join()")=='Keyboard Special Lift' and not ev('SH.length'))
+    ev("repl('kb',0)");W(400);pg.focus('#pq');n=0
+    while 'pki' not in foc()[0] and n<30:K('Tab');n+=1
+    n1=foc()[1];r=ax();K('Enter');W(400);chk('K12 Replace works with Enter, and its rows are plain buttons without a pressed state',r[0]=='button' and r[2] is None and ev("S_('kb').ex.map(e=>e.n).join()")==ev('n=>norm(n)',n1),(r,ev("S_('kb').ex.map(e=>e.n)")))
+    close();ev("C().sessions=C().sessions.filter(x=>x.id!='kb');sv();R()");W(200)
     # finish
     ev("(()=>{const s=axOpen(C());s.ex=s.ex.slice(0,2);s.ex.forEach(e=>{exInit(e);e.sl.forEach(x=>x.d=true)});sv();R()})()");W(200);pg.locator('.axa button',has_text='Finish').click();W(500)
     chk('E1 Finish opens the summary inside the client, bar visible, timer stopped','Workout complete' in ev("SH.at(-1).innerText") and vis('#axx button') and ev('!RT'));pg.locator('.sh button',has_text='Done').last.click();W(400);chk('E2 Done lands on the client log, saved once',ev("curTab(C())=='log'&&view.id=='c1'&&C().sessions.filter(x=>x.date==td()&&x.fin).length==1"))
