@@ -84,7 +84,7 @@ with sync_playwright() as pw:
         def sync(s,ms=1800):s.ev("sbNow(true)");return s.wait(ms)
         def close(s):s.ctx.close()
     sid=lambda C,uid,id:sorted(x['id'] for x in (C.get(uid,id) or {'sessions':[]})['sessions'])
-    PART=[a for a in sys.argv[1:] if a in('coach','client','more')] or ['coach','client','more']   # optional: only some parts
+    PART=[a for a in sys.argv[1:] if a in('coach','client','more','review')] or ['coach','client','more','review']   # optional: only some parts
     for app,nm in [x for x in (('c','coach'),('p','client')) if x[1] in PART]:
         t=lambda x:'%s app: %s'%(nm,x)
         # ---- which personal profile
@@ -196,6 +196,62 @@ with sync_playwright() as pw:
         d.ev("()=>{localStorage.removeItem(snapKey());SNA={k:'',t:0,x:0};window._si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(/snaps/.test(k))throw new DOMException('full','QuotaExceededError');return window._si.call(this,k,v)};sv();openSet()}");d.wait(500)
         chk('a failed daily copy is reported in Settings','Automatic backup failed' in d.ev("document.body.innerText"));d.close()
     if 'more' in PART:more()
+    # ================= ChatGPT's final review of PR 34: findings 1 to 3, both apps =================
+    def review(app,nm):
+        t=lambda x:'%s app: %s'%(nm,x)
+        FAIL="""([re,rm])=>{const p=Storage.prototype;window._si=window._si||p.setItem;window._ri=window._ri||p.removeItem;const x=re&&new RegExp(re),y=rm&&new RegExp(rm);
+          p.setItem=function(k,v){if(x&&x.test(k))throw new DOMException('full','QuotaExceededError');return window._si.call(this,k,v)};p.removeItem=function(k){if(y&&y.test(k))throw new DOMException('blocked','SecurityError');return window._ri.call(this,k)}}"""
+        full=lambda d,keys='',rm='':d.ev(FAIL,[keys,rm])
+        pill=lambda d:d.ev("document.getElementById('sy').textContent.trim()")
+        raw=lambda d:json.loads(d.ev('k=>localStorage.getItem(k)',d.K));rs=lambda d:sorted(x['id'] for x in raw(d)['clients'][0]['sessions'])
+        def two(ss):
+            C=Cloud();C.put('A','client','p',P('p',ss));d=Dev(C,app);d.wait();e=d.tab();e.wait();C.offline=True;return C,d,e
+        # ---- finding 1
+        C,d,e=two([S('s1',D(-5)),S('s2',D(-4)),S('s3',D(-3))])
+        for i in range(1,4):e.add('p',S('e%d'%i,D(0)));d.add('p',S('d%d'%i,D(0)))
+        want=['d1','d2','d3','e1','e2','e3','s1','s2','s3']
+        chk(t('F1 two tabs save in turn, six times in a row: every workout is stored'),rs(d)==want,rs(d))
+        e.ev("()=>{db.clients[0].sessions.find(x=>x.id=='s1').note='tab two';sv()}");d.ev("()=>{db.clients[0].sessions.find(x=>x.id=='s2').note='tab one';sv()}")
+        n={x['id']:x.get('note') for x in raw(d)['clients'][0]['sessions']};chk(t('F1 different workouts edited in two tabs: both edits are stored'),n['s1']=='tab two' and n['s2']=='tab one',n)
+        e.ev("()=>{db.clients[0].sessions.find(x=>x.id=='e1').note='newer unsynced edit';sv()}");d.ev("()=>{db.clients[0].sessions.find(x=>x.id=='d1').note='z';sv()}")
+        n={x['id']:x.get('note') for x in raw(d)['clients'][0]['sessions']};chk(t('F1 a newer edit of a workout that was never synced is taken over, not replaced'),n['e1']=='newer unsynced edit' and not d.ev('cfList().length'),(n,d.ev('cfList()')))
+        e.ev("()=>{const x=db.clients[0].sessions.find(x=>x.id=='s3');x.note='from two';sv()}");d.ev("()=>{const x=db.clients[0].sessions.find(x=>x.id=='s3');x.note='from one';sv()}")
+        cf=d.ev('cfList()');n={x['id']:x.get('note') for x in raw(d)['clients'][0]['sessions']}
+        chk(t('F1 same workout edited in both tabs: one is stored, the other is in Sync conflicts'),n['s3']=='from one' and [x['v'].get('note') for x in cf]==['from two'],(n['s3'],cf))
+        e.ev("()=>{const c=db.clients[0];c.sessions=c.sessions.filter(x=>x.id!='s2');sv()}");d.add('p',S('d4',D(0)))
+        chk(t('F1 a workout deleted in the other tab is not brought back'),'s2' not in rs(d) and 'd4' in rs(d),rs(d))
+        d.ev("()=>{window._keep=db.clients[0];window._ks=_keep.sessions}");e.add('p',S('e4',D(0)));d.add('p',S('d5',D(0)))
+        chk(t('F1 the open client stays the same object while the other tab is taken in'),d.ev("_keep===db.clients[0]&&_ks===db.clients[0].sessions&&_ks.some(x=>x.id=='e4')"))
+        e.add('p',S('e5',D(0)));d.ev("x=>{db.clients[0].sessions.push(x);flushSv()}",S('typed',D(0)))
+        chk(t('F1 leaving the older tab keeps its last change and the other tab’s'),{'typed','e5'}<=set(rs(d)),rs(d))
+        d.crash();e.crash();C.offline=False;d.open(3000);want=sorted(set(want+['d4','d5','e4','e5','typed'])-{'s2'})
+        chk(t('F1 after both tabs are gone everything reaches the cloud'),sid(C,'A','p')==want,sid(C,'A','p'));d.close()
+        # ---- finding 2
+        C,d,e=two([S('s1',D(-5))]);full(d,'_cf$');e.ev("()=>{db.clients[0].sessions[0].note='from two';sv()}");before=d.ev('k=>localStorage.getItem(k)',d.K)
+        ok=d.ev("()=>{db.clients[0].sessions[0].note='from one';return sv()}");d.wait(300)
+        chk(t('F2 no room to keep the other version: the save is refused and the stored one is untouched'),ok is False and d.ev('k=>localStorage.getItem(k)',d.K)==before)
+        chk(t('F2 ...and the person is told, with this change still open here'),'no room to keep both' in d.ev("document.body.innerText") and pill(d)=='Not saved' and d.ev("db.clients[0].sessions[0].note")=='from one',pill(d))
+        C.offline=False;d.sync();chk(t('F2 ...the sync does not overwrite it either'),d.ev('k=>localStorage.getItem(k)',d.K)==before and pill(d)!='Synced',(pill(d),d.ev('window.SBERR')));C.offline=True
+        full(d);ok=d.ev("sv()");chk(t('F2 with room again both versions are kept'),ok is True and raw(d)['clients'][0]['sessions'][0]['note']=='from one' and [x['v']['note'] for x in d.ev('cfList()')]==['from two'],d.ev('cfList()'))
+        e.add('p',S('e1',D(0)));full(d,'^'+d.K+'$');before=d.ev('k=>localStorage.getItem(k)',d.K);d.add('p',S('d1',D(0)))
+        chk(t('F2 no room for the combined data: the other tab’s workout stays stored, this one stays open'),d.ev('k=>localStorage.getItem(k)',d.K)==before and d.ev("db.clients[0].sessions.some(x=>x.id=='d1')"))
+        full(d);d.ev("sv()");chk(t('F2 ...and both are stored when there is room, without a false deletion'),rs(d)==['d1','e1','s1'] and d.ls('del') is None,(rs(d),d.ls('del')))
+        full(d,'_snaps');before=d.ev('k=>localStorage.getItem(k)',d.K);r=d.ev("()=>applyDb({clients:[{id:'p',name:'X',own:true,goal:'',inj:'',bw:[],sessions:[]}],tpl:[]},null,'Backup restored')")
+        chk(t('F2 restoring over unsynced workouts needs a stored recovery copy, otherwise nothing changes'),r is False and d.ev('k=>localStorage.getItem(k)',d.K)==before and len(d.ev("db.clients[0].sessions"))==3)
+        full(d);e.add('p',S('e2',D(0)));r=d.ev("()=>{const u=acctStash('ZZ');return u&&JSON.parse(JSON.parse(localStorage.getItem(STK+'ZZ')).db).clients[0].sessions.map(x=>x.id).sort()}")
+        chk(t('F2 parking an account includes what another tab stored'),r==['d1','e1','e2','s1'],r);d.close()
+        # ---- finding 3
+        C=Cloud();C.put('A','client','p',P('p',[S('s1',D(-5))]));d=Dev(C,app);d.wait();chk(t('F3 normal: Synced'),pill(d)=='Synced' and not d.ev('syncPending()'),pill(d))
+        for what,keys,rm in (('the workout cannot be stored here','^'+d.K+'$',''),('the fingerprints cannot be stored','_bh$',''),('the pending mark cannot be cleared','','_dirty$')):
+            i=len(sid(C,'A','p'));full(d,keys,rm);d.add('p',S('f%d'%i,D(0)));seen=[]
+            for _ in range(12):d.wait(150);seen.append(pill(d))
+            chk(t('F3 %s: uploaded, but never shown as Synced'%what),len(sid(C,'A','p'))==i+1 and 'Synced' not in seen and seen[-1] in('Not saved','Not synced'),seen)
+            chk(t('F3 ...Settings says waiting too'),d.ev('syncPending()') and 'waiting to sync' in d.ev('sbSub()'),d.ev('sbSub()'))
+            full(d);d.ev('push()');d.wait(1200);chk(t('F3 ...and Synced once it is stored'),pill(d)=='Synced' and d.ls('dirty') is None,(pill(d),d.ls('dirty')))
+        d.crash();d.ctx.add_init_script("Storage.prototype.setItem=(f=>function(k,v){if(/_bh$/.test(k))throw new DOMException('full','QuotaExceededError');return f.call(this,k,v)})(Storage.prototype.setItem)");d.open(2500)
+        chk(t('F3 a load that cannot be recorded is not shown as Synced'),pill(d)!='Synced' and d.ev('syncPending()'),pill(d));d.close()
+    if 'review' in PART:
+        for app,nm in [x for x in (('c','coach'),('p','client')) if not os.environ.get('DS_APP') or os.environ['DS_APP']==x[0]]:review(app,nm)
     chk('no page errors',not errs,errs[:4]);b.close()
 print('%d passed, %d failed'%(sum(res),len(res)-sum(res)));print('ALL PASS' if all(res) else 'FAILURES')
 raise SystemExit(0 if all(res) else 1)

@@ -24,7 +24,7 @@ js=js.replace('<span class="pfk">Client profile</span><button class="ib" aria-la
 # settings: drop the Clients section
 a=js.index('<div class="sg"><div class="sgt">Clients</div>');b=js.index('openImp()")}</div></div>',a)+len('openImp()")}</div></div>')
 js=js[:a]+js[b:]
-js=js.replace("sv=()=>svNow();","sv=()=>{svNow();window.cxKick&&cxKick()};")
+js=js.replace("sv=()=>svNow();","sv=()=>{const ok=svNow();window.cxKick&&cxKick();return ok};")
 a='<div class="sech"><h3>Next up</h3>';assert js.count(a)==1;js=js.replace(a,"${window.cxCard?cxCard(c):''}"+a)
 a="${c&&c.prg?c.prg.days.map((d,k)=>pgWx(c.prg)&&!pgAt(c.prg,pgWk(c),d).ex.length?'':row(";assert js.count(a)==1;js=js.replace(a,"${window.cxRows?cxRows():''}"+a)
 a='${stPill(c,1)}';assert js.count(a)==1;js=js.replace(a,"${window.PMODE?'':stPill(c,1)}")
