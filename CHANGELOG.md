@@ -2,7 +2,7 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
-## Library 1.2.9 update — new 3D heat-map character, model202 (2026-12-21, waiting for the owner's approval, not released)
+## Library 1.2.9 update — new 3D heat-map character, model202 (2026-12-21, approved by the owner, released with PR 25)
 
 - The heat map shows the owner's `model202.blend`: full-body grey anatomical figure with front and rear muscle fibres, neutral standing pose, no animation. Viewer, one-finger 360 degree rotation, tap, zoom, colours, recovery and volume calculations are unchanged.
 - Muscle colours now come from a per-pixel muscle mask instead of one muscle per mesh corner, so the borders follow the drawn muscles; the fibre shading stays visible under the colour.

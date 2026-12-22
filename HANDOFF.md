@@ -49,7 +49,7 @@ Copy this block for every milestone or transfer:
 
 ### 2026-12-21, new heat-map character from model202.blend (D-025)
 
-- Status: built and tested, NOT merged. Merge only after the owner approves the screenshots. Baseline main 9f18093 = rollback target (no SQL).
+- Status: approved by the owner on 2026-12-21 (face kept, not blurred) and released with PR 25. Baseline main 9f18093 = rollback target (no SQL).
 - Changed: index.html (renderer block, `HMF` picture and regions), client/app.html (generated), new media/heatmap/body-v2.glb and front-v2.webp, hm3d129_test (34, was 30), tools. Old body-v1 / front-v1 files are unused and can be deleted in the next release.
 - Rebuild: `python tools/hm3d_build.py model202.blend media/heatmap/body-v2.glb` (about 50 s; needs bpy, numpy, pillow, xatlas, meshoptimizer), `python tools/lib129_hm3d_v2_patch.py index.html`, `python tools/hm3d_front.py index.html media/heatmap/front-v2.webp`, then testkit/tests/build_client_app.py. Muscle borders: tools/hm3d_masks.json (pixels of the two pictures packed in the .blend). Change the file name (body-v3.glb) whenever the model changes: devices keep their stored copy by name. The .blend is not in the repo; it is the owner's upload in this thread.
 - Tests: docs/1.2.9-heatmap-model202/raw/.
