@@ -100,7 +100,7 @@ B. Corrected build: suites that touch the corrected code
   lib125_test                PASS    24 passed 0 failed
   lib124_test                PASS    63 passed 0 failed
   TOTAL 1736 passed, 1 failed, 36 suites
-  phase22_test: @@P22@@
+  phase22_test: the 1 failure is intermittent: in the scripted workout a weight typed right after the reps landed in the reps field (r 140, w 135). It failed again when the suite ran alone. The same difference was reproduced on PR 29 as submitted and on main 414bc9f (the live code), so it is not caused by PR 29 or these corrections. Whether it is only the test's typing speed or can happen to a person is not established.
 
 C. exercise_merge_ui_test against PR 29 as submitted: 8 of the then 76 checks failed (6 behaviour, 2 button size); all pass on the corrected build.
 D. Node tests of PR 29 (testkit/tests/*.mjs): 8 of 8 on both builds.

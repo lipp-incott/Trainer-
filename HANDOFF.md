@@ -53,6 +53,7 @@ Copy this block for every milestone or transfer:
 - Corrections on `claude/project-thread-vzav0o`, PR into the PR 29 branch. Code: `emPv` (reads a stored empty prescription as the merged variation, stored data untouched), `applyAlias` (finds the journal that made the alias), `exUndo`, `emValue`, `emReview`.
 - Tests: docs/pr29-review/gate.txt. New suite exercise_merge_ui_test (80, real touch, both apps, 390 and 320 px). lib11_test U1 and lib11_regress_test G1 follow the new wording and the Legs category.
 - Known limits: a client phone keeps the old name in its own history, so its Close Grip records there start fresh; a client correction to a workout holding both exercises waits for review; exercises with records stamped by an earlier merge or library update cannot be merged again.
+- Open, also on main: phase22_test sometimes stores the weight in the reps field on fast scripted typing. Cause not established.
 - Not verified: a real iPhone, VoiceOver, Windows, live Supabase, the owner's own data.
 
 ### 2026-12-22, standard names, week grid, Day labels (PR 28 into PR 27, D-028)
