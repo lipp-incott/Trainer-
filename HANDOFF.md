@@ -49,7 +49,7 @@ Copy this block for every milestone or transfer:
 
 ### 2026-12-22, program spreadsheet import, app side (D-027)
 
-- Status: ChatGPT approved the architecture; its corrections (past dates, stale client state, tests) are in. Waiting for the owner's final approval. Branch `claude/project-thread-awzazc`, baseline main febb673 = rollback target (no SQL). Do not merge without the owner's approval.
+- Status: ChatGPT approved the corrected PR 27; release candidate ready. Waiting for the owner's iPhone test (docs/program-import/IPHONE_CHECKLIST.md) and release approval. Hashes, publishing steps and rollback: docs/program-import/RELEASE.md. Test version: tools/program-import/build_test_version.py. Branch `claude/project-thread-awzazc`, baseline main febb673 = rollback target (no SQL). Do not merge without the owner's approval.
 - Changed: index.html (import block, `pgWx`/`pgAt`/`pgWd*` helpers for exact weeks, copy/assign/resize/publish/repair paths), client/app.html (generated, without the importer), build_client_app.py, new `tools/program-import/` (ChatGPT's engine 0.1.0, unmodified), new suite program_import_test.
 - For new code: read a day with `pgAt(program, week, day)`, never `day.ex`, when the program may have exact weeks.
 - Tests: full regression after the review corrections, 2,150 checks across 53 suites, 0 failed; 136 of them are the import suite (K: past dates, L: stale client state). docs/program-import/raw/gate.txt. Engine's own tests 15 of 15 (Node 22). WebKitGTK 2.52: import, save, assign and recalculation passed again on the corrected build (raw/webkit_check.py); this is Safari's engine family, not iOS Safari.

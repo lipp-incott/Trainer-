@@ -2,7 +2,7 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
-## Program spreadsheet import (2026-12-22, ready for review, not released)
+## Program spreadsheet import (2026-12-22, release candidate, approved by ChatGPT, not released)
 
 - Programs > Import reads an .xlsx or .csv plan on the device, matches exercises, shows every week for checking and editing, and saves it as a library program. Saving is blocked until every open item is settled.
 - Imported programs keep the exact sets, reps and weights of every week through assigning, copying, resizing and sharing. The program editor gets a week selector for them, and assigning asks for a start date.
