@@ -98,12 +98,12 @@ with sync_playwright() as p:
         ev("()=>{const c=C();c.sessions=[];c.prg=null;sv();R()}");t=tx();chk(K+'H11 a new user sees a clear start, no empty data','Ready to train?' in t and 'Log a workout to see your estimate' in t,t[:500])
         w0=ev("C().bw.length");ev("qBw()");pg.fill('#mi','181.4');pg.click('#mo');pg.wait_for_timeout(200);chk(K+'H12 Log weight adds a weigh-in and changes no other',ev("C().bw.length")==w0+1 and ev("C().bw.some(x=>x.d==td()&&x.w=='181.4')"));ev("qBw()");pg.fill('#mi','abc');pg.click('#mo');pg.wait_for_timeout(200);chk(K+'H13 text that is not a weight is refused',ev("C().bw.length")==w0+1)
         # 7 tabs
-        nav=ev("tabsFor(C()).map(x=>x[2]).join()");chk(K+'N1 tabs',nav==('Home,Training,Progress,History,Profile' if kind=='client' else 'Home,Training,Progress,History'),nav)
+        nav=ev("tabsFor(C()).map(x=>x[2]).join()");chk(K+'N1 tabs',nav=='Today,Training,History,Progress,Profile',nav)
         if kind=='client':
             pg.click("#nv a:has-text('Profile')");pg.wait_for_timeout(300);t=tx();chk(K+'N2 Profile holds account and preferences only',all(z in t for z in ['sam@x.com','My details','Weekly goal','Settings']) and 'Library' not in t and 'lient' not in t,t);pg.click("text=Settings");pg.wait_for_timeout(300);chk(K+'N3 Settings opens from Profile',ev("SH.length")==1);ev('shClose()');pg.wait_for_timeout(300)
         else:
-            ev("go('hub')");chk(K+'C1 trainer Home cards',ev(KEYS).startswith('kpi,qa,today') and ev(KEYS).endswith('act,sc'),ev(KEYS))
-            for tab,ks in [('overview','sum,next,prg,pr,pg,det'),('body','rpt,pf,cns,str,load,mus,cmp,bw,pkg'),('targets','wk,mt'),('log','ms,cal,list,rec')]:
+            ev("go('hub')");chk(K+'C1 trainer Home cards',ev(KEYS).startswith('next,kpi,today,qa') and ev(KEYS).endswith('act'),ev(KEYS))
+            for tab,ks in [('overview','sum,next,prg,pr,pg'),('body','rpt,pf,cns,str,load,mus,cmp,bw,pkg'),('targets','wk,mt'),('log','ms,cal,list,rec')]:
                 ev("go('client','c9');setTab('%s')"%tab);chk(K+'C2 client '+tab+' cards',ev(KEYS)==ks,ev(KEYS))
             ev("lyOpen()");ev("document.querySelector('.lyc[data-k=rec] .lyb button').click()");ev("lyDone()");ev("go('client',OWN().id);setTab('hist')");chk(K+'C3 the client Log and My Training keep separate orders',ev(KEYS).endswith('rec') or ev(KEYS)=='cal,rec',ev(KEYS))
             ev("go('home')");pg.fill('#clq','may');pg.wait_for_timeout(200);chk(K+'C4 client search still works in Clients','Maya Chen' in tx());pg.fill('#clq','zzz');pg.wait_for_timeout(200);chk(K+'C5 ...and filters','No clients found' in tx());ev("clUpd('')")
