@@ -33,7 +33,7 @@ with sync_playwright() as p:
     chk('no coach words on home',all(x not in t for x in ['Client profile','Clients','Add client','Client app','Active']),t[:400])
     pg.screenshot(path=str(OUT/'pe_home.png'))
     nav=pg.evaluate("document.getElementById('nv').innerText").lower();pass
-    pg.click("#nv a:has-text('Home')");pg.wait_for_timeout(500);pg.screenshot(path=str(OUT/'pe_workout.png'));t=T();chk('workout tab renders',len(t)>50,t[:200])
+    pg.click("#nv a:has-text('Today')");pg.wait_for_timeout(500);pg.screenshot(path=str(OUT/'pe_workout.png'));t=T();chk('workout tab renders',len(t)>50,t[:200])
     pg.click("#nv a:has-text('Progress')");pg.wait_for_timeout(500);pg.screenshot(path=str(OUT/'pe_progress.png'))
     pg.evaluate("go('cal')");pg.wait_for_timeout(500);pg.screenshot(path=str(OUT/'pe_cal.png'))
     pg.evaluate("go('hub');cMenu()");pg.wait_for_timeout(500);t=T();chk('more sheet lists personal items',all(x in t for x in ['Exercise library','Programs and templates','Settings']),t[-400:])

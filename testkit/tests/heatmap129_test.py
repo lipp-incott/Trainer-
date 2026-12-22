@@ -126,7 +126,7 @@ with sync_playwright() as p:
     chk('manifest regions are coloured by the estimate',A.evaluate("document.querySelector('.hmvw[data-v=v90] polygon[data-k=chest]').getAttribute('fill')")==A.evaluate("hmCol('high')"))
     # client app build carries the same code
     cl=(ROOT/'client'/'app.html').read_text(encoding='utf-8')
-    chk('client app build includes the heatmap and the Training tab card',all(x in cl for x in ['function recCard(','train:c=>pTrain(c)+hmMini(c)','function hmFig(']))
+    chk('client app build includes the heatmap and the Training tab card',all(x in cl for x in ['function recCard(','pTrain(c)+hmMini(c)','function hmFig(']))
     chk('no page errors',not errs,errs[:5])
     b.close()
 print('%d checks: %d failed'%(len(res),bad));print('ALL PASSED' if not bad else 'FAILURES')

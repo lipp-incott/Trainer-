@@ -159,7 +159,7 @@ def client(b,kind):
     ev("vSet('q1',0,'standing')");e=json.loads(ev("JSON.stringify(S_('q1').ex[0])"))
     chk(K+'Q4 the client can change the variation; the prescription (pv) is kept',e['v']=='standing' and e['pv']=='seated',e)
     ev("shClose();pickS('q1','',null)");pg.wait_for_timeout(300);ev("PQ='Sandbag Shoulder';pkl()")
-    ev("cxOpen('Sandbag Shoulder','',1)");ev("()=>{CXF.name='Sandbag Shoulder';CXF.eq='other';CXF.pri=['shoulders']}");ev("cxSave()");pg.wait_for_timeout(300)
+    ev("cxOpen('Sandbag Shoulder','',1)");ev("()=>{CXF.name='Sandbag Shoulder';CXF.eq='other';CXF.pri=['shoulders']}");ev("cxSave()");pg.wait_for_timeout(300);pg.click('#pkft button');pg.wait_for_timeout(300)  # 1.4.0: the new exercise joins the selection
     chk(K+'Q5 a custom exercise can be created and added to a workout in the client app',any(x['n']=='Sandbag Shoulder' for x in json.loads(ev("JSON.stringify(S_('q1').ex)"))),ev("S_('q1').ex.map(e=>e.n)"))
     chk(K+'E1 no page errors',not errs,errs);ctx.close()
 with sync_playwright() as p:

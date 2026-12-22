@@ -726,7 +726,7 @@ button{border-radius:12px;font-weight:650}
 @media(max-height:480px){#nv :is(a,button){flex-direction:row;min-height:44px}}
 /* ---- spacing ---- */
 .axsg,.pseg{margin:0 0 14px}.pseg button{padding:10px 2px;white-space:nowrap}
-main>.stc+.stc{margin-top:8px}.stw+.dsec{margin-top:12px}
+main>.stc+.stc{margin-top:8px}.stw+.dsec,.stc+.dsec{margin-top:12px}
 .cde2{flex-wrap:wrap}.cde2 .m{flex:1 1 130px;min-width:0}
 /* ---- finish ---- */
 .ic{vertical-align:-.28em}.stc .m{font-weight:450}.phd{margin-bottom:14px}
@@ -1789,7 +1789,7 @@ sheet(dt==td()?'Start workout':'Add workout · '+fmt(dt),()=>`<div class="stw">$
 function emptyCl(){return`<div class="card empty">${ic('users',28)}<b>No clients yet</b><span class="m">Add your first client to start logging workouts.</span><button class="p" onclick="addC()">Add client</button></div>`}
 function skel(){return'<div class="skl" role="status" aria-label="Loading"><i class="sk1"></i><i></i><i></i><i></i></div>'}
 
-function cl2(){const c=C();if(!c)return homeV();const la=c.sessions.length?c.sessions.map(s=>s.date).sort().at(-1):'',pl=c.pk?c.pk.n-c.sessions.filter(s=>s.date>=c.pk.from).length:null;if(NT(c))return({home:pHome,train:c=>axFocus()?axWork(c):pTrain(c),body:pProg,hist:c=>'<h2>History</h2>'+tLog2(c),me:pMe}[curTab(c)]||pHome)(c);return (curTab(c)=='overview'?pfHead(c):axFocus()?'':axArch(c))+({overview:tOver,workout:axTrain,body:c=>axSeg('body')+tProg(c).replace('<h2>Progress</h2>',''),targets:c=>axSeg('targets')+tTgt(c),log:c=>'<h2>Training log</h2>'+tLog2(c),det:axDet}[curTab(c)]||tOver)(c)}
+function cl2(){const c=C();if(!c)return homeV();const la=c.sessions.length?c.sessions.map(s=>s.date).sort().at(-1):'',pl=c.pk?c.pk.n-c.sessions.filter(s=>s.date>=c.pk.from).length:null;if(NT(c))return({home:pHome,train:c=>axFocus()?axWork(c):pTrain(c)+hmMini(c),body:pProg,hist:c=>'<h2>History</h2>'+tLog2(c),me:pMe}[curTab(c)]||pHome)(c);return (curTab(c)=='overview'?pfHead(c):axFocus()?'':axArch(c))+({overview:tOver,workout:axTrain,body:c=>axSeg('body')+tProg(c).replace('<h2>Progress</h2>',''),targets:c=>axSeg('targets')+tTgt(c),log:c=>'<h2>Training log</h2>'+tLog2(c),det:axDet}[curTab(c)]||tOver)(c)}
 function goalS(){ask('Workouts per week',String(C().gd||3),v=>{C().gd=+v||3;sv();R();toast('Weekly goal updated')})}
 function tLog(c){const S=c.sessions,now=new Date(),T=td(),wn=d=>Math.floor((Date.parse(d+'T00:00Z')/864e5+4)/7),sun=new Date(now.getFullYear(),now.getMonth(),now.getDate()-now.getDay()),days=[...Array(7)].map((_,i)=>new Date(sun.getFullYear(),sun.getMonth(),sun.getDate()+i)),wc=days.filter(d=>S.some(s=>s.date==ymd(d))).length,ws=new Set(S.map(s=>wn(s.date)));let w=wn(T),st=0;if(!ws.has(w))w--;while(ws.has(w)){st++;w--}
 const lim=view.lim||30,L=[...S].reverse().slice(0,lim);
@@ -2038,7 +2038,7 @@ function lpE(){clearTimeout(LPt)}
 function xTap(id,j){if(LPf){LPf=0;return}exS(id,j)}
 function delX(id,j,keep){const e=ES(id,j);ask('Remove "'+(e.n||'this exercise')+'" from this workout?',null,()=>{S_(id).ex.splice(j,1);sv();if(!keep)shClose();R();shR();toast('Exercise removed')})}
 const ES=(id,j)=>S_(id).ex[j];
-function fx(el,id,j,k,f){if(!el.value){const p=(ES(id,j).sl[k-1]||{})[f];if(p){el.value=p;es(id,j,k,f,p,1)}}setTimeout(()=>{try{el.select();el.setSelectionRange(0,99)}catch(e){}},30)}
+function fx(el,id,j,k,f){if(!el.value){const p=(ES(id,j).sl[k-1]||{})[f];if(p){el.value=p;es(id,j,k,f,p,1)}}/* select() takes the focus back, so only while this field still has it: otherwise the next value lands here */setTimeout(()=>{if(document.activeElement!==el)return;try{el.select();el.setSelectionRange(0,99)}catch(e){}},30)}
 function fillS(e,k){const x=e.sl[k];if(!x)return;for(const f of['r','w']){if(!String(x[f]||'').trim()){for(let i=k-1;i>=0;i--){const v=e.sl[i][f];if(String(v||'').trim()){x[f]=v;break}}}}}
 function tgd(id,j,k){const e=ES(id,j),x=e.sl[k];x.d=!x.d;if(x.d){stp(id);fillS(e,k);sy(e)}else delete x.rir;sv();shR();if(x.d)afterLog(id,j,k)}
 function aSx(id,j){const e=ES(id,j);e.sl.push({...(e.sl.at(-1)||{r:'',w:''}),d:false});sy(e);sv();shR()}

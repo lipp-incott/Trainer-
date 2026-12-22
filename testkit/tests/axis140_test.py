@@ -109,6 +109,9 @@ with sync_playwright() as p:
     ev("go('hub')");W(200);t=app();chk('I2 Today and the Resume strip show the same count','0/6 sets' in t and '0 of 6 sets' in ev("g('axr').innerText"),t[:200])
     ev("axResume('c1')");W(250);t=ev("document.querySelector('.axpg').innerText");chk('I3 the workout page counts planned sets and shows no volume before a set is done','0 of 6 sets' in t and 'lb' not in t,t)
     pg.locator('.axk').first.click();W(300);t=ev("document.querySelector('.axpg').innerText");chk('I4 after one set: 1 of 6 and the volume of that set only','1 of 6 sets' in t and ' '+ev("(e=>(e.sl[0].r*e.sl[0].w).toLocaleString())(axOpen(C()).ex[0])")+' lb' in t,t)
+    r=ev("async()=>{const I=[...document.querySelectorAll('.axw')][1].querySelectorAll('input');I[0].focus();I[1].focus();await new Promise(r=>setTimeout(r,80));const p=document.activeElement===I[1];I[1].blur();return p}")
+    ev("exS(axOpen(C()).id,1)");W(450);r2=ev("async()=>{const I=document.querySelectorAll('.sh.full .fsets .fs input');I[0].focus();I[1].focus();await new Promise(r=>setTimeout(r,80));const p=document.activeElement===I[1];I[1].blur();return p}");close()
+    chk('I7 moving quickly from reps to weight keeps the focus on weight (before, the reps field took it back and got the weight)',r and r2,(r,r2))
     ev("rtHide();C().sessions=C().sessions.filter(x=>x.date!=td());sv();setTab('workout')");W(200)
     # keyboard sized viewport: pop-ups may use the space of the bar
     chk('G1 while a keyboard is open a pop-up uses the full height',ev("(()=>{go('client','c1');setTab('log');return axGap({height:innerHeight-300})===0&&axGap({height:innerHeight})>0})()"))
@@ -140,6 +143,7 @@ with sync_playwright() as p:
         ev("setTab('body')");W(200)
         r=ev("(()=>{const s=document.querySelector('.pseg'),b=[...s.children],f=s.getBoundingClientRect();return [s.scrollWidth-s.clientWidth,f.right-b.at(-1).getBoundingClientRect().right,Math.max(...b.map(e=>e.scrollWidth-e.clientWidth))]})()")
         if r[0]>0 or r[1]>8 or r[2]>0:bad.append((w,'progress tabs',r))
+    ev("setTab('train')");W(200);chk('I8 the personal Training page keeps its Muscle recovery card',ev("!!document.querySelector('#app .hmd')"))
     chk('I6 Training cards do not touch, the empty text has room and the Progress tabs fill their row',not bad,bad)
     chk('H6 no page errors (client app)',not errs,errs);b.close()
 sys.exit(chk.done())

@@ -34,7 +34,8 @@ with sync_playwright() as p:
         o={'n':n,'s':'3','r':r,'w':w,'note':'','sl':[{'w':w,'r':r,'d':True} for _ in range(3)]}
         if v:o['v']=v
         return o
-    def imp():ev("clgFetch()");A.wait_for_timeout(2400)
+    def imp():  # a background check may be running: clgFetch() returns at once then, so wait for it before and after
+        A.wait_for_function("!CLG.busy");ev("clgFetch()");A.wait_for_timeout(2400);A.wait_for_function("!CLG.busy")
     lg('L1','q1',[X('Sandbag Shoulder','c-heavy','40','5'),X('Bench Press','c-grip','100','5'),X('Farmers Rope Drag',None,'0','30')],[QS],{'bench press':[{'id':'c-grip','l':'Close grip'}]})
     lg('L2','e1',[X('Sandbag Shoulder','c-heavy','','45'),X('Bench Press','c-grip','100','5'),X('Farmers Rope Drag',None,'50','10')],[ES,ER],{'bench press':[{'id':'c-grip','l':'Wide grip'}]})
     imp()

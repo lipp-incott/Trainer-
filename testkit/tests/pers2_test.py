@@ -61,7 +61,7 @@ with sync_playwright() as p:
     # nav matches coach My Training
     pg.evaluate("go('hub');setTab('home')");pg.wait_for_timeout(400)
     nv=pg.evaluate("document.getElementById('nv').innerText.replace(/\\s+/g,' ').toLowerCase()")
-    chk('bottom bar matches coach, plus Profile (1.2.9)',nv.split()==['home','training','progress','history','profile'],nv)
+    chk('bottom bar: Today Training History Progress Profile (1.4.0)',nv.split()==['today','training','history','progress','profile'],nv)
     t=ST();chk('overview has no duplicate tile grid',('Completed sessions' not in t),t[:200]);shot('q_home2.png')
     # picker puts own names first
     pg.evaluate("()=>{const c=ensureOwn();c.sessions=[{id:'pk2',date:td(),name:'T',ex:[]}];view={t:'client',id:c.id,tab:'workout'};sv();R();pickS('pk2')}");pg.wait_for_timeout(700)
