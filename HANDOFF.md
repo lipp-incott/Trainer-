@@ -47,6 +47,17 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-21, new heat-map character from model202.blend (D-025)
+
+- Status: approved by the owner on 2026-12-21 (face kept, not blurred) and released with PR 25. Baseline main 9f18093 = rollback target (no SQL).
+- Changed: index.html (renderer block, `HMF` picture and regions), client/app.html (generated), new media/heatmap/body-v2.glb and front-v2.webp, hm3d129_test (34, was 30), tools. Old body-v1 / front-v1 files are unused and can be deleted in the next release.
+- Rebuild: `python tools/hm3d_build.py model202.blend media/heatmap/body-v2.glb` (about 50 s; needs bpy, numpy, pillow, xatlas, meshoptimizer), `python tools/lib129_hm3d_v2_patch.py index.html`, `python tools/hm3d_front.py index.html media/heatmap/front-v2.webp`, then testkit/tests/build_client_app.py. Muscle borders: tools/hm3d_masks.json (pixels of the two pictures packed in the .blend). Change the file name (body-v3.glb) whenever the model changes: devices keep their stored copy by name. The .blend is not in the repo; it is the owner's upload in this thread.
+- Tests: docs/1.2.9-heatmap-model202/raw/.
+- Not verified: real iPhone or Android (speed, memory, touch feel, stored copy in the home-screen app), VoiceOver, Windows, sql/e2e127 (no sync or database change).
+- Owner correction 2026-12-21: the seat stuck out as a shelf in the side view (already so in the .blend). `reshape_seat()` in the build scales its depth to the `SEAT` profile (0.192 m to 0.152 m behind the hip axis at the peak); the glute / quad colour border on the outer hip is one curve (`HIP`). Only suites touching the heat map were rerun after it (raw/after_shape_fixes.txt).
+- Owner correction 2026-12-21 (second): the chin was set back in the .blend; `reshape_face()` moves the middle of the face to the `FACE` profile (chin, lips, under the jaw, nose tip). `--soft-face` builds a blurred-face variant, shown to the owner as an option, not shipped.
+- Known limits: the source pictures are front and rear projections, so fibres are smooth or stretched on the exact side of the thigh, arm and torso; the feet have no fibre detail in the source.
+
 ### 2026-12-21, 1.2.9 owner feedback, combined (gestures D-023 + dashboards D-024)
 
 - Status: ready for final ChatGPT review, PR 23 (`claude/project-thread-1zf8qo` into `main`), contains PR 24. Do not merge without the owner's approval.

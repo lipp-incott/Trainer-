@@ -1,11 +1,11 @@
-"""Library 1.2.9 real 3D heat-map character (tools/lib129_hm3d_patch.py, tools/hm3d_build.mjs).
-The owner's Trainer-Log-Running-Rig.glb in its rest pose, rendered with WebGL (software WebGL in headless Chromium).
+"""Library 1.2.9 real 3D heat-map character (tools/lib129_hm3d_v2_patch.py, tools/hm3d_build.py).
+The owner's model202.blend in its neutral pose (body-v2.glb), rendered with WebGL (software WebGL in headless Chromium).
 Checks: lazy loading, a real render, colours painted on the mesh stay on their muscle at front, side, back and
 in-between angles (ray-picked and read back from the rendered pixels), drag rotation through 360 degrees without
 snapping or tab changes, tap to select, Front/Rear buttons, pinch zoom, GPU memory freed on leave, the 2D fallback
 (no WebGL, failed download), payload budgets and the client app build. recEst is stubbed for exact colours.
 TL_SHOTS=<dir> also saves screenshots."""
-import sys,os
+import sys,os,json,struct
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;sys.path.insert(0,str(HERE))
 sys.argv=sys.argv[:1]
@@ -69,15 +69,17 @@ with sync_playwright() as p:
         if SHOTS:Path(SHOTS).mkdir(parents=True,exist_ok=True);pg.locator('.hmv').screenshot(path=str(Path(SHOTS)/(n+'.png')))
     P=page()
     P.evaluate("go('client','c1');setTab('overview')");P.wait_for_timeout(400)
-    chk('nothing 3D is downloaded before the heat map is shown (lazy)',not any('media/heatmap/body-v1' in u or 'meshopt_decoder' in u for u in P.reqs),[u for u in P.reqs if 'heatmap' in u])
+    chk('nothing 3D is downloaded before the heat map is shown (lazy)',not any('media/heatmap/body-v' in u or 'meshopt_decoder' in u for u in P.reqs),[u for u in P.reqs if 'heatmap' in u])
     P.evaluate(STUB);P.evaluate("setTab('body')")
     ok=ready(P)
     chk('opening Progress loads the 3D character and shows it in place of the flat map',ok and P.evaluate("getComputedStyle(document.querySelector('.hmvw[data-v=front]')).visibility")=='hidden',P.evaluate("[HM3.st,HM3.err]"))
-    chk('model and texture come from the app folder (no CDN)',all(u.startswith(B) for u in P.reqs if 'heatmap/' in u) and any(u.endswith('media/heatmap/body-v1.bin') for u in P.reqs) and any(u.endswith('media/heatmap/body-v1.webp') for u in P.reqs))
+    chk('the model comes from the app folder as one .glb file (no CDN)',all(u.startswith(B) for u in P.reqs if 'heatmap/' in u) and any(u.endswith('media/heatmap/body-v2.glb') for u in P.reqs))
     hd=P.evaluate("HM3.d.h")
-    chk('the mesh is the decimated rest-pose body with every app muscle mapped',hd['nv']<65536 and 20000<=hd['tri']<=60000 and hd['muscles']==P.evaluate("MORD") and P.evaluate("MORD.every((k,i)=>HM3.d.mid.includes(i+1))"),{k:hd[k] for k in ('nv','tri')})
-    sz={n:(ROOT/'media'/'heatmap'/n).stat().st_size for n in ('body-v1.bin','body-v1.webp','meshopt_decoder.js')}
-    chk('added download stays small for phones (model < 800 KB, texture < 250 KB, decoder < 40 KB)',sz['body-v1.bin']<800e3 and sz['body-v1.webp']<250e3 and sz['meshopt_decoder.js']<40e3,sz)
+    chk('the mesh is the optimized neutral-pose body with every app muscle mapped',hd['nv']<65536 and 20000<=hd['tri']<=60000 and hd['muscles']==P.evaluate("MORD") and P.evaluate("MORD.every((k,i)=>HM3.d.mid.includes(i+1))"),{k:hd[k] for k in ('nv','tri')})
+    sz={n:(ROOT/'media'/'heatmap'/n).stat().st_size for n in ('body-v2.glb','meshopt_decoder.js')}
+    gb=(ROOT/'media'/'heatmap'/'body-v2.glb').read_bytes();G=json.loads(gb[20:20+struct.unpack('<I',gb[12:16])[0]])
+    chk('the .glb is a valid container with a still character: no animation, no skeleton, one mesh',gb[:4]==b'glTF' and struct.unpack('<II',gb[4:12])==(2,len(gb)) and not any(k in G for k in ('animations','skins')) and len(G['meshes'])==1 and G['asset']['extras']['muscles']==P.evaluate("MORD"))
+    chk('added download stays small for phones (model with textures < 900 KB, decoder < 40 KB)',sz['body-v2.glb']<900e3 and sz['meshopt_decoder.js']<40e3,sz)
     cvs=P.evaluate("(()=>{const c=HM3.cv;return [c.width,c.height,c.clientWidth,c.clientHeight,devicePixelRatio]})()")
     chk('pixel ratio is capped (backing size <= 2x the shown size, <= 2048)',cvs[0]<=cvs[2]*2+1 and cvs[1]<=cvs[3]*2+1 and max(cvs[0],cvs[1])<=2048,cvs)
     chk('renders on demand: no animation loop runs while nothing moves',P.evaluate("new Promise(r=>{let n=0;const d0=hm3Draw;window.hm3Draw=function(){n++;return d0.apply(this,arguments)};setTimeout(()=>{window.hm3Draw=d0;r(n)},700)})")==0)
@@ -131,7 +133,14 @@ with sync_playwright() as p:
     P.evaluate("setTab('overview')");P.wait_for_timeout(2000)
     chk('leaving the heat map frees the GPU (context released, canvas removed)',P.evaluate("HM3.gl==null&&HM3.cv==null"))
     P.evaluate("setTab('body')")
-    chk('coming back shows the 3D body again without downloading it again',ready(P,8000) and sum(1 for u in P.reqs if u.endswith('body-v1.bin'))==1)
+    chk('coming back shows the 3D body again without downloading it again',ready(P,8000) and sum(1 for u in P.reqs if u.endswith('body-v2.glb'))==1)
+    n0=len(P.reqs);P.reload();P.wait_for_timeout(800);P.evaluate("go('client','c1')");P.evaluate(STUB);P.evaluate("setTab('body')")
+    chk('after closing and reopening the app the model comes from the copy on the device, not the network',ready(P,8000) and not any('body-v2.glb' in u for u in P.reqs[n0:]),P.reqs[n0:])
+    U=page();U.evaluate("caches.open('tl-heatmap').then(c=>c.put(location.origin+'/media/heatmap/body-v0.glb',new Response('old')))");U.evaluate(STUB);U.evaluate("go('client','c1');setTab('body')");ok=ready(U,8000);U.wait_for_timeout(300)
+    ks=U.evaluate("caches.open('tl-heatmap').then(c=>c.keys()).then(k=>k.map(r=>r.url))")
+    chk('a new model version replaces the stored older one',ok and len(ks)==1 and ks[0].endswith('/media/heatmap/body-v2.glb'),ks)
+    X=page();X.evaluate("caches.open('tl-heatmap').then(c=>c.put(new URL(HM3.glb,location.href).href,new Response('broken')))");X.evaluate(STUB);X.evaluate("go('client','c1');setTab('body')");X.wait_for_timeout(1500);st=X.evaluate("HM3.st");left=X.evaluate("caches.open('tl-heatmap').then(c=>c.keys()).then(k=>k.length)")
+    chk('a damaged stored copy shows the flat map and is thrown away, so the next start downloads a good one',st==-1 and left==0,[st,left]);U.context.close();X.context.close()
     shot(P,'back-again')
     # coach Workout tab collapsed card
     P.evaluate("setTab('workout');HM.mo=1;R()");P.wait_for_timeout(300)
@@ -140,8 +149,8 @@ with sync_playwright() as p:
     # fallbacks
     N=page(init="(()=>{const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return /webgl/.test(t)?null:g.call(this,t,...a)}})()")
     N.evaluate(STUB);N.evaluate("go('client','c1');setTab('body')");N.wait_for_timeout(1200)
-    chk('without WebGL the existing flat map is shown and nothing 3D is downloaded',N.evaluate("HM3.st")==-1 and N.locator('.hmv.g3').count()==0 and N.evaluate("getComputedStyle(document.querySelector('.hmvw[data-v=front]')).visibility")=='visible' and not any('body-v1' in u for u in N.reqs))
-    F=page(route='**/media/heatmap/body-v1.bin')
+    chk('without WebGL the existing flat map is shown and nothing 3D is downloaded',N.evaluate("HM3.st")==-1 and N.locator('.hmv.g3').count()==0 and N.evaluate("getComputedStyle(document.querySelector('.hmvw[data-v=front]')).visibility")=='visible' and not any('body-v' in u for u in N.reqs))
+    F=page(route='**/media/heatmap/body-v2.glb')
     F.evaluate(STUB);F.evaluate("go('client','c1');setTab('body')");F.wait_for_timeout(2500)
     chk('if the model cannot be downloaded the flat map stays and can still be tapped',F.evaluate("HM3.st")==-1 and F.locator('.hmv.g3').count()==0 and F.locator('.hmvw[data-v=front] polygon[data-k=chest]').count()>0)
     F.evaluate("document.querySelector('.hmvw[data-v=front] polygon[data-k=chest]').dispatchEvent(new MouseEvent('click',{bubbles:true}))");F.wait_for_timeout(200)
@@ -150,7 +159,7 @@ with sync_playwright() as p:
     chk('a character manifest (HM_ART) still replaces the built-in character',A.locator('.hmvw').count()==2 and A.locator('.hmv.g3').count()==0)
     # client app build
     cl=(ROOT/'client'/'app.html').read_text(encoding='utf-8')
-    chk('client app build carries the 3D viewer with paths one folder up',"bin:'../media/heatmap/body-v1.bin'" in cl and "dec:'../media/heatmap/meshopt_decoder.js'" in cl and 'function hm3Draw(' in cl)
+    chk('client app build carries the 3D viewer with paths one folder up',"glb:'../media/heatmap/body-v2.glb'" in cl and "dec:'../media/heatmap/meshopt_decoder.js'" in cl and 'function hm3Draw(' in cl)
     chk('no page errors',not errs,errs[:5])
     b.close()
 print('%d checks: %d failed'%(len(res),bad));print('ALL PASSED' if not bad else 'FAILURES')

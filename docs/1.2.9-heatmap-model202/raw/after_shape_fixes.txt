@@ -1,0 +1,7 @@
+After the glute and chin corrections, app commit 5e9b9fa. Only suites that touch the heat map were rerun; the full run in gate_combined.txt is on the version before them.
+  release_check PASS (clean)
+  isolation_audit            PASS      7 passed   0 failed  (expected 7)  0s
+  hm3d129_test               PASS     34 passed   0 failed  (expected 34)  31s
+  lib128_integration_test    PASS     17 passed   0 failed  (expected 17)  35s
+  heatmap129_test            PASS     35 passed   0 failed  (expected 35)  14s
+  dash129_test               PASS    124 passed   0 failed  (expected 124)  55s

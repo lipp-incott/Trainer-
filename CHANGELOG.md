@@ -2,7 +2,15 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
-## Library 1.2.9 owner feedback — dashboards and client Home (2026-12-21, not released)
+## Library 1.2.9 update — new 3D heat-map character, model202 (2026-12-21, approved by the owner, released with PR 25)
+
+- The heat map shows the owner's `model202.blend`: full-body grey anatomical figure with front and rear muscle fibres, neutral standing pose, no animation. Viewer, one-finger 360 degree rotation, tap, zoom, colours, recovery and volume calculations are unchanged.
+- Muscle colours now come from a per-pixel muscle mask instead of one muscle per mesh corner, so the borders follow the drawn muscles; the fibre shading stays visible under the colour.
+- One file, media/heatmap/body-v2.glb (778 KB with textures; before 723 KB in two files). After the first download it is kept on the device and not downloaded again.
+- The still front picture (flat fallback map, Home recovery card) shows the same new figure: media/heatmap/front-v2.webp.
+- Decision D-025.
+
+## Library 1.2.9 owner feedback — dashboards and client Home (2026-12-21, released with PR 23)
 
 - Personal records moved from Progress to History (coach: the client's Log tab), below the workout history. Same records, calculations, Timeline / By exercise views and date range.
 - Card order: long-press a card header (or tap "Reorder cards" at the end of the page) to drag cards, or use the arrow buttons; Reset to default. Works on trainer Home, client Overview / Progress / Targets / Log, and Home / Progress Summary / Progress Targets / History in the client app and My Training. Saved on the device per account and per dashboard.
