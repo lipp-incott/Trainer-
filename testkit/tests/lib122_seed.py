@@ -11,6 +11,6 @@ c.sessions=[{id:'m1',date:D(30),name:'W',fin:true,ex:[{n:'Hb Squat',s:'3',r:'5',
 {id:'m2',date:D(20),name:'W',fin:true,ex:[{n:'Knee Raise',s:'3',r:'10',w:'0',sl:sl(0,10)},{n:'Squat',s:'3',r:'5',w:'200',v:'mystery',sl:sl(200,5)}]}];sv()}"""
 # make the snapshot storage fail in one of several ways (and undo that)
 FAILJS="""(mode)=>{if(!window.__ls)window.__ls={set:Storage.prototype.setItem,get:Storage.prototype.getItem};const S=window.__ls,sn=k=>String(k).indexOf('snaps')>=0;
-Storage.prototype.setItem=function(k,v){if(sn(k)){if(mode=='throw'||mode=='gone')throw new DOMException('The quota has been exceeded.','QuotaExceededError');if(mode=='quota'&&String(v).length>1500)throw new DOMException('The quota has been exceeded.','QuotaExceededError');if(mode=='silent')return}return S.set.call(this,k,v)};
+Storage.prototype.setItem=function(k,v){if(sn(k)){if(mode=='throw'||mode=='gone')throw new DOMException('The quota has been exceeded.','QuotaExceededError');if(mode=='quota'&&String(v).length>300)throw new DOMException('The quota has been exceeded.','QuotaExceededError');if(mode=='silent')return}return S.set.call(this,k,v)};
 Storage.prototype.getItem=function(k){if(sn(k)){if(mode=='corrupt')return'{not json';if(mode=='gone')throw new DOMException('denied','SecurityError')}return S.get.call(this,k)}}"""
 OKJS="()=>{if(window.__ls){Storage.prototype.setItem=window.__ls.set;Storage.prototype.getItem=window.__ls.get}}"

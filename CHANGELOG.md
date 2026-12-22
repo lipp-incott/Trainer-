@@ -25,6 +25,13 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 - Late answers for one account are never applied to another. Deletions reach the cloud only when they were made on purpose. The other version of a conflict is stored before anything is replaced.
 - Release blocker for 1.4.0. No SQL. Details: docs/data-safety/INCIDENT_REMEDIATION.md.
 
+## Merge backup on a large account (2026-12-22, owner report, waiting for approval)
+
+- Merging an exercise could stop with "The backup could not be saved and checked, so nothing was changed." An iPhone gives the app 5 MB and counts every character twice once the data holds one curly quote or emoji, so data plus a full copy no longer fitted. No data was changed or lost.
+- Large recovery copies are now stored packed (about a quarter of the size). The same step protects history tagging, library updates, rollbacks and client workout conflicts, so those work again too, and a large account keeps up to 8 recovery copies where often only one fitted.
+- The check before a merge is stricter: the saved copy is read back and all of it must match, not only the number of clients. Without a verified copy nothing is changed, as before.
+- Exported backup files, restore, cloud data and workout data keep their format. No SQL. Decision D-032.
+
 
 ## Start a program in any week (2026-12-22, owner request)
 

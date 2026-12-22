@@ -66,6 +66,14 @@ Copy this block for every milestone or transfer:
 - Tested: full regression, 70 new checks, end-to-end on local PostgreSQL + PostgREST, trial merge with PR 33. Not tested: real iPhone, live Supabase, Windows, WebKit.
 - Next: ChatGPT review, owner approval, then integrate with PR 33 and rerun the full gate on the combined build. Rollback: main c8d3669, no SQL.
 
+### 2026-12-22, merge backup on a large account (D-032)
+
+- index.html: `zPack`/`zOpen` (packing), `snapD` (reads a plain or packed copy), `snapPut` (writes the list), `snapDrop` (frees the oldest copy when the merged data needs the room), `bkSafe` (full read-back check; `exMigApply` now uses it too). Read a recovery copy only through `snapD`, never `.d`.
+- Test: testkit/tests/backup_quota_test.py (36), with WebKit's storage rule emulated in Chromium. The old build fails it with the owner's message. The same failure and the fix were also run once in real WebKit (WebKitGTK), see docs/backup-quota/gate.txt.
+- PR 33: only testkit/tests/expected_counts.json conflicts (keep both sides). PR 34 changes `snapAuto` on the next line: keep both, then rebuild client/app.html.
+- Rollback: main c8d3669, no SQL. After a rollback the older app cannot open packed copies ("That copy could not be read"); it leaves them in place and nothing else is affected.
+- Not tested: the owner's iPhone and real data.
+
 
 ### 2026-12-22, start a program in any week (D-029)
 

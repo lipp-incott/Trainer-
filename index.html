@@ -1543,7 +1543,24 @@ const SNK='tl_snaps';
 function snapKey(){try{const o=ownerOf();if(o&&o.u)return SNK+'_'+o.u}catch(e){}return SNK}
 function snapMig(){try{if(localStorage.getItem('tl_snapmig'))return;const o=ownerOf();if(o&&o.u){const old=localStorage.getItem(SNK);if(old&&!localStorage.getItem(SNK+'_'+o.u)){localStorage.setItem(SNK+'_'+o.u,old);localStorage.removeItem(SNK)}}localStorage.setItem('tl_snapmig','1')}catch(e){}}
 function snaps(){try{const L=JSON.parse(localStorage.getItem(snapKey()));return Array.isArray(L)?L:[]}catch(e){return[]}}
-function snap(why,k){try{if(!db||!db.clients.length)return;const SK=snapKey(),b=bkD(),L=snaps();if(L[0]&&L[0].h==b.chk&&L[0].why==why)return;L.unshift({t:Date.now(),why,k:k||'ev',h:b.chk,c:b.counts.clients,s:b.counts.sessions,d:JSON.stringify(b)});const cn={au:0,sy:0,ev:0},lm={au:2,sy:2,ev:4},K2=L.filter(x=>++cn[x.k in cn?x.k:'ev']<=lm[x.k in cn?x.k:'ev']);while(K2.length>1&&JSON.stringify(K2).length>1.8e6)K2.pop();try{localStorage.setItem(SK,JSON.stringify(K2))}catch(x){while(K2.length>1){K2.pop();try{localStorage.setItem(SK,JSON.stringify(K2));break}catch(y){}}}}catch(e){}}
+/* Recovery copies on a large account. A browser gives the app about 5 MB, and an iPhone counts two bytes per character as soon as a text holds one curly quote or emoji.
+   Copies stay plain ({d}) while the list is small. A list over 1.8 MB, or one the browser refuses, is stored packed ({z}); a packed copy counts only if it unpacks to the same text.
+   zPack: LZ77 over UTF-8 as [literal count, literals, match length - 6, distance] with variable-length numbers, then base64. */
+function zPack(t){const a=new TextEncoder().encode(t),n=a.length,o=new Uint8Array(n+(n>>5)+64),H=new Int32Array(131072).fill(-1),P=new Int32Array(n);let q=0,at=0,i=0;
+ const num=v=>{while(v>127){o[q++]=v&127|128;v>>>=7}o[q++]=v},put=i=>{const h=Math.imul(a[i]|a[i+1]<<8|a[i+2]<<16|a[i+3]<<24,2654435761)+Math.imul(a[i+4]|a[i+5]<<8,40503)>>>15,p=H[h];P[i]=p;H[h]=i;return p};
+ while(i+6<=n){let p=put(i),bl=0,bp=0;for(let k=0;p>=0&&k<16;k++,p=P[p]){if(bl&&a[p+bl]!==a[i+bl])continue;let l=0;while(i+l<n&&a[p+l]===a[i+l])l++;if(l>bl){bl=l;bp=p}}
+  if(bl<6){i++;continue}num(i-at);o.set(a.subarray(at,i),q);q+=i-at;num(bl-6);num(i-bp);const e=i+bl;for(i++;i<e;i++)if(i+6<=n)put(i);at=e}
+ num(n-at);o.set(a.subarray(at),q);q+=n-at;let b='';for(let k=0;k<q;k+=32768)b+=String.fromCharCode.apply(null,o.subarray(k,Math.min(q,k+32768)));return n+'.'+btoa(b)}
+function zOpen(z){const x=z.indexOf('.'),n=+z.slice(0,x),b=atob(z.slice(x+1)),o=new Uint8Array(n);let i=0,q=0;const num=()=>{let v=0,s=0,c;do{c=b.charCodeAt(i++);v|=(c&127)<<s;s+=7}while(c&128);return v};
+ for(;;){let l=num();while(l--)o[q++]=b.charCodeAt(i++);if(q>=n)break;l=num()+6;const d=num();if(!(d>0&&d<=q&&q+l<=n))throw Error('damaged copy');while(l--){o[q]=o[q-d];q++}}
+ if(q!==n||i>b.length)throw Error('damaged copy');return new TextDecoder('utf-8',{fatal:true}).decode(o)}
+const snapD=x=>x.z?zOpen(x.z):x.d;
+function snapPk(x){if(x.z||typeof x.d!='string')return x;try{const z=zPack(x.d);if(z.length<x.d.length&&zOpen(z)===x.d){const{d,...o}=x;return{...o,z}}}catch(e){}return x}
+const snapSz=L=>{const j=JSON.stringify(L);return/[^\x00-\xff]/.test(j)?j.length*2:j.length};
+function snapPut(SK,L){const w=()=>{try{localStorage.setItem(SK,JSON.stringify(L));return true}catch(e){return false}};if(snapSz(L)<=1.8e6&&w())return true;L=L.map(snapPk);while(L.length>1&&snapSz(L)>1.8e6)L.pop();while(!w()){if(L.length<2)return false;L.pop()}return true}
+/* frees room for the data itself: the oldest recovery copy goes, the newest always stays */
+function snapDrop(){const L=snaps();if(L.length<2)return false;L.pop();return snapPut(snapKey(),L)}
+function snap(why,k){try{if(!db||!db.clients.length)return;const SK=snapKey(),b=bkD(),L=snaps();if(L[0]&&L[0].h==b.chk&&L[0].why==why)return;L.unshift({t:Date.now(),why,k:k||'ev',h:b.chk,c:b.counts.clients,s:b.counts.sessions,d:JSON.stringify(b)});const cn={au:0,sy:0,ev:0},lm={au:2,sy:2,ev:4};snapPut(SK,L.filter(x=>++cn[x.k in cn?x.k:'ev']<=lm[x.k in cn?x.k:'ev']))}catch(e){}}
 let SNA={k:'',t:0,x:0};/* newest daily copy of this account, remembered so that a save does not re-read every copy */
 function snapAuto(){if(!db.clients.length)return;const k=snapKey(),now=Date.now(),day=20*36e5,last=()=>(snaps().find(x=>x.k=='au')||{}).t||0;if(SNA.k!==k)SNA={k,t:last(),x:0};if(now-SNA.t<=day){window.SNAPERR=false;return}if(now-SNA.x<60000)return;SNA.x=now;snap('Automatic daily copy','au');SNA.t=last();window.SNAPERR=now-SNA.t>day}
 function bootChk(){snapMig();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().then(v=>{window.PERS=v}).catch(()=>{})}catch(e){}
@@ -1605,7 +1622,7 @@ if(r.chkBad)return;const ids=new Set(r.d.clients.flatMap(c=>c.sessions.map(x=>x.
 ask('Replace ALL current data with this backup ('+r.n.c+' clients, '+r.n.s+' workouts)?'+(lost?' '+lost+' workouts that are not in the backup will be removed.':'')+' A recovery copy is saved first.',null,()=>{const{pref:p,backup:b,at:a,counts:c,chk:k,app:ap,...nd}=cl_(r.d);applyDb(nd,p||null,'Backup restored');IMP=null},{ok:'Replace',danger:true})}
 function recvS(){sheet('Recovery',()=>{const L=snaps();let raw=null;try{raw=localStorage.getItem('tl_corrupt')}catch(e){}
 return`<div class="m" style="margin:0 2px 10px">Trainer Log keeps recent copies automatically: one a day, and one before anything is deleted, renamed or restored.</div>${raw?`<button class="stc" onclick="recvRaw()"><span class="si">${ic('archive',20)}</span><div class="lt"><b>Unreadable data found</b><span class="m">Download the damaged data so it can be repaired.</span></div></button>`:''}${L.length?L.map((x,i)=>`<button class="stc" onclick="recvAsk(${i})"><span class="si">${ic('hist',20)}</span><div class="lt"><b>${esc(x.why)}</b><span class="m">${new Date(x.t).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})} · ${x.c} clients · ${x.s} workouts</span></div><span class="cv">${ic('chev',18)}</span></button>`).join(''):'<div class="m" style="margin:8px 2px">No recovery copies yet. They appear after your first day of use.</div>'}`})}
-function recvAsk(i){const x=snaps()[i];if(!x)return;ask('Replace current data with this copy from '+new Date(x.t).toLocaleString()+'? Your current data is saved as a recovery copy first.',null,()=>{try{const d=JSON.parse(x.d),{pref:p,backup:b,at:a,counts:c,chk:k,app:ap,...nd}=d;shClose();applyDb(nd,p||null,'Recovery copy restored')}catch(e){toast('That copy could not be read.','err')}},{ok:'Restore',danger:false})}
+function recvAsk(i){const x=snaps()[i];if(!x)return;ask('Replace current data with this copy from '+new Date(x.t).toLocaleString()+'? Your current data is saved as a recovery copy first.',null,()=>{try{const d=JSON.parse(snapD(x)),{pref:p,backup:b,at:a,counts:c,chk:k,app:ap,...nd}=d;shClose();applyDb(nd,p||null,'Recovery copy restored')}catch(e){toast('That copy could not be read.','err')}},{ok:'Restore',danger:false})}
 function recvRaw(){let raw='';try{raw=localStorage.getItem('tl_corrupt')||''}catch(e){}saveFile('trainer-log-unreadable-'+td()+'.txt',raw,'text/plain')}
 
 /* ---- Cloud sync via Supabase (v17): email sign-in, same record model as the account sync ---- */
@@ -2708,8 +2725,7 @@ function exMigApply(sel,manual){if(window.PMODE&&(!manual||!exCanEdit()))return{
  if(manual){const q=emPlan(manual.a,manual.b,manual.v,manual.label);if(q.reason||q.sig!==manual.plan.sig)return{ok:false,err:q.reason||'The records changed. Review again.'};manual.plan=q}
  const PL=manual?{rows:[{from:manual.a,to:manual.b,tgt:manual.b,src:manual.plan.src,fk:exKey(manual.a),v:manual.v,on:true}],archive:[]}:exPlan(sel),P=PL.rows.filter(r=>r.on&&!r.conflict&&!r.done);if(!P.length&&!PL.archive.length)return{ok:true,n:0,msg:'Nothing to change.'};
  const fks=new Set(P.filter(r=>r.fk!==exKey(r.to)).map(r=>r.fk));for(const r of P){if(!r.tgt||fks.has(exKey(r.tgt)))return{ok:false,err:'Invalid row: '+r.from+' → '+r.to}}
- const why=manual?'Before merging '+manual.a+' into '+manual.b:'Before exercise library '+EXCAT.version+' update';snap(why);const b0=snaps()[0];let okb=false;try{okb=!!b0&&b0.why===why&&b0.h===bkD().chk&&JSON.parse(b0.d).clients.length===db.clients.length}catch(e){}
- if(!okb)return{ok:false,err:'The backup could not be saved and checked, so nothing was changed.'};
+ const why=manual?'Before merging '+manual.a+' into '+manual.b:'Before exercise library '+EXCAT.version+' update';if(!bkSafe(why))return{ok:false,err:BKERR};
  const before=manual?{db:JSON.stringify(db),pref:JSON.stringify(pref)}:null;
  const L={v:EXCAT.version,at:Math.max(Date.now(),...((pref.exmig||[]).map(x=>x.at+1))),why,rows:P.map(r=>[r.from,r.to,r.tgt,r.src]),s:[],t:[],al:[],pf:[],fav:[],arch:[],nk:['alias','fav','arch','exmap','gmap','rest','mus','xt'].filter(k=>pref[k]===undefined),rb:0},map=Object.create(null);P.forEach(r=>r.src.forEach(n=>{if(n!==r.tgt)map[n]=r.tgt}));const mv=Object.create(null);P.forEach(r=>{if(r.v)r.src.forEach(n=>{mv[n]=r.v})});
  db.clients.forEach(c=>c.sessions.forEach(s=>s.ex.forEach((e,j)=>{const t=map[e.n];if(t){const mg=exStamp(L),vs=(!e.v&&mv[e.n])||'';L.s.push([c.id,s.id,j,e.n,t,mg,vs]);e.n=t;e.mg=mg;if(vs)e.v=vs}})));
@@ -2729,7 +2745,7 @@ function exMigApply(sel,manual){if(window.PMODE&&(!manual||!exCanEdit()))return{
   db.clients.forEach(c=>(c.tm||[]).forEach(m=>{if(exKey(m.n)!==exKey(manual.a))return;const vs=!m.v&&manual.v||'';L.tm.push([c.id,m.id,m.n,manual.b,vs]);m.n=manual.b;if(vs)m.v=vs}));
  }
  pref.alias=A;const old=pref.exmig||[],legacy=old.filter(x=>!x.manual).slice(-2);pref.exmig=[...old.filter(x=>x.manual||legacy.includes(x)),L];MUC.clear();USN=null;
- if(manual){try{const j=JSON.stringify(pref);localStorage.setItem('tlp',j);if(localStorage.getItem('tlp')!==j||!svTry())throw Error('save failed')}catch(e){db=JSON.parse(before.db);pref=JSON.parse(before.pref);MUC.clear();USN=null;try{localStorage.setItem('tlp',before.pref);svTry()}catch(e){}return{ok:false,err:'The merge could not be saved. Your verified backup was kept.'}}}else try{localStorage.setItem('tlp',JSON.stringify(pref))}catch(e){}
+ if(manual){const j=JSON.stringify(pref),w=()=>{try{localStorage.setItem('tlp',j);return localStorage.getItem('tlp')===j&&svTry()}catch(e){return false}};let ok=w();while(!ok&&snapDrop())ok=w();if(!ok){db=JSON.parse(before.db);pref=JSON.parse(before.pref);MUC.clear();USN=null;try{localStorage.setItem('tlp',before.pref);svTry()}catch(e){}return{ok:false,err:'The merge could not be saved. Your verified backup was kept.'}}}else try{localStorage.setItem('tlp',JSON.stringify(pref))}catch(e){}
  sv();R();if(SH.length)shR();
  return{ok:true,n:P.length,workouts:L.s.length,other:L.t.length,archived:PL.archive.length}}
 const exPl=(n,a,b)=>n+' '+(n==1?a:(b||a+'s'));
@@ -2895,7 +2911,7 @@ cxSync();
 /* ---- Library 1.2.2: data safety. Loaded after engine121; later declarations override earlier ones. ---- */
 const BKERR='The backup could not be saved and checked, so nothing was changed.';
 /* a backup counts only when it can be read back and matches the data that is about to change */
-function bkSafe(why){try{if(!db||!db.clients.length)return false;snap(why);const b0=snaps()[0],b=bkD();return !!b0&&b0.why===why&&b0.h===b.chk&&JSON.parse(b0.d).clients.length===db.clients.length}catch(e){return false}}
+function bkSafe(why){try{if(!db||!db.clients.length)return false;snap(why);const b0=snaps()[0],b=bkD();if(!b0||b0.why!==why||b0.h!==b.chk)return false;const d=JSON.parse(snapD(b0));return hsh(JSON.stringify([d.clients,d.tpl,d.pref]))===b.chk}catch(e){return false}}
 /* ---- a prescription for "no variation" is recorded (pv:''), so it can be told apart from old workouts with no prescription record (pv missing) ---- */
 function pfCmp(X,L,n){const t=L&&L.tgt;if(!t)return'';const pl=t.pv?(vLab(n,t.pv)||t.pv):'no variation',al=X.v?(vLab(n,X.v)||X.v):'unspecified',pre=`${t.s?t.s+' × ':''}${t.lo==t.hi?t.hi:t.lo+'-'+t.hi}${t.w&&!t.diff?' @ '+t.w:''}`;
  if(t.unk)return`<div class="m pqcmp" style="margin:2px 0 8px"><b>Prescription</b> · ${esc(pre)}; this older workout does not record which variation was prescribed, and it was performed as ${esc(al)}. Weight targets and target alerts are not compared.</div>`;

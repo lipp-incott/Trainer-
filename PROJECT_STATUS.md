@@ -6,6 +6,8 @@ Last updated: 2026-12-22 (1.4.0 Axis ready for review; program import + standard
 
 **Waiting for ChatGPT's review, not released: PR 34, personal profile and sync safety** (D-033). Data-loss fix and release blocker for 1.4.0. No SQL. Evidence: docs/data-safety/.
 
+**Ready for the owner's approval: merge backup on a large account** (D-032). Based on main c8d3669, not merged, not published.
+
 **Released 2026-12-22 with the owner's approval: start a program in any week** (assign and Change week). Rollback: main 083e9ed, no SQL.
 
 **Released 2026-12-22 with the owner's approval: PR 29** (exercise merge as a variation, shorter catalog, one muscle model) with the review corrections. Rollback: main 414bc9f, no SQL.
