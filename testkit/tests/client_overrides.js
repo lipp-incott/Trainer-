@@ -25,7 +25,8 @@ const PKK='tlc_pushed';
 const pkGet=()=>{try{return JSON.parse(localStorage.getItem(PKK))||{}}catch(e){return{}}};
 let CXT=null;
 function cxKick(){if(!CXA.on())return;clearTimeout(CXT);CXT=setTimeout(cxPush,2000)}
-function cxState(c){return{bw:(c.bw||[]).slice(-1000),gd:c.gd||null,tg:c.tg||null,goal:c.goal||''}}
+/* op = keys of the trainer's workouts that are open here, so the trainer's app leaves them alone */
+function cxState(c){const op=[...new Set(c.sessions.filter(s=>s.prx&&s.prx.k&&!isDone(c,s)).map(s=>s.prx.k))].sort().slice(-400);return{bw:(c.bw||[]).slice(-1000),gd:c.gd||null,tg:c.tg||null,goal:c.goal||'',...(op.length?{op}:{})}}
 async function cxPush(){if(!CXA.on()||CXA.busy||!db||!acctOk())return;CXA.busy=1;try{const c=ensureOwn(),P=plink(),pk=pkGet(),rows=[];
 for(const s of c.sessions){if(!isDone(c,s))continue;const h=hshX(JSON.stringify(s));if(pk[P.id+'/'+s.id]==h)continue;rows.push({h,id:s.id,row:{client_id:P.id,id:s.id,prescription_key:(s.prx&&s.prx.k)||null,prescription_version:(s.prx&&s.prx.v)||null,log_date:s.date,status:'finished',source:s.prx?'client':'client_added',data:{v:2,s,...cxExtra(s)}}})}
 for(let i=0;i<rows.length;i+=15){const ch=rows.slice(i,i+15);await sbReq('workout_logs?on_conflict=client_id,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(ch.map(x=>x.row))});ch.forEach(x=>pk[P.id+'/'+x.id]=x.h);try{localStorage.setItem(PKK,JSON.stringify(pk))}catch(e){}}

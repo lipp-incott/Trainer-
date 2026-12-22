@@ -30,16 +30,22 @@ Copy, assign, save to library, use again, next block: weeks copied, day ids rema
 
 ## Reference weights
 
-Client program > More > Update reference weights (also in Block & phases, and for library programs). `pgRefPlan` passes only eligible rows to the engine's `previewReferenceChange`; the coach sees old and new values, picks the first week and unticks workouts, then confirms. Never changed: workouts with any started or finished session, client-logged workouts waiting for review, past weeks, weights changed by hand. Eligibility is worked out again at confirmation. It never runs by itself, and the client sees new weights only after the program is shared again.
+Client program > More > Update reference weights (also in Block & phases, and for library programs). `pgRefPlan` passes only eligible rows to the engine's `previewReferenceChange`; the coach sees old and new values, picks the first week and unticks workouts, then confirms. Never changed: started or finished workouts, workouts whose date has passed, weights changed by hand.
+
+- **Past dates** (`pgRefNo`): a day named after a weekday is past from the next day on, also inside the current week. Today is not past. A day without a weekday has no date of its own and is past when its week is over.
+- **Client state** (`pgLive`, `pgUsed`): when the sheet opens and again at confirmation, the app asks the cloud which workouts of this program have a log and which are open on the client's phone. The client app reports the open ones as `client_state.data.op`, a list of prescription keys (existing column, no SQL). Without a certain answer (offline, signed out for a client who has the app, sync not finished, 15 s timeout) nothing is saved.
+- **Sharing** (`pubGo`, `pubPin`, programs with exact weeks only): the same check runs first; without an answer nothing is shared. Started and finished workouts are sent again exactly as the client already has them, so their prescription keeps its version.
+
+ It never runs by itself, and the client sees new weights only after the program is shared again.
 
 ## Limits
 
 - lb only. Percentages without a rounding rule are kept to two decimals.
 - Rest is one number in the app: the lower end is used and the range is written in the note. Warm-up rows are imported as normal sets, marked Warm-up.
 - An optional template keeps its weights: reference updates cover programs, not templates.
-- A workout open on a client's phone keeps the weights it was started with.
+- A workout open on a client's phone keeps the weights it was started with, always. If the phone is offline, or started it in the last seconds, or still runs the older client app, the coach's device cannot know yet: the plan for that workout may be recalculated and shared, but the client's workout is not touched.
 - .xlsx needs `DecompressionStream` (Safari 16.4 or newer); older browsers get a message and can use .csv.
 
 ## Tests
 
-`python testkit/tests/program_import_test.py` (124 checks, invented data) and `node --test tools/program-import/test/*.test.js` (15).
+`python testkit/tests/program_import_test.py` (136 checks, invented data) and `node --test tools/program-import/test/*.test.js` (15).

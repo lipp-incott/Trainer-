@@ -198,7 +198,7 @@ with sync_playwright() as p:
     # body weight + goal
     C.evaluate("()=>{const c=db.clients[0];c.bw.push({d:'%s',w:'181.5'});c.gd=4;c.goal='Get stronger';sv()}"%today.isoformat());C.wait_for_timeout(3500)
     chk('shared state uploaded',('L1' in M.cs) and M.cs['L1']['data']['bw'][-1]['w']=='181.5' and M.cs['L1']['data']['gd']==4,M.cs)
-    chk('private fields not uploaded',all(k in ('bw','gd','tg','goal') for k in M.cs['L1']['data']) )
+    chk('private fields not uploaded',all(k in ('bw','gd','tg','goal','op') for k in M.cs['L1']['data']) )
     # coach sees it automatically
     A.evaluate("clgFetch()");A.wait_for_timeout(2500)
     ss=A.evaluate("db.clients[0].sessions");s=next((x for x in ss if x['id']=='cl_'+lg[0]['id']),None)

@@ -1,6 +1,7 @@
 """Program spreadsheet import (mocked Supabase, invented data only).
 A to F: the reader and engine (tools/program-import/) are replaced by a stub that returns a hand-made tl-program-import/1 object, to check what the
-app does with the contract. G: the real reader and engine with an invented 16-week workbook. H: exact weeks (blk.wd). I: reference weights."""
+app does with the contract. G: the real reader and engine with an invented 16-week workbook. H: exact weeks (blk.wd). I: reference weights.
+J: both real apps. K: past dates inside the current week. L: the coach's device is behind the client's phone."""
 import sys,json,copy
 from pathlib import Path
 sys.argv=sys.argv[:1]
@@ -14,6 +15,10 @@ BASE=json.loads((HERE_/'fixtures'/'program_import'/'contract_sample.json').read_
 STUB={'o':None}
 SEED={'clients':[{'id':'c1','name':'Ana Test','goal':'','inj':'','nt':'','bw':[],'gd':3,'sessions':[{'id':'s0','date':'2026-01-05','name':'Old','fin':True,'ex':[{'n':'Lat Pulldown','s':'1','r':'8','w':'100','sl':[{'r':'8','w':'100','d':True}]}]}]}],
  'tpl':[{'id':'old','name':'Existing plan','ex':[],'days':[{'id':'od','name':'A','ex':[{'id':'oe','n':'Deadlift','s':'3','r':'5','w':'200'}]}]}]}
+NET={'off':False}
+def cloud(route,req):   # NET['off']: reads of what the client did fail, as with a lost connection
+    if NET['off'] and req.method=='GET' and ('/workout_logs' in req.url or '/client_state' in req.url):return route.abort('connectionfailed')
+    return handler(route,req)
 def js(route,body):route.fulfill(status=200,headers={'content-type':'text/javascript'},body=body)
 with sync_playwright() as p:
     b=p.chromium.launch();errs=[]
@@ -210,10 +215,10 @@ with sync_playwright() as p:
     lib=tpl()[1];M.pws['coach@x.com']='coachpass1';M.pws['ana@x.com']='anapass123';sc=sess('coach@x.com');M.coach.add('uid-1');sess('ana@x.com')
     M.links['k']={'id':'L1','coach':'uid-1','local':'c1','name':'Ana Test','auth':None,'status':'invited'};M.toks['ct']='L1'
     def app(url,init=None,args=None):
-        c=b.new_context(viewport={'width':390,'height':844});c.route('https://clcgjcjitukirxtwhpay.supabase.co/**',handler);q=c.new_page();q.on('pageerror',lambda e:errs.append(str(e)));q.goto(B+url)
+        c=b.new_context(viewport={'width':390,'height':844});c.route('https://clcgjcjitukirxtwhpay.supabase.co/**',cloud);q=c.new_page();q.on('pageerror',lambda e:errs.append(str(e)));q.goto(B+url)
         if init:q.evaluate(init,args);q.reload()
         q.wait_for_timeout(900);return q
-    A=app('index.html','([d,s])=>{localStorage.clear();localStorage.setItem("trainerlog1",JSON.stringify(d));localStorage.setItem("tlp",JSON.stringify({mig1:1}));localStorage.setItem("tl_sb",JSON.stringify({at:s.access_token,rt:s.refresh_token,exp:Date.now()+3600000,uid:"uid-1",email:"coach@x.com"}))}',[{'clients':[{'id':'c1','name':'Ana Test','goal':'','inj':'','nt':'','bw':[],'sessions':[]}],'tpl':[lib]},sc])
+    A=app('index.html','([d,s])=>{localStorage.clear();localStorage.setItem("trainerlog1",JSON.stringify(d));localStorage.setItem("tlp",JSON.stringify({mig1:1}));localStorage.setItem("tl_sb",JSON.stringify({at:s.access_token,rt:s.refresh_token,exp:Date.now()+3600000,uid:"uid-1",email:"coach@x.com"}));localStorage.setItem("tl_sbuid","uid-1");localStorage.setItem("tl_dirty","1")}',[{'clients':[{'id':'c1','name':'Ana Test','goal':'','inj':'','nt':'','bw':[],'sessions':[]}],'tpl':[lib]},sc])
     A.evaluate("()=>{const t=db.tpl[0];pgPut('c1',t.name,t.days,t.id,t.blk,1)}");A.wait_for_timeout(300)
     def share():
         A.evaluate("()=>{while(SH.length)shClose();view={t:'client',id:'c1',tab:'train'};R();invS()}");A.wait_for_timeout(1000);A.click("button:has-text('Share program with client'),button:has-text('Share latest changes')");A.wait_for_timeout(300);A.click("button:has-text('Share now')");A.wait_for_timeout(1200)
@@ -227,6 +232,45 @@ with sync_playwright() as p:
     C.evaluate("cxLoadRx()");C.wait_for_timeout(500);chk('J3 nothing reaches the client until the coach shares again',C.evaluate("(%s)(9,0)"%rx)==w9)
     share();C.evaluate("cxLoadRx()");C.wait_for_timeout(800);n9=C.evaluate("(%s)(9,0)"%rx)
     chk('J4 after sharing, future workouts show the new weights; the workout open on the client phone keeps its old ones',float(n9)>float(w9) and C.evaluate(mine)==m0,(w9,n9))
+    # ---------- L the coach's device is behind the client's phone ----------
+    key=lambda k:A.evaluate("k=>{const p=db.clients[0].prg;return p.id+'|w'+k+'|'+p.days.find(d=>d.name.startsWith('Monday')).id}",k)
+    aw=lambda k:A.evaluate("k=>{const p=db.clients[0].prg;return p.blk.wd[k][p.days.find(d=>d.name.startsWith('Monday')).id].ex[0].w}",k)
+    local=lambda:A.evaluate("JSON.stringify([db.clients[0].prg,db.clients[0].sessions])")
+    row=lambda k:next(r for r in M.rows if r['key']==key(k) and not r['superseded'])
+    def op(v):
+        A.evaluate("()=>{while(SH.length)shClose();pgRefS('c1',-1)}");A.wait_for_timeout(900);A.fill("input[aria-label='New Squat in lb']",str(v));A.dispatch_event("input[aria-label='New Squat in lb']",'change');A.wait_for_timeout(300)
+    def ok_():A.click('#prgo');A.wait_for_timeout(200);A.click(".dlgb button:has-text('Recalculate')");A.wait_for_timeout(900)
+    start="k=>startRx(cxRowsWk(k).find(x=>x.day_name.startsWith('Monday')).key)"
+    fin="k=>{const c=ensureOwn(),q=cxRowsWk(k).find(x=>x.day_name.startsWith('Monday')).key,s=c.sessions.find(x=>x.prx&&x.prx.k==q);s.ex.forEach(e=>{e.sl.forEach(x=>x.d=true);sy(e)});s.fin=true;sv()}"
+    C.evaluate(start,2);C.evaluate(start,3);C.evaluate(fin,3);C.wait_for_timeout(3500);lg=repr(M.logs);own="JSON.stringify(ensureOwn().sessions)";o0=C.evaluate(own)
+    chk('L1 the phone reports which trainer workouts are open, by key only',M.cs['L1']['data'].get('op')==sorted([key(1),key(2)]) and [r['prescription_key'] for r in M.logs.values()]==[key(3)],M.cs['L1']['data'])
+    stale=A.evaluate("k=>!db.clients[0].sessions.length&&!CLG.list.length",0);bw={k:aw(k) for k in range(1,8)};op(400);t=A.evaluate("SH.at(-1).querySelector('.sb').innerText")
+    chk('L2 a coach device that never heard of them leaves them out of the preview',stale and all('Week %d · Mon'%k not in t for k in(1,2,3)) and 'Week 4 · Mon' in t and '3 started or finished workouts' in t,(stale,t[:300],t[-300:]))
+    C.evaluate(start,4);C.wait_for_timeout(3000);o0=C.evaluate(own);ok_()   # started after the preview was drawn
+    af={k:aw(k) for k in range(1,8)};chk('L3 a workout started after the preview opened is caught at confirmation; later ones change',all(af[k]==bw[k] for k in(1,2,3,4)) and all(af[k]!=bw[k] for k in(5,6,7)),(bw,af))
+    before=local();op(420);NET['off']=True;ok_();e=A.evaluate("(document.getElementById('prerr')||{}).innerText||''")
+    chk('L4 no certain answer from the cloud: nothing is recalculated, and it says so',local()==before and 'Nothing was changed' in e,e)
+    r4=copy.deepcopy(row(4));r3=copy.deepcopy(row(3));n=len(M.calls);share();chk('L5 no certain answer from the cloud: nothing is shared',len(M.calls)==n and row(4)==r4)
+    NET['off']=False;A.evaluate("()=>{const p=db.clients[0].prg,d=p.days.find(x=>x.name.startsWith('Monday')).id;[3,4].forEach(k=>p.blk.wd[k][d].ex[0].w='999');sv();INV.busy=0}");r5=row(5)['version']
+    # three: week 1 was recalculated in J before the phone had reported it as open
+    share();tt=A.evaluate("document.body.innerText");sent={x['key']:x for x in M.calls[-1]['p_items']}
+    chk('L6 sharing keeps started and finished workouts exactly as the client has them, and still updates future ones',len(M.calls)==n+1 and row(3)==r3 and row(4)==r4 and row(5)['version']==r5+1 and sent[key(4)]['exercises']==r4['exercises'] and '3 started or finished workouts kept' in tt,(row(4),tt[-300:]))
+    C.evaluate("cxLoadRx()");C.wait_for_timeout(600);chk('L7 the client\'s own workouts and the logs in the cloud are byte for byte the same',C.evaluate(own)==o0 and repr(M.logs)==lg)
+    before=local();op(430);A.evaluate("localStorage.removeItem('tl_sb')");ok_();e=A.evaluate("(document.getElementById('prerr')||{}).innerText||''")
+    chk('L8 signed out, with a client who has the app: nothing is recalculated',local()==before and 'Sign in to Cloud sync' in e,e)
+    # ---------- K past dates inside the current week ----------
+    dx=b.new_context(viewport={'width':390,'height':844});dx.route('https://clcgjcjitukirxtwhpay.supabase.co/**',handler);D=dx.new_page();D.on('pageerror',lambda e:errs.append(str(e)))
+    D.clock.set_fixed_time(datetime.datetime(2027,1,20,12,0));D.goto(B+'index.html')   # a Wednesday; week 3 of a program that starts on Monday January 4
+    names=['Monday · A','Tuesday · B','Wednesday · C','Friday · D','Day 5'];mk=lambda:{'id':'P','name':'Dated','start':'2027-01-04','days':[{'id':'d%d'%i,'name':x,'ex':[]} for i,x in enumerate(names)],
+      'blk':{'weeks':4,'wo':0,'rnd':5,'ov':{},'phases':[],'imp':{'v':1,'refs':[{'key':'squat','label':'Squat','value':300}]},'wd':{str(k):{'d%d'%i:{'name':x,'ex':[{'id':'e%d_%d'%(k,i),'n':'Squat','s':'3','r':'5','w':'150','imp':{'w':'150','ld':{'k':'percent','pct':.5,'ref':'squat','rv':300,'rnd':5}}}]} for i,x in enumerate(names)} for k in range(1,5)}}}
+    D.evaluate("d=>{localStorage.clear();localStorage.setItem('trainerlog1',JSON.stringify(d));localStorage.setItem('tlp',JSON.stringify({mig1:1}))}",{'clients':[{'id':'c1','name':'Ana Test','goal':'','inj':'','nt':'','bw':[],'sessions':[],'prg':mk()}],'tpl':[]});D.reload();D.wait_for_timeout(900)
+    why="()=>{const c=db.clients[0],p=c.prg,o={};[1,2,3,4].forEach(k=>o[k]=p.days.map(d=>pgRefNo(p,c,k,d.id)))"+";return o}";w=D.evaluate(why)
+    chk('K1 earlier days of this week are past; today, later days and days without a weekday are not',w=={'1':['past']*5,'2':['past']*5,'3':['past','past','','',''],'4':['']*5},w)
+    D.evaluate("pgRefS('c1',-1)");D.wait_for_timeout(600);D.fill("input[aria-label='New Squat in lb']",'400');D.dispatch_event("input[aria-label='New Squat in lb']",'change');D.wait_for_timeout(300);t=D.evaluate("SH.at(-1).querySelector('.sb').innerText")
+    D.click('#prgo');D.wait_for_timeout(200);D.click(".dlgb button:has-text('Recalculate')");D.wait_for_timeout(500);w=D.evaluate("(()=>{const p=db.clients[0].prg;return [1,2,3,4].map(k=>p.days.map(d=>p.blk.wd[k][d.id].ex[0].w).join())})()")
+    chk('K2 only workouts from today on are recalculated',w==['150,150,150,150,150']*2+['150,150,200,200,200','200,200,200,200,200'] and '12 past workouts' in t,(w,t[-300:]))
+    D.clock.set_fixed_time(datetime.datetime(2027,2,3,12,0));w=D.evaluate(why);chk('K3 after the last week every workout is past',all(x=='past' for v in w.values() for x in v),w)
+    D.clock.set_fixed_time(datetime.datetime(2027,1,1,12,0));w=D.evaluate(why);chk('K4 before the start date nothing is past',all(x=='' for v in w.values() for x in v),w)
     chk('Z1 no JavaScript errors',not errs,errs[:5])
     b.close()
 print('%d checks: %d failed'%(len(H.res),sum(1 for x in H.res if x.startswith('FAIL'))))

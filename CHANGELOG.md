@@ -6,7 +6,7 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 
 - Programs > Import reads an .xlsx or .csv plan on the device, matches exercises, shows every week for checking and editing, and saves it as a library program. Saving is blocked until every open item is settled.
 - Imported programs keep the exact sets, reps and weights of every week through assigning, copying, resizing and sharing. The program editor gets a week selector for them, and assigning asks for a start date.
-- Update reference weights: the coach enters a new squat, bench or other reference and recalculates chosen future workouts. Started, finished and past workouts and hand-set weights never change.
+- Update reference weights: the coach enters a new squat, bench or other reference and recalculates chosen future workouts. Started, finished and past workouts (also earlier days of this week) and hand-set weights never change; the cloud is checked first, and without an answer nothing is recalculated or shared.
 - Programs made in the app work as before. No database change. Decision D-027.
 
 ## Library 1.2.9 update — new 3D heat-map character, model202 (2026-12-21, approved by the owner, released with PR 25)

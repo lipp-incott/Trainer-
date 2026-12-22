@@ -924,7 +924,8 @@ function pgWdN(b,from,to){let n=0;pgWdEach(b.wd||{},(y,k)=>{if(+k>=from&&+k<=to)
 /* how many reference lifts of an imported program can be recalculated */
 function pgRefN(t){return pgWx(t)&&t.blk.imp&&Array.isArray(t.blk.imp.refs)?t.blk.imp.refs.length:0}
 /* the calendar date of a day whose name starts with a weekday; other days keep the first day of the week */
-function pgDayDate(p,k,n){const a=pgWd(p,k),m=/^(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b/i.exec(n||'');if(!m)return a;const t=Date.parse(a+'T00:00Z'),w=['sun','mon','tue','wed','thu','fri','sat'].indexOf(m[1].toLowerCase());return new Date(t+((w-new Date(t).getUTCDay()+7)%7)*864e5).toISOString().slice(0,10)}
+function pgDayWd(n){const m=/^(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b/i.exec(n||'');return m?['sun','mon','tue','wed','thu','fri','sat'].indexOf(m[1].toLowerCase()):-1}
+function pgDayDate(p,k,n){const a=pgWd(p,k),w=pgDayWd(n);if(w<0)return a;const t=Date.parse(a+'T00:00Z');return new Date(t+((w-new Date(t).getUTCDay()+7)%7)*864e5).toISOString().slice(0,10)}
 function pgPend(t){if(pgWx(t))return 0;let n=0;(t.days||[]).forEach(y=>y.ex.forEach(e=>{if(e.pr&&e.pr.m&&!e.pr.ok)n++}));return n}
 /* the plan: a pure calculation from base values + approved progression + phase settings + your edits */
 function pgPlan(b,k,e,o){o=o||{};const ph=phOf(b,k),n=pgN(b,k),p=e.pr&&e.pr.m&&(e.pr.ok||o.force)?e.pr:null,why=[],fw=pgFw;
@@ -1450,7 +1451,28 @@ ${B.pend?`<div class="m" style="margin:0 2px 8px;color:var(--warn)">${B.pend} pr
 ${notes?'<div class="m" style="margin:0 2px 8px">Exercise notes you wrote in the program are included.</div>':''}
 ${n?`<label class="row" style="margin:6px 2px 12px;gap:10px;align-items:center"><input type="checkbox" style="width:22px;height:22px;flex:none;margin:0" ${INV.sess?'checked':''} onchange="INV.sess=this.checked?1:0;shR()"> <span style="flex:1;min-width:0">Also share my ${n} upcoming scheduled session${n==1?'':'s'} (date, time and name only)</span></label>`:''}
 <button class="stc pr" ${INV.busy?'disabled':''} onclick="pubGo()"><span class="si">${ic('check',20)}</span><div class="lt"><b>${INV.busy?'Sharing…':'Share now'}</b><span class="m">You can change it and share again any time.</span></div></button>`})}
-async function pubGo(){const c=C();if(!c||!c.prg||INV.busy)return;const B=pubBuild(c,INV.sess);INV.busy=1;shR();try{const r=await sbReq('rpc/publish_program',{method:'POST',body:JSON.stringify({p_local_client_id:c.id,p_local_program_id:B.prg.id,p_name:B.prg.name,p_start:B.prg.start||null,p_summary:B.sum,p_items:B.items})});const o=await r.json();try{localStorage.setItem('tlc_pubh_'+c.id,pubSig(B))}catch(e){}INV.busy=0;shClose();toast(o&&o.version?'Shared. '+o.changed+' workout'+(o.changed==1?'':'s')+' new or changed':'Shared');invLoad()}catch(e){INV.busy=0;shR();toast(/publish_program|schema cache|Could not find/i.test(e.message||'')?'Run phase2_publish.sql in Supabase first':invErr(e.message),'err')}}
+/* ---- started and finished workouts, as the cloud knows them now ----
+   This device can be behind the client's phone. Before exact weeks are recalculated or shared, ask the cloud which workouts of this
+   program have a log (finished) or are open on the client's phone (client_state.op). {err} = not certain: the caller must stop. */
+const PGNC='Could not check which workouts the client has started. Nothing was changed. Connect to the internet and try again.';
+async function pgLive(c,t){const none={keys:new Set};if(window.claude)return none;
+ if(!sbOn())return pubNote(c.id)||c.csAt||c.sessions.some(s=>s.cl)?{err:'Sign in to Cloud sync first, so the app can check which workouts the client has started. Nothing was changed.'}:none;
+ const J=async q=>{const a=await(await sbReq(q)).json();if(!Array.isArray(a))throw 0;return a};let tm;
+ const run=async()=>{const l=(await J('client_links?select=id,local_client_id&local_client_id=eq.'+encodeURIComponent(c.id)+'&limit=1'))[0];if(!l)return none;
+  const q='&client_id=eq.'+encodeURIComponent(l.id),[L,S]=await Promise.all([J('workout_logs?select=client_id,id,prescription_key,status'+q+'&prescription_key=like.'+encodeURIComponent(t.id+'|*')+'&limit=1000'),J('client_state?select=client_id,data'+q)]);
+  if(L.length>=1000)throw 0;const keys=new Set(L.map(r=>r.prescription_key));S.forEach(x=>{if(x.client_id==l.id&&x.data&&Array.isArray(x.data.op))x.data.op.forEach(k=>keys.add(String(k)))});return{keys,link:l.id}};
+ try{return await Promise.race([run(),new Promise((_,n)=>{tm=setTimeout(()=>n(0),15000)})])}catch(e){return{err:PGNC}}finally{clearTimeout(tm)}}
+/* true = this workout was started or finished: in the coach's own log, waiting for review, or in what pgLive returned */
+function pgUsed(t,c,k,d,live){const q=t.id+'|w'+k+'|'+d;return c.sessions.some(s=>s.pid==t.id&&s.pdi==d&&(s.pwk==k||!s.pwk))||CLG.list.some(r=>r.prescription_key==q&&clgCl(r)===c)||!!(live&&live.has(q))}
+/* exact weeks: a started or finished workout is shared again exactly as the client already has it. Returns how many differed */
+async function pubPin(c,B,live){if(!live.link)return 0;const U=B.items.filter(x=>pgUsed(B.prg,c,x.week,x.key.slice((B.prg.id+'|w'+x.week+'|').length),live.keys));if(!U.length)return 0;
+ const a=await(await sbReq('prescribed_workouts?select=key,version,week,day_name,planned_date,exercises&client_id=eq.'+encodeURIComponent(live.link)+'&superseded=eq.false&limit=1000')).json();if(!Array.isArray(a))throw new Error(PGNC);
+ const by={};a.forEach(r=>{if(!by[r.key]||by[r.key].version<r.version)by[r.key]=r});let n=0;
+ U.forEach(x=>{const r=by[x.key];if(!r||!Array.isArray(r.exercises))return;if(JSON.stringify(r.exercises.map(pubEx))!=JSON.stringify(x.exercises.map(pubEx)))n++;x.week=r.week;x.day_name=r.day_name;x.planned_date=r.planned_date;x.exercises=r.exercises});
+ pubExtra(c,B.items,B.sum);return n}
+async function pubGo(){const c=C();if(!c||!c.prg||INV.busy)return;let B=pubBuild(c,INV.sess),sig=pubSig(B),kept=0;INV.busy=1;shR();try{
+if(pgWx(c.prg)){const L=await pgLive(c,c.prg);if(L.err)throw new Error(L.err);B=pubBuild(c,INV.sess);if(!B)throw new Error('This program changed. Open it again.');sig=pubSig(B);kept=await pubPin(c,B,L)}
+const r=await sbReq('rpc/publish_program',{method:'POST',body:JSON.stringify({p_local_client_id:c.id,p_local_program_id:B.prg.id,p_name:B.prg.name,p_start:B.prg.start||null,p_summary:B.sum,p_items:B.items})});const o=await r.json();try{localStorage.setItem('tlc_pubh_'+c.id,sig)}catch(e){}INV.busy=0;shClose();toast(o&&o.version?'Shared. '+o.changed+' workout'+(o.changed==1?'':'s')+' new or changed'+(kept?'. '+exPl(kept,'started or finished workout')+' kept as the client has '+(kept==1?'it':'them'):''):'Shared');invLoad()}catch(e){INV.busy=0;shR();toast(/publish_program|schema cache|Could not find/i.test(e.message||'')?'Run phase2_publish.sql in Supabase first':invErr(e.message),'err')}}
 function pubStop(){const c=C();ask('Stop sharing the program with '+c.name.split(' ')[0]+'? They will no longer see it. Their logged history is kept.',null,async()=>{try{await sbReq('rpc/unpublish_program',{method:'POST',body:JSON.stringify({p_local_client_id:c.id})});try{localStorage.removeItem('tlc_pubh_'+c.id)}catch(e){}toast('Program is no longer shared');invLoad()}catch(e){toast(invErr(e.message),'err')}},{ok:'Stop sharing',danger:true})}
 async function invMake(){const c=C();if(!c||INV.busy)return;INV.busy=1;INV.err='';shR();try{const r=await sbReq('rpc/create_invite',{method:'POST',body:JSON.stringify({p_local_client_id:c.id,p_display_name:c.name})});let t=await r.json();if(typeof t!='string'||!t)throw new Error('No invite returned');INV.tok=t;INV.st='invited'}catch(e){INV.err=invErr(e.message)}INV.busy=0;shR()}
 async function invCopy(){const v=INV.tok?invBase()+'?invite='+INV.tok:'';try{await navigator.clipboard.writeText(v);toast('Link copied')}catch(e){const i=g('invl');if(i){i.focus();i.select();try{document.execCommand('copy');toast('Link copied')}catch(x){toast('Press and hold the link to copy it','err')}}}}
@@ -3328,7 +3350,8 @@ const PKK='tlc_pushed';
 const pkGet=()=>{try{return JSON.parse(localStorage.getItem(PKK))||{}}catch(e){return{}}};
 let CXT=null;
 function cxKick(){if(!CXA.on())return;clearTimeout(CXT);CXT=setTimeout(cxPush,2000)}
-function cxState(c){return{bw:(c.bw||[]).slice(-1000),gd:c.gd||null,tg:c.tg||null,goal:c.goal||''}}
+/* op = keys of the trainer's workouts that are open here, so the trainer's app leaves them alone */
+function cxState(c){const op=[...new Set(c.sessions.filter(s=>s.prx&&s.prx.k&&!isDone(c,s)).map(s=>s.prx.k))].sort().slice(-400);return{bw:(c.bw||[]).slice(-1000),gd:c.gd||null,tg:c.tg||null,goal:c.goal||'',...(op.length?{op}:{})}}
 async function cxPush(){if(!CXA.on()||CXA.busy||!db||!acctOk())return;CXA.busy=1;try{const c=ensureOwn(),P=plink(),pk=pkGet(),rows=[];
 for(const s of c.sessions){if(!isDone(c,s))continue;const h=hshX(JSON.stringify(s));if(pk[P.id+'/'+s.id]==h)continue;rows.push({h,id:s.id,row:{client_id:P.id,id:s.id,prescription_key:(s.prx&&s.prx.k)||null,prescription_version:(s.prx&&s.prx.v)||null,log_date:s.date,status:'finished',source:s.prx?'client':'client_added',data:{v:2,s,...cxExtra(s)}}})}
 for(let i=0;i<rows.length;i+=15){const ch=rows.slice(i,i+15);await sbReq('workout_logs?on_conflict=client_id,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(ch.map(x=>x.row))});ch.forEach(x=>pk[P.id+'/'+x.id]=x.h);try{localStorage.setItem(PKK,JSON.stringify(pk))}catch(e){}}
