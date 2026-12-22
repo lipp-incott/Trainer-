@@ -54,11 +54,11 @@ Copy this block for every milestone or transfer:
 - Status: `SVF` = not stored here, `ACKF` = cloud confirmation not recorded; `stat` never shows "Synced" with either set.
 - `sv()` in the client app now returns the result, as in the coach app (build_client_app.py). Sync fingerprint re-pinned for `sbSub` and `impGo`.
 - Evidence: docs/1.4.0-rc/gate.txt. Not tested: real iPhone, live Supabase, WebKit, Windows.
-- Next: ChatGPT's review, owner's approval, then merge this PR only and close 33, 34 and 35. IndexedDB is 1.4.1. Rollback: main c8d3669, no SQL; the older app leaves `tl_del`, `tl_tab`, `ownId` and packed recovery copies alone.
+- Status: LIVE 2026-12-22 23:51 UTC: merged with PR 36 as main e91d658, ChatGPT and the owner approved commit 59f59fe. No SQL. Rollback: main c8d3669. Next: IndexedDB, 1.4.1. After a rollback the older app leaves `tl_del`, `tl_tab`, `ownId` and packed recovery copies alone.
 
 ### 2026-12-22, 1.4.0 Axis redesign (D-030)
 
-- Status: ready for ChatGPT's final review. Do not merge or publish before it. Branch `claude/project-thread-p6r9lq`, which continues `release/1.4.0-axis` (a2466db). Baseline and rollback: main c8d3669, no SQL.
+- Status: released with 1.4.0 (PR 36). Branch `claude/project-thread-p6r9lq`, which continues `release/1.4.0-axis` (a2466db). Baseline and rollback: main c8d3669, no SQL.
 - Changed: index.html, client/app.html (generated), client/index.html (colours only). Styles: the block "1.4.0 Axis" at the end of the style sheet. Code: the block starting at `AXV`: `axScope` (which client is open), `axFocus` (is the workout screen showing), `axDock` (draws the bottom bar), `axWork` / `axX` (workout page), `axTrain`, `axDet`, `axNext`, `axMoreV`; the picker is `pickS`, `pkNew`, `pkRev`, `pkAdd`.
 - For new code: read the open workout with `axOpen(c)`; call `axI(id,j)` before writing to a set, because an untouched exercise has no `sl` yet; count sets with `axCnt(s)`.
 - Tests: new suite axis140_test (83; K1 to K12 use the picker by keyboard and read the browser's accessibility tree). Suites that named the old tabs, the old Finish button or one-tap adding were adapted: gestures129, phase22, dash129, p20_ux, pers, pers2, navv2, coachnav, workflow, edit, lib12, heatmap129, catalog_retirement.test.mjs. No check was removed. lib122_isolation_test now waits for a running background check; it failed now and then on main too.
@@ -73,7 +73,7 @@ Copy this block for every milestone or transfer:
 - Branch `fix/personal-profile-sync-safety` from main c8d3669. Files: `index.html`, `client/app.html` (generated), `testkit/tests/client_overrides.js`, `build_client_app.py`, new `data_safety_test.py`, `run_all.py`, `expected_counts.json`, phase 22 sync fingerprint (re-pinned for sbTok, sbReq, sbCol, sbOut, sbNow, sbS and the new sbAcct, sbFetch; all clg*/im* code unchanged).
 - Read `docs/data-safety/INCIDENT_REMEDIATION.md`: findings, rules, stored additions, how to merge with PR 33.
 - Tested: full regression, 70 new checks, end-to-end on local PostgreSQL + PostgREST, trial merge with PR 33. Not tested: real iPhone, live Supabase, Windows, WebKit.
-- Next: ChatGPT review, owner approval, then integrate with PR 33 and rerun the full gate on the combined build. Rollback: main c8d3669, no SQL.
+- Status: released with 1.4.0 (PR 36). Rollback: main c8d3669, no SQL.
 
 ### 2026-12-22, merge backup on a large account (D-032)
 
