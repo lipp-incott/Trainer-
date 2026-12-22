@@ -1,0 +1,109 @@
+PR 29 review, 2026-12-22. Linux, Chromium via Playwright, mocked Supabase, no request left the machine.
+
+A. Full regression on PR 29 as submitted (7455276): every suite of run_all.py
+  isolation_audit            PASS     7 passed 0 failed
+  guard_selftest             PASS     6 passed 0 failed
+  program_import_test        PASS   136 passed 0 failed
+  catalog_display_test       PASS   126 passed 0 failed
+  dash129_test               PASS   124 passed 0 failed
+  lib129_recovery_test       PASS    18 passed 0 failed
+  lib128_test                PASS    10 passed 0 failed
+  lib129_fixes_test          PASS    10 passed 0 failed
+  lib128_integration_test    PASS    17 passed 0 failed
+  lib128_mus_test            PASS     7 passed 0 failed
+  lib128_media_test          PASS    45 passed 0 failed
+  media_manifest_test        PASS    16 passed 0 failed
+  lib127_test                PASS    51 passed 0 failed
+  lib126_test                PASS    37 passed 0 failed
+  lib125_test                PASS    24 passed 0 failed
+  core_test                  PASS    20 passed 0 failed
+  workflow_test              PASS    23 passed 0 failed
+  progdash_test              PASS    11 passed 0 failed
+  edit_test                  PASS    11 passed 0 failed
+  gestures129_test           PASS    67 passed 0 failed
+  heatmap129_test            PASS    35 passed 0 failed
+  hm3d129_test               PASS    34 passed 0 failed
+  lib124_test                PASS    63 passed 0 failed
+  lib123_test                PASS    28 passed 0 failed
+  lib122_test                PASS    76 passed 0 failed
+  lib122_sync_test           PASS    26 passed 0 failed
+  lib122_isolation_test      FAIL    16 passed 1 failed
+      FAIL I7 variation label with the same id and different text: Qian sees "Close grip" only, Eddy sees "Wide grip" only, the trainer view neither  -> ('Wide Grip,Close grip', 'Close Grip,Wide grip', 'Close Grip,Wide Grip')
+  lib121_roundtrip_test      PASS    45 passed 0 failed
+  coachnav_test              PASS    17 passed 0 failed
+  navv2_test                 PASS    17 passed 0 failed
+  pers_test                  PASS     9 passed 0 failed
+  pers2_test                 PASS    22 passed 0 failed
+  reliab_test                PASS     9 passed 0 failed
+  phase22_test               PASS   108 passed 0 failed
+  lib121_test                PASS    51 passed 0 failed
+  lib12_test                 PASS    73 passed 0 failed
+  lib12_diff_test            PASS    19 passed 0 failed
+  lib11_test                 FAIL   182 passed 1 failed
+      FAIL coach: U1 preview sheet: says nothing changes until Apply, shows held rows and the conflict  -> Exercise library update
+  lib11_regress_test         FAIL    17 passed 1 failed
+      FAIL G1 unchanged from Phase 21.2: category  -> [('Reverse Hyper', 'pull', 'legs'), ('reverse hyper', 'pull', 'legs')]
+  lib11_screens              PASS    24 passed 0 failed
+  phase21_test               PASS    97 passed 0 failed
+  p21_regress_test           PASS    16 passed 0 failed
+  p21_ux_test                PASS    26 passed 0 failed
+  phase21_1_test             PASS    93 passed 0 failed
+  scenario_check             PASS    50 passed 0 failed
+  phase20_test               PASS    68 passed 0 failed
+  phase20_1_test             PASS    70 passed 0 failed
+  p20_regress_test           PASS    10 passed 0 failed
+  p20_ux_test                PASS    68 passed 0 failed
+  followup_test              PASS    27 passed 0 failed
+  followup2_test             PASS    17 passed 0 failed
+  p2pub_test                 PASS    31 passed 0 failed
+  p5auto_test                PASS    25 passed 0 failed
+  acct_test                  PASS    38 passed 0 failed
+  plus build_client_app (identical) and release_check (clean)
+  TOTAL 2273 passed, 3 failed, 54 suites
+  The 3 failures are expectations that PR 29 changes on purpose (wording of the library update sheet, Reverse Hyper under Legs, built-in grip labels on Bench Press). The tests were updated.
+
+B. Corrected build: suites that touch the corrected code
+  isolation_audit            PASS     7 passed 0 failed
+  guard_selftest             PASS     6 passed 0 failed
+  program_import_test        PASS   136 passed 0 failed
+  catalog_display_test       PASS   126 passed 0 failed
+  exercise_merge_ui_test     PASS    80 passed 0 failed
+  dash129_test               PASS   124 passed 0 failed
+  lib122_isolation_test      PASS    17 passed 0 failed
+  lib129_recovery_test       PASS    18 passed 0 failed
+  lib128_test                PASS    10 passed 0 failed
+  lib129_fixes_test          PASS    10 passed 0 failed
+  lib128_mus_test            PASS     7 passed 0 failed
+  lib123_test                PASS    28 passed 0 failed
+  lib122_test                PASS    76 passed 0 failed
+  lib122_sync_test           PASS    26 passed 0 failed
+  lib121_roundtrip_test      PASS    45 passed 0 failed
+  lib121_test                PASS    51 passed 0 failed
+  lib12_test                 PASS    73 passed 0 failed
+  lib12_diff_test            PASS    19 passed 0 failed
+  lib11_test                 PASS   183 passed 0 failed
+  lib11_regress_test         PASS    18 passed 0 failed
+  core_test                  PASS    20 passed 0 failed
+  workflow_test              PASS    23 passed 0 failed
+  progdash_test              PASS    11 passed 0 failed
+  edit_test                  PASS    11 passed 0 failed
+  lib128_integration_test    PASS    17 passed 0 failed
+  phase22_test               FAIL   107 passed 1 failed
+  lib126_test                PASS    37 passed 0 failed
+  phase21_test               PASS    97 passed 0 failed
+  p21_regress_test           PASS    16 passed 0 failed
+  phase21_1_test             PASS    93 passed 0 failed
+  scenario_check             PASS    50 passed 0 failed
+  p2pub_test                 PASS    31 passed 0 failed
+  p5auto_test                PASS    25 passed 0 failed
+  lib127_test                PASS    51 passed 0 failed
+  lib125_test                PASS    24 passed 0 failed
+  lib124_test                PASS    63 passed 0 failed
+  TOTAL 1736 passed, 1 failed, 36 suites
+  phase22_test: @@P22@@
+
+C. exercise_merge_ui_test against PR 29 as submitted: 8 of the then 76 checks failed (6 behaviour, 2 button size); all pass on the corrected build.
+D. Node tests of PR 29 (testkit/tests/*.mjs): 8 of 8 on both builds.
+Not run: sql/e2e127 (no SQL change), a real iPhone, VoiceOver, Windows, live Supabase.
+bb9fed5ee529d0fbea9a80a22514d6fe8a16f674c39bb2274d5c2f231cf6b8f7  index.html
+9b83863372c43f9d70e3326fb631fc7132f490b8536f6f631ae4c78e8737efbe  client/app.html
