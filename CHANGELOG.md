@@ -2,6 +2,14 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## Standard exercise names, week grid, Day 1/2/3 (2026-12-22, PR 28 integrated into PR 27, waiting for the owner's visual approval, not released)
+
+- 292 of the 924 catalog exercises show a clearer standard name in both apps. Only the display changes: stored names, ids, aliases, variations, history, records and pictures stay. The coach's own names stay as written. Search finds the new and the old name.
+- A chest-supported row in a spreadsheet is never matched by itself. The coach picks cable, machine, dumbbell or barbell, a library exercise, a custom one, or leaves it out.
+- The coloured timeline is replaced by a week grid in both apps: Week X of Y, phase, finished workouts counted from real logs, tap a week, Previous / Next at the thumb. More than 16 weeks are shown in pages.
+- Imported workouts are called Day 1, Day 2, Day 3 with the training focus below. The name from the file, its weekday and the planned date stay stored.
+- Importer, exact weeks, recalculation and their protections are unchanged. No database change. Decision D-028.
+
 ## Program spreadsheet import (2026-12-22, release candidate, approved by ChatGPT, not released)
 
 - Programs > Import reads an .xlsx or .csv plan on the device, matches exercises, shows every week for checking and editing, and saves it as a library program. Saving is blocked until every open item is settled.

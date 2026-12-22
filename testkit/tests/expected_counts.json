@@ -55,7 +55,8 @@
   "heatmap129_test": 35,
   "hm3d129_test": 34,
   "dash129_test": 124,
-  "gestures129_test": 67
+  "gestures129_test": 67,
+  "catalog_display_test": 114
  },
- "total": 2152
+ "total": 2266
 }

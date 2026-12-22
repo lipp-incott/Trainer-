@@ -182,7 +182,7 @@ with sync_playwright() as p:
     chk('link saved as coached',C.evaluate("JSON.parse(localStorage.getItem('tlc_link')).coach")==True)
     C.evaluate("setTab('train')");C.wait_for_timeout(400);t=T(C);C.evaluate("setTab('home')");C.wait_for_timeout(300);tq=T(C);C.evaluate("setTab('train')");C.wait_for_timeout(300);chk('personal app shows Qian and trainer program',('Qian' in tq) and 'From your trainer' in t and 'Strength Block' in t,t[:500])
     chk('joined notice shown once',C.evaluate("localStorage.getItem('tlc_joined')")is None)
-    chk('current week highlighted',('Week 2 · now' in t),t[:600])
+    chk('current week highlighted',('Week 2 of ' in t and 'Current week' in t),t[:600])
     C.screenshot(path=str(OUT/'p5_client_home.png'))
     # start Push from the trainer's plan
     C.click("button.stc:has-text('Push')");C.wait_for_timeout(800)

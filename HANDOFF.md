@@ -47,6 +47,14 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-22, standard names, week grid, Day labels (PR 28 into PR 27, D-028)
+
+- Status: built on claude/project-thread-awzazc, waiting for the owner's visual approval. Not merged, not published, no SQL.
+- Where: index.html, client_overrides.js (client card), tools/catalog-display/ (ChatGPT's source plus embed.py). How it works: docs/program-import/APP_INTEGRATION.md, last section.
+- Tests: 2,264 passed, 0 failed, 54 suites (docs/program-import/raw/gate.txt), new suite catalog_display_test. Tests that expected the old labels or timeline were adapted.
+- Not verified: a real iPhone, the owner's workbook, Windows, VoiceOver, live Supabase.
+- Rollback: main febb673.
+
 ### 2026-12-22, program spreadsheet import, app side (D-027)
 
 - Status: ChatGPT approved the corrected PR 27; release candidate ready. Waiting for the owner's iPhone test (docs/program-import/IPHONE_CHECKLIST.md) and release approval. Hashes, publishing steps and rollback: docs/program-import/RELEASE.md. Test version: tools/program-import/build_test_version.py. Branch `claude/project-thread-awzazc`, baseline main febb673 = rollback target (no SQL). Do not merge without the owner's approval.

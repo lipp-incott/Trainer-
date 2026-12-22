@@ -6,11 +6,11 @@ Have the real workbook in the Files app first. Your workbook is read on the phon
 
 1. **Open** the test version. A yellow "TEST VERSION" mark shows at the top.
 2. **Import:** Programs > Import, then choose the workbook. Expect every week, not only the first.
-3. **Settle the open items:** reference lifts, exercises to match, optional work. Save stays off until nothing is open.
+3. **Settle the open items:** reference lifts, exercises to match, optional work. A chest-supported row asks which equipment it uses. Save stays off until nothing is open.
 4. **Compare three workouts with the workbook:** one in week 1, one in the middle, one in the last week. Check sets, reps, weights, rest and notes.
 5. **Edit one row** in the preview, then save. The program appears under Programs.
 6. **Assign:** tap the program > Assign to client… > Test Client. Choose a start date about ten days ago, so the program is in its second week.
-7. **Look at two different weeks** of the client's program. Each shows its own numbers.
+7. **Look at two different weeks:** open Timeline & weeks, tap a week in the grid and use Previous / Next with one thumb. Workouts are called Day 1, Day 2, Day 3 with the focus below. Each week shows its own numbers.
 8. **Start one workout** of the current week and tick one set.
 9. **Recalculate:** in the client's program menu choose Update reference weights, type a new number and read the list. Earlier days of this week, past weeks and the workout you started must not be in it. Confirm.
 10. **Check again:** the started workout kept its weights; a later week has the new ones.

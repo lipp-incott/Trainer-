@@ -178,7 +178,7 @@ with sync_playwright() as p:
     E("s=>{const t=db.tpl[1];pgPut('c1',t.name,t.days,t.id,t.blk,1,s)}",mon);pg.wait_for_timeout(300)
     chk('H3 assign: same weeks, chosen start date, library copy untouched',E(sig+"(db.clients[0].prg)")==ref and E("db.clients[0].prg.start")==mon and E(sig+"(db.tpl[1])")==ref)
     B_=E("pubBuild(db.clients[0])");it=B_['items'];dt=__import__('datetime').date
-    chk('H4 publish: 48 workouts, each week its own numbers, dated on its weekday',len(it)==48 and [x['day_name'] for x in it[9:12]][2].startswith('Saturday · Easy') and all(dt.fromisoformat(x['planned_date']).strftime('%A')==x['day_name'].split(' ')[0] for x in it) and it[0]['exercises'][0]['w']!=it[3]['exercises'][0]['w'] and it[0]['planned_date']==mon,it[0])
+    chk('H4 publish: 48 workouts, each week its own numbers, dated on its weekday',len(it)==48 and [x['day_name'].split(' · ')[0] for x in it]==['Day 1','Day 2','Day 3']*16 and it[11]['day_name'].startswith('Day 3 · Easy') and all(dt.fromisoformat(x['planned_date']).strftime('%A').lower()==E("k=>{const[,w,d]=k.split('|'),p=db.clients[0].prg;return p.blk.wd[w.slice(1)][d].name.split(' ')[0].toLowerCase()}",x['key']) for x in it) and it[0]['exercises'][0]['w']!=it[3]['exercises'][0]['w'] and it[0]['planned_date']==mon,it[0])
     chk('H5 phases do not scale exact weeks',E("(()=>{const p=pgCp(db.clients[0].prg);p.blk.phases.forEach(h=>{h.vp=50;h.ip=50;h.rp='1';h.rest=9});const q=pgPlanDay(p,1,p.days[0])[0],e=p.blk.wd[1][p.days[0].id].ex[0];return q.s==e.s&&q.w==e.w&&q.r==e.r&&q.rest==e.rest})()"))
     E("go('client','c1')");pg.wait_for_timeout(200);E("pgWeek('c1',9)");pg.wait_for_timeout(300);chk('H6 the week view shows that week',"Back-off" in E("JSON.stringify(pgAt(db.clients[0].prg,9,db.clients[0].prg.days[0]).ex.map(e=>e.note))") and T().count('Squat')>=2,T()[:300])
     E("pgWxE('c1',9,0,1);pgF(1,'w','111')");pg.wait_for_timeout(200);chk('H7 editing one week changes that week only',E("(()=>{const p=db.clients[0].prg,d=p.days[0].id;return p.blk.wd[9][d].ex[1].w==='111'&&Object.keys(p.blk.wd).filter(k=>k!=9).every(k=>p.blk.wd[k][d].ex.every(e=>e.w!=='111'))})()"))
@@ -225,9 +225,9 @@ with sync_playwright() as p:
     share();call=M.calls[-1];s0=json.dumps(call)
     chk('J1 shared through the real button: 48 workouts, no import data or reference values',len(call['p_items'])==48 and '"imp"' not in s0 and '"refs"' not in s0 and 'Program!' not in s0 and 'per hand' not in s0)
     C=app('client/index.html');C.evaluate("localStorage.setItem('tlc_inv','ct')");C.reload();C.wait_for_timeout(600);C.fill('#em','ana@x.com');C.fill('#pw','anapass123');C.click('button.pr');C.wait_for_timeout(3500);C.evaluate("setTab('train')");C.wait_for_timeout(600)
-    rx="(k,i)=>{const L=cxRowsWk(k);const r=L.find(x=>x.day_name.startsWith('Monday'));return r.exercises[i].w}";w1=C.evaluate("(%s)(1,0)"%rx);w9=C.evaluate("(%s)(9,0)"%rx)
+    rx="(k,i)=>{const L=cxRowsWk(k);const r=L.find(x=>x.day_name.startsWith('Day 1'));return r.exercises[i].w}";w1=C.evaluate("(%s)(1,0)"%rx);w9=C.evaluate("(%s)(9,0)"%rx)
     chk('J2 the client app shows different numbers per week',C.evaluate("CXA.rx.length")==48 and w1!=w9 and w1==call['p_items'][0]['exercises'][0]['w'],(w1,w9))
-    C.evaluate("startRx(cxRowsWk(1).find(x=>x.day_name.startsWith('Monday')).key)");C.wait_for_timeout(400);mine="JSON.stringify(ensureOwn().sessions.find(s=>s.prx))";m0=C.evaluate(mine)
+    C.evaluate("startRx(cxRowsWk(1).find(x=>x.day_name.startsWith('Day 1')).key)");C.wait_for_timeout(400);mine="JSON.stringify(ensureOwn().sessions.find(s=>s.prx))";m0=C.evaluate(mine)
     A.evaluate("()=>{while(SH.length)shClose();pgRefS('c1',-1)}");A.wait_for_timeout(600);A.fill("input[aria-label='New Squat in lb']",'340');A.dispatch_event("input[aria-label='New Squat in lb']",'change');A.wait_for_timeout(300);A.click('#prgo');A.wait_for_timeout(200);A.click(".dlgb button:has-text('Recalculate')");A.wait_for_timeout(500)
     C.evaluate("cxLoadRx()");C.wait_for_timeout(500);chk('J3 nothing reaches the client until the coach shares again',C.evaluate("(%s)(9,0)"%rx)==w9)
     share();C.evaluate("cxLoadRx()");C.wait_for_timeout(800);n9=C.evaluate("(%s)(9,0)"%rx)
@@ -240,12 +240,12 @@ with sync_playwright() as p:
     def op(v):
         A.evaluate("()=>{while(SH.length)shClose();pgRefS('c1',-1)}");A.wait_for_timeout(900);A.fill("input[aria-label='New Squat in lb']",str(v));A.dispatch_event("input[aria-label='New Squat in lb']",'change');A.wait_for_timeout(300)
     def ok_():A.click('#prgo');A.wait_for_timeout(200);A.click(".dlgb button:has-text('Recalculate')");A.wait_for_timeout(900)
-    start="k=>startRx(cxRowsWk(k).find(x=>x.day_name.startsWith('Monday')).key)"
-    fin="k=>{const c=ensureOwn(),q=cxRowsWk(k).find(x=>x.day_name.startsWith('Monday')).key,s=c.sessions.find(x=>x.prx&&x.prx.k==q);s.ex.forEach(e=>{e.sl.forEach(x=>x.d=true);sy(e)});s.fin=true;sv()}"
+    start="k=>startRx(cxRowsWk(k).find(x=>x.day_name.startsWith('Day 1')).key)"
+    fin="k=>{const c=ensureOwn(),q=cxRowsWk(k).find(x=>x.day_name.startsWith('Day 1')).key,s=c.sessions.find(x=>x.prx&&x.prx.k==q);s.ex.forEach(e=>{e.sl.forEach(x=>x.d=true);sy(e)});s.fin=true;sv()}"
     C.evaluate(start,2);C.evaluate(start,3);C.evaluate(fin,3);C.wait_for_timeout(3500);lg=repr(M.logs);own="JSON.stringify(ensureOwn().sessions)";o0=C.evaluate(own)
     chk('L1 the phone reports which trainer workouts are open, by key only',M.cs['L1']['data'].get('op')==sorted([key(1),key(2)]) and [r['prescription_key'] for r in M.logs.values()]==[key(3)],M.cs['L1']['data'])
     stale=A.evaluate("k=>!db.clients[0].sessions.length&&!CLG.list.length",0);bw={k:aw(k) for k in range(1,8)};op(400);t=A.evaluate("SH.at(-1).querySelector('.sb').innerText")
-    chk('L2 a coach device that never heard of them leaves them out of the preview',stale and all('Week %d · Mon'%k not in t for k in(1,2,3)) and 'Week 4 · Mon' in t and '3 started or finished workouts' in t,(stale,t[:300],t[-300:]))
+    chk('L2 a coach device that never heard of them leaves them out of the preview',stale and all('Week %d · Day 1'%k not in t for k in(1,2,3)) and 'Week 4 · Day 1' in t and '3 started or finished workouts' in t,(stale,t[:300],t[-300:]))
     C.evaluate(start,4);C.wait_for_timeout(3000);o0=C.evaluate(own);ok_()   # started after the preview was drawn
     af={k:aw(k) for k in range(1,8)};chk('L3 a workout started after the preview opened is caught at confirmation; later ones change',all(af[k]==bw[k] for k in(1,2,3,4)) and all(af[k]!=bw[k] for k in(5,6,7)),(bw,af))
     before=local();op(420);NET['off']=True;ok_();e=A.evaluate("(document.getElementById('prerr')||{}).innerText||''")

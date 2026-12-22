@@ -1,13 +1,13 @@
 # Program import: release preparation (PR 27)
 
-Status 2026-12-22: ChatGPT reviewed and approved the corrected PR 27 (reported by the owner). Release candidate prepared. **Not merged, not published.** The owner tests on an iPhone (IPHONE_CHECKLIST.md) and gives the release approval.
+Status 2026-12-22: ChatGPT reviewed and approved the corrected PR 27 (reported by the owner). PR 28 (standard names, week grid, Day labels) was then integrated as the owner asked: release candidate 2. **Not merged, not published.** ChatGPT has not reviewed this integration yet. The owner approves the visual preview, tests on an iPhone (IPHONE_CHECKLIST.md) and gives the release approval.
 
 ## Files that change on the live site
 
 | File | SHA-256 |
 | --- | --- |
-| index.html | 7fd05d7bb2d50e5b830e7af538242158d50c6e75bde5ceee4c820ce2e55996c2 |
-| client/app.html | da399921c791ca98eb9bc3c9e4599fd41295cbe1b5cd0a1a1a1ce8df61e11ad6 |
+| index.html | 5eb49d35e6997b1a0197e6bc0d42979d274f72faecd6e7d1a5d5730f5e117dcc |
+| client/app.html | eb58051515b1b9420a10a6a475c643d2b3d3e00d9631eb1dbb5185f2cc4378ec |
 | tools/program-import/engine.js (new) | 709bff1f3ad39447e4d293d1d366df09be967a1fb5374cc0fcf09615a1b3ea87 |
 | tools/program-import/reader.js (new) | da3ef7a4e83e35a85eebf0265732931230df517ca93996e7e8bdd2f260982236 |
 
@@ -15,7 +15,7 @@ client/index.html is unchanged. No SQL.
 
 ## Evidence
 
-Full regression on exactly these app files: 2,150 passed, 0 failed, 53 suites (raw/gate.txt). Client app rebuild identical, release check clean. WebKitGTK 2.52 (not iOS Safari): import, save, assign, recalculate pass, on the release candidate and on the test version.
+Full regression on exactly these app files: 2,264 passed, 0 failed, 54 suites; PR 28 module tests 5 of 5 (raw/gate.txt). Client app rebuild identical, release check clean. WebKitGTK 2.52 (not iOS Safari): import, save, assign, recalculate pass, on the release candidate and on the test version.
 
 Not verified: a real iPhone, the owner's real workbook, Windows, VoiceOver, live Supabase.
 

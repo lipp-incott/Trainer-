@@ -49,3 +49,12 @@ Client program > More > Update reference weights (also in Block & phases, and fo
 ## Tests
 
 `python testkit/tests/program_import_test.py` (136 checks, invented data) and `node --test tools/program-import/test/*.test.js` (15).
+
+## Names, week grid and day labels (PR 28, D-028)
+
+- `python tools/catalog-display/embed.py` writes the changed names and the helpers of `presentation.mjs` into the marked block of index.html (`--check` compares). Then rebuild the client app.
+- `exN(name)` is for visible text only, `exN2` for lists where two exercises could show the same words. Never use them for `data-n`, option values, keys, queries or stored data.
+- `exLab`: a typed standard name resolves to the logged exercise with the original name; without history nothing is changed.
+- `piCsr`: chest-supported rows always ask. `pgDT` / `dayTitle`: Day N per week over the workouts that exist, only when `blk.imp` is set.
+- `wkGrid`, `wkBar`, `wkProg`, `pgWkS` (coach) and `cxWkS` (client) draw the weeks. Progress = distinct finished week + day pairs.
+- Sync functions: only two view functions changed (`imSum`, the second `imH`, both show names); their fingerprints in testkit/tests/phase22/fixtures were updated. All other pinned sync functions are byte-identical.

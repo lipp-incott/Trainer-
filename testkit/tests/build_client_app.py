@@ -57,7 +57,7 @@ for a,b in [("Client details","My details"),("Client since ","Member since "),('
  ("'<option value=\"\">Choose client…</option>'","'<option value=\"\">Choose…</option>'"),
  ("(all clients, history, library, search)","(history, library, search)"),("${nC} clients · ${nS} workouts","${nS} workouts"),("Export client list (.csv)","Export profile (.csv)")]:
     js=js.replace(a,b)
-R1("L.sort((a,b)=>b.u-a.u||a.n.localeCompare(b.n))","L.sort((a,b)=>b.u-a.u||(b.g||0)-(a.g||0)||a.n.localeCompare(b.n))")
+R1("L.sort((a,b)=>b.u-a.u||exN(a.n).localeCompare(exN(b.n)))","L.sort((a,b)=>b.u-a.u||(b.g||0)-(a.g||0)||exN(a.n).localeCompare(exN(b.n)))")
 # 4 overrides before the boot line
 # the start-up line, found by its first and last calls so that new start-up steps do not break the build
 B=re.findall(r"sbBoot\(\);applyAlias\(\);[^;\n]*?(?:;[^;\n]*?)*?bootChk\(\);",js)
