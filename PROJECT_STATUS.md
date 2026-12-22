@@ -1,10 +1,12 @@
 # Trainer Log — Project status
 
-Last updated: 2026-12-21 (1.2.9 live with the true 3D heat-map character, D-022)
+Last updated: 2026-12-21 (1.2.9 owner feedback live; new heat-map character waiting for approval, D-025)
 
 **Live now: Library 1.2.9** (released 2026-12-18, PR 21) + 2026-12-21 heat-map updates: front image hotfix (fdc7e36), then the real 3D character (D-022; HANDOFF 2026-12-21). Rollback for the 3D update: main fdc7e36, no SQL. Not verified on real phones.
 
-**Ready for final review (2026-12-21): 1.2.9 owner feedback**, PR 23 into `main` (includes PR 24): one gesture arbiter with swipes on by default (D-023), card reordering, Records in History, no global search bars, new client Home and Profile tab (D-024). Combined regression 2,012 passed, 0 failed (docs/1.2.9-owner-feedback/gate_combined.txt). Not merged; needs the owner's approval. Not tested on a real iPhone. Rollback: main 9c7ca53, no SQL.
+**Waiting for the owner's approval (2026-12-21): new heat-map character from model202.blend** (D-025), branch `claude/project-thread-lf71gq`. Not merged. Evidence: docs/1.2.9-heatmap-model202/.
+
+**Live since 2026-12-21: 1.2.9 owner feedback** (main 9f18093), PR 23 into `main` (includes PR 24): one gesture arbiter with swipes on by default (D-023), card reordering, Records in History, no global search bars, new client Home and Profile tab (D-024). Combined regression 2,012 passed, 0 failed (docs/1.2.9-owner-feedback/gate_combined.txt). Not tested on a real iPhone. Rollback: main 9c7ca53, no SQL.
 
 The sections below are the earlier history.
 
