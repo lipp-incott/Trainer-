@@ -1,0 +1,262 @@
+{
+  "schema": "tl-program-import/1",
+  "source": {
+    "file": "synthetic.xlsx",
+    "sheets": [
+      "Start here",
+      "Program"
+    ],
+    "engine": "0.1.0"
+  },
+  "program": {
+    "name": "SYNTHETIC Strength Program",
+    "unit": "lb",
+    "notes": [
+      "Units: pounds"
+    ]
+  },
+  "refs": [
+    {
+      "key": "squat",
+      "label": "Squat",
+      "value": 250,
+      "src": "Start here!B3"
+    }
+  ],
+  "weeks": [
+    {
+      "n": 1,
+      "label": "VOLUME",
+      "phase": "hyp",
+      "days": [
+        {
+          "key": "monday-coached",
+          "name": "MONDAY · coached",
+          "date": null,
+          "dateRaw": null,
+          "notes": "",
+          "optional": false,
+          "rows": [
+            {
+              "id": "r2",
+              "src": "Program!A4:I4",
+              "name": {
+                "raw": "Low-bar squat",
+                "base": "Low-bar squat"
+              },
+              "role": "work",
+              "optional": false,
+              "group": null,
+              "sets": 4,
+              "reps": {
+                "text": "5",
+                "lo": 5,
+                "hi": 5,
+                "unit": "reps",
+                "perSide": false
+              },
+              "prescriptionRaw": "4×5",
+              "load": {
+                "kind": "percent",
+                "pct": 0.73,
+                "ref": "squat",
+                "refValue": 250,
+                "round": 5,
+                "value": 185,
+                "unit": "lb",
+                "cached": 185
+              },
+              "effort": {
+                "kind": "RPE",
+                "lo": 7,
+                "hi": 7
+              },
+              "rest": {
+                "lo": 180,
+                "hi": 240
+              },
+              "tempo": "",
+              "note": "Brace",
+              "raw": {
+                "load": 185,
+                "formula": "=ROUND('Start here'!$B$3*C4/5,0)*5",
+                "effort": "7",
+                "rest": "3–4 min"
+              }
+            },
+            {
+              "id": "r3",
+              "src": "Program!A5:I5",
+              "name": {
+                "raw": "Ab wheel",
+                "base": "Ab wheel"
+              },
+              "role": "work",
+              "optional": false,
+              "group": null,
+              "sets": 2,
+              "reps": {
+                "text": "6–10",
+                "lo": 6,
+                "hi": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "prescriptionRaw": "2×6–10",
+              "load": {
+                "kind": "bodyweight"
+              },
+              "effort": {
+                "kind": "RPE",
+                "lo": 7,
+                "hi": 7
+              },
+              "rest": {
+                "lo": 60,
+                "hi": 60
+              },
+              "tempo": "",
+              "note": "Control",
+              "raw": {
+                "load": "BW",
+                "formula": null,
+                "effort": "7",
+                "rest": "60 sec"
+              }
+            }
+          ],
+          "src": "Program!A2"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "label": "RECOVERY",
+      "phase": "rec",
+      "days": [
+        {
+          "key": "monday-coached",
+          "name": "MONDAY · coached",
+          "date": null,
+          "dateRaw": "2/4",
+          "notes": "",
+          "optional": false,
+          "rows": [
+            {
+              "id": "r4",
+              "src": "Program!A9:I9",
+              "name": {
+                "raw": "Low-bar squat — single",
+                "base": "Low-bar squat"
+              },
+              "role": "top",
+              "optional": false,
+              "group": null,
+              "sets": 1,
+              "reps": {
+                "text": "1",
+                "lo": 1,
+                "hi": 1,
+                "unit": "reps",
+                "perSide": false
+              },
+              "prescriptionRaw": "Build to 1×1",
+              "load": {
+                "kind": "select"
+              },
+              "effort": {
+                "kind": "RPE",
+                "lo": 8,
+                "hi": 9
+              },
+              "rest": {
+                "lo": 180,
+                "hi": 300
+              },
+              "tempo": "",
+              "note": "Technique",
+              "raw": {
+                "load": "Select",
+                "formula": null,
+                "effort": "8–9",
+                "rest": "3–5 min"
+              }
+            }
+          ],
+          "src": "Program!A7"
+        }
+      ]
+    }
+  ],
+  "optionalDays": [
+    {
+      "key": "optional-fourth-day",
+      "name": "OPTIONAL FOURTH DAY",
+      "date": null,
+      "dateRaw": null,
+      "notes": "",
+      "optional": true,
+      "rows": [
+        {
+          "id": "r1",
+          "src": "Start here!A7:I7",
+          "name": {
+            "raw": "Cable row",
+            "base": "Cable row"
+          },
+          "role": "work",
+          "optional": false,
+          "group": null,
+          "sets": 2,
+          "reps": {
+            "text": "12",
+            "lo": 12,
+            "hi": 12,
+            "unit": "reps",
+            "perSide": false
+          },
+          "prescriptionRaw": "2×12",
+          "load": {
+            "kind": "select"
+          },
+          "effort": {
+            "kind": "RPE",
+            "lo": 7,
+            "hi": 7
+          },
+          "rest": {
+            "lo": 60,
+            "hi": 60
+          },
+          "tempo": "",
+          "note": "Optional technique",
+          "raw": {
+            "load": "Select",
+            "formula": null,
+            "effort": "7",
+            "rest": "60 sec"
+          }
+        }
+      ],
+      "src": "Start here!A4"
+    }
+  ],
+  "ignored": [
+    {
+      "src": "Start here!A6:B6",
+      "why": "explicitly omitted exercise"
+    },
+    {
+      "src": "Program!G4",
+      "why": "logged result, not a prescription"
+    }
+  ],
+  "issues": [
+    {
+      "level": "warn",
+      "code": "DATE_UNRESOLVED",
+      "src": "Program!A7",
+      "msg": "Date is incomplete or ambiguous; no calendar date inferred"
+    }
+  ]
+}

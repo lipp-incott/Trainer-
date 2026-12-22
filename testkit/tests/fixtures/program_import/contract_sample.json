@@ -1,0 +1,639 @@
+{
+ "schema": "tl-program-import/1",
+ "source": {
+  "file": "sample.xlsx",
+  "sheets": [
+   "Program"
+  ],
+  "engine": "stub"
+ },
+ "program": {
+  "name": "Sample block",
+  "unit": "lb",
+  "notes": [
+   "Accessory loads are per hand"
+  ]
+ },
+ "refs": [
+  {
+   "key": "squat",
+   "label": "Squat",
+   "value": 300,
+   "src": "Start!B8"
+  }
+ ],
+ "weeks": [
+  {
+   "n": 1,
+   "label": "Practice",
+   "phase": "str",
+   "days": [
+    {
+     "key": "mon",
+     "name": "Monday · Squat focus",
+     "date": null,
+     "dateRaw": "2/3",
+     "notes": "Arrive warm",
+     "optional": false,
+     "rows": [
+      {
+       "id": "w1-mon-1",
+       "src": "Program!A10:I10",
+       "name": {
+        "raw": "Low-bar squat — single",
+        "base": "Low-bar squat"
+       },
+       "role": "top",
+       "optional": false,
+       "group": null,
+       "sets": 1,
+       "reps": {
+        "text": "1",
+        "lo": 1,
+        "hi": 1,
+        "unit": "reps",
+        "perSide": false
+       },
+       "load": {
+        "kind": "percent",
+        "pct": 0.85,
+        "ref": "squat",
+        "round": 5,
+        "value": 255,
+        "refValue": 300,
+        "unit": "lb"
+       },
+       "effort": {
+        "kind": "RPE",
+        "lo": 8,
+        "hi": 8
+       },
+       "rest": {
+        "lo": 180,
+        "hi": 300
+       },
+       "tempo": "",
+       "note": "Practice heavy setup",
+       "prescriptionRaw": "Build to 1×1"
+      },
+      {
+       "id": "w1-mon-2",
+       "src": "Program!A11:I11",
+       "name": {
+        "raw": "Low-bar squat — back-off (optional)",
+        "base": "Low-bar squat"
+       },
+       "role": "backoff",
+       "optional": true,
+       "group": null,
+       "sets": 2,
+       "reps": {
+        "text": "5",
+        "lo": 5,
+        "hi": 5,
+        "unit": "reps",
+        "perSide": false
+       },
+       "load": {
+        "kind": "percent",
+        "pct": 0.7,
+        "ref": "squat",
+        "round": 5,
+        "value": 210,
+        "refValue": 300,
+        "unit": "lb"
+       },
+       "effort": {
+        "kind": "RPE",
+        "lo": 7,
+        "hi": 7
+       },
+       "rest": {
+        "lo": 120,
+        "hi": 120
+       },
+       "tempo": "",
+       "note": "",
+       "prescriptionRaw": ""
+      },
+      {
+       "id": "w1-mon-3",
+       "src": "Program!A12:I12",
+       "name": {
+        "raw": "Lat pulldown",
+        "base": "Lat pulldown"
+       },
+       "role": "work",
+       "optional": false,
+       "group": "a",
+       "sets": 3,
+       "reps": {
+        "text": "8-10",
+        "lo": 8,
+        "hi": 10,
+        "unit": "reps",
+        "perSide": false
+       },
+       "load": {
+        "kind": "select"
+       },
+       "effort": {
+        "kind": "RPE",
+        "lo": 7,
+        "hi": 7
+       },
+       "rest": {
+        "lo": 120,
+        "hi": 120
+       },
+       "tempo": "",
+       "note": "",
+       "prescriptionRaw": "3×8–10"
+      },
+      {
+       "id": "w1-mon-4",
+       "src": "Program!A13:I13",
+       "name": {
+        "raw": "Pallof press",
+        "base": "Pallof press"
+       },
+       "role": "work",
+       "optional": false,
+       "group": "a",
+       "sets": 2,
+       "reps": {
+        "text": "10",
+        "lo": 10,
+        "hi": 10,
+        "unit": "reps",
+        "perSide": true
+       },
+       "load": {
+        "kind": "bodyweight"
+       },
+       "effort": null,
+       "rest": {
+        "lo": null,
+        "hi": null
+       },
+       "tempo": "",
+       "note": "",
+       "prescriptionRaw": ""
+      }
+     ]
+    },
+    {
+     "key": "thu",
+     "name": "Thursday · Bench focus",
+     "date": null,
+     "dateRaw": null,
+     "notes": "",
+     "optional": false,
+     "rows": [
+      {
+       "id": "w1-thu-1",
+       "src": "Program!A14:I14",
+       "name": {
+        "raw": "Paused bench press",
+        "base": "Paused bench press"
+       },
+       "role": "work",
+       "optional": false,
+       "group": null,
+       "sets": 3,
+       "reps": {
+        "text": "8-10",
+        "lo": 8,
+        "hi": 10,
+        "unit": "reps",
+        "perSide": false
+       },
+       "load": {
+        "kind": "fixed",
+        "value": 185
+       },
+       "effort": {
+        "kind": "RIR",
+        "lo": 2,
+        "hi": 3
+       },
+       "rest": {
+        "lo": 120,
+        "hi": 120
+       },
+       "tempo": "",
+       "note": "",
+       "prescriptionRaw": ""
+      },
+      {
+       "id": "w1-thu-2",
+       "src": "Program!A15:I15",
+       "name": {
+        "raw": "Seated DB shoulder press",
+        "base": "Seated DB shoulder press"
+       },
+       "role": "work",
+       "optional": false,
+       "group": null,
+       "sets": 3,
+       "reps": {
+        "text": "8-10",
+        "lo": 8,
+        "hi": 10,
+        "unit": "reps",
+        "perSide": false
+       },
+       "load": {
+        "kind": "range",
+        "lo": 30,
+        "hi": 35
+       },
+       "effort": {
+        "kind": "RPE",
+        "lo": 7,
+        "hi": 7
+       },
+       "rest": {
+        "lo": 120,
+        "hi": 120
+       },
+       "tempo": "",
+       "note": "",
+       "prescriptionRaw": ""
+      },
+      {
+       "id": "w1-thu-3",
+       "src": "Program!A16:I16",
+       "name": {
+        "raw": "Zottman tempo hold",
+        "base": "Zottman tempo hold"
+       },
+       "role": "work",
+       "optional": false,
+       "group": null,
+       "sets": 2,
+       "reps": {
+        "text": "30",
+        "lo": 30,
+        "hi": 30,
+        "unit": "sec",
+        "perSide": false
+       },
+       "load": {
+        "kind": "select"
+       },
+       "effort": {
+        "kind": "RPE",
+        "lo": 7,
+        "hi": 7
+       },
+       "rest": {
+        "lo": 120,
+        "hi": 120
+       },
+       "tempo": "3-1-1",
+       "note": "",
+       "prescriptionRaw": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "label": "Practice",
+   "phase": "str",
+   "days": [
+    {
+     "key": "mon",
+     "name": "Monday · Squat focus",
+     "date": null,
+     "dateRaw": "2/3",
+     "notes": "Arrive warm",
+     "optional": false,
+     "rows": [
+      {
+       "id": "w2-mon-1",
+       "src": "Program!A17:I17",
+       "name": {
+        "raw": "Low-bar squat — single",
+        "base": "Low-bar squat"
+       },
+       "role": "top",
+       "optional": false,
+       "group": null,
+       "sets": 1,
+       "reps": {
+        "text": "1",
+        "lo": 1,
+        "hi": 1,
+        "unit": "reps",
+        "perSide": false
+       },
+       "load": {
+        "kind": "percent",
+        "pct": 0.85,
+        "ref": "squat",
+        "round": 5,
+        "value": 255,
+        "refValue": 300,
+        "unit": "lb"
+       },
+       "effort": {
+        "kind": "RPE",
+        "lo": 8,
+        "hi": 8
+       },
+       "rest": {
+        "lo": 180,
+        "hi": 300
+       },
+       "tempo": "",
+       "note": "Practice heavy setup",
+       "prescriptionRaw": "Build to 1×1"
+      },
+      {
+       "id": "w2-mon-2",
+       "src": "Program!A18:I18",
+       "name": {
+        "raw": "Low-bar squat — back-off (optional)",
+        "base": "Low-bar squat"
+       },
+       "role": "backoff",
+       "optional": true,
+       "group": null,
+       "sets": 2,
+       "reps": {
+        "text": "5",
+        "lo": 5,
+        "hi": 5,
+        "unit": "reps",
+        "perSide": false
+       },
+       "load": {
+        "kind": "percent",
+        "pct": 0.7,
+        "ref": "squat",
+        "round": 5,
+        "value": 210,
+        "refValue": 300,
+        "unit": "lb"
+       },
+       "effort": {
+        "kind": "RPE",
+        "lo": 7,
+        "hi": 7
+       },
+       "rest": {
+        "lo": 120,
+        "hi": 120
+       },
+       "tempo": "",
+       "note": "",
+       "prescriptionRaw": ""
+      },
+      {
+       "id": "w2-mon-3",
+       "src": "Program!A19:I19",
+       "name": {
+        "raw": "Lat pulldown",
+        "base": "Lat pulldown"
+       },
+       "role": "work",
+       "optional": false,
+       "group": "a",
+       "sets": 3,
+       "reps": {
+        "text": "8-10",
+        "lo": 8,
+        "hi": 10,
+        "unit": "reps",
+        "perSide": false
+       },
+       "load": {
+        "kind": "select"
+       },
+       "effort": {
+        "kind": "RPE",
+        "lo": 7,
+        "hi": 7
+       },
+       "rest": {
+        "lo": 120,
+        "hi": 120
+       },
+       "tempo": "",
+       "note": "",
+       "prescriptionRaw": "3×8–10"
+      },
+      {
+       "id": "w2-mon-4",
+       "src": "Program!A20:I20",
+       "name": {
+        "raw": "Pallof press",
+        "base": "Pallof press"
+       },
+       "role": "work",
+       "optional": false,
+       "group": "a",
+       "sets": 2,
+       "reps": {
+        "text": "10",
+        "lo": 10,
+        "hi": 10,
+        "unit": "reps",
+        "perSide": true
+       },
+       "load": {
+        "kind": "bodyweight"
+       },
+       "effort": null,
+       "rest": {
+        "lo": null,
+        "hi": null
+       },
+       "tempo": "",
+       "note": "",
+       "prescriptionRaw": ""
+      }
+     ]
+    },
+    {
+     "key": "thu",
+     "name": "Thursday · Bench focus",
+     "date": null,
+     "dateRaw": null,
+     "notes": "",
+     "optional": false,
+     "rows": [
+      {
+       "id": "w2-thu-1",
+       "src": "Program!A21:I21",
+       "name": {
+        "raw": "Paused bench press",
+        "base": "Paused bench press"
+       },
+       "role": "work",
+       "optional": false,
+       "group": null,
+       "sets": 3,
+       "reps": {
+        "text": "8-10",
+        "lo": 8,
+        "hi": 10,
+        "unit": "reps",
+        "perSide": false
+       },
+       "load": {
+        "kind": "fixed",
+        "value": 185
+       },
+       "effort": {
+        "kind": "RIR",
+        "lo": 2,
+        "hi": 3
+       },
+       "rest": {
+        "lo": 120,
+        "hi": 120
+       },
+       "tempo": "",
+       "note": "",
+       "prescriptionRaw": ""
+      },
+      {
+       "id": "w2-thu-2",
+       "src": "Program!A22:I22",
+       "name": {
+        "raw": "Seated DB shoulder press",
+        "base": "Seated DB shoulder press"
+       },
+       "role": "work",
+       "optional": false,
+       "group": null,
+       "sets": 3,
+       "reps": {
+        "text": "8-10",
+        "lo": 8,
+        "hi": 10,
+        "unit": "reps",
+        "perSide": false
+       },
+       "load": {
+        "kind": "range",
+        "lo": 30,
+        "hi": 35
+       },
+       "effort": {
+        "kind": "RPE",
+        "lo": 7,
+        "hi": 7
+       },
+       "rest": {
+        "lo": 120,
+        "hi": 120
+       },
+       "tempo": "",
+       "note": "",
+       "prescriptionRaw": ""
+      },
+      {
+       "id": "w2-thu-3",
+       "src": "Program!A23:I23",
+       "name": {
+        "raw": "Zottman tempo hold",
+        "base": "Zottman tempo hold"
+       },
+       "role": "work",
+       "optional": false,
+       "group": null,
+       "sets": 2,
+       "reps": {
+        "text": "30",
+        "lo": 30,
+        "hi": 30,
+        "unit": "sec",
+        "perSide": false
+       },
+       "load": {
+        "kind": "select"
+       },
+       "effort": {
+        "kind": "RPE",
+        "lo": 7,
+        "hi": 7
+       },
+       "rest": {
+        "lo": 120,
+        "hi": 120
+       },
+       "tempo": "3-1-1",
+       "note": "",
+       "prescriptionRaw": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "optionalDays": [
+  {
+   "key": "opt",
+   "name": "Easy extra day",
+   "date": null,
+   "dateRaw": null,
+   "notes": "",
+   "optional": true,
+   "rows": [
+    {
+     "id": "opt-1",
+     "src": "Start!A20:I20",
+     "name": {
+      "raw": "Triceps pushdown",
+      "base": "Triceps pushdown"
+     },
+     "role": "work",
+     "optional": false,
+     "group": null,
+     "sets": 3,
+     "reps": {
+      "text": "8-10",
+      "lo": 8,
+      "hi": 10,
+      "unit": "reps",
+      "perSide": false
+     },
+     "load": {
+      "kind": "select"
+     },
+     "effort": {
+      "kind": "RPE",
+      "lo": 7,
+      "hi": 7
+     },
+     "rest": {
+      "lo": 120,
+      "hi": 120
+     },
+     "tempo": "",
+     "note": "",
+     "prescriptionRaw": ""
+    }
+   ]
+  }
+ ],
+ "ignored": [
+  {
+   "src": "Program!J11",
+   "why": "logged result, not a prescription"
+  }
+ ],
+ "issues": [
+  {
+   "level": "warn",
+   "code": "DATE_MISMATCH",
+   "src": "Program!A9",
+   "msg": "The date and the weekday do not agree."
+  }
+ ]
+}

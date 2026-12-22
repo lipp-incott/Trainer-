@@ -26,7 +26,7 @@ a=js.index('<div class="sg"><div class="sgt">Clients</div>');b=js.index('openImp
 js=js[:a]+js[b:]
 js=js.replace("sv=()=>svNow();","sv=()=>{svNow();window.cxKick&&cxKick()};")
 a='<div class="sech"><h3>Next up</h3>';assert js.count(a)==1;js=js.replace(a,"${window.cxCard?cxCard(c):''}"+a)
-a="${c&&c.prg?c.prg.days.map((d,k)=>row(";assert js.count(a)==1;js=js.replace(a,"${window.cxRows?cxRows():''}"+a)
+a="${c&&c.prg?c.prg.days.map((d,k)=>pgWx(c.prg)&&!pgAt(c.prg,pgWk(c),d).ex.length?'':row(";assert js.count(a)==1;js=js.replace(a,"${window.cxRows?cxRows():''}"+a)
 a='${stPill(c,1)}';assert js.count(a)==1;js=js.replace(a,"${window.PMODE?'':stPill(c,1)}")
 a='<button class="stc" onclick="soloS()"><span class="si">${ic(\'plus\',20)}</span><div class="lt"><b>Invite someone to use the app</b><span class="m">For their own workouts, not as your client</span></div></button>'
 assert js.count(a)==1;js=js.replace(a,'')
@@ -34,6 +34,10 @@ assert js.count(a)==1;js=js.replace(a,'')
 def R1(a,b):
     global js
     assert js.count(a)==1,(a[:70],js.count(a));js=js.replace(a,b)
+# Program import is a coach tool: the block and its link are left out of the client app
+pa,pb='/* ===== Program import (coach app only','/* ===== end of program import ===== */\n'
+assert js.count(pa)==1 and js.count(pb)==1;js=js[:js.index(pa)]+js[js.index(pb)+len(pb):]
+R1('<a onclick="piOpen()">Import</a>','')
 # catalogue of built-in exercises (LX) for the picker, library and search
 R1("PD=Object.entries(m).map(([n,u])=>({n,u,c:EC(n),e:eqOf(n),m:topM(n)}));","PD=Object.entries(m).map(([n,u])=>({n,u,c:EC(n),e:eqOf(n),m:topM(n)}));if(window.PMODE){const hv=new Set(PD.map(x=>x.n.toLowerCase())),gi=new Set();Object.keys(GM).forEach(k=>{if(gi.has(GM[k]))return;gi.add(GM[k]);const n=k.replace(/\\b\\w/g,z=>z.toUpperCase());if(!A.has(n)&&!hv.has(k)){hv.add(k);PD.push({n,u:0,g:1,c:EC(n),e:eqOf(n),m:topM(n)})}});LX.forEach(x=>{const n=x[0];if(n&&!A.has(n)&&!hv.has(n.toLowerCase())){hv.add(n.toLowerCase());PD.push({n,u:0,c:EC(n),e:eqOf(n),m:topM(n)})}})}")
 R1("if(s.date>o.last)o.last=s.date})));return Object.values(m)}","if(s.date>o.last)o.last=s.date})));if(window.PMODE){const KS=new Set(Object.keys(m).map(exKey));LX.forEach(x=>{const n=x[0];if(n&&!m[n]&&!KS.has(exKey(n))){KS.add(exKey(n));m[n]={n,u:0,c:new Set,last:''}}})}return Object.values(m)}")
