@@ -1,6 +1,6 @@
 # Program import: release preparation (PR 27)
 
-Status 2026-12-22: ChatGPT reviewed and approved the corrected PR 27 (reported by the owner). PR 28 (standard names, week grid, Day labels) was then integrated as the owner asked: release candidate 2. **Not merged, not published.** ChatGPT reviewed the integration (reported by the owner) with one last correction: a typed standard name resolves to its catalog exercise also without history. It is included. The owner approves the visual preview, tests on an iPhone (IPHONE_CHECKLIST.md) and gives the release approval.
+Status 2026-12-22: ChatGPT reviewed and approved the corrected PR 27 (reported by the owner). PR 28 (standard names, week grid, Day labels) was then integrated as the owner asked: release candidate 2. **Released on 2026-12-22 with the owner's approval, PR 27.** ChatGPT reviewed the integration (reported by the owner) with one last correction: a typed standard name resolves to its catalog exercise also without history. It is included.
 
 ## Files that change on the live site
 
@@ -15,7 +15,7 @@ client/index.html is unchanged. No SQL.
 
 ## Evidence
 
-Full regression before the last correction: 2,264 passed, 0 failed, 54 suites. After it, on exactly these app files, the 37 affected suites: 1,509 passed, 0 failed; PR 28 module tests 5 of 5 (raw/gate.txt). Client app rebuild identical, release check clean. WebKitGTK 2.52 (not iOS Safari): import, save, assign, recalculate pass, on the release candidate and on the test version.
+Full regression on exactly these app files: 2,276 passed, 0 failed, 54 suites; PR 28 module tests 5 of 5 (raw/gate.txt). Client app rebuild identical, release check clean. WebKitGTK 2.52 (not iOS Safari): import, save, assign, recalculate pass, on the release candidate and on the test version.
 
 Not verified: a real iPhone, the owner's real workbook, Windows, VoiceOver, live Supabase.
 
