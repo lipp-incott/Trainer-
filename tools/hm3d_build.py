@@ -73,6 +73,29 @@ def sink(me, dist=.003):
     print('sunk torso vertices:', len(move))
 
 
+# Side profile of the seat (owner, 2026-12-21): in the .blend it sticks out as a sharp shelf (0.19 m behind the hip axis).
+# height -> how far back the body reaches there; the depth behind y = 0 is scaled to it, so the fibres stay in place.
+SEAT = {.64: .085, .68: .099, .72: .110, .76: .120, .80: .134, .84: .147, .87: .152, .90: .151, .94: .145, .96: .141, .98: .135, 1.0: .127, 1.02: .120, 1.06: .114}
+
+
+def reshape_seat(me):
+    c = read(me.vertices, 'co', len(me.vertices) * 3).reshape(-1, 3)
+    x, y, z = c.T
+    body = np.abs(x) < .215
+    zs = np.arange(.62, 1.0801, .005)
+    now = np.array([y[body & (np.abs(z - h) < .006)].max() for h in zs])
+    g = np.exp(-.5 * (np.arange(-4, 5) / 1.5) ** 2)
+    now = np.convolve(np.pad(now, 4, 'edge'), g / g.sum(), 'valid')
+    k = np.interp(zs, list(SEAT), list(SEAT.values())) / now
+    k = 1 + (np.convolve(np.pad(k, 4, 'edge'), g / g.sum(), 'valid') - 1) * np.clip(np.minimum(zs - .62, 1.08 - zs) / .04, 0, 1)
+    t = np.clip(y / .05, 0, 1)
+    move = body & (z > .62) & (z < 1.08)
+    c[move, 1] += ((np.interp(z, zs, k) - 1) * y * t * t * (3 - 2 * t))[move]
+    me.vertices.foreach_set('co', c.ravel())
+    me.update()
+
+
+reshape_seat(hi.data)
 sink(hi.data)
 
 
@@ -218,15 +241,25 @@ def bake(size, samples, colorspace, margin):
                         margin=margin, margin_type='EXTEND', use_clear=True)
     a = np.empty(size * size * 4, np.float32)
     b.pixels.foreach_get(a)
-    return a.reshape(size, size, 4)[::-1, :, 0]
+    return a.reshape(size, size, 4)[::-1, :, :3]
 
 
 lk.new(mul.outputs[2], emit.inputs[0])
-lin = np.clip(bake(TS, 4, 'Linear Rec.709', 8), 0, 1)
+lin = np.clip(bake(TS, 4, 'Linear Rec.709', 8)[..., 0], 0, 1)
 srgb = np.where(lin <= .0031308, lin * 12.92, 1.055 * np.power(lin, 1 / 2.4) - .055)
 base = Image.fromarray(np.uint8(srgb * 255 + .5))
 lk.new(sw.outputs[2], emit.inputs[0])
-ids = np.rint(np.clip(bake(MS, 1, 'Non-Color', 8), 0, 1) * 255 / STEP).astype(np.uint8)
+ids = np.rint(np.clip(bake(MS, 1, 'Non-Color', 8)[..., 0], 0, 1) * 255 / STEP).astype(np.uint8)
+# the pictures are smeared on the outer hip, so the glute / quad border there is one curve over the body (depth y, height z)
+geo, off = nd.new('ShaderNodeNewGeometry'), nd.new('ShaderNodeVectorMath')
+off.inputs[1].default_value = (1, 1, 1)
+lk.new(geo.outputs['Position'], off.inputs[0])
+lk.new(off.outputs[0], emit.inputs[0])
+px, py, pz = np.moveaxis(bake(MS, 1, 'Non-Color', 8) - 1, 2, 0)
+HIP = [(-.09, .885), (-.078, .855), (-.06, .825), (-.03, .797), (0, .78), (.04, .769), (.09, .771)]
+GL, QU = MORD.index('glutes') + 1, MORD.index('quads') + 1
+hip = np.isin(ids, (GL, QU)) & (np.abs(px) > .13) & (py > HIP[0][0]) & (py < HIP[-1][0]) & (pz > .7) & (pz < .92)
+ids[hip] = np.where(pz > np.interp(py, *zip(*HIP)), GL, QU)[hip]
 assert ids.max() <= len(MORD)
 mask = Image.fromarray(ids * STEP)
 

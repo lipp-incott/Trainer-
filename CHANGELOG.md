@@ -6,7 +6,7 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 
 - The heat map shows the owner's `model202.blend`: full-body grey anatomical figure with front and rear muscle fibres, neutral standing pose, no animation. Viewer, one-finger 360 degree rotation, tap, zoom, colours, recovery and volume calculations are unchanged.
 - Muscle colours now come from a per-pixel muscle mask instead of one muscle per mesh corner, so the borders follow the drawn muscles; the fibre shading stays visible under the colour.
-- One file, media/heatmap/body-v2.glb (779 KB with textures; before 723 KB in two files). After the first download it is kept on the device and not downloaded again.
+- One file, media/heatmap/body-v2.glb (775 KB with textures; before 723 KB in two files). After the first download it is kept on the device and not downloaded again.
 - The still front picture (flat fallback map, Home recovery card) shows the same new figure: media/heatmap/front-v2.webp.
 - Decision D-025.
 

@@ -54,6 +54,7 @@ Copy this block for every milestone or transfer:
 - Rebuild: `python tools/hm3d_build.py model202.blend media/heatmap/body-v2.glb` (about 50 s; needs bpy, numpy, pillow, xatlas, meshoptimizer), `python tools/lib129_hm3d_v2_patch.py index.html`, `python tools/hm3d_front.py index.html media/heatmap/front-v2.webp`, then testkit/tests/build_client_app.py. Muscle borders: tools/hm3d_masks.json (pixels of the two pictures packed in the .blend). Change the file name (body-v3.glb) whenever the model changes: devices keep their stored copy by name. The .blend is not in the repo; it is the owner's upload in this thread.
 - Tests: docs/1.2.9-heatmap-model202/raw/.
 - Not verified: real iPhone or Android (speed, memory, touch feel, stored copy in the home-screen app), VoiceOver, Windows, sql/e2e127 (no sync or database change).
+- Owner correction 2026-12-21: the seat stuck out as a shelf in the side view (already so in the .blend). `reshape_seat()` in the build scales its depth to the `SEAT` profile (0.192 m to 0.152 m behind the hip axis at the peak); the glute / quad colour border on the outer hip is one curve (`HIP`). Only suites touching the heat map were rerun after it (raw/after_seat_fix.txt).
 - Known limits: the source pictures are front and rear projections, so fibres are smooth or stretched on the exact side of the thigh, arm and torso; the feet have no fibre detail in the source.
 
 ### 2026-12-21, 1.2.9 owner feedback, combined (gestures D-023 + dashboards D-024)
