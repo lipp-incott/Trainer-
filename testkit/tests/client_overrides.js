@@ -5,13 +5,13 @@ function plink(){try{return JSON.parse(localStorage.getItem(LKEY))||null}catch(e
 function toGate(){try{localStorage.removeItem('tlc_sb');localStorage.removeItem(LKEY)}catch(e){}location.replace('index.html')}
 if(!sbSes()||!plink())setTimeout(()=>{try{location.replace('index.html')}catch(e){}},0);
 loading=true;
-function ensureOwn(){const own=db.clients.filter(c=>c.own);let c=own[0];if(!c){c={id:uid(),name:(plink()||{}).name||'Me',own:true,goal:'',inj:'',bw:[],sessions:[]};db.clients.push(c)}
-if(own.length>1){own.slice(1).forEach(o=>{const ids=new Set(c.sessions.map(s=>s.id));o.sessions.forEach(s=>{if(!ids.has(s.id))c.sessions.push(s)});const ds=new Set(c.bw.map(b=>b.d));(o.bw||[]).forEach(b=>{if(!ds.has(b.d))c.bw.push(b)});db.clients.splice(db.clients.indexOf(o),1)});c.sessions.sort((a,b)=>a.date<b.date?-1:1)}
+/* several personal profiles are never joined or removed here: see ownPick and ownReview */
+function ensureOwn(){let c=ownPick();if(!c)c=ownNew((plink()||{}).name||'Me');
 const p=plink();let nm=p&&p.name&&p.name!='there'?p.name:'';if(!nm){try{const e=(sbSes()||{}).email||'';nm=e.split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,x=>x.toUpperCase())}catch(e){}}if(nm&&(c.name=='My Training'||c.name=='Me'||c.name=='there'))c.name=nm;return c}
 function persHome(){const c=ensureOwn();view={t:'client',id:c.id,tab:view.tab};return cl2()}
 hubV=homeV=persHome;
 const _initSync=initSync;
-initSync=async function(){try{await _initSync.apply(this,arguments)}catch(e){}finally{if(window.ACQ){loading=true;try{R()}catch(e){}return}try{ensureOwn();sv()}catch(e){}loading=false;view={t:'client',id:ensureOwn().id,tab:view.tab};R()}};
+initSync=async function(){let g0=0;try{const p=_initSync.apply(this,arguments);g0=SYG;await p}catch(e){}finally{if(g0!==SYG)return;if(window.ACQ){loading=true;try{R()}catch(e){}return}try{ensureOwn();sv()}catch(e){}loading=false;view={t:'client',id:ensureOwn().id,tab:view.tab};R()}};
 const _sbOut=sbOut;sbOut=function(silent){toGate()};
 clgFetch=async function(){};clgBanner=()=>'';
 navH=function(){document.body.classList.toggle('pmc',view.t=='client');g('nv').innerHTML=tabsFor(C()).map(([k,i,l])=>`<a class="${view.t=='client'&&curTab()==k?'on':''}" onclick="go('hub');setTab('${k}')">${ic(i)}<span>${l}</span></a>`).join('')};

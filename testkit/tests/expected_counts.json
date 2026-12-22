@@ -7,13 +7,13 @@
   "coachnav_test": 17,
   "core_test": 20,
   "dash129_test": 124,
+  "data_safety_test": 70,
   "edit_test": 11,
   "exercise_merge_ui_test": 80,
   "followup2_test": 17,
   "followup_test": 27,
   "gestures129_test": 67,
   "guard_selftest": 6,
-  "start_week_test": 42,
   "heatmap129_test": 35,
   "hm3d129_test": 34,
   "isolation_audit": 7,
@@ -58,7 +58,8 @@
   "release_check": 1,
   "reliab_test": 9,
   "scenario_check": 50,
+  "start_week_test": 42,
   "workflow_test": 23
  },
- "total": 2358
+ "total": 2470
 }

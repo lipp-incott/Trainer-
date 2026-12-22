@@ -1,22 +1,58 @@
-# Personal profile and sync safety — incident remediation (draft)
- 
+# Personal profile and sync safety (PR 34)
+
+Status: complete on the branch, waiting for ChatGPT's review and the owner's approval. Not merged, not published. No SQL, no database change.
+
 ## Incident
-A single account had two personal training documents. The coach's personal history selected the first returned document; a newer document had more workouts. Both documents existed in cloud storage. The owner's data was recovered separately using an exported backup and guarded database cleanup. No real account identifiers, records, or backups are included here.
 
-## First implementation (review only)
-- Pick a personal profile deterministically by latest workout date, then count, then ID. New signed-in profiles use an account-scoped ID instead of a random ID. Existing profile IDs are not rewritten.
-- Keep alternative personal profiles intact in both apps. A History warning opens a review of preserved copies and allows full export; no automatic date-based deduplication or conflict resolution.
-- Mark local saves pending before writing, even if cloud sync is ready. Serialize cloud pushes; do not clear dirty state until the completed batch matches the current local state. Defer periodic pull while a push is active.
-- Trigger daily recovery snapshots after local writes and cloud load; report failed automatic recovery in Settings. Do not claim synced in the Cloud sync settings while the dirty marker is set.
+One account had two personal training documents in the cloud. The coach app showed whichever came first; the other one had more workouts. The owner's data was recovered separately. No real identifiers, records or backups are in this repository.
 
-## Remaining release blockers
-1. Integrate onto PR 33 without losing its changes; regenerate client from coach engine and verify parity.
-2. Implement full account-bound sync session generation and durable acknowledged baseline verification. Audit every direct svTry/push, restore, client import, program/merge mutation, sign-out, and app background path. Add explicit durable delete intent; an absent local object alone must never represent a deletion.
-3. Handle legacy random-ID profiles and simultaneous first sign-in/offline creation via server-backed canonical identity or safe conflict review. Do not assume an existing remote personal profile is absent after a failed request. Do not merge same-date workouts merely because names or exercise counts match. Preserve conflicting versions and fields.
-4. Confirm snapshot isolation across account switching, storage quota, corrupted JSON, iOS background/relaunch; offer recovery download without replacing current data.
-5. Test no regressions in coach-client isolation, completed workouts, programs, acknowledgements, and deletion semantics. Full mocked browser gate, local PostgreSQL/PostgREST e2e, two real devices and owner test account; do not publish prior to approval.
+## What was found
 
-## Tests in this draft
-`node testkit/tests/data_safety_test.mjs` exercises the actual extracted app functions with synthetic data: selection independent of document ordering, stable account ID, alternate copy preserved, dirty-before-write, snapshot trigger, and delayed upload followed by a newer local change. These were run on the patched function extracts in Node 24. Full integration, live Supabase and iPhone not tested.
+"Live" = main c8d3669, "first draft" = PR 34 at 4adb27e. The first four rows were reproduced in a browser with synthetic data (`raw/before_after.txt`).
 
-No SQL applied, no deployment. Branch is not release-ready.
+| Problem | Live | First draft | Now |
+|---|---|---|---|
+| Anything missing from the local copy was treated as deleted, so an out-of-date local copy (storage full during a load, or a second tab) deleted workouts in the cloud | loses | loses | kept |
+| A workout saved less than about a second before the app was closed was replaced by the cloud copy at the next start | loses | kept | kept |
+| Client app: two personal profiles were joined at every start and one document deleted; a differing version of the same workout was dropped | loses | kept, but the join was still in `client_overrides.js` and came back with the next client build | kept |
+| Phone storage full: the workout was not sent to the cloud either | kept | loses | kept |
+| A new profile with the account's fixed id could blank goal, name and weigh-ins of the existing cloud profile at first sign-in | - | possible (found by reading, then tested) | kept |
+| A slow load or token answer for account A could still be applied after switching to account B | possible (found by reading, then tested) | possible | ignored |
+| A backup restored offline was not marked as pending | possible (found by reading, then tested) | possible | kept |
+
+## How it works now
+
+- **Which personal profile.** The one the person chose, otherwise the one with the newest workout that is not in the future, then most workouts, then id. Same answer on every device. History shows a notice when there are several; the review lists both and has "Show this one". Nothing is joined or deleted there.
+- **New profiles** use `own_<account id>`, so two new devices share one. A profile started before the first load joins the existing one only when it was never in the cloud, shares no workout date or id with it and has no differing detail. Otherwise both stay.
+- **Deletions** count only when they were made in the open app (`tl_del`, cleared when the cloud has confirmed). A record that is just missing comes back. Edited on one device and deleted on the other: the edit stays.
+- **Pending mark** is set before the local write and cleared only when the cloud has everything and this device durably holds the same state and its fingerprints. Without the mark, local data that differs from the fingerprints is still treated as pending.
+- **Accounts.** Every load, upload and token refresh belongs to one account; late answers are ignored. If another tab switched accounts, the older tab saves nothing and asks for a reload. Requests stop after 60 seconds so a dead one cannot block later saves.
+- **Conflicts.** The other version is stored before anything is replaced. No room: the sync stops with a message and nothing is overwritten. The old limit that silently dropped entries after 40 is gone (900 KB limit, with the message). Weigh-ins, appointments, templates and custom exercises added on both devices are combined.
+- **Recovery copies.** Daily copy also after saves and loads; a failed one is reported in Settings.
+
+## Stored data
+
+Additions only; an older app version ignores them:
+- `tl_del` / `tlc_del` on the device: ids of deletions not yet confirmed.
+- `ownId` in the synced settings, only after "Show this one".
+- `dl` in the parked data of a second account on the device.
+
+Workouts, calculations, backup format and cloud records are unchanged.
+
+## Behaviour to know
+
+- Deletions made offline with the old version and not yet synced when the new version starts come back once.
+- If a template or weigh-in was deleted on one device while the same list was edited on another, it can come back. Kept on purpose: extra data instead of lost data.
+- Two existing profiles stay two until the person decides. The apps offer no joining of two existing profiles.
+- Two open tabs: the older tab still asks for a reload; the other tab's version is kept as a recovery copy before it is written over.
+
+## Integration with PR 33 (Axis)
+
+Trial merge done locally, not pushed. Conflicts: `index.html` in the Settings data row and `hubV0`, `run_all.py`, `expected_counts.json`; `client/app.html` is rebuilt. Take the Axis side and then:
+1. Settings data row: keep the `window.SNAPERR` text of this PR.
+2. Replace the three `db.clients.find(x=>x.own)` (`hubV0`, `axResumeBar`, `axTools`) with `ownPick()`. The last two do not conflict, so Git gives no warning.
+3. Keep both sides' suites and recount the total, then run `build_client_app.py`.
+
+## Tests
+
+`testkit/tests/data_safety_test.py`: 70 checks, both real apps in Chromium, a mocked cloud with revision checks and account separation. Results: `raw/`.

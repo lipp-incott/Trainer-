@@ -2,6 +2,13 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## Personal profile and sync safety (2026-12-22, PR 34, waiting for review, not released)
+
+- Fixes data loss: an out-of-date local copy or a second tab no longer deletes workouts in the cloud; a workout saved just before the app closes is kept; the client app no longer joins personal profiles and deletes one of them.
+- Several personal profiles stay as they are. History shows a notice, and the review has "Show this one". New profiles use one fixed id per account.
+- Late answers for one account are never applied to another. Deletions reach the cloud only when they were made on purpose. The other version of a conflict is stored before anything is replaced.
+- Release blocker for 1.4.0. No SQL. Details: docs/data-safety/INCIDENT_REMEDIATION.md.
+
 ## Start a program in any week (2026-12-22, owner request)
 
 - Assigning a program with more than one week asks "Start in week" next to the start date. The chosen week begins on that date; the weeks before it are skipped, not marked as done.

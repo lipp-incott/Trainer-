@@ -47,6 +47,13 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-22: PR 34, personal profile and sync safety (Claude, data safety thread)
+
+- Branch `fix/personal-profile-sync-safety` from main c8d3669. Files: `index.html`, `client/app.html` (generated), `testkit/tests/client_overrides.js`, `build_client_app.py`, new `data_safety_test.py`, `run_all.py`, `expected_counts.json`, phase 22 sync fingerprint (re-pinned for sbTok, sbReq, sbCol, sbOut, sbNow, sbS and the new sbAcct, sbFetch; all clg*/im* code unchanged).
+- Read `docs/data-safety/INCIDENT_REMEDIATION.md`: findings, rules, stored additions, how to merge with PR 33.
+- Tested: full regression, 70 new checks, end-to-end on local PostgreSQL + PostgREST, trial merge with PR 33. Not tested: real iPhone, live Supabase, Windows, WebKit.
+- Next: ChatGPT review, owner approval, then integrate with PR 33 and rerun the full gate on the combined build. Rollback: main c8d3669, no SQL.
+
 ### 2026-12-22, start a program in any week (D-029)
 
 - index.html: `pgRaw`, `pgAssign` (week grid + date), `pgCurS`/`pgCurGo` (Change week on the program card), `pgPut(..., wk)`. Client: `cxCur` in client_overrides.js.

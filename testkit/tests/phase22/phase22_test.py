@@ -66,7 +66,7 @@ with sync_playwright() as p:
     if PIN:ff.write_text(json.dumps(fp,indent=1,sort_keys=True),encoding='utf-8')
     pinned=json.loads(ff.read_text(encoding='utf-8')) if ff.exists() else None
     diff=None if pinned is None else {k:(pinned.get(k),fp.get(k)) for k in set(pinned)|set(fp) if pinned.get(k)!=fp.get(k)}
-    chk('INV','','sync code (%d clg*/im*/sb* definitions) is byte-identical to the pinned 1.2.7 fingerprint'%len(fp),pinned is not None and not diff,diff if pinned else 'no fixture; run with --pin on the reviewed release')
+    chk('INV','','sync code (%d clg*/im*/sb* definitions) is byte-identical to the pinned reviewed fingerprint (1.2.7 + PR 34 data safety)'%len(fp),pinned is not None and not diff,diff if pinned else 'no fixture; run with --pin on the reviewed release')
     for j in range(3):
         A.evaluate("j=>xTap('s1',j)",j);A.wait_for_timeout(400)
         for k in range(3):
