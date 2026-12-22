@@ -14,7 +14,7 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 - A repeated workout shows its planned sets before it is opened (it said "0 of 0 sets"), and the workout page counts volume only from finished sets.
 - Rest timer and RIR question belong to one client, workout, exercise and set, My Training included. Each client keeps their own while another one is open; Finish stops only its own. A rest that ends while its client is off screen still sounds.
 - Resume asks before it closes a pop-up with unsaved text. Stay keeps the text, Leave opens the right workout. Untouched and self-saving forms do not ask.
-- Planned sets that were never checked off count for nothing: sets, volume, records, recovery, muscle maps, weekly targets, personal bests, shared recaps. Finishing asks when something is not logged. A workout finished with nothing logged stays in the log as "Not logged" and is not a completed workout. Decision D-031.
+- Planned sets that were never checked off count for nothing: sets, volume, records, recovery, muscle maps, weekly targets, personal bests, shared recaps. Finishing asks when something is not logged. A workout finished with nothing logged, or without any exercise, stays in the log as "Not logged" and is not a completed workout. Decision D-031.
 - Fixed, also on the live version: moving from reps to weight within 30 ms could put the weight into the reps field. The delayed "select all" of the first field took the focus back.
 - Unchanged: stored history, sync, backup and restore, exercise names. No SQL. Decisions D-030, D-031 (D-031 is the one approved calculation change).
 

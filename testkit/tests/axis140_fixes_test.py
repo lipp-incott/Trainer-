@@ -74,6 +74,19 @@ def fixes(pg,k,who):
     chk(T('P10','Remove empty exercises also removes one that was never opened'),ev("C().sessions.filter(x=>x.date==td()).at(-1).ex.map(e=>e.n).join()")==BP and ev('k=>NUM(k)',k)['sets']==1)
     close();ev('WIPE()');ev('k=>BEGIN(k)',k);ev("(()=>{const s=axOpen(C());s.ex.forEach(e=>e.sl.forEach(x=>x.d=true));sv();R()})()");W(150);fin();t=ev("SH.at(-1).innerText")
     chk(T('P11','a complete workout finishes without a question and counts in full'),'Workout complete' in t and ev('k=>NUM(k)',k)['sets']==5,t[:120])
+    # a blank workout: no exercises at all
+    BL="k=>{const c=CL(k);SHOW(k);startW();const r=[...document.querySelectorAll('button.stc')].find(b=>/stGo\\('b/.test(b.getAttribute('onclick')||''));r.click();SHOW(k);const s=axOpen(CL(k));return [s.id,s.ex.length]}"
+    close();ev('WIPE()');cnt="k=>{const c=CL(k),D=document.createElement('div');D.innerHTML=tLoad(c);return JSON.stringify([cDone(c),prAll(c).length,rcSets(c).length,wkSets(c),D.innerText])}";c0=ev(cnt,k)
+    sid,nx=ev(BL,k);W(300);fin();t=ev("SH.length?SH.at(-1).innerText:''")
+    chk(T('P16','finishing a blank workout asks first, like one without logged sets'),nx==0 and 'No sets are logged in this workout yet' in t and ev("s=>!C().sessions.find(x=>x.id==s).fin&&g('fq-rm').disabled",sid),(nx,t))
+    pg.click('#fq-keep');W(400);chk(T('P17','Keep logging returns to the open blank workout'),ev('axFocus()&&axFocus().id')==sid)
+    fin();pg.click('#fq-any');W(500);t=ev("SH.at(-1).innerText");n=ev('k=>NUM(k)',k)
+    chk(T('P18','finished blank it is saved as Not logged, never as complete'),'Workout saved' in t and 'Workout complete' not in t and n==ZERO and ev("s=>{const c=C(),x=c.sessions.find(y=>y.id==s);return x.fin===true&&kSt({c,s:x})=='nl'}",sid),(n,t[:200]))
+    close();pages=[]
+    for tb in (['home','train','hist'] if k=='own' else ['overview','workout','log']):ev('t=>setTab(t)',tb);W(150);pages.append(ev("g('app').innerText"))
+    chk(T('P19','no page of this person calls it complete, and no total or completed count moved'),not any('workout complete' in x.lower() for x in pages) and ev(cnt,k)==c0,(ev(cnt,k),c0))
+    ev(BL,k);W(250);pg.locator('.addx').click();W(400);ev("[...document.querySelectorAll('#pl .pkr')][0].click()");pg.locator('#pkft button').click();W(400);pg.locator('.axs input[data-f=r]').first.fill('8');ev("(()=>{const s=axOpen(C());s.ex[0].sl.forEach(x=>{x.d=true});sv();R()})()");W(150);fin();t=ev("SH.at(-1).innerText")
+    chk(T('P20','a blank workout that got an exercise and logged sets still finishes as complete, without a question'),'Workout complete' in t and ev('k=>isDone(CL(k),CL(k).sessions.at(-1))',k),t[:150])
     # a workout started in the version before this one (no set lists yet) and finished in this one
     close();ev('WIPE()');ev("k=>{CL(k).sessions.push({id:'mid',date:td(),name:'Mid',ex:[{n:'Barbell Bench Press - Medium Grip',s:'3',r:'8',w:'300',rpe:'',note:''},{n:'Lateral Raise',s:'2',r:'12',w:'60',rpe:'',note:''}]});sv();SHOW(k)}",k);W(250)
     n=ev('k=>NUM(k)',k);n['done']=False;pg.locator('.axk').nth(3).click();W(250);ev('rtHide()');fin();pg.click('#fq-any');W(450);m=ev('k=>NUM(k)',k)
@@ -117,9 +130,9 @@ with sync_playwright() as p:
     chk('T19 Leave from a form opens this client’s workout, not the other open one',ev("view.id=='c1'&&axFocus()&&axFocus().id==CL('c1').sessions.at(-1).id"));ev('WIPE()')
     for k,who in [('c1','coach'),('own','My Training')]:fixes(pg,k,who)
     # dashboards and imports
-    ev("WIPE();BEGIN('c1');BEGIN('c2');go('hub')");W(250);n0=ev("(c=>[wkSets(c).push,wkMu(c).chest||0,JSON.stringify(heat(c.sessions.filter(s=>s.date==td())))])(CL('c1'))");chk('P16 weekly set targets and muscle maps ignore started, unlogged workouts',n0==[0,0,'{}'],n0)
+    ev("WIPE();BEGIN('c1');BEGIN('c2');go('hub')");W(250);n0=ev("(c=>[wkSets(c).push,wkMu(c).chest||0,JSON.stringify(heat(c.sessions.filter(s=>s.date==td())))])(CL('c1'))");chk('P21 weekly set targets and muscle maps ignore started, unlogged workouts',n0==[0,0,'{}'],n0)
     ev("WIPE();SHOW('c1');setTab('log');openImp()");W(300);ev("(()=>{const d=new Date();g('it').value=(d.getMonth()+1)+'/'+d.getDate()+'\\nBench 3x8 100';g('im').value='c1';doImp2()})()");W(300);q=ev("(c=>{const s=c.sessions.at(-1);return [s.date==td(),sStats(c,s).sets,isDone(c,s),!!axOpen(c)]})(CL('c1'))")
-    chk('P17 a log pasted with today’s date counts as done work, not as an open plan',q==[True,3,True,False],q)
+    chk('P22 a log pasted with today’s date counts as done work, not as an open plan',q==[True,3,True,False],q)
     chk('Z1 no page errors (coach)',not errs,errs);ctx.close()
     ctx,pg,errs=open_app(b,B,'client');pg.evaluate(DATA);pg.wait_for_timeout(300);fixes(pg,'own','client app')
     chk('Z2 no page errors (client app)',not errs,errs);b.close()

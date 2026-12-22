@@ -2,7 +2,7 @@
  "note": "passing checks expected per suite (written by run_all.py --write-expected)",
  "suites": {
   "acct_test": 38,
-  "axis140_fixes_test": 95,
+  "axis140_fixes_test": 110,
   "axis140_test": 83,
   "build_client_app": 1,
   "catalog_display_test": 126,
@@ -62,5 +62,5 @@
   "start_week_test": 42,
   "workflow_test": 23
  },
- "total": 2578
+ "total": 2593
 }

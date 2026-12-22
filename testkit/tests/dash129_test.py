@@ -116,7 +116,7 @@ with sync_playwright() as p:
     ev(RX,[['Upper',2]]);t=tx();chk('coached P3 a day without a planned workout is a rest day with the next one named','Rest day' in t and 'Next: Upper' in t and 'Start it early' in t,t);shot(pg,'coached-rest')
     ev(RX,[['Missed',-1],['Upper',2]]);t=tx();chk('coached P4 a missed workout is offered first','Missed' in t and 'PLANNED FOR YESTERDAY' in t.upper(),t)
     ev(RX,[['Any',None]]);t=tx();chk('coached P5 workouts without a date show as Up next','UP NEXT' in t.upper() and 'Any' in t,t)
-    ev(RX,[['Done',0],['Next week',None,2]]);ev("()=>{const c=C();c.sessions=[{id:'d',date:ymd(new Date(Date.now()-864e5)),name:'Done',fin:true,ex:[],prx:{k:'k0',v:1}}];R()}");t=tx();chk('coached P6 when the week is done the next one is named','workouts are done' in t and 'Next week' in t,t)
+    ev(RX,[['Done',0],['Next week',None,2]]);ev("()=>{const c=C();c.sessions=[{id:'d',date:ymd(new Date(Date.now()-864e5)),name:'Done',fin:true,ex:[{n:'Lateral Raise',s:'1',r:'12',w:'15',sl:[{r:'12',w:'15',d:true}]}],prx:{k:'k0',v:1}}];R()}");t=tx();chk('coached P6 when the week is done the next one is named','workouts are done' in t and 'Next week' in t,t)
     ev(RX,[]);t=tx();chk('coached P7 nothing planned is said plainly','No workout planned' in t and 'Start a workout anyway' in t,t)
     chk('coached E1 no page errors',not errs,errs);b.close()
 sys.exit(chk.done())
