@@ -103,6 +103,13 @@ with sync_playwright() as p:
     wd="{1:{d1:{name:'A',ex:[{id:'a1',n:'Lateral Raise',s:'3',r:'10',w:'10'}]}},2:{d1:{name:'A',ex:[{id:'a2',n:'Lateral Raise',s:'4',r:'8',w:'12'}]}},3:{d1:{name:'A',ex:[{id:'a3',n:'Lateral Raise',s:'5',r:'6',w:'14'}]}}}"
     ev("()=>{db.tpl=[{id:'x1',name:'Exact',days:[{id:'d1',name:'A',ex:[{id:'a0',n:'Lateral Raise',s:'3',r:'10',w:'10'}]}],blk:{weeks:3,phases:[],rnd:2.5,wd:%s}}];sv();go('prg');pgOpen('p',0)}"%wd);W(400);keep=ev("JSON.stringify([db.tpl[0].blk.wd[1],db.tpl[0].blk.wd[3]])");ev("PE_.wk=2;shR();pgPick()");W(400);ev("[...document.querySelectorAll('#pl .pkr')].filter(e=>e.dataset.n!='Lateral Raise').slice(0,3).forEach(e=>e.click())");pg.locator('#pkft button').click();W(400)
     chk('F3 a program with exact weeks: three exercises go to the chosen week only',ev("db.tpl[0].blk.wd[2].d1.ex.length")==4 and ev("JSON.stringify(db.tpl[0].blk.wd[2].d1.ex[0])")==ev("JSON.stringify({id:'a2',n:'Lateral Raise',s:'4',r:'8',w:'12'})") and ev("JSON.stringify([db.tpl[0].blk.wd[1],db.tpl[0].blk.wd[3]])")==keep,ev("JSON.stringify(db.tpl[0].blk.wd)"));close()
+    # a repeated workout nobody has opened yet
+    ev("c=>{const x=db.clients.find(q=>q.id==c);x.sessions=x.sessions.filter(s=>s.date!=td());sv();go('client',c);mkS(td(),'last')}",'c1');W(400);close();ev("axFocus()&&axPause()");W(200);ev("setTab('workout')");W(200)
+    keep=ev("JSON.stringify(C().sessions)");raw=ev("axOpen(C()).ex.every(e=>!e.sl)");t=app();chk('I1 a repeated workout shows its planned sets before it is opened, not 0 of 0',raw and '0 of 6 sets done' in t and '0 of 0' not in t,(raw,t[:200]))
+    ev("go('hub')");W(200);t=app();chk('I2 Today and the Resume strip show the same count','0/6 sets' in t and '0 of 6 sets' in ev("g('axr').innerText"),t[:200])
+    ev("axResume('c1')");W(250);t=ev("document.querySelector('.axpg').innerText");chk('I3 the workout page counts planned sets and shows no volume before a set is done','0 of 6 sets' in t and 'lb' not in t,t)
+    pg.locator('.axk').first.click();W(300);t=ev("document.querySelector('.axpg').innerText");chk('I4 after one set: 1 of 6 and the volume of that set only','1 of 6 sets' in t and ' '+ev("(e=>(e.sl[0].r*e.sl[0].w).toLocaleString())(axOpen(C()).ex[0])")+' lb' in t,t)
+    ev("rtHide();C().sessions=C().sessions.filter(x=>x.date!=td());sv();setTab('workout')");W(200)
     # keyboard sized viewport: pop-ups may use the space of the bar
     chk('G1 while a keyboard is open a pop-up uses the full height',ev("(()=>{go('client','c1');setTab('log');return axGap({height:innerHeight-300})===0&&axGap({height:innerHeight})>0})()"))
     # widths
@@ -124,5 +131,15 @@ with sync_playwright() as p:
     ev(OPEN,'me');W(350);chk('H2 the client app has the same workout controls',ev("!!axFocus()") and ev("document.querySelectorAll('.axa button').length")==3)
     pg.locator('.axk').first.click();W(300);pg.locator('.axa button',has_text='Add exercise').click();W(450);ev("[...document.querySelectorAll('#pl .pkr')].slice(5,8).forEach(e=>e.click())");pg.locator('#pkft button').click();W(400);chk('H3 several exercises at once, the logged set stays',ev("axOpen(C()).ex.length")==5 and ev("axOpen(C()).ex[0].sl[0].d===true"))
     pg.locator('.axa button',has_text='Pause').click();W(250);chk('H4 Pause and resume',ev("!axFocus()") and 'Resume workout' in ev("g('app').innerText"));ev('axResume()');W(200);chk('H5 the workout is back with its sets',ev("!!axFocus()&&axOpen(C()).ex.length==5"))
+    ev("C().sessions=C().sessions.filter(x=>x.date!=td());db.tpl=[];C().prg=null;sv();setTab('hist')");W(250);chk('I5 the personal History page has its title',ev("document.querySelector('#app h2').innerText")=='History')
+    bad=[]
+    for w in [320,393]:
+        pg.set_viewport_size({'width':w,'height':760});ev("setTab('train')");W(200)
+        r=ev("(()=>{const k=[...document.querySelectorAll('#app>.stc,main .stc,.card')].filter(e=>e.offsetHeight).map(e=>e.getBoundingClientRect()).sort((a,b)=>a.top-b.top);let m=99;for(let i=1;i<k.length;i++)if(k[i].top>k[i-1].top+1)m=Math.min(m,k[i].top-k[i-1].bottom);return [m,document.querySelector('.cde2 .m').getBoundingClientRect().width]})()")
+        if r[0]<6 or r[1]<130:bad.append((w,'training',r))
+        ev("setTab('body')");W(200)
+        r=ev("(()=>{const s=document.querySelector('.pseg'),b=[...s.children],f=s.getBoundingClientRect();return [s.scrollWidth-s.clientWidth,f.right-b.at(-1).getBoundingClientRect().right,Math.max(...b.map(e=>e.scrollWidth-e.clientWidth))]})()")
+        if r[0]>0 or r[1]>8 or r[2]>0:bad.append((w,'progress tabs',r))
+    chk('I6 Training cards do not touch, the empty text has room and the Progress tabs fill their row',not bad,bad)
     chk('H6 no page errors (client app)',not errs,errs);b.close()
 sys.exit(chk.done())
