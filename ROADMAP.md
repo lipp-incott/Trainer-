@@ -15,7 +15,7 @@ Must hold:
 - Two open tabs, an old cached version next to a new one, and rollback after new workouts were logged each have a defined result.
 - "Not saved" warning and backup export keep working if the new storage is unavailable.
 
-Order: after PR 33, PR 34 and PR 35 are settled, because they touch the same save code.
+Order: 1.4.0 (PR 33, PR 34, PR 35) is released, so this can start from main.
 Split: ChatGPT reviews the design first and the finished PR last; Claude writes the design note, builds and tests, also in real WebKit. The owner approves the storage change before it is built and the release before it is published.
 
 ## Library 1.2.8 — combined major feature release (owner direction, 2026-12-18)

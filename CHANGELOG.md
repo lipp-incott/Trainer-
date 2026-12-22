@@ -2,7 +2,7 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
-## 1.4.0 release candidate (2026-12-22, for ChatGPT's review, not released)
+## 1.4.0 (released 2026-12-22, PR 36, main e91d658)
 
 One build of the Axis redesign (PR 33), data safety (PR 34) and the merge backup fix (PR 35); each has its own entry below. After ChatGPT's final review of PR 34:
 - Two open tabs: before every save the app takes in what the other tab stored. A workout changed in both keeps both versions (the other one is in Sync conflicts).
@@ -10,7 +10,7 @@ One build of the Axis redesign (PR 33), data safety (PR 34) and the merge backup
 - "Synced" is shown only when the data is stored on this device and the cloud confirmation is recorded. Otherwise "Not saved" or "Not synced", with a new try every 20 seconds.
 - The move to IndexedDB is not included; it is planned for 1.4.1.
 
-## 1.4.0 Axis redesign (2026-12-22, ready for ChatGPT's final review, not released)
+## 1.4.0 Axis redesign (released with 1.4.0)
 
 - New look in both apps and the client login page: graphite and mint, dark only, system font (no request to Google Fonts any more).
 - Coach tabs: Today, Clients, Programs, Library, More. Calendar opens from Today and More. My Training, imports, name merging, backup and Settings are under More.
@@ -26,14 +26,14 @@ One build of the Axis redesign (PR 33), data safety (PR 34) and the merge backup
 - Fixed, also on the live version: moving from reps to weight within 30 ms could put the weight into the reps field. The delayed "select all" of the first field took the focus back.
 - Unchanged: stored history, sync, backup and restore, exercise names. No SQL. Decisions D-030, D-031 (D-031 is the one approved calculation change).
 
-## Personal profile and sync safety (2026-12-22, PR 34, waiting for review, not released)
+## Personal profile and sync safety (PR 34, released with 1.4.0)
 
 - Fixes data loss: an out-of-date local copy or a second tab no longer deletes workouts in the cloud; a workout saved just before the app closes is kept; the client app no longer joins personal profiles and deletes one of them.
 - Several personal profiles stay as they are. History shows a notice, and the review has "Show this one". New profiles use one fixed id per account.
 - Late answers for one account are never applied to another. Deletions reach the cloud only when they were made on purpose. The other version of a conflict is stored before anything is replaced.
 - Release blocker for 1.4.0. No SQL. Details: docs/data-safety/INCIDENT_REMEDIATION.md.
 
-## Merge backup on a large account (2026-12-22, owner report, waiting for approval)
+## Merge backup on a large account (owner report 2026-12-22, released with 1.4.0)
 
 - Merging an exercise could stop with "The backup could not be saved and checked, so nothing was changed." An iPhone gives the app 5 MB and counts every character twice once the data holds one curly quote or emoji, so data plus a full copy no longer fitted. No data was changed or lost.
 - Large recovery copies are now stored packed (about a quarter of the size). The same step protects history tagging, library updates, rollbacks and client workout conflicts, so those work again too, and a large account keeps up to 8 recovery copies where often only one fitted.
