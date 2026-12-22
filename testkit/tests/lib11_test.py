@@ -170,7 +170,7 @@ def run(b,kind):
     # UI preview
     ev("libTools()");pg.wait_for_timeout(250);ev("[...document.querySelectorAll('.sh button')].find(b=>/Exercise library update/.test(b.innerText)).click()");pg.wait_for_timeout(400)
     t=ev("document.querySelector('.sh').innerText");pg.screenshot(path=str(OUT/'lib11_preview_mobile.png'))
-    chk(K+'U1 preview sheet: says nothing changes until Apply, shows held rows and the conflict',all(x in t for x in ['Nothing changes until you press Apply','Arnold Press · Standing','You already map','Hb Squat, HB SQUAT → Squat']),t[:600])
+    chk(K+'U1 preview sheet: says nothing changes until Apply, shows held rows and the conflict',all(x in t for x in ['Nothing changes until you apply','Arnold Press · Standing','You already map','Hb Squat, HB SQUAT → Squat']),t[:600])
     # apply via UI, counting saves
     ev("()=>{window.SVN=0;window._ls2=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k=='trainerlog1')window.SVN++;return window._ls2.call(this,k,v)}}")
     ev("[...document.querySelectorAll('.sh button')].find(b=>/^Apply/.test(b.innerText)).click()");pg.wait_for_timeout(250);ev("document.querySelector('#mo').click()");pg.wait_for_timeout(500)

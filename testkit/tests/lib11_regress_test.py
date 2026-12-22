@@ -36,6 +36,7 @@ lab={'lx':'library entry each name uses (definition and picture)','gm':'list ico
 for k,t in lab.items():
     d=[(NAMES[i] if isinstance(old[k],list) and i<len(NAMES) else i,a,c) for i,(a,c) in enumerate(zip(old[k],new[k]))] if isinstance(old[k],list) else ([] if old[k]==new[k] else [('all',old[k][:80],new[k][:80])])
     d=[x for x in d if x[1]!=x[2]]
+    if k=='ec':d=[x for x in d if not(_k(x[0])==_k('Reverse Hyper') and x[2]=='legs')]  # PR 29: a leg-dominant exercise is listed under Legs
     if k!='srch':d=[x for x in d if _k(x[0]) not in EXEMPT]
     else:
         AT={_k(a['to']) for a in C12['aliases']}  # search now also lists the entry an alias points to
