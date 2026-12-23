@@ -2,6 +2,12 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## 1.4.1 navigation hotfix (2026-12-23)
+
+- The bottom bar stays at the bottom of the screen while scrolling and past the ends, in the coach app and the client app. The page now scrolls inside the app instead of moving the whole document.
+- Not changed: storage, sync, workout data, navigation, swipes, design. No SQL.
+- Side effects in Safari: the address bar no longer shrinks while scrolling, and a tap on the status bar or a pull down no longer scrolls to the top or reloads.
+
 ## 1.4.0 release candidate (2026-12-22, for ChatGPT's review, not released)
 
 One build of the Axis redesign (PR 33), data safety (PR 34) and the merge backup fix (PR 35); each has its own entry below. After ChatGPT's final review of PR 34:

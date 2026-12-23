@@ -1,0 +1,15 @@
+1.4.1 navigation hotfix, targeted checks 2026-12-23. Linux, Chromium, mocked cloud.
+d830b28ba929b9c782fbf5f8fc714c9d7cf27040ef85eaa505b8bc70086fde52  index.html
+f036ba50868b74a77f23dcec1ca49f48bb770a4d50a10b8e4dfd4942f14b8ac1  client/app.html
+nav141_test PASS 41 passed, 0 failed
+gestures129_test PASS 67 passed, 0 failed
+dash129_test PASS 124 passed, 0 failed
+axis140_test PASS 83 passed, 0 failed
+axis140_fixes_test PASS 110 passed, 0 failed
+coachnav_test PASS 17 passed, 0 failed
+navv2_test PASS 17 passed, 0 failed
+phase22_test PASS 108 passed, 0 failed
+workflow_test PASS 23 passed, 0 failed
+isolation_audit 7 passed; release_check clean; client app rebuilds identically
+Also looked at in desktop WebKit (WebKitGTK), coach Today, wheel scrolling: bar and header stay in place.
+Not run: the full regression (the owner asked for targeted checks), a real iPhone, iOS Safari toolbar and keyboard. The fault itself was not reproduced here.

@@ -62,7 +62,8 @@
   "reliab_test": 9,
   "scenario_check": 50,
   "start_week_test": 42,
-  "workflow_test": 23
+  "workflow_test": 23,
+  "nav141_test": 41
  },
- "total": 2771
+ "total": 2812
 }
