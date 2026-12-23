@@ -140,7 +140,7 @@ nav :is(a,button){flex:1;min-width:0;display:flex;flex-direction:column;align-it
 .lxn{border:1px dashed var(--line2);border-radius:14px;padding:12px;margin-bottom:6px}.lxs{display:block;width:100%;text-align:left;margin:6px 0;font-style:normal;font-weight:500}
 input,textarea,select{font-size:16px}.srow input{font-size:22px}
 .sh{position:relative}.fxx{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:6;width:44px;height:44px;border-radius:50%;padding:0;background:rgba(40,40,48,.85);color:#fff;font-size:20px;font-style:normal;backdrop-filter:blur(6px)}.sh.full .fxbk{display:none}
-body.lk{position:fixed;left:0;right:0;overflow:hidden}
+body.lk{overflow:hidden!important}
 .xa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 12px}.xa button{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--s2);border-radius:16px;padding:10px 2px;font-style:normal;font-weight:600;font-size:13px;min-height:64px}.xa i{font-style:normal;font-size:20px;line-height:1;color:var(--t2);display:grid;place-items:center;height:24px}
 .fsh{display:grid;grid-template-columns:52px 1fr 1fr;gap:8px;font-size:12px;color:var(--m);text-transform:uppercase;letter-spacing:.06em;margin:8px 2px 2px}.fsh span:nth-child(2){padding-left:14px}
 .fs{display:flex;align-items:center;gap:8px;position:relative;padding:5px 0}.fs:not(:last-child)::after{content:'';position:absolute;left:21px;top:50%;height:100%;width:2px;background:var(--s4)}.fsb{position:relative;z-index:1;width:44px;height:50px;padding:0;border-radius:0;font-style:normal;font-size:16px}.fs.cur .fsb{background:#fff}
@@ -664,6 +664,12 @@ button{border-radius:12px;font-weight:650}
 .hmv{background:radial-gradient(ellipse at 50% 38%,#2d3933 0,#171b1a 78%)}
 .fxft .fxr1 button{border-radius:13px}
 .fadd,.fxb .fadd,.fxm .fxadd{color:var(--a-text)}
+
+/* ---- page scrolling (1.4.1): the document itself never scrolls, the page scrolls inside the body. iOS moves a fixed bar
+   along with the document while it scrolls, bounces or puts the keyboard away; a document that stays put keeps the bar at the bottom ---- */
+html,html.gx{height:100%;overflow:hidden;padding-bottom:0}
+body{height:100%;padding:0;overflow:hidden auto;overscroll-behavior:contain;scroll-padding:env(safe-area-inset-top) 0 calc(var(--nvh,72px) + 60px + env(safe-area-inset-bottom))}
+main::after{height:calc(var(--nvh,72px) + 32px + env(safe-area-inset-bottom))}
 
 /* ---- bottom bar: tabs, client workspace, workout controls ---- */
 #dock{position:fixed;left:0;right:0;bottom:0;z-index:7;background:#141718;border-top:1px solid #2c3233;padding-bottom:env(safe-area-inset-bottom)}
@@ -1844,7 +1850,16 @@ TABS=[['overview','home','Overview'],['workout','db','Training'],['log','hist','
 function vvFix(){const v=window.visualViewport;if(!v)return;document.querySelectorAll('.bd').forEach(b=>{b.style.bottom='auto';b.style.top=v.offsetTop+'px';b.style.height=Math.max(160,v.height-axGap(v))+'px'})}
 if(window.visualViewport){visualViewport.addEventListener('resize',vvFix);visualViewport.addEventListener('scroll',vvFix)}
 let kbT;
-let LKY=0;function lockB(on){const b=document.body;if(on){if(b.classList.contains('lk'))return;LKY=scrollY;b.style.top=-LKY+'px';b.classList.add('lk')}else if(b.classList.contains('lk')){b.classList.remove('lk');b.style.top='';scrollTo(0,LKY)}}
+/* 1.4.1: the page scrolls inside the body (see "page scrolling" in the styles), so the window's scroll position and scroll calls mean the body's */
+const docTop=window.scrollTo.bind(window,0,0);
+Object.defineProperty(window,'scrollY',{configurable:true,get:()=>document.body.scrollTop});
+window.scrollTo=(x,y)=>typeof x=='object'?document.body.scrollTo(x):document.body.scrollTo(x,y);
+window.scrollBy=(x,y)=>typeof x=='object'?document.body.scrollBy(x):document.body.scrollBy(x,y);
+/* the iPhone keyboard can push the whole document up; once nothing is being typed it goes back */
+function docFix(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;const v=window.visualViewport;if(v&&v.scale>1.02)return;if(document.documentElement.scrollTop||(v&&v.offsetTop>0))docTop()}
+if(window.visualViewport)visualViewport.addEventListener('resize',docFix);
+document.addEventListener('focusout',()=>setTimeout(docFix,150));
+let LKY=0;function lockB(on){const b=document.body;if(on){if(b.classList.contains('lk'))return;LKY=scrollY;b.classList.add('lk')}else if(b.classList.contains('lk')){b.classList.remove('lk');scrollTo(0,LKY)}}
 function kbFix(){const bd=[...document.querySelectorAll('.bd')].at(-1);if(!bd)return;const a=document.activeElement;if(!a||!/INPUT|TEXTAREA/.test(a.tagName)||!bd.contains(a))return;vvFix();const sb=a.closest('.sb');if(!sb)return;const r=a.getBoundingClientRect(),q=sb.getBoundingClientRect(),ft=bd.querySelector('.fxft'),bt=q.bottom-(ft?ft.offsetHeight:0)-12;if(r.bottom>bt)sb.scrollTop+=r.bottom-bt;else if(r.top<q.top+8)sb.scrollTop-=q.top+8-r.top}
 document.addEventListener('focusin',()=>{clearTimeout(kbT);kbT=setTimeout(kbFix,350)});
 document.addEventListener('focusout',()=>{clearTimeout(kbT);kbT=setTimeout(kbFix,150)});
@@ -4027,7 +4042,7 @@ function pgRefGo(){const go_=async()=>{const Q=PR_,g0=()=>JSON.stringify([Q.val,
    Layout only. Everything here reads and writes through the existing functions (S_, tgd, es, afterLog, sv ...); no new stored field.
    axScope()  the client whose workspace is open (coach app), or null: then the global tabs show
    axFocus()  today's open workout when its screen is showing, or null. Pausing (AXP, in memory only) shows the tabs again; the workout itself is untouched */
-const AXV='1.4.0',AXP=new Set();let AXS='';
+const AXV='1.4.1',AXP=new Set();let AXS='';
 const axOpen=c=>c&&c.sessions.find(x=>x.date==td()&&!x.fin);
 function axScope(){if(window.PMODE||loading)return null;return view.t=='client'||(view.t=='ex'&&view.id)?C()||null:null}
 function axTab(c){const t=curTab(c);return t=='targets'?'body':t}

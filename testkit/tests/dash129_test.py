@@ -72,7 +72,7 @@ with sync_playwright() as p:
         ev("lyOpen();setTab('train')");chk(K+'L23 leaving the page ends reorder mode',not ev("!!LYE||document.body.classList.contains('lyon')"))
         # auto scroll
         ev("view.ps='sum';setTab('body');scrollTo(0,0)");pg.set_viewport_size({'width':390,'height':430});pg.wait_for_timeout(200);x,y=press(pg,cd,'bw');T(cd,'touchMove',(x,y+20));s0=ev('scrollY');T(cd,'touchMove',(x,425));pg.wait_for_timeout(900);s1=ev('scrollY');T(cd,'touchEnd');pg.wait_for_timeout(350)
-        chk(K+'L24 holding a card at the screen edge scrolls the page and stops at the end of the list',s1>s0 and ev(KEYS).endswith('bw') and s1<=ev("document.documentElement.scrollHeight-innerHeight")+1,(s0,s1,ev(KEYS)));ev('lyDone()');pg.set_viewport_size({'width':390,'height':844})
+        chk(K+'L24 holding a card at the screen edge scrolls the page and stops at the end of the list',s1>s0 and ev(KEYS).endswith('bw') and s1<=ev("document.body.scrollHeight-document.body.clientHeight")+1,(s0,s1,ev(KEYS)));ev('lyDone()');pg.set_viewport_size({'width':390,'height':844})
         # mouse
         ev("setTab('home')");pg.wait_for_timeout(900);x,y=ev(HDR+"('week')");pg.mouse.move(x,y);pg.mouse.down();pg.wait_for_timeout(560);pg.mouse.move(x,y-60,steps=5);pg.mouse.move(x,y-160,steps=5);pg.mouse.up();pg.wait_for_timeout(350);chk(K+'L25 works with a mouse',ev(KEYS).startswith('week,'),ev(KEYS));ev('lyReset();lyDone()')
         # arbitration contract

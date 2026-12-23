@@ -47,6 +47,12 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-23, 1.4.1 navigation hotfix (D-034)
+
+- Base main e91d658 (rollback, no SQL). Files: index.html, client/app.html (generated), nav141_test.py (new), dash129_test.py (L24 reads the body's height), run_all.py, expected_counts.json.
+- The body is the page's scroller; `html` never scrolls. `scrollY`, `scrollTo` and `scrollBy` are mapped to the body, so existing code works as before. Read page height from `document.body`, not `document.documentElement`. `lockB` only stops scrolling, it no longer makes the body fixed.
+- Evidence: docs/1.4.1-nav/gate.txt. Targeted checks only, as the owner asked; the full regression was not run. The iPhone fault itself could not be reproduced here.
+
 ### 2026-12-22, 1.4.0 release candidate: PR 33 + 34 + 35 (data safety thread)
 
 - Branch `claude/project-thread-vca9ab`, merged from 463db4b (33), 161f4cf (34), d694bea (35). Further 1.4.0 fixes go on this branch, not on the three old ones.

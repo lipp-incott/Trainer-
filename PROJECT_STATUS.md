@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-22 (1.4.0 Axis ready for review; program import + standard names, week grid and Day labels: approved by the owner and released with PR 27, D-027, D-028)
 
+**1.4.1 navigation hotfix 2026-12-23** (D-034), released with the owner's advance approval once the targeted checks passed. Rollback: main e91d658, no SQL. Not tested on a real iPhone; the owner is checking. The IndexedDB storage move, planned as 1.4.1, needs the next version number.
+
 **1.4.0 release candidate, ready for ChatGPT's review 2026-12-22:** PR 33 + PR 34 + PR 35 on branch `claude/project-thread-vca9ab`, one integrated PR into `main`. It replaces the three separate PRs for merging. Not merged, not published, no SQL. Evidence: docs/1.4.0-rc/. Rollback: main c8d3669.
 
 **Ready for ChatGPT's final review 2026-12-22: 1.4.0 Axis redesign** (D-030), branch `claude/project-thread-p6r9lq` (continues `release/1.4.0-axis`), draft PR into `main`. Not merged, not published. No SQL. Tests: docs/1.4.0-axis/gate.txt. Not tested: a real iPhone, live Supabase, Windows. Rollback after a release: main c8d3669.
