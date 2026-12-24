@@ -47,6 +47,14 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-24, 1.4.2 UI hotfix (D-035)
+
+- Base main c0fe597 (rollback, no SQL). Files: index.html, client/app.html (generated), hotfix142_test.py (new), lib126_test.py and lib127_test.py (the timer checks now expect one global switch), run_all.py, expected_counts.json.
+- `rtIsOff()` takes no exercise any more; `rtSet(off)` is the only place that changes it. The wheels' "None" is still a rest time of zero for that exercise, not a switch.
+- A new exercise search field gets the attribute `data-s`, and its result rows go into `KBR`; the keyboard then behaves like in the others.
+- `strS` lists `anEx(c)`, the same series the chart draws. Density rules are one block at the end of the styles ("1.4.2 density").
+- Evidence: docs/1.4.2-ui/gate.txt. Not covered: the real iOS keyboard.
+
 ### 2026-12-23, 1.4.1 navigation hotfix (D-034)
 
 - Base main e91d658 (rollback, no SQL). Files: index.html, client/app.html (generated), nav141_test.py (new), dash129_test.py (L24 reads the body's height), run_all.py, expected_counts.json.

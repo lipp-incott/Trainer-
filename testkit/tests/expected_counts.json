@@ -1,6 +1,7 @@
 {
  "note": "passing checks expected per suite (written by run_all.py --write-expected)",
  "suites": {
+  "hotfix142_test": 66,
   "acct_test": 38,
   "axis140_fixes_test": 110,
   "axis140_test": 83,
@@ -65,5 +66,5 @@
   "workflow_test": 23,
   "nav141_test": 41
  },
- "total": 2812
+ "total": 2878
 }
