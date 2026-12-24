@@ -2,6 +2,14 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## 1.4.2 UI hotfix (2026-12-24)
+
+- Rest timer: one switch for every exercise instead of one per exercise. It sits under Effort question (RIR) in the exercise More menu and in Settings, and "No timer" in the rest window uses it. Rest times are kept. The coach app and the client app each keep their own setting. Exercises that were switched off one by one follow the new switch, so their timer runs again until it is turned off.
+- Strength progression: the exercise is chosen in a sheet with search, other names, workout counts, Most used and A to Z. Only exercises this client logged are listed.
+- Exercise searches: scrolling the results or tapping a row puts the keyboard away. Text, position and selection stay. The whole row selects, the star stays separate.
+- Menus and exercise pickers are about 10% smaller in text, picker pictures 20%, rows 17%. Fields for logging, search text and the bottom bar are unchanged, and menu buttons are at least 44 px.
+- Not changed: the bottom bar fix of 1.4.1, history, storage, sync, calculations, pictures. No SQL.
+
 ## 1.4.1 navigation hotfix (2026-12-23)
 
 - The bottom bar stays at the bottom of the screen while scrolling and past the ends, in the coach app and the client app. The page now scrolls inside the app instead of moving the whole document.
