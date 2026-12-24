@@ -10,7 +10,15 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 - A pasted or renamed old name keeps its variation (Pause Bench becomes Bench Press, Paused).
 - The owner's answers on the unclear names are in the same screen. Same exercise: Chest Press, Curl, Chest Fly, Bulgarian Split Squat, Chest Supported Row (Machine Row), Kettlebell Squat (Goblet Squat), Glute Raise (Glute Bridge). Variation: Tempo Squat (Squat, Tempo), Single Arm Tricep Extension (Triceps Pushdown, Single Arm). Different and no longer listed: Vertical Leg Press, Standing Cable Row, Bar Push Up, Kneeling Dumbbell Shoulder Press, SSB Front Squat.
 - Client app exercise picker: the standard names are among the first again (since 1.4.4 Bench Press was listed further down).
-- No change to stored data, storage format or sync. No SQL. Decisions D-038, D-039.
+- No change to stored data, storage format or sync. No SQL. Decisions D-038, D-040.
+
+## 1.4.6 exercise thumbnails (2026-12-24)
+
+- 181 new pictures (WebP, media/thumbs/) for 181 exercises and 11 variations, in the workout, exercise search, Library, merge screens and How-To without photos, both apps. Mapping from the owner's December 24 backup (tools/thumbnails/mapping.json).
+- A variation shows its own picture where there is one, else the picture of its exercise. The account's own renames and merges decide first.
+- 8 exercises keep the old picture: Alternating Lunge Kettlebell Swing, Banded Lateral Hold, Curtsy Lunge, For, Kneeling Clean To Press, Overhead Tricep Extension, Scap Retraction, Shoulder Stretch. The two-photo demonstrations on the exercise page and in How-To stay.
+- If a new picture cannot load, the old one shows. Picture addresses carry a revision, so a changed picture is never served from an old cache.
+- Not changed: exercises, merges, variations, history, muscles, storage, backups, sync. No SQL.
 
 ## 1.4.4 exercise library consolidation (2026-12-24)
 

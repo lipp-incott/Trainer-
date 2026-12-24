@@ -110,7 +110,8 @@ def run(b,kind):
         ok=ev("()=>{try{PE_={k:'c',i:-1,d:0,x:-1,cid:TC().id};const D=pgDay();if(!D)return 'noday';pgPick('',null);addX('Landmine Press');return pgDay().ex.map(e=>e.n).join('|')}catch(e){return 'ERR '+e.message}}")
         chk(K+'N10 program builder can add an addition (Landmine Press)',ok=='Landmine Press' or 'Landmine Press' in str(ok),ok)
         ev("shClose()")
-    # media
+    # media: the older picture layer, with the 1.4.6 thumbnails switched off (they have their own test, thumbs146_test)
+    ev("()=>{XTOFF=1}")
     for n in ['Dead Hang','SkiErg','Paused Bench Press']:
         ev("(n)=>libS(n)",n);pg.wait_for_timeout(250)
         h=ev("()=>{const s=document.querySelector('.sh');return {imgs:s.querySelectorAll('img[data-ex]').length,none:!!s.querySelector('.fxhero.none'),steps:s.querySelectorAll('.lxo li').length,txt:s.innerText.slice(0,400)}}")
@@ -119,6 +120,7 @@ def run(b,kind):
     th=ev("(a)=>a.map(n=>pkTh(n)+xth0(n)).join('')",A30) if ev("typeof xth0=='function'") else ev("(a)=>a.map(n=>pkTh(n)).join('')",A30)
     chk(K+'M2 list thumbnails for all 30 use the letter fallback, no image tag',('data-ex' not in th) and ('<img' not in th),th[:200])
     chk(K+'M3 how-to panel for an addition has steps and no image',ev("exHowP('Clamshells')").count('<img')==0 and '<li>' in ev("exHowP('Clamshells')"))
+    ev("()=>{XTOFF=0}")
     chk(K+'M4 no request is ever made for a picture pack beyond the original ones (no ex/p9.json)',not any('/ex/p9' in u for u in req),[u for u in req if '/ex/' in u][:5])
     ev("libS('Squat')");pg.wait_for_timeout(1200)
     sq=ev("()=>[...document.querySelectorAll('.sh img[data-ex]')].map(i=>i.src.slice(0,22))")

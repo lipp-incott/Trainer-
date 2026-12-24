@@ -52,8 +52,16 @@ Copy this block for every milestone or transfer:
 - A variation can have its own tracking type: `vt` in the `XC` table fills `XVT`; `xtOf(n,v)`, `isWT(n,v)`, `unitsOf(n,v)`, `fmtSet(n,x,v)` take the variation. New code that has a workout entry must pass `e.v`. `xvOff(e)` = an entry left out of weight records and charts of its exercise.
 - `emPlan` compares the tracking type of the entries with the type they get, so a hold can go into the hold variation and never into plain sets.
 - `vSet` asks before logged numbers change meaning and clears planned reps; `vtApply` refuses it.
-- Rolling back to 1.4.4 after the holds are merged keeps all data, but 1.4.4 reads those seconds as reps in totals: undo the holds merge first (Library tools > Merge history).
+- Rolling back to 1.4.6 after the holds are merged keeps all data, but 1.4.6 reads those seconds as reps in totals: undo the holds merge first (Library tools > Merge history).
 - Tests: `holds147_test` (24). Evidence: docs/1.4.7-holds/gate.txt. Not tested: a real iPhone, the owner's account data.
+
+### 2026-12-24, 1.4.6 exercise thumbnails (D-039)
+
+- Pictures: media/thumbs/*.webp (181, 512 px). Table `XTD` in index.html is generated: edit tools/thumbnails/mapping.json, run `python tools/thumbnails/embed.py`, then `python testkit/tests/build_client_app.py`. A new revision (`XTV`) follows from the files, so caches refresh by themselves.
+- Lookup: `xtFile(name, variation)`; own alias, then the table, then the names in `XC`. New `XC` entries are picked up without work here. An empty picture means: keep the old one.
+- Tests: testkit/tests/thumbs146_test.py (33). lib128_media_test compares the clip layer with thumbnails switched off.
+- Not tested: a real iPhone, live Supabase, the owner's account data. Known picture limits: some equipment edges are cropped, single-arm machine row has a lighter background.
+- Rollback: main 2d77efe, no SQL.
 
 ### 2026-12-24, 1.4.4 exercise consolidation (D-037)
 
