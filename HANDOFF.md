@@ -47,6 +47,14 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-24, 1.4.7 isometric holds (D-038)
+
+- A variation can have its own tracking type: `vt` in the `XC` table fills `XVT`; `xtOf(n,v)`, `isWT(n,v)`, `unitsOf(n,v)`, `fmtSet(n,x,v)` take the variation. New code that has a workout entry must pass `e.v`. `xvOff(e)` = an entry left out of weight records and charts of its exercise.
+- `emPlan` compares the tracking type of the entries with the type they get, so a hold can go into the hold variation and never into plain sets.
+- `vSet` asks before logged numbers change meaning and clears planned reps; `vtApply` refuses it.
+- Rolling back to 1.4.6 after the holds are merged keeps all data, but 1.4.6 reads those seconds as reps in totals: undo the holds merge first (Library tools > Merge history).
+- Tests: `holds147_test` (24). Evidence: docs/1.4.7-holds/gate.txt. Not tested: a real iPhone, the owner's account data.
+
 ### 2026-12-24, 1.4.6 exercise thumbnails (D-039)
 
 - Pictures: media/thumbs/*.webp (181, 512 px). Table `XTD` in index.html is generated: edit tools/thumbnails/mapping.json, run `python tools/thumbnails/embed.py`, then `python testkit/tests/build_client_app.py`. A new revision (`XTV`) follows from the files, so caches refresh by themselves.

@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-22 (1.4.0 Axis ready for review; program import + standard names, week grid and Day labels: approved by the owner and released with PR 27, D-027, D-028)
 
+**1.4.7 isometric holds and answered names 2026-12-24** (D-038, D-040): both holds as a time-based variation of their machine. The owner ran the 1.4.4 clean-up in the app (about 47 names); the two holds and nine names the owner has now answered are the remaining merges (D-040). Rollback: main fee5f5f, no SQL. Not tested on a real iPhone. Evidence: docs/1.4.7-holds/gate.txt.
+
 **1.4.6 exercise thumbnails 2026-12-24** (D-039): 181 exercises and 11 variations show the owner's new pictures, 8 keep the old one. Released with the owner's advance approval once the focused checks passed. Display only, no SQL. Not tested on a real iPhone. Evidence: docs/1.4.6-thumbnails/gate.txt.
 **1.4.4 exercise consolidation 2026-12-24** (D-037): standard names, variations and one reviewed merge screen. Released with the owner's advance approval once the checks passed. The merges in the owner's account run only when the owner confirms them in the app. No SQL. Evidence: docs/1.4.4-consolidation/gate.txt.
 **1.4.3 variations in the Exercise Library 2026-12-24** (D-036, PR 39 finished): view, count, search and add variations in the Library, both apps. Released with the owner's advance approval once the targeted checks passed. Rollback: main b665bbd, no SQL. Not tested on a real iPhone. Evidence: docs/1.4.3-library-variations/gate.txt.

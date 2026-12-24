@@ -2,6 +2,16 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## 1.4.7 isometric holds (2026-12-24)
+
+- Adductor Machine and Abductor Machine have an Isometric Hold variation that is logged as time. Adductor Hold and Abductors Holds can now be merged into it from Library > Review and merge.
+- Seconds and reps stay apart everywhere: totals, volume, records, charts, progression hints, recovery estimate, history. The other sets of these machines are counted as before.
+- Switching a logged set between a hold and plain sets asks first. Tagging many old workouts at once does not offer a hold for rep sets.
+- A pasted or renamed old name keeps its variation (Pause Bench becomes Bench Press, Paused).
+- The owner's answers on the unclear names are in the same screen. Same exercise: Chest Press, Curl, Chest Fly, Bulgarian Split Squat, Chest Supported Row (Machine Row), Kettlebell Squat (Goblet Squat), Glute Raise (Glute Bridge). Variation: Tempo Squat (Squat, Tempo), Single Arm Tricep Extension (Triceps Pushdown, Single Arm). Different and no longer listed: Vertical Leg Press, Standing Cable Row, Bar Push Up, Kneeling Dumbbell Shoulder Press, SSB Front Squat.
+- Client app exercise picker: the standard names are among the first again (since 1.4.4 Bench Press was listed further down).
+- No change to stored data, storage format or sync. No SQL. Decisions D-038, D-040.
+
 ## 1.4.6 exercise thumbnails (2026-12-24)
 
 - 181 new pictures (WebP, media/thumbs/) for 181 exercises and 11 variations, in the workout, exercise search, Library, merge screens and How-To without photos, both apps. Mapping from the owner's December 24 backup (tools/thumbnails/mapping.json).

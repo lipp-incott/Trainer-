@@ -66,7 +66,7 @@ with sync_playwright() as p:
     # picker puts own names first
     pg.evaluate("()=>{const c=ensureOwn();c.sessions=[{id:'pk2',date:td(),name:'T',ex:[]}];view={t:'client',id:c.id,tab:'workout'};sv();R();pickS('pk2')}");pg.wait_for_timeout(700)
     names=pg.evaluate("[...document.querySelectorAll('.pkr')].slice(0,6).map(e=>e.dataset.n)")
-    chk('picker lists Bench first',any(n=='Bench' for n in names[:6]),names);shot('q_picker2.png');pg.evaluate("shClose()")
+    chk('picker lists Bench Press (Bench until 1.4.4) among the first',any(n=='Bench Press' for n in names[:6]),names);shot('q_picker2.png');pg.evaluate("shClose()")
     # Done on the last exercise closes the sheet
     pg.evaluate("()=>{const c=ensureOwn();const mk=n=>({n,s:'1',r:'5',w:'50',sl:[{r:'5',w:'50',d:true}]});c.sessions=[{id:'dn1',date:td(),name:'T',ex:[mk('Bench'),mk('Squat')]}];view={t:'client',id:c.id,tab:'workout'};sv();R();exS('dn1',0)}") if pg.evaluate("typeof exS")=='function' else None
     pg.wait_for_timeout(500)
