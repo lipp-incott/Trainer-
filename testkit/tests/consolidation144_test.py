@@ -24,10 +24,16 @@ OWNER=[('Bench','Bench Press',''),('Close Grip Bench','Bench Press','Close Grip'
 ('SSB','SSB Squat',''),('Ab Roller','Ab Wheel',''),('Dumbbell Press','Dumbbell Bench Press',''),('Flat Dumbbell Press','Dumbbell Bench Press',''),('Flat Press','Flat Machine Chest Press',''),
 ('Flat Machine Press','Flat Machine Chest Press',''),('Chest Press Machine','Flat Machine Chest Press',''),('Dumbbell Row','Single Arm Dumbbell Row',''),('Lawn Mower','Single Arm Dumbbell Row',''),
 ('Single Arm Lunge','Lunge','Suitcase Load'),('Bar Lunge','Barbell Lunge',''),('Single Leg Press','Leg Press','Single Leg'),('Leg Press Single Leg','Leg Press','Single Leg'),('Ball Throw','Rotational Medicine Ball Throw',''),
-('Wall Throw','Rotational Medicine Ball Throw',''),('Leg Curl','Seated Leg Curl',''),('Abductor Plank','Copenhagen Plank',''),('Dumbbell Complex','Dumbbell Clean and Press','')]
+('Wall Throw','Rotational Medicine Ball Throw',''),('Leg Curl','Seated Leg Curl',''),('Abductor Plank','Copenhagen Plank',''),('Dumbbell Complex','Dumbbell Clean and Press',''),
+# [1.4.7] owner: both holds are a variation of the machine; the variation is logged as time
+('Adductor Hold','Adductor Machine','Isometric Hold'),('Abductors Holds','Abductor Machine','Isometric Hold'),
+# [1.4.7] the owner's answers on the names that were not clear
+('Chest Press','Flat Machine Chest Press',''),('Single Arm Tricep Extension','Triceps Pushdown','Single Arm'),('Glute Raise','Glute Bridge','')]
+OKED=[('Curl','Bicep Curl',''),('Chest Fly','Machine Chest Fly',''),('Bulgarian Split Squat','Split Squat',''),('Chest Supported Row','Machine Row',''),('Kettlebell Squat','Goblet Squat',''),('Tempo Squat','Squat','Tempo')]
+DIFF=['Vertical Leg Press','Standing Cable Row','Bar Push Up','Kneeling Dumbbell Shoulder Press','SSB Front Squat']
 HOLDS=['Adductor Hold','Abductors Holds']
-KEPT=['Lat Pulldown','Lat Pulldown Machine','Deadlift','SSB Squat','Lunge','Barbell Lunge','Leg Press','Adductor Machine','Abductor Machine','Copenhagen Plank','For','Banded Lateral Hold','Chest Press','Single Leg Romanian Deadlift','Walking Lunge','Reverse Lunge']
-GEN=['Hb Squat','Squat','Pullup','Pull Up','Seated Cable Row','Cable Row','face pull','Face Pull','Curl','Bicep Curl']
+KEPT=['Lat Pulldown','Lat Pulldown Machine','Deadlift','SSB Squat','Lunge','Barbell Lunge','Leg Press','Adductor Machine','Abductor Machine','Copenhagen Plank','For','Banded Lateral Hold','Single Leg Romanian Deadlift','Walking Lunge','Reverse Lunge']
+GEN=['Hb Squat','Squat','Pullup','Pull Up','Seated Cable Row','Cable Row','face pull','Face Pull','Bicep Curl']+[x[0] for x in OKED]+DIFF
 SEED="""([N,TODAY])=>{const D=n=>ymd(new Date(Date.now()-n*864e5));let k=0;const X=(n,o)=>{k++;return{n,s:'2',r:String(3+k%8),w:String(40+k),note:'note '+k,rpe:'',sl:[{w:String(40+k),r:String(3+k%8),d:true,rir:'2'},{w:String(45+k),r:'5',d:true},{w:'20',r:'5',d:true,wu:true},{w:'60',r:'5',d:false}],...(o||{})}};
 const mk=(id,rep)=>({id,name:'Client '+id,goal:'',inj:'',nt:'',bw:[],gd:3,sessions:Array.from({length:rep*8},(_,i)=>({id:id+i,date:D(200-i*3),name:'W'+i,note:'n'+i,fin:true,ex:N.filter((_,j)=>j%8==i%8).map(n=>X(n))}))});
 const a=mk('A',2),b=mk('B',1);a.tm=[{id:'t1',n:'Bench',w:300,d:D(9)},{id:'t2',n:'Close Grip Bench',w:250,d:D(8)},{id:'t3',n:'Deadlift',w:400,d:D(7)}];
@@ -38,13 +44,13 @@ ST="JSON.stringify([db,Object.keys(pref).filter(k=>k!='exmig').sort().map(k=>[k,
 CNT="()=>{const o={};db.clients.forEach(c=>c.sessions.forEach(s=>s.ex.forEach(e=>{const k=e.n+(e.v?'|'+vLab(e.n,e.v):'');o[k]=(o[k]||0)+1})));return o}"
 with sync_playwright() as p:
     exe=os.environ.get('TL_CHROMIUM');b=p.chromium.launch(**({'executable_path':exe} if exe else {}))
-    ctx,pg,errs=open_app(b,B,'coach');ev=pg.evaluate;names=[x[0] for x in OWNER]+HOLDS+KEPT+GEN
+    ctx,pg,errs=open_app(b,B,'coach');ev=pg.evaluate;names=[x[0] for x in OWNER]+KEPT+GEN
     # ---- names, ids, selection (nothing merged yet)
     ev("()=>{db.clients=[];db.tpl=[];USN=null}")
     bad=[(a,t,v,r) for a,t,v in OWNER for r in [ev("n=>{const t=norm(n);return[t,exImpl(n)?vLab(t,exImpl(n)):'']}",a)] if r!=[t,v]]
     chk('A1 every name of the owner list leads to its standard exercise and variation when typed',not bad,bad)
     chk('A2 Lat Pulldown Machine is its own exercise: own id, own variations, never an alias of Lat Pulldown',ev("[exId('Lat Pulldown'),exId('Lat Pulldown Machine'),norm('Lat Pulldown Machine'),vOpts('Lat Pulldown Machine').length>3,EXCAT.merges.some(m=>m.from=='lat pulldown machine'),gmI('Lat Pulldown Machine')]")==['fedb:wide-grip-lat-pulldown','tl:lat-pulldown-machine','Lat Pulldown Machine',True,False,'2330'])
-    ids=ev("XC.filter(g=>g.own).map(g=>[g.to,exN(g.to),exId(g.to)])");chk('A3 22 standard exercises, each with one definition and a name of its own',len(ids)==22 and all(x[2] for x in ids) and len({x[1] for x in ids})==22,ids)
+    ids=ev("XC.filter(g=>g.own).map(g=>[g.to,exN(g.to),exId(g.to)])");chk('A3 23 standard exercises, each with one definition and a name of its own',len(ids)==23 and all(x[2] for x in ids) and len({x[1] for x in ids})==23,ids)
     dup=ev("()=>{const m={},b=[];XC.forEach(g=>[...(g.same||[]),...Object.values(g.vr||{}).flat(),...Object.values(g.lab||{}).flat()].forEach(n=>{const k=exKey(n);if(m[k]&&m[k]!=g.to)b.push([n,m[k],g.to]);m[k]=g.to;if(XC.some(h=>h!=g&&exKey(h.to)==k))b.push([n,'is a target',g.to])}));return b}")
     chk('A4 no name belongs to two exercises and no source is a destination',not dup,dup)
     ev(SEED,[names,0])
@@ -58,8 +64,8 @@ with sync_playwright() as p:
     pg.screenshot(path=str(OUT/'cons-card.png'));pg.click("button:has-text('Review and merge')");pg.wait_for_timeout(300);pg.screenshot(path=str(OUT/'cons-review.png'))
     rows=ev("XCS.rows");own=[(r['a'],r['b']) for r in rows if r['g']=='own' and not r['why']]
     chk('B2 all owner rows are listed and selected',{(a,t) for a,t,v in OWNER}<=set(own),[x for x in OWNER if (x[0],x[1]) not in own])
-    chk('B3 timed holds are not merged into weight and reps machines, and the reason is shown',all(any(r['a']==h and 'counted wrongly' in r['why'] for r in rows) for h in HOLDS),[r for r in rows if r['a'] in HOLDS])
-    chk('B4 unclear names are listed but not selected',all(any(r['a']==n and r['g']=='hold' and not r['on'] for r in rows) for n in ['Chest Press','Curl']))
+    chk('B3 [1.4.7] timed holds go to the machine as Isometric Hold, a variation that is time; as plain machine sets they are refused',all(any(r['a']==h and not r['why'] and r['v']=='c-isometric-hold' for r in rows) for h in HOLDS) and ev("['Adductor Machine','Abductor Machine'].map((m,i)=>[xtOf(m,'c-isometric-hold'),xtOf(m),emPlan(['Adductor Hold','Abductors Holds'][i],m,'','').reason.includes('Isometric Hold'),!!emPlan(['Adductor Hold','Abductors Holds'][i],m,'','',{xc:1}).reason])")==[['tm','w',True,True]]*2,[r for r in rows if r['a'] in HOLDS])
+    chk('B4 [1.4.7] the names the owner answered are listed and selected, the ones that are different are not listed',all(any((r['a'],r['b'])==(a,t) and r['on'] and not r['why'] and (ev("([b,v])=>vLab(b,v)",[r['b'],r['v']])==v) for r in rows) for a,t,v in OKED) and not any(r['a'] in DIFF for r in rows),[r for r in rows if r['a'] in DIFF+[x[0] for x in OKED]])
     for w in (390,320):
         pg.set_viewport_size({'width':w,'height':844});pg.wait_for_timeout(150);chk('B5 no sideways overflow at %d px'%w,ev("()=>{const s=SH.at(-1).querySelector('.sb');return s.scrollWidth-s.clientWidth}")<=0)
     pg.set_viewport_size({'width':390,'height':844});pg.click('#xc-go');pg.wait_for_timeout(200);chk('B6 asks before it merges, nothing changed yet',ev(ST)==s0);pg.locator('.dlgb button',has_text='Merge').last.click();pg.wait_for_timeout(900);pg.screenshot(path=str(OUT/'cons-done.png'))
@@ -77,7 +83,7 @@ with sync_playwright() as p:
     chk('B12 Lat Pulldown Machine keeps its own entries',c1['Lat Pulldown Machine']==c0['Lat Pulldown Machine'] and c1['Lat Pulldown']==c0['Lat Pulldown'] and c1['Lat Pulldown Machine|Underhand']==c0['Underhand Machine']+c0['Underhand Lat Pulldown Machine'])
     chk('B13 program, past program, template and tested maxes follow',ev("[db.clients[0].prg.days[0].ex.map(e=>[e.n,e.v||'',e.w]),db.clients[0].pgh[0].days[0].ex[0].n,db.tpl[0].days[0].ex[0].n,db.clients[0].tm.map(m=>[m.n,m.v||'',m.w])]")==[[['Bench Press','','100'],['Bench Press','paused','101'],['Triceps Pushdown','','102'],['Lat Pulldown Machine','underhand','103'],['Lat Pulldown Machine','','104']],'Seated Leg Curl','Single Arm Dumbbell Row',[['Bench Press','',300],['Bench Press','close-grip',250],['Deadlift','',400]]])
     chk('B14 favourite and rest time follow; an archived standard exercise with active history is active again',ev("[pref.fav,(pref.rest||{})['Bench Press'],pref.arch]")==[['Bench Press'],180,[]],ev("[pref.fav,pref.rest,pref.arch]"))
-    chk('B15 different movements were not touched',all(c1.get(n)==c0[n] for n in ['For','Banded Lateral Hold','Single Leg Romanian Deadlift','Walking Lunge','Reverse Lunge','Chest Press','Curl']+HOLDS))
+    chk('B15 different movements were not touched',all(c1.get(n)==c0[n] for n in ['For','Banded Lateral Hold','Single Leg Romanian Deadlift','Walking Lunge','Reverse Lunge']+DIFF))
     chk('B16 personal records: each variation has its own, the standard keeps its own',ev("(()=>{const c=db.clients[0];return[pfExs(c,'Bench Press','').sess.length,pfExs(c,'Bench Press','close-grip').sess.length,pfExs(c,'Bench Press','paused').sess.length]})()")==[2,2,2])
     chk('B17 the result screen shows the counts, and nothing is left to merge',pg.locator('.em-panel').count()>=len(OWNER) and ev("xcCount()")==0,ev("xcPlan().filter(r=>r.on&&!r.why)"))
     ev("()=>{while(SH.length)shClose()}");pg.reload();pg.wait_for_timeout(1500);chk('B18 after closing and reopening everything holds',ev(CNT)==c1 and ev("[norm('Bench'),emHidden('Bench'),exUse('Bench')]")==['Bench Press',True,0])
