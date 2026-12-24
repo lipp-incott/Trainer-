@@ -57,6 +57,14 @@ Copy this block for every milestone or transfer:
 - Known limits: records stamped by an earlier merge are skipped and named; a client's phone keeps the old name in its own history until it logs the new one.
 - Evidence: docs/1.4.4-consolidation/gate.txt. Not tested: a real iPhone, the owner's account data.
 
+### 2026-12-24, 1.4.3 variations in the Exercise Library (D-036)
+
+- `libVarH` / `libVarNew` / `libVarCount` in the library page; `vHit(n,q)` is the variation search, used by `libF` and `pkl`. Data: the existing `vOpts` and `pref.vx`, nothing new is stored.
+- Added on top of PR 39: words across name and label, search in the picker, labels without Latin letters (they counted as duplicates of each other), and a message instead of "added" when the device has no room.
+- Limits: in the client app adding needs a personal profile, as in a workout. A label the coach adds reaches a client once a shared program or workout uses it. The Library lists logged exercises plus the catalog additions, so a standard exercise nobody logged is only in the picker (as before).
+- Rollback: main b665bbd, no SQL. Labels added in 1.4.3 are read by 1.4.2 too.
+- Evidence: docs/1.4.3-library-variations/gate.txt (43 suites, 1929 checks passed, 0 failed). Suite: libvar143_test. Not covered: a real iPhone, live Supabase.
+
 ### 2026-12-24, 1.4.2 UI hotfix (D-035)
 
 - Base main c0fe597 (rollback, no SQL). Files: index.html, client/app.html (generated), hotfix142_test.py (new), lib126_test.py and lib127_test.py (the timer checks now expect one global switch), run_all.py, expected_counts.json.

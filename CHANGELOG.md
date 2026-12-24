@@ -12,6 +12,13 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 - New definitions: Rotational Medicine Ball Throw, Dumbbell Clean and Press (926 in total). Captain's Chair Leg Raise is shown as Captain's Chair.
 - Not changed: thumbnails, animations, calculations, storage format, sync. No SQL. Decision D-037.
 
+## 1.4.3 variations in the Exercise Library (2026-12-24)
+
+- Exercise page in the Library, both apps: a Variations section with every variation, and "Add variation". No workout is needed or started. Library rows show how many variations an exercise has.
+- Search in the Library and in the workout picker finds an exercise by a variation ("close grip", "close grip bench").
+- A variation added in the Library is the same kind as one added in a workout: it stays after a restart and is offered in the workout picker and the program editor.
+- Not changed: variation IDs, merged exercises, workout history, records, programs, storage, sync. No SQL.
+
 ## 1.4.2 UI hotfix (2026-12-24)
 
 - Rest timer: one switch for every exercise instead of one per exercise. It sits under Effort question (RIR) in the exercise More menu and in Settings, and "No timer" in the rest window uses it. Rest times are kept. The coach app and the client app each keep their own setting. Exercises that were switched off one by one follow the new switch, so their timer runs again until it is turned off.
