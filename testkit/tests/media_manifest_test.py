@@ -20,7 +20,8 @@ cfg=man.get('config',{})
 chk('V1 manifest shape: version 2, assets/map objects, config valid (autoplay bool, offline http|cache, cache_mb 0-200)',man.get('version')==2 and isinstance(man.get('assets'),dict) and isinstance(man.get('map'),dict)
     and isinstance(cfg.get('autoplay'),bool) and cfg.get('offline') in('http','cache') and isinstance(cfg.get('cache_mb'),(int,float)) and 0<=cfg['cache_mb']<=200,cfg)
 chk('V2 exercise-ids: %d permanent ids, one per definition, none duplicated'%len(known),len(set(known.values()))==len(known)>=924)
-chk('V3 catalog snapshot (ChatGPT) has the same %d ids and names as the app'%len(cat),{c:cat[c]['name'] for c in cat}==byid,[k for k in byid if cat.get(k,{}).get('name')!=byid[k]][:8])
+NEW144={'tl:rotational-medicine-ball-throw','tl:dumbbell-clean-and-press'}  # added in 1.4.4, no clips made for them
+chk('V3 catalog snapshot (ChatGPT) has the same %d ids and names as the app; only the two 1.4.4 additions are newer'%len(cat),{c:cat[c]['name'] for c in cat}=={k:v for k,v in byid.items() if k not in NEW144} and NEW144<=set(byid),[k for k in byid if cat.get(k,{}).get('name')!=byid[k]][:8])
 A=man['assets'];P=man['map'];bad=[];tot=0
 apk={x.get('asset'):x for x in appr.get('approvals',[])}
 for aid,a in A.items():
