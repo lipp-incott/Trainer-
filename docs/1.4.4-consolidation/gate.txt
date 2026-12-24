@@ -1,0 +1,44 @@
+1.4.4 exercise consolidation, targeted checks 2026-12-24. Linux, Chromium at iPhone size, mocked cloud, made-up data.
+ceffbd16172bdb5cebc4930dfbefad2bc8303e29b9e34f8843377f243bad0d06  index.html
+957dc0616f0604caa49d60ca9f183f619494c200f528a5b9911e1275ab80f70c  client/app.html
+  axis140_test               PASS     83 passed   0 failed  (expected 83)  59s
+  backup_quota_test          PASS     36 passed   0 failed  (expected 36)  15s
+  catalog_display_test       PASS    126 passed   0 failed  (expected 126)  64s
+  consolidation144_test      PASS     38 passed   0 failed  (expected 38)  14s
+  core_test                  PASS     20 passed   0 failed  (expected 20)  19s
+  data_safety_test           PASS    142 passed   0 failed  (expected 142)  341s
+  edit_test                  PASS     11 passed   0 failed  (expected 11)  12s
+  exercise_merge_ui_test     PASS     80 passed   0 failed  (expected 80)  77s
+  hotfix142_test             PASS     66 passed   0 failed  (expected 66)  81s
+  isolation_audit            PASS      7 passed   0 failed  (expected 7)  0s
+  lib11_regress_test         PASS     18 passed   0 failed  (expected 18)  5s
+  lib11_test                 PASS    183 passed   0 failed  (expected 183)  34s
+  lib121_roundtrip_test      PASS     45 passed   0 failed  (expected 45)  33s
+  lib121_test                PASS     51 passed   0 failed  (expected 51)  9s
+  lib122_isolation_test      PASS     17 passed   0 failed  (expected 17)  12s
+  lib122_sync_test           PASS     26 passed   0 failed  (expected 26)  66s
+  lib122_test                PASS     76 passed   0 failed  (expected 76)  12s
+  lib123_test                PASS     28 passed   0 failed  (expected 28)  51s
+  lib125_test                PASS     24 passed   0 failed  (expected 24)  73s
+  lib126_test                PASS     37 passed   0 failed  (expected 37)  47s
+  lib127_test                PASS     51 passed   0 failed  (expected 51)  137s
+  lib128_media_test          PASS     45 passed   0 failed  (expected 45)  92s
+  lib128_mus_test            PASS      7 passed   0 failed  (expected 7)  2s
+  lib128_test                PASS     10 passed   0 failed  (expected 10)  2s
+  lib129_recovery_test       PASS     18 passed   0 failed  (expected 18)  6s
+  lib12_diff_test            PASS     19 passed   0 failed  (expected 19)  9s
+  lib12_test                 PASS     73 passed   0 failed  (expected 73)  16s
+  libvar143_test             PASS     58 passed   0 failed  (expected 58)  40s
+  media_manifest_test        PASS     16 passed   0 failed  (expected 16)  1s
+  p2pub_test                 PASS     31 passed   0 failed  (expected 31)  33s
+  p5auto_test                PASS     25 passed   0 failed  (expected 25)  44s
+  phase21_test               PASS     97 passed   0 failed  (expected 97)  18s
+  progdash_test              PASS     11 passed   0 failed  (expected 11)  11s
+  program_import_test        PASS    136 passed   0 failed  (expected 136)  121s
+  start_week_test            PASS     42 passed   0 failed  (expected 42)  47s
+  workflow_test              PASS     23 passed   0 failed  (expected 23)  23s
+36 suites, 1776 checks passed, 0 failed. Also passed: 4 Node test files, release scan, client app rebuild, display names, permanent ids.
+media_manifest_test failed once (it did not know the two new definitions), was corrected and run again.
+Large history (7,930 entries, 41 merges): check 18 ms, merge 0.24 s, undo 0.19 s on this computer.
+Not run: the suites not listed here (the owner asked for targeted checks). Not tested: a real iPhone, live Supabase, the owner's account data.
+Rollback: main 9c34bad, no SQL. Merges made in the app stay readable there; new variation labels show their id until 1.4.4 is back. Undo the clean-up in the app first if wanted.
