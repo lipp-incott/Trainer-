@@ -5,8 +5,8 @@ import {createCatalogDisplay,workoutDisplay,exactWeekSummary} from './presentati
 const doc=JSON.parse(fs.readFileSync(new URL('./catalog.json',import.meta.url)));
 const catalog=createCatalogDisplay(doc.entries);
 test('all catalog IDs and both spellings round-trip',()=>{
- assert.equal(doc.entries.length,924);
- assert.equal(catalog.size,924);
+ assert.equal(doc.entries.length,926);
+ assert.equal(catalog.size,926);
  for(const e of doc.entries){
   assert.equal(catalog.displayName(e.id),e.display);
   assert.equal(catalog.lookupLabel(e.name)?.id,e.id);

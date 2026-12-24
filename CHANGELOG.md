@@ -2,6 +2,16 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## 1.4.4 exercise library consolidation (2026-12-24)
+
+- 22 standard exercises from the owner's list, with their other names and variations. Typing, searching or importing an old name leads to the standard exercise and variation. Lat Pulldown Machine has its own exercise id and stays apart from Lat Pulldown.
+- Library > Review and merge: one screen with every duplicate in this account's own history, with counts. One verified backup, all merges together, every record compared before and after, one tap to undo. Nothing is merged until the coach confirms.
+- The rest of the library was reviewed too: Squat, Arnold Press, Dumbbell Shoulder Press, Cable Row, Leg Extension and other clear duplicates are in the same screen, also names typed in different ways. Unclear names are shown there, not selected.
+- Not merged: Adductor Hold and Abductors Holds. They are logged as time, the machines as weight and reps, so their seconds would count as reps.
+- For and Banded Lateral Hold are no longer offered. Their workouts stay.
+- New definitions: Rotational Medicine Ball Throw, Dumbbell Clean and Press (926 in total). Captain's Chair Leg Raise is shown as Captain's Chair.
+- Not changed: thumbnails, animations, calculations, storage format, sync. No SQL. Decision D-037.
+
 ## 1.4.3 variations in the Exercise Library (2026-12-24)
 
 - Exercise page in the Library, both apps: a Variations section with every variation, and "Add variation". No workout is needed or started. Library rows show how many variations an exercise has.

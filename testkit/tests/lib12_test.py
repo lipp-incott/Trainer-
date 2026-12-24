@@ -18,7 +18,7 @@ def coach(b):
     ctx,pg,errs=open_app(b,B,'coach');K='coach: ';ev=pg.evaluate;ev(TC)
     # ---------- catalog + canonical resolution ----------
     chk(K+'K1 catalog is version 1.2 with the owner decisions (merge rows, variation sets, hidden media)',CAT['version']=='1.2' and len(CAT['merges'])>=40 and len(CAT.get('variations',[]))==10 and len(CAT.get('media_hide',[]))==7,{k:(len(v) if hasattr(v,'__len__') else v) for k,v in CAT.items()})
-    chk(K+'K2 library has 876 original + 48 definitions, ids are permanent (fedb:/tl:), no tl-review staging ids',ev("LX.length")==876+len(CAT['additions'])==924 and not any('tl-review' in json.dumps(x) for x in CAT['additions']) and all(ev("(n)=>lxFind(n)>=LXN0",a['name']) for a in CAT['additions']),ev("LX.length"))
+    chk(K+'K2 library has 876 original + 50 definitions, ids are permanent (fedb:/tl:), no tl-review staging ids',ev("LX.length")==876+len(CAT['additions'])==926 and not any('tl-review' in json.dumps(x) for x in CAT['additions']) and all(ev("(n)=>lxFind(n)>=LXN0",a['name']) for a in CAT['additions']),ev("LX.length"))
     chk(K+'K3 the Shrug is its own entry, never mapped to Dumbbell/Barbell Shrug',ev("lxFind('Shrug')>=LXN0&&LX[lxFind('Shrug')][0]=='Shrug'") and not [m for m in CAT['merges'] if 'shrug' in json.dumps(m).lower()])
     ev(SEED);ev("()=>{exMigOpen();shClose()}")
     pl=json.loads(ev("JSON.stringify(exPlan(EXSEL).rows.map(r=>({t:r.tgt,s:r.src,v:r.v||'',st:r.status})))"))
@@ -144,7 +144,7 @@ def coach(b):
     ev("shClose()");ev("libS('Bird Dog')");pg.wait_for_timeout(300);h=ev("document.querySelector('.sh').innerText");ev("shClose()")
     chk(K+'W3 a hidden-media exercise opens cleanly with steps and the standard no-picture header',('Bird Dog' in h) and ev("document.querySelectorAll('.sh').length")>=0,h[:150])
     ev(SEED);ev("shClose();view={t:'client',id:'A',tab:'train',open:'a1'};R();pickS('a1','',null)");pg.wait_for_timeout(300)
-    ok=[(q,t) for q,t in [('pec deck','Butterfly'),('bulgarian','Split Squat with Dumbbells'),('nordic','Natural Glute Ham Raise'),('chest-supported','Dumbbell Incline Row'),('paused bench','Barbell Bench Press - Medium Grip'),('skierg','SkiErg')] if t not in ev("(q)=>{PQ=q;return pkl()}",q)]
+    ok=[(q,t) for q,t in [('pec deck','Butterfly'),('bulgarian','Split Squat with Dumbbells'),('nordic','Natural Glute Ham Raise'),('chest-supported','Dumbbell Incline Row'),('paused bench','Bench Press'),('skierg','SkiErg')] if t not in ev("(q)=>{PQ=q;return pkl()}",q)]
     chk(K+'S1 picker finds the 6 names that became aliases (and the entries they point to) with no logged workout',not ok,ok)
     ev("shClose()")
     chk(K+'E1 no page errors in the coach app',not errs,errs)

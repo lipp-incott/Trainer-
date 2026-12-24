@@ -444,8 +444,7 @@
    "id": "tl:ring-row",
    "name": "Ring Row",
    "aliases": [
-    "rings row",
-    "trx row"
+    "rings row"
    ],
    "equipment": "gymnastic rings or suspension trainer",
    "eq": "other",
@@ -1365,6 +1364,61 @@
     "Row the handle to your ribs without leaning back.",
     "Return slowly and keep your trunk still."
    ]
+  },
+  {
+   "id": "tl:rotational-medicine-ball-throw",
+   "name": "Rotational Medicine Ball Throw",
+   "aliases": [],
+   "equipment": "medicine ball, wall",
+   "eq": "medicine ball",
+   "pattern": "Rotation",
+   "primary": [
+    "abdominals"
+   ],
+   "secondary": [
+    "shoulders",
+    "glutes"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "plyometrics",
+   "track": "w",
+   "steps": [
+    "Stand side-on to a solid wall, about one step away, holding the ball at your hips.",
+    "Load the back hip and turn your torso away from the wall.",
+    "Drive off the back foot, turn your hips and chest through, and throw the ball into the wall.",
+    "Catch it with soft arms and reset. Finish one side, then switch."
+   ]
+  },
+  {
+   "id": "tl:dumbbell-clean-and-press",
+   "name": "Dumbbell Clean and Press",
+   "aliases": [],
+   "equipment": "dumbbells",
+   "eq": "dumbbell",
+   "pattern": "Hip hinge to vertical press",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "traps",
+    "quadriceps",
+    "hamstrings",
+    "glutes",
+    "triceps"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Stand with a dumbbell in each hand and hinge until they hang just above or below the knees.",
+    "Drive through the floor and pull the dumbbells close to your body up to your shoulders.",
+    "Stand tall, brace, and press them overhead until your arms are straight.",
+    "Lower to the shoulders, then to the start with a flat back."
+   ]
   }
  ],
  "aliases": [
@@ -1395,7 +1449,7 @@
    "note": "Review group: alias recommended (rows 227, 335, 889). Elbow path and grip to be confirmed when the animation is made."
   },
   {
-   "to": "Barbell Bench Press - Medium Grip",
+   "to": "Bench Press",
    "names": [
     "Paused Bench Press"
    ],
@@ -1551,6 +1605,22 @@
     [
      "paused",
      "Paused"
+    ],
+    [
+     "close-grip",
+     "Close Grip"
+    ],
+    [
+     "wide-grip",
+     "Wide Grip"
+    ],
+    [
+     "tempo",
+     "Tempo"
+    ],
+    [
+     "band-resisted",
+     "Band Resisted"
     ]
    ]
   },
@@ -1806,13 +1876,6 @@
   {
    "from": "inverted body row",
    "to": "inverted row",
-   "class": "True duplicate",
-   "status": "ready",
-   "note": ""
-  },
-  {
-   "from": "lat pulldown machine",
-   "to": "lat pulldown",
    "class": "True duplicate",
    "status": "ready",
    "note": ""

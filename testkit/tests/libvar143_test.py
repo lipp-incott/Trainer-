@@ -61,7 +61,7 @@ with sync_playwright() as p:
         t=ev("(()=>{let n=0,s=performance.now();for(const q of ['c','cl','clo','close','close grip b'])LQ=q,n+=libF().length;LQ='';return(performance.now()-s)/5})()");chk(K+'P4 a library search takes under 150 ms here',t<150,t);print('   search ms',round(t,1))
         if who=='client':
             ev("()=>{window.__c=db.clients;db.clients=[{id:'x',name:'Sam',sessions:[],bw:[],vxd:{'leg press':[{id:'c-wide-feet',l:'Wide feet'}]}}];go('lib')}");opn('Leg Press');r=[tags(),ev("!!document.querySelector('.lvs button')")];ev("libVarNew('Leg Press')");W(150)
-            chk(K+'S1 without a personal profile: the coach\'s variations are readable, adding is not offered',r==[['Wide feet'],False] and ev("!document.querySelector('.dlgb')"),r)
+            chk(K+'S1 without a personal profile: the coach\'s variations are readable, adding is not offered',r==[['Single Leg','Wide feet'],False] and ev("!document.querySelector('.dlgb')"),r)
         else:
             ev("()=>{while(SH.length)shClose();db.clients.push({id:'c2',name:'Bob',sessions:[],bw:[],vxd:{'leg press':[{id:'c-bob-only',l:'Bob only'}]}});go('lib')}");opn('Leg Press');chk(K+'S1 a label a client made for themselves stays with that client','Bob only' not in tags() and ev("vOpts('Leg Press').every(x=>x[1]!='Bob only')"),tags())
         chk(K+'Z1 no page errors',not errs,errs[:3]);ctx.close()

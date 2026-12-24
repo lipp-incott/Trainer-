@@ -4510,7 +4510,7 @@
     {
       "id": "tl:captains-chair-leg-raise",
       "name": "Captain's Chair Leg Raise",
-      "display": "Captain's Chair Leg Raise"
+      "display": "Captain's Chair"
     },
     {
       "id": "tl:shrug",
@@ -4621,6 +4621,16 @@
       "id": "tl:standing-cable-row",
       "name": "Standing Cable Row",
       "display": "Standing Cable Row"
+    },
+    {
+      "id": "tl:rotational-medicine-ball-throw",
+      "name": "Rotational Medicine Ball Throw",
+      "display": "Rotational Medicine Ball Throw"
+    },
+    {
+      "id": "tl:dumbbell-clean-and-press",
+      "name": "Dumbbell Clean and Press",
+      "display": "Dumbbell Clean and Press"
     }
   ]
 }

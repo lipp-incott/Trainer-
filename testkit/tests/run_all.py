@@ -15,6 +15,7 @@ try:sys.stdout.reconfigure(encoding='utf-8',errors='replace')
 except Exception:pass
 PKG=HERE.parent
 SUITES=[('isolation_audit','Static audit: no real credentials, every test goes through the network guard, only mocked hosts'),('guard_selftest','Network guard blocks unmocked Supabase and other hosts'),
+ ('consolidation144_test','1.4.4 exercise consolidation: owner list, variations, counts before and after, backup, failed saves, undo, removed names; coach and client apps'),
  ('libvar143_test','1.4.3 variations in the Exercise Library: count, search, view, add, restart, workout picker, history unchanged; coach and client apps'),
  ('hotfix142_test','1.4.2 UI hotfix: one rest-timer switch, exercise search for Strength progression, keyboard and row selection, menu density; coach and client apps'),
  ('nav141_test','1.4.1 bottom bar stays anchored: scrolling, past the end, sheets, redraws, sizes; coach and client apps'),

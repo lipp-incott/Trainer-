@@ -2,6 +2,7 @@
 
 Last updated: 2026-12-22 (1.4.0 Axis ready for review; program import + standard names, week grid and Day labels: approved by the owner and released with PR 27, D-027, D-028)
 
+**1.4.4 exercise consolidation 2026-12-24** (D-037): standard names, variations and one reviewed merge screen. Released with the owner's advance approval once the checks passed. The merges in the owner's account run only when the owner confirms them in the app. No SQL. Evidence: docs/1.4.4-consolidation/gate.txt.
 **1.4.3 variations in the Exercise Library 2026-12-24** (D-036, PR 39 finished): view, count, search and add variations in the Library, both apps. Released with the owner's advance approval once the targeted checks passed. Rollback: main b665bbd, no SQL. Not tested on a real iPhone. Evidence: docs/1.4.3-library-variations/gate.txt.
 
 **1.4.2 UI hotfix 2026-12-24** (D-035): one rest-timer switch, exercise search in Strength progression, keyboard and row selection in exercise searches, denser menus. Released with the owner's advance approval once the checks passed. Rollback: main c0fe597, no SQL. Not tested on a real iPhone; the owner is checking. Evidence: docs/1.4.2-ui/gate.txt.
