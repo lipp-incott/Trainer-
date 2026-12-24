@@ -10,7 +10,7 @@ const all=JSON.parse(read('tools/catalog-display/catalog.json')).entries;
 const retired=JSON.parse(read('tools/catalog-display/retired.json')).entries;
 const ids=new Set(retired.map(e=>e.id));
 const kept=all.filter(e=>!ids.has(e.id));
-assert.equal(all.length,924);assert.equal(retired.length,241);assert.equal(ids.size,retired.length);
+assert.equal(all.length,926);assert.equal(retired.length,241);assert.equal(ids.size,retired.length);
 for(const path of ['index.html','client/app.html']){
  const src=read(path),line=p=>src.split('\n').find(l=>l.startsWith(p));
  test(path+' retires only the curated entries, never the retained entries',()=>{

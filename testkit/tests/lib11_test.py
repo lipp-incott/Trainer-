@@ -76,7 +76,7 @@ def run(b,kind):
     chk(K+'N1 all 1.1 additions that 1.2 still defines are in the library as definitions (index after the original 876)',ev("(a)=>a.every(n=>{const i=lxFind(n);return i!=null&&i>=LXN0&&LX[i][0]==n})",A30) and ev("LXN0")==876 and ev("LX.length")==876+len(CAT12['additions']))
     ev("()=>{const c=TC();c.sessions=[{id:'w1',date:td(),name:'Today',ex:[]}];view={t:'client',id:c.id,tab:'train',open:'w1'};sv();R();pickS('w1','',null)}");pg.wait_for_timeout(300)
     pd=ev("PD.map(x=>x.n)")
-    chk(K+'N2 all 30 are in the add-exercise picker with no logged workout',all(n in pd for n in A30),[n for n in A30 if n not in pd])
+    chk(K+'N2 all 30 are in the add-exercise picker with no logged workout ([1.4.4] except the one that is now a variation)',[n for n in A30 if n not in pd]==['Single Arm Tricep Pushdown'],[n for n in A30 if n not in pd])
     chk(K+'N3 picker search finds them ("copenh", "ski", "nordic")',all(ev("(q)=>{PQ=q;return pkl()}",q).count(t)>=1 for q,t in [('copenh','Copenhagen Plank'),('ski','SkiErg'),('nordic','Natural Glute Ham Raise')]))
     ev("PQ='';addX('Copenhagen Plank')");pg.wait_for_timeout(200)
     chk(K+'N4 selecting one adds it to the workout under its catalog name',ev("S_('w1').ex.map(e=>e.n).join('|')")=='Copenhagen Plank')
@@ -98,7 +98,7 @@ def run(b,kind):
     L=ev("libData().map(x=>[x.n,x.u])")
     bss=[n for n,u in L if n.lower()=='bulgarian split squat']
     chk(K+'N5 a lowercase "bulgarian split squat" already in history is not duplicated by the catalog entry',bss==['bulgarian split squat'],bss)
-    chk(K+'N6 all remaining additions appear in the Exercise Library with 0 uses',sum(1 for n,u in L if n in A30 and u==0)==len(A30))
+    chk(K+'N6 all remaining additions appear in the Exercise Library with 0 uses',sum(1 for n,u in L if n in A30 and u==0)==len(A30)-1)
     chk(K+'N7 usage filters ignore never-logged entries ("1-2 times" shows only logged ones)',ev("LF='le2';const r=libF().every(x=>x.u>=1);LF='all';r"))
     if kind=='coach':
         ev("go('lib')");pg.wait_for_timeout(300);t=ev("document.body.innerText")
@@ -168,7 +168,7 @@ def run(b,kind):
     chk(K+'G6 "Pull" is listed for archiving',plan['archive']==['Pull'],plan['archive'])
     chk(K+'G7 the preview changed nothing',json.loads(ev("JSON.stringify(db)"))==db0 and ev("snaps().length")==snaps0)
     # UI preview
-    ev("libTools()");pg.wait_for_timeout(250);ev("[...document.querySelectorAll('.sh button')].find(b=>/Exercise library update/.test(b.innerText)).click()");pg.wait_for_timeout(400)
+    ev("exMigOpen()");pg.wait_for_timeout(400)
     t=ev("document.querySelector('.sh').innerText");pg.screenshot(path=str(OUT/'lib11_preview_mobile.png'))
     chk(K+'U1 preview sheet: says nothing changes until Apply, shows held rows and the conflict',all(x in t for x in ['Nothing changes until you apply','Arnold Press · Standing','You already map','Hb Squat, HB SQUAT → Squat']),t[:600])
     # apply via UI, counting saves

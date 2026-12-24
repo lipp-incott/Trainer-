@@ -47,6 +47,16 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-24, 1.4.4 exercise consolidation (D-037)
+
+- No SQL. Files: index.html, client/app.html (generated), build_client_app.py (client lists skip old names), media/exercise-ids.json, catalog.json, consolidation144_test.py (new), older suites that expected the old names.
+- `XC` is the one table: `to` standard name, `same`, `vr` (variation id to names), `lab` (label made only when merged), `hold` (shown, never selected), `own` (owner's list, also used for typing, search and import). Add future duplicates there.
+- `xcList` finds rows, `xcPlan` adds counts and reasons through `emPlan(...,{xc:1})`, `xcApply` runs `exMigApply` for each row inside one backup and one save, and puts everything back if `xcPrint` or a count differs. The journals share `bt`; `xcUndo` undoes them together.
+- `xcUse` keeps an account that has not merged yet on its old logged name, so new workouts do not split the history. `EXOWN` gives an exercise its own id when it only borrows a catalog definition.
+- The old "Exercise library update" screen is no longer linked; its journals can still be undone in Merge history.
+- Known limits: records stamped by an earlier merge are skipped and named; a client's phone keeps the old name in its own history until it logs the new one.
+- Evidence: docs/1.4.4-consolidation/gate.txt. Not tested: a real iPhone, the owner's account data.
+
 ### 2026-12-24, 1.4.2 UI hotfix (D-035)
 
 - Base main c0fe597 (rollback, no SQL). Files: index.html, client/app.html (generated), hotfix142_test.py (new), lib126_test.py and lib127_test.py (the timer checks now expect one global switch), run_all.py, expected_counts.json.

@@ -1,6 +1,7 @@
 {
  "note": "passing checks expected per suite (written by run_all.py --write-expected)",
  "suites": {
+  "consolidation144_test": 38,
   "hotfix142_test": 66,
   "acct_test": 38,
   "axis140_fixes_test": 110,
