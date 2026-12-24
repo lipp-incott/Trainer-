@@ -26,7 +26,8 @@ assert not err,err
 SQ=MAN['assets']['fedb--bodyweight-squat-v1'];BS=MAN['assets']['fedb--barbell-squat-v1']
 def man(**cfg):
     m=copy.deepcopy(MAN);m['config'].update(cfg);return m
-FN="(ns)=>Object.fromEntries(ns.map(n=>{const i=lxFind(n);return[n,[exHero(n),exHowP(n),pkTh(n),gvTh(n),lxImg(i)]]}))"
+# 1.4.6 thumbnails sit in front of this layer and have their own suite (thumbs146_test): switched off here, so this still compares the clip layer with the old pictures
+FN="(ns)=>{XTOFF=1;try{return Object.fromEntries(ns.map(n=>{const i=lxFind(n);return[n,[exHero(n),exHowP(n),pkTh(n),gvTh(n),lxImg(i)]]}))}finally{XTOFF=0}}"
 FNO="(ns)=>Object.fromEntries(ns.map(n=>{const i=lxFind(n);return[n,[MXO.exHero(n),MXO.exHowP(n),MXO.pkTh(n),MXO.gvTh(n),MXO.lxImg(i)]]}))"
 INIT="(()=>{window.__live=new Set();const c=URL.createObjectURL.bind(URL),r=URL.revokeObjectURL.bind(URL);URL.createObjectURL=b=>{const u=c(b);if(b instanceof Blob)window.__live.add(u);return u};URL.revokeObjectURL=u=>{window.__live.delete(u);return r(u)};const of=window.fetch.bind(window);window.fetch=(u,o)=>{const k=String(u&&u.url||u);return window.__slow&&k.includes(window.__slowk||'bodyweight-squat')&&k.endsWith('.mp4')?new Promise(x=>setTimeout(x,window.__slow)).then(()=>of(u,o)):of(u,o)}})()"
 ACTIVE="()=>[...document.querySelectorAll('video')].filter(v=>v.getAttribute('src')).length"

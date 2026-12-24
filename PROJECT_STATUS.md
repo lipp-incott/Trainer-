@@ -2,6 +2,7 @@
 
 Last updated: 2026-12-22 (1.4.0 Axis ready for review; program import + standard names, week grid and Day labels: approved by the owner and released with PR 27, D-027, D-028)
 
+**1.4.6 exercise thumbnails 2026-12-24** (D-039): 181 exercises and 11 variations show the owner's new pictures, 8 keep the old one. Released with the owner's advance approval once the focused checks passed. Display only, no SQL. Not tested on a real iPhone. Evidence: docs/1.4.6-thumbnails/gate.txt.
 **1.4.4 exercise consolidation 2026-12-24** (D-037): standard names, variations and one reviewed merge screen. Released with the owner's advance approval once the checks passed. The merges in the owner's account run only when the owner confirms them in the app. No SQL. Evidence: docs/1.4.4-consolidation/gate.txt.
 **1.4.3 variations in the Exercise Library 2026-12-24** (D-036, PR 39 finished): view, count, search and add variations in the Library, both apps. Released with the owner's advance approval once the targeted checks passed. Rollback: main b665bbd, no SQL. Not tested on a real iPhone. Evidence: docs/1.4.3-library-variations/gate.txt.
 

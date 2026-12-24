@@ -1,0 +1,24 @@
+1.4.6 exercise thumbnails, focused checks on 2026-12-24 (Linux, Chromium at iPhone size, invented data, mocked cloud). Base main 2d77efe.
+  axis140_fixes_test         PASS    110 passed   0 failed  (expected 110)  81s
+  axis140_test               PASS     83 passed   0 failed  (expected 83)  62s
+  catalog_display_test       PASS    126 passed   0 failed  (expected 126)  65s
+  consolidation144_test      PASS     38 passed   0 failed  (expected 38)  14s
+  core_test                  PASS     20 passed   0 failed  (expected 20)  19s
+  edit_test                  PASS     11 passed   0 failed  (expected 11)  12s
+  exercise_merge_ui_test     PASS     80 passed   0 failed  (expected 80)  76s
+  hotfix142_test             PASS     66 passed   0 failed  (expected 66)  82s
+  lib128_integration_test    PASS     17 passed   0 failed  (expected 17)  34s
+  lib128_media_test          PASS     45 passed   0 failed  (expected 45)  91s
+  lib128_mus_test            PASS      7 passed   0 failed  (expected 7)  2s
+  lib128_test                PASS     10 passed   0 failed  (expected 10)  2s
+  lib12_test                 PASS     73 passed   0 failed  (expected 73)  16s
+  libvar143_test             PASS     58 passed   0 failed  (expected 58)  42s
+  p2pub_test                 PASS     31 passed   0 failed  (expected 31)  33s
+  p5auto_test                PASS     25 passed   0 failed  (expected 25)  44s
+  pers_test                  PASS      9 passed   0 failed  (expected 9)  9s
+  thumbs146_test             PASS     33 passed   0 failed  (expected 33)  20s
+  workflow_test              PASS     23 passed   0 failed  (expected 23)  23s
+19 suites, 865 checks passed, 0 failed in the final state. Also passed: 3 Node test files, release scan, client app rebuild (identical), thumbnail table check.
+lib128_media_test first failed 3 checks (it compared with the old pictures); it now compares the clip layer with thumbnails switched off, and passed. exercise_merge_ui_test and lib128_test first stopped on a port used by a parallel run and passed when run again.
+Not run: the suites not listed (focused check asked for by the owner). Not tested: a real iPhone, live Supabase, the owner's account data.
+Rollback: main 2d77efe, no SQL.

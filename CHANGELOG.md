@@ -2,6 +2,14 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## 1.4.6 exercise thumbnails (2026-12-24)
+
+- 181 new pictures (WebP, media/thumbs/) for 181 exercises and 11 variations, in the workout, exercise search, Library, merge screens and How-To without photos, both apps. Mapping from the owner's December 24 backup (tools/thumbnails/mapping.json).
+- A variation shows its own picture where there is one, else the picture of its exercise. The account's own renames and merges decide first.
+- 8 exercises keep the old picture: Alternating Lunge Kettlebell Swing, Banded Lateral Hold, Curtsy Lunge, For, Kneeling Clean To Press, Overhead Tricep Extension, Scap Retraction, Shoulder Stretch. The two-photo demonstrations on the exercise page and in How-To stay.
+- If a new picture cannot load, the old one shows. Picture addresses carry a revision, so a changed picture is never served from an old cache.
+- Not changed: exercises, merges, variations, history, muscles, storage, backups, sync. No SQL.
+
 ## 1.4.4 exercise library consolidation (2026-12-24)
 
 - 22 standard exercises from the owner's list, with their other names and variations. Typing, searching or importing an old name leads to the standard exercise and variation. Lat Pulldown Machine has its own exercise id and stays apart from Lat Pulldown.
