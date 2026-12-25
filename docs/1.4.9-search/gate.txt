@@ -76,3 +76,9 @@ client app rebuild identical; release scan clean
 First run: axis140_test K10 failed (a new name hidden by an active filter lost its row and the focus); fixed in the app, passed since.
 catalog_retirement checks the source text of the list filter; its pattern follows the moved line, the rule is the same.
 The keyboard is emulated by a shorter screen. NOT tested: a real iPhone and its keyboard, VoiceOver, live Supabase, Windows.
+
+After the owner's review of PR 46 (visible close button in the filter sheet; only its markup, styles and test changed):
+19defada3b1a77c733ec24c2819bc1a5f58b95b6d23a29067f5c933bc2408caf  index.html
+794a2995cdaf1c1bcfe2d3fc1588d87bc3472e87a980aded4852db4417b36242  client/app.html
+  search149_test 76, axis140_test 83, hotfix142_test 66, thumbs146_test 41 passed, 0 failed; release scan clean. The full regression above was not repeated.
+  Thumbnails: media/, gv/, ex/ and tools/thumbnails are identical to 1.4.8 (main b6bdf8e), and so is the picture table in both apps.

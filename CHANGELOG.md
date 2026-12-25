@@ -4,7 +4,7 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 
 ## 1.4.9 exercise search (2026-12-25, waiting for the owner's approval, not released)
 
-- Exercise search (add to a workout, program day or replace), both apps: the category row, the muscle and equipment menus and the All exercises / Selected tabs are gone. A filter button beside the search field opens a Filters sheet with the same choices, Reset and Apply Filters; muscle group and equipment each open a list inside the sheet. Closing the sheet without Apply changes nothing.
+- Exercise search (add to a workout, program day or replace), both apps: the category row, the muscle and equipment menus and the All exercises / Selected tabs are gone. A filter button beside the search field opens a Filters sheet with the same choices, Reset and Apply Filters; muscle group and equipment each open a list inside the sheet. Closing the sheet (small X, swipe down or a tap outside) without Apply changes nothing.
 - The filter button shows how many filters are active. Active filters show as chips that can be removed with one tap; without filters there is no chip row.
 - Bottom: "Add exercises (3)" with Review beside it. Review lists the selection in order with variations and remove, and "Back to search".
 - Keyboard: the search window ends above it with a slimmer title and bottom bar, a new search text starts at the best match, and the "Add as a new exercise" rows come after the matches (they still lead when nothing matches).
