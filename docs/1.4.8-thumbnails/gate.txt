@@ -1,0 +1,26 @@
+1.4.8 light charcoal thumbnails, focused checks on 2026-12-25 (Linux, Chromium at iPhone size, invented data, mocked cloud). Base main 78af0e3.
+  axis140_fixes_test         PASS    110 passed   0 failed  (expected 110)  80s
+  axis140_test               PASS     83 passed   0 failed  (expected 83)  59s
+  catalog_display_test       PASS    126 passed   0 failed  (expected 126)  64s
+  consolidation144_test      PASS     38 passed   0 failed  (expected 38)  14s
+  core_test                  PASS     20 passed   0 failed  (expected 20)  19s
+  edit_test                  PASS     11 passed   0 failed  (expected 11)  12s
+  exercise_merge_ui_test     PASS     80 passed   0 failed  (expected 80)  76s
+  holds147_test              PASS     24 passed   0 failed  (expected 24)  8s
+  hotfix142_test             PASS     66 passed   0 failed  (expected 66)  82s
+  lib128_integration_test    PASS     17 passed   0 failed  (expected 17)  34s
+  lib128_media_test          PASS     45 passed   0 failed  (expected 45)  90s
+  lib128_mus_test            PASS      7 passed   0 failed  (expected 7)  2s
+  lib128_test                PASS     10 passed   0 failed  (expected 10)  2s
+  lib12_test                 PASS     73 passed   0 failed  (expected 73)  16s
+  libvar143_test             PASS     58 passed   0 failed  (expected 58)  41s
+  nav141_test                PASS     41 passed   0 failed  (expected 41)  80s
+  p2pub_test                 PASS     31 passed   0 failed  (expected 31)  33s
+  p5auto_test                PASS     25 passed   0 failed  (expected 25)  44s
+  pers_test                  PASS      9 passed   0 failed  (expected 9)  8s
+  thumbs146_test             PASS     41 passed   0 failed  (expected 41)  21s
+  workflow_test              PASS     23 passed   0 failed  (expected 23)  23s
+21 suites, 938 checks passed, 0 failed. Also passed: 3 Node test files, release scan, client app rebuild (identical), thumbnail table check. All zoomed pictures were looked at: nothing cut off.
+Changed checks: thumbs146_test has 8 new ones (sizes, edge, badge, row height, 320 px phone); hotfix142_test P5 expects the new picker size.
+Not run: the suites not listed (focused check asked for by the owner). Not tested: a real iPhone, live Supabase, the owner's account data.
+Rollback: main 78af0e3, no SQL.
