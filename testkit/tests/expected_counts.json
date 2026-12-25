@@ -3,6 +3,7 @@
  "suites": {
   "thumbs146_test": 41,
   "consolidation144_test": 38,
+  "search149_test": 76,
   "holds147_test": 24,
   "hotfix142_test": 66,
   "acct_test": 38,
@@ -70,5 +71,5 @@
   "nav141_test": 41,
   "libvar143_test": 58
  },
- "total": 2936
+ "total": 3012
 }

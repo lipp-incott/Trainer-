@@ -17,6 +17,7 @@ PKG=HERE.parent
 SUITES=[('isolation_audit','Static audit: no real credentials, every test goes through the network guard, only mocked hosts'),('guard_selftest','Network guard blocks unmocked Supabase and other hosts'),
  ('thumbs146_test','1.4.6 exercise thumbnails: mapping, variations, fallback, renames win, every screen, nothing stored; coach and client apps'),
  ('consolidation144_test','1.4.4 exercise consolidation: owner list, variations, counts before and after, backup, failed saves, undo, removed names; coach and client apps'),
+ ('search149_test','1.4.9 exercise search: filter button, sheet, chips, review, room above the keyboard, swipe down; selection kept; coach and client apps'),
  ('holds147_test','1.4.7 isometric holds: seconds never read as reps in totals, records, charts and recovery; merge, undo, logging, tagging; coach and client apps'),
  ('libvar143_test','1.4.3 variations in the Exercise Library: count, search, view, add, restart, workout picker, history unchanged; coach and client apps'),
  ('hotfix142_test','1.4.2 UI hotfix: one rest-timer switch, exercise search for Strength progression, keyboard and row selection, menu density; coach and client apps'),

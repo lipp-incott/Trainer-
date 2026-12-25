@@ -25,7 +25,7 @@ for(const path of ['index.html','client/app.html']){
   vm.runInContext("let LQ='bench',LC='all',LA='act',LF='all',LS='az';const emHidden=()=>false,libData=()=>[{n:'Bench Dips',u:9},{n:'Bench Jump',u:0},{n:'Bench Press',u:3},{n:'Incline Bench Press',u:2}],libAl=D=>D,exAlHit=()=>false,isF=()=>false,isA=()=>false,EC=()=> 'push',exN=n=>n;",env);
   vm.runInContext(line('function libF('),env);
   assert.deepEqual(Array.from(vm.runInContext("libF().map(x=>x.n)",env)),['Bench Press','Incline Bench Press']);
-  assert(src.includes('PD.filter(x=>!exRetired(x.n)'));
+  assert(/function pkL\(f\)\{[^\n]*return PD\.filter\([^\n]*&&!exRetired\(x\.n\)&&!emHidden\(x\.n\)&&/.test(src));
   assert(src.includes('const ex=q&&!exRetired(PQ)&&!emHidden(PQ)'));
   assert(src.includes('const L=PSEL.filter(n=>!exRetired(n)'));
   assert(src.includes('if(exRetired(n)||exRetired(norm(n)))'));

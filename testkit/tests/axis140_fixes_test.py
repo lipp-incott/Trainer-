@@ -85,7 +85,7 @@ def fixes(pg,k,who):
     close();pages=[]
     for tb in (['home','train','hist'] if k=='own' else ['overview','workout','log']):ev('t=>setTab(t)',tb);W(150);pages.append(ev("g('app').innerText"))
     chk(T('P19','no page of this person calls it complete, and no total or completed count moved'),not any('workout complete' in x.lower() for x in pages) and ev(cnt,k)==c0,(ev(cnt,k),c0))
-    ev(BL,k);W(250);pg.locator('.addx').click();W(400);ev("[...document.querySelectorAll('#pl .pkr')][0].click()");pg.locator('#pkft button').click();W(400);pg.locator('.axs input[data-f=r]').first.fill('8');ev("(()=>{const s=axOpen(C());s.ex[0].sl.forEach(x=>{x.d=true});sv();R()})()");W(150);fin();t=ev("SH.at(-1).innerText")
+    ev(BL,k);W(250);pg.locator('.addx').click();W(400);ev("[...document.querySelectorAll('#pl .pkr')][0].click()");pg.locator('#pkft button.p').click();W(400);pg.locator('.axs input[data-f=r]').first.fill('8');ev("(()=>{const s=axOpen(C());s.ex[0].sl.forEach(x=>{x.d=true});sv();R()})()");W(150);fin();t=ev("SH.at(-1).innerText")
     chk(T('P20','a blank workout that got an exercise and logged sets still finishes as complete, without a question'),'Workout complete' in t and ev('k=>isDone(CL(k),CL(k).sessions.at(-1))',k),t[:150])
     # a workout started in the version before this one (no set lists yet) and finished in this one
     close();ev('WIPE()');ev("k=>{CL(k).sessions.push({id:'mid',date:td(),name:'Mid',ex:[{n:'Barbell Bench Press - Medium Grip',s:'3',r:'8',w:'300',rpe:'',note:''},{n:'Lateral Raise',s:'2',r:'12',w:'60',rpe:'',note:''}]});sv();SHOW(k)}",k);W(250)
