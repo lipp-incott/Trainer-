@@ -59,7 +59,7 @@ with sync_playwright() as p:
         chk(K+'P3 the star only marks a favourite: selection and search text stay, 44 px',ev('FAV().length')==f0+1 and ev('PSEL.slice()')==S0 and ev("g('pq').value")=='e' and q[2]>=44 and q[3]>=44,[q,ev('PSEL')])
         pg.focus('#pq');pg.keyboard.type(' ');W(80);chk(K+'P4 typing keeps the keyboard',foc())
         z=ev("(()=>{const f=(s,p)=>getComputedStyle(document.querySelector(s))[p];return[f('.pkr .tx','width'),f('.pki b','fontSize'),f('.pki .m','fontSize'),f('.pkr','paddingTop'),f('#pq','fontSize'),f('.hd2','fontSize'),Math.min(...[...document.querySelectorAll('.pkr,.axpk button,.axpk select')].filter(e=>e.offsetHeight).map(e=>e.offsetHeight))]})()")
-        chk(K+'P5 sizes: picture 64 to 51, name 15 to 13.5, detail 12 to 10.8, padding 9 to 7.5, title 18 to 16; search field 16; every target 44 or more',z[:6]==['51px','13.5px','10.8px','7.5px','16px','16px'] and z[6]>=44,z)
+        chk(K+'P5 sizes: picture 64 with padding 4 [1.4.8, owner], name 15 to 13.5, detail 12 to 10.8, title 18 to 16; search field 16; every target 44 or more',z[:6]==['64px','13.5px','10.8px','4px','16px','16px'] and z[6]>=44,z)
         n=ev("S_('now').ex.length");pg.click('#pkft button');W(500);chk(K+'P6 the three are added together, in order',ev("S_('now').ex.length")==n+3)
         ev("repl('now',0)");W(400);pg.fill('#pq','squat');pg.focus('#pq');r=ev("(()=>{const r=document.querySelector('.pkr').getBoundingClientRect();return[r.right-60,r.top+r.height/2]})()");tap(r[0]-60,r[1]);W(400);chk(K+'P7 replace stays one tap anywhere on the row',ev('SH.length')==0 and 'quat' in ev("S_('now').ex[0].n"),ev("S_('now').ex[0].n"))
         # ---- the other exercise searches

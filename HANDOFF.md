@@ -47,6 +47,12 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-25, 1.4.8 light charcoal thumbnails (D-041)
+
+- New picture package: `python tools/thumbnails/refresh.py FOLDER` (takes the mapped pictures, zooms in where the background is large), then embed.py, then build_client_app.py. Always start from the package's originals, not from media/thumbs/, which already holds zoomed pictures.
+- Sizes: `.xth` (workout), `.pkr .xth` and `#ll .lr .th` (picker, Library); edge colour `--thb`; badge `.xmi`.
+- Tests: `thumbs146_test` Z1 to Z4 check sizes, edge, badge and row height; `hotfix142_test` P5 has the new picker size. Evidence: docs/1.4.8-thumbnails/gate.txt. Not tested: a real iPhone.
+
 ### 2026-12-24, 1.4.7 isometric holds (D-038)
 
 - A variation can have its own tracking type: `vt` in the `XC` table fills `XVT`; `xtOf(n,v)`, `isWT(n,v)`, `unitsOf(n,v)`, `fmtSet(n,x,v)` take the variation. New code that has a workout entry must pass `e.v`. `xvOff(e)` = an entry left out of weight records and charts of its exercise.

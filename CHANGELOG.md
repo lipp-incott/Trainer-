@@ -2,6 +2,14 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## 1.4.8 light charcoal thumbnails (2026-12-25)
+
+- All 181 thumbnails in use are replaced by the owner's light charcoal versions. The 5 other pictures of the package belong to no exercise and are not published, as its own notes ask. Mapping, merges and variations are unchanged.
+- 43 pictures with a lot of empty background are zoomed in by 6 to 25 %. Person and equipment stay complete.
+- Pictures: 64 px in the Library list and the exercise picker, 76 px in the workout (56 and 66 px on phones up to 350 px wide). Less padding keeps the rows compact.
+- Charcoal edge in place of the white one. The muscle badge on the picture is 25 % smaller.
+- Coach and client apps. New picture revision, so phones load the new pictures. No SQL, nothing stored changes. Decision D-041.
+
 ## 1.4.7 isometric holds (2026-12-24)
 
 - Adductor Machine and Abductor Machine have an Isometric Hold variation that is logged as time. Adductor Hold and Abductors Holds can now be merged into it from Library > Review and merge.
