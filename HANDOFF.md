@@ -47,6 +47,15 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-25, 1.4.9 exercise search (D-042)
+
+- Base main b6bdf8e (rollback, no SQL). Files: index.html, client/app.html (generated), search149_test.py (new, 76), run_all.py, expected_counts.json; axis140, axis140_fixes, edit, hotfix142, libvar143 and lib12 tests use the new controls.
+- Picker state is unchanged: `PF`, `PM`, `PE`, `PQ`, `PSEL`, `PSV`, `PRV`. New: `PFD` (the choice inside the filter sheet until Apply), `pkL(f)` (the exercises for a set of filters), `PFV` (the list open inside the sheet), `pkFs` / `pkFh` (sheet), `pkFb` (button), `pkc` (chips), `pkFc` (after a change). `#pkt` and `pkTb` are gone; the Add button is `#pkft button.p`.
+- `sheet()` results can carry `b.after` (run after a redraw) and `b.back` (run when it closes, for the focus).
+- `body.kbo` = a field is in use and the screen is at least 120 px shorter than the tallest seen at this width (`kbO`, called from `vvFix`). Only the exercise search uses it.
+- `gxStart`: a downward pull inside `.axpk .sb` does not close the sheet while the search field has the focus.
+- Not covered: a real iPhone keyboard, VoiceOver, live Supabase, Windows. Layout follows the owner's Option B mockup; differences on purpose: the 1.4.8 pictures and their charcoal edge, the app's own muscle groups, and Review beside the Add button.
+
 ### 2026-12-25, 1.4.8 light charcoal thumbnails (D-041)
 
 - New picture package: `python tools/thumbnails/refresh.py FOLDER` (takes the mapped pictures, zooms in where the background is large), then embed.py, then build_client_app.py. Always start from the package's originals, not from media/thumbs/, which already holds zoomed pictures.

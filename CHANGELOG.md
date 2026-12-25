@@ -2,6 +2,16 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## 1.4.9 exercise search (2026-12-25)
+
+- Exercise search (add to a workout, program day or replace), both apps: the category row, the muscle and equipment menus and the All exercises / Selected tabs are gone. A filter button beside the search field opens a Filters sheet with the same choices, Reset and Apply Filters; muscle group and equipment each open a list inside the sheet. Closing the sheet (small X, swipe down or a tap outside) without Apply changes nothing.
+- The filter button shows how many filters are active. Active filters show as chips that can be removed with one tap; without filters there is no chip row.
+- Bottom: "Add exercises (3)" with Review beside it. Review lists the selection in order with variations and remove, and "Back to search".
+- Keyboard: the search window ends above it with a slimmer title and bottom bar, a new search text starts at the best match, and the "Add as a new exercise" rows come after the matches (they still lead when nothing matches).
+- Pulling the list down while typing puts the keyboard away and no longer closes the search, which would have dropped the selection. Swiping the title down still closes it.
+- A new name that a filter would hide keeps its row after it is selected.
+- Not changed: exercise IDs, library, history, storage, sync, thumbnails, favorites, logged counts, variations. No SQL. Decision D-042.
+
 ## 1.4.8 light charcoal thumbnails (2026-12-25)
 
 - All 181 thumbnails in use are replaced by the owner's light charcoal versions. The 5 other pictures of the package belong to no exercise and are not published, as its own notes ask. Mapping, merges and variations are unchanged.

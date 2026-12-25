@@ -56,7 +56,7 @@ with sync_playwright() as p:
         ev("([c])=>{go('client',c);C().sessions.push({id:'now',date:td(),name:'Push',ex:[]});sv();pickS('now')}",[cid]);W(400)
         pg.fill('#pq','slingshot');W(100);r=ev("[...document.querySelectorAll('#pl .pkr')].map(e=>e.dataset.n)");chk(K+'P1 the workout picker finds the exercise by the new variation',r==['Bench Press'],r)
         pg.click('#pl .pkr[data-n="Bench Press"] .pki');W(150);ev('pkRv(1)');W(150);o=ev("[...document.querySelectorAll('.pkrw option')].map(e=>e.textContent)");chk(K+'P2 the selection offers it','Slingshot heavy' in o and 'Close Grip' in o,o)
-        pg.screenshot(path=str(OUT/('v143-%s-picker.png'%who)));pg.select_option('.pkrw select','c-slingshot-heavy');pg.click('#pkft button');W(400)
+        pg.screenshot(path=str(OUT/('v143-%s-picker.png'%who)));pg.select_option('.pkrw select','c-slingshot-heavy');pg.click('#pkft button.p');W(400)
         e=ev("(e=>[e.n,e.v,vLab(e.n,e.v)])(S_('now').ex[0])");chk(K+'P3 added to the workout with that variation',e==['Bench Press','c-slingshot-heavy','Slingshot heavy'],e)
         t=ev("(()=>{let n=0,s=performance.now();for(const q of ['c','cl','clo','close','close grip b'])LQ=q,n+=libF().length;LQ='';return(performance.now()-s)/5})()");chk(K+'P4 a library search takes under 150 ms here',t<150,t);print('   search ms',round(t,1))
         if who=='client':

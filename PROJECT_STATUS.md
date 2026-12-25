@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-22 (1.4.0 Axis ready for review; program import + standard names, week grid and Day labels: approved by the owner and released with PR 27, D-027, D-028)
 
+**1.4.9 exercise search redesign 2026-12-25** (D-042), PR 46, released with the owner's approval after an iPhone preview. Requested as "1.4.2"; that number was already live. No SQL. Rollback: main b6bdf8e. Not tested on a real iPhone. Evidence: docs/1.4.9-search/gate.txt.
+
 **1.4.8 light charcoal thumbnails 2026-12-25** (D-041): new pictures, larger thumbnails, charcoal edge, smaller muscle badge, both apps. Released with the owner's advance approval once the focused checks passed. Display only. Rollback: main 78af0e3, no SQL. Not tested on a real iPhone. Evidence: docs/1.4.8-thumbnails/gate.txt.
 
 **1.4.7 isometric holds and answered names 2026-12-24** (D-038, D-040): both holds as a time-based variation of their machine. The owner ran the 1.4.4 clean-up in the app (about 47 names); the two holds and nine names the owner has now answered are the remaining merges (D-040). Rollback: main fee5f5f, no SQL. Not tested on a real iPhone. Evidence: docs/1.4.7-holds/gate.txt.
