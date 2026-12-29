@@ -1,13 +1,13 @@
 """Builds the review copy of the 3D demonstrations, for a phone: python3 tools/demo3d/build_review_copy.py OUTDIR
 OUTDIR gets coach.html, client/client.html and what they need. The pages are the real app files with these differences: no connection to the cloud
-(address replaced, requests answered in the page, other servers blocked), made-up data, a label, all candidate motions switched on, and a list of them.
+(address replaced, requests answered in the page, other servers blocked except GitHub, where raw.githack.com sends the motion files from), made-up data, a label, all candidate motions switched on, and a list of them.
 They stop on github.io, so they never share storage with the live app. Never publish them there, never merge them into main."""
 import json,shutil,sys
 from pathlib import Path
 import embed
 R=embed.ROOT;OUT=Path(sys.argv[1]).resolve();REV=json.dumps(embed.table(embed.C['motions']),ensure_ascii=False)
 if OUT==R or not str(OUT).strip('/'):sys.exit('Choose a separate folder')
-HEAD="""<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob:; form-action 'none'"><meta name="robots" content="noindex">
+HEAD="""<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: https://raw.githubusercontent.com; form-action 'none'"><meta name="robots" content="noindex">
 <script>
 if(/github\\.io$/.test(location.hostname)){document.write('<p>This review copy does not run on the live address.</p>');window.stop();throw new Error('stopped')}
 window.TL_D3_REVIEW=%s;
