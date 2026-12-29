@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-22 (1.4.0 Axis ready for review; program import + standard names, week grid and Day labels: approved by the owner and released with PR 27, D-027, D-028)
 
-**Ready for ChatGPT's review 2026-12-29: 1.5.0 smart exercise search** (D-043), branch `claude/project-thread-iitnyh`. Not merged, not published. No SQL, no stored data changes. Rollback after a release: main caa374e. Not tested on a real iPhone. Evidence: docs/1.5.0-search/gate.txt.
+**Ready for ChatGPT's review 2026-12-29: 1.5.0 smart exercise search and first steps** (D-043, D-044), branch `claude/project-thread-iitnyh`. Not merged, not published. No SQL, no stored data changes. Rollback after a release: main caa374e. Not tested on a real iPhone. Evidence: docs/1.5.0-search/gate.txt.
 
 **1.4.9 exercise search redesign 2026-12-25** (D-042), PR 46, released with the owner's approval after an iPhone preview. Requested as "1.4.2"; that number was already live. No SQL. Rollback: main b6bdf8e. Not tested on a real iPhone. Evidence: docs/1.4.9-search/gate.txt.
 

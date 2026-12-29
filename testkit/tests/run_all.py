@@ -17,6 +17,7 @@ PKG=HERE.parent
 SUITES=[('isolation_audit','Static audit: no real credentials, every test goes through the network guard, only mocked hosts'),('guard_selftest','Network guard blocks unmocked Supabase and other hosts'),
  ('thumbs146_test','1.4.6 exercise thumbnails: mapping, variations, fallback, renames win, every screen, nothing stored; coach and client apps'),
  ('consolidation144_test','1.4.4 exercise consolidation: owner list, variations, counts before and after, backup, failed saves, undo, removed names; coach and client apps'),
+ ('onboarding150_test','1.5.0 first steps: new and established accounts, several devices, account switching, first-set question in all four answers, both tours, storage failures; coach and client apps'),
  ('search150_test','1.5.0 smart exercise search: the 50 acceptance cases, every search surface, variations, filters, index after changes, nothing stored, speed; coach and client apps'),
  ('search149_test','1.4.9 exercise search: filter button, sheet, chips, review, room above the keyboard, swipe down; selection kept; coach and client apps'),
  ('holds147_test','1.4.7 isometric holds: seconds never read as reps in totals, records, charts and recovery; merge, undo, logging, tagging; coach and client apps'),
