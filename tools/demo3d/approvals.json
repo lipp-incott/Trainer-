@@ -1,0 +1,4 @@
+{
+ "note": "One entry per approved motion. coach: who checked it and when. owner: date or reference of the owner approval. sha256: the value tools/demo3d/embed.py --hashes prints for the reviewed files.",
+ "approved": []
+}

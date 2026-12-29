@@ -1,0 +1,52 @@
+/* ===== 1.6.0 3D exercise demonstrations. This block is written by tools/demo3d/embed.py from tools/demo3d/app.js, change it there.
+   D3T: exercise name -> {id, v:{variation id ('' = none chosen): {m:motion, mu:[[muscle, share]]}}}. Only motions with a coach review and the owner's
+   approval get in (tools/demo3d/approvals.json); D3ON=0 switches all of them off. A review copy of the app can pass candidates in window.TL_D3_REVIEW.
+   A motion needs the exact name, id and variation: no other variation, no similar name, nothing the person renamed, matched or gave a picture.
+   Nothing is stored and nothing is loaded before the person taps "View in 3D". The muscles of a motion are display only, mus() does not read them. */
+/*D3T*/
+const D3P='media/demo3d/'+D3V+'/',D3SP=[.25,.5,1,1.5],D3WAIT=45000;
+let D3=null,D3GL=null;
+function d3Can(){if(D3GL===null){D3GL=false;try{const x=document.createElement('canvas').getContext('webgl2');if(x){D3GL=true;const l=x.getExtension('WEBGL_lose_context');if(l)l.loseContext()}}catch(e){}}return D3GL}
+function d3In(T,k,id,v){if(!T||typeof T!='object')return null;for(const n of Object.keys(T)){const x=T[n];if(exKey(n)===k&&x&&x.id===id&&x.v&&cxOwnP(x.v,v)){const a=x.v[v];return a&&/^[a-z0-9-]+$/.test(a.m)&&Array.isArray(a.mu)?a:null}}return null}
+const cxOwnP=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+function d3Find(n,v){if(!n||(!window.TL_D3_REVIEW&&!(D3ON&&D3N)))return null;v=v||'';
+ if(ownV(pref.exmap,n)!==undefined||cxOwnP(pref.gmap||{},n)||alT(n)!==n||cxOwn(exKey(n)))return null;
+ const k=exKey(n),id=exId(n);if(!id)return null;const a=D3ON?d3In(D3T,k,id,v):null,b=a?null:d3In(window.TL_D3_REVIEW,k,id,v),x=a||b;
+ return x&&d3Can()?{...x,rv:!a}:null}
+function d3Btn(n,v){return d3Find(n,v)?`<button class="d3b" type="button" data-n="${esc(n)}" data-v="${esc(v||'')}" onclick="d3Open(this.dataset.n,this.dataset.v)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3l8 4.6 8-4.6M12 11.9v9.3"/></svg> View in 3D</button>`:''}
+function d3Pic(n,v){return xtFile(n,v)?`<div class="d3p">${xtImg(n,v,'')}</div>`:`<div class="d3p">${pkTh(n)}</div>`}
+function d3Script(src){return new Promise((ok,no)=>{if(window.TLDemo3D)return ok();const s=document.createElement('script');s.src=src;s.async=true;s.onload=()=>window.TLDemo3D?ok():no(new Error('player missing'));s.onerror=()=>{s.remove();no(new Error('player did not load'))};document.head.appendChild(s)})}
+const d3Calm=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+function d3Open(n,v){const a=d3Find(n,v);if(!a)return;d3Free();const t=exN(n)+(v?' · '+vLab(n,v):'');
+ const el=document.createElement('div');el.className='d3';el.innerHTML=`${a.rv?'<div class="d3r"><b>Review copy.</b> This movement has not been checked by a coach yet.</div>':''}
+<div class="d3v" data-gesture="own"><canvas tabindex="0" role="img" aria-label="${esc('3D demonstration: '+t+'. Arrow keys turn the figure, plus and minus zoom.')}"></canvas>${d3Pic(n,v)}<div class="d3s" role="status"></div><button class="d3z" type="button" onclick="D3.demo&&D3.demo.reset()">Reset view</button></div>
+<div class="m d3m">Drag to turn. Pinch to zoom.</div>
+<div class="d3c"><button class="d3pl p" type="button" onclick="d3Play()">Play</button><div class="seg" role="group" aria-label="Playback speed">${D3SP.map(s=>`<button type="button" data-s="${s}" onclick="d3Speed(${s})">${s}×</button>`).join('')}</div></div>
+<div class="lb">Working muscles</div><div class="d3k" role="group" aria-label="Highlighted muscles">${[['All',1],...a.mu].map(([l],i)=>`<button class="chip" type="button" data-i="${i}" onclick="d3Mus(${i})">${esc(l)}</button>`).join('')}</div>
+<a class="m d3l" href="${D3P}LICENSES.txt" target="_blank" rel="noopener">Licences</a>`;
+ el.addEventListener('gesturestart',e=>e.preventDefault());
+ D3={el,a,n,v,t,demo:null,play:!d3Calm(),speed:1,mu:0,st:'',box:null};
+ sheet(t,()=>'<div class="d3h"></div>','d3sh');D3.box=SH.at(-1);D3.box.after=d3Put;d3Put();d3Load()}
+/* a redraw of the sheet keeps the running figure: the same element goes back in */
+function d3Put(){const h=D3&&D3.box&&D3.box.querySelector('.d3h');if(h&&D3.el.parentNode!==h)h.appendChild(D3.el)}
+function d3Ui(){if(!D3)return;const{el,st}=D3,on=st=='on';el.dataset.st=st;el.querySelector('.d3pl').textContent=D3.play?'Pause':'Play';el.querySelectorAll('.d3c button,.d3z,.d3k button').forEach(b=>b.disabled=!on);
+ el.querySelectorAll('.d3c .seg button').forEach(b=>{const o=+b.dataset.s==D3.speed;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+ el.querySelectorAll('.d3k button').forEach(b=>{const o=+b.dataset.i==D3.mu;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+ el.querySelector('.d3s').innerHTML=st=='load'?'Loading 3D demonstration…':st=='err'?'The 3D demonstration could not be loaded.<button type="button" onclick="d3Load()">Try again</button>':''}
+async function d3Load(){const d=D3;if(!d||d.st=='load')return;if(d.st){/* a canvas whose graphics context was given up cannot be used again */const c=d.el.querySelector('canvas');c.replaceWith(c.cloneNode())}
+ d.st='load';d3Ui();let tm;const fail=e=>{clearTimeout(tm);if(D3!==d||d.st=='err')return;console.warn('3D demonstration unavailable',e);if(d.demo){d.demo.dispose();d.demo=null}d.st='err';d3Ui()};
+ tm=setTimeout(()=>fail(new Error('too slow')),D3WAIT);
+ try{await d3Script(D3P+'player.js');if(D3!==d||d.st!='load')return clearTimeout(tm);
+  const m=d.demo=new TLDemo3D(d.el.querySelector('canvas'),{data:D3P.slice(0,-1),accent:D3AC,onMuscle:i=>d3Mus(i&&i==D3.mu?0:i),onLost:()=>fail(new Error('graphics memory lost'))});
+  const ok=await m.load(d.a.m,D3B,d.a.mu.map(x=>x[1]));if(D3!==d||d.demo!==m)return;clearTimeout(tm);if(!ok)return fail(new Error('cancelled'));
+  d.st='on';m.speed(d.speed);m.muscle(d.mu);if(d.play&&!document.hidden)m.play();d3Ui()}catch(e){fail(e)}}
+function d3Play(){if(!D3||!D3.demo)return;D3.play=!D3.play;D3.play?D3.demo.play():D3.demo.pause();d3Ui()}
+function d3Speed(s){if(!D3||!D3.demo)return;D3.speed=s;D3.demo.speed(s);d3Ui()}
+function d3Mus(i){if(!D3||!D3.demo)return;D3.mu=i;D3.demo.muscle(i);d3Ui()}
+function d3Free(){const d=D3;D3=null;if(d&&d.demo)d.demo.dispose()}
+{const _c=shClose,_h=exHowP;shClose=function(){if(D3&&SH.at(-1)===D3.box)d3Free();return _c.apply(this,arguments)};
+exHowP=function(n,v){const h=_h(n,v),b=XTOFF?'':d3Btn(n,v);if(!b)return h;const k=[h.indexOf('<ol class="lxo">'),h.indexOf('<p class="m">')].filter(x=>x>=0);if(!k.length)return h;const i=Math.min(...k);return h.slice(0,i)+b+h.slice(i)}}
+document.addEventListener('visibilitychange',()=>{if(D3&&D3.demo&&D3.st=='on')document.hidden?D3.demo.pause():D3.play&&D3.demo.play()});
+window.addEventListener('pagehide',()=>{if(D3)shClose()});
+document.head.insertAdjacentHTML('beforeend','<style id="d3css">.d3b{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:4px 0 8px;padding:0 16px;border-radius:999px;background:var(--a-soft);color:var(--a-text);font-weight:600;font-size:14px}.d3r{margin:0 0 10px;padding:9px 12px;border-radius:12px;background:rgba(228,187,127,.14);color:var(--warn);font-size:13px}.d3v{position:relative;height:clamp(220px,42dvh,440px);border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#2b3032,#161819 78%)}.d3v canvas{display:block;width:100%;height:100%;touch-action:none;opacity:0;outline-offset:-3px;-webkit-user-select:none;user-select:none}.d3[data-st=on] canvas{opacity:1}.d3p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}.d3p>img{width:100%;height:100%;object-fit:contain;opacity:.55}.d3p .th{width:120px;height:120px}.d3[data-st=on] .d3p,.d3[data-st=on] .d3s{display:none}.d3s{position:absolute;left:12px;right:12px;bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(17,19,20,.86);color:var(--t);font-size:13px;text-align:center}.d3s button{display:block;margin:8px auto 0;min-height:44px}.d3z{position:absolute;right:10px;top:10px;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(40,44,46,.8);color:var(--t);font-size:13px}.d3:not([data-st=on]) .d3z{display:none}.d3m{text-align:center;margin:8px 0}.d3c{display:flex;gap:10px;align-items:center;margin:4px 0 14px}.d3c .d3pl{flex:none;width:92px;min-height:48px}.d3c .seg{flex:1;min-width:0}.d3c .seg button{flex:1;padding:0 4px;min-height:44px}.d3k{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.d3k .chip{min-height:44px;padding:0 14px}.d3k .chip.on{background:var(--a);color:var(--a-ink);border-color:transparent}.d3 button:disabled{opacity:.45}.d3l{display:inline-block;padding:10px 0;font-size:12px}.lvt{align-items:center}.d3v3{border:0;font:inherit;font-size:12px;font-weight:600;min-height:36px;padding:0 12px}</style>');
+/* ===== end of 3D exercise demonstrations ===== */

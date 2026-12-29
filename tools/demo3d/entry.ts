@@ -1,0 +1,103 @@
+/** Trainer Log's side of the 3D demonstration. upstream/ is an unmodified copy of the TalktoFit web player. */
+import { ExercisePlayer } from './upstream/index'
+
+interface Options {
+  data: string
+  accent: string
+  /** The person tapped a muscle: 1 is the first one, 0 is none. */
+  onMuscle?: (muscle: number) => void
+  /** The phone took the graphics memory away. */
+  onLost?: () => void
+}
+
+class Demo {
+  private readonly player: ExercisePlayer
+  private readonly canvas: HTMLCanvasElement
+  private gone = false
+
+  constructor(canvas: HTMLCanvasElement, options: Options) {
+    this.canvas = canvas
+    this.player = new ExercisePlayer(canvas, { data: options.data, accent: options.accent, onMuscle: options.onMuscle })
+    this.player.pause()
+    const { controls } = this.inner
+    // Never upside down, and only a little below the floor.
+    controls.minPolarAngle = 0.12
+    controls.maxPolarAngle = Math.PI * 0.56
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault()
+      if (!this.gone) options.onLost?.()
+    })
+    canvas.addEventListener('keydown', (e) => this.key(e))
+  }
+
+  /** The parts of the upstream class that have no public access. Checked by tests/demo3d160_test.py. */
+  private get inner() {
+    return this.player as any
+  }
+
+  async load(motion: string, sex: 'male' | 'female', shares: number[]) {
+    const ok = await this.player.load(motion, sex, shares)
+    if (!ok || this.gone) return false
+    const { controls } = this.inner
+    controls.autoRotate = false
+    const home = controls.getDistance()
+    controls.minDistance = home * 0.3
+    controls.maxDistance = home * 1.6
+    return true
+  }
+
+  get state() {
+    const { controls, camera } = this.inner
+    // Read from the camera: the controls only know their own last move, not "Reset view".
+    const at = camera.position.clone().sub(controls.target)
+    return {
+      playing: this.player.playing, frame: this.player.frame, frames: this.player.frames, fps: this.player.fps, speed: this.player.speed,
+      muscle: this.inner.muscle as number, angle: Math.atan2(at.x, at.z) as number, tilt: Math.acos(at.y / at.length()) as number, distance: at.length() as number,
+      memory: { ...this.inner.renderer.info.memory } as { geometries: number; textures: number },
+    }
+  }
+
+  play() { this.player.play() }
+  pause() { this.player.pause() }
+  speed(value: number) { this.player.speed = value }
+  muscle(index: number) { this.player.select(index) }
+  reset() {
+    if (!this.inner.home) return
+    this.inner.go(this.inner.home)
+    this.inner.wake()
+  }
+
+  /** Turn sideways and up, in radians, and zoom: 0.8 is closer. */
+  nudge(turn: number, tilt: number, zoom = 1) {
+    const { controls, camera } = this.inner
+    const offset = camera.position.clone().sub(controls.target)
+    const r = Math.min(controls.maxDistance, Math.max(controls.minDistance, offset.length() * zoom))
+    const a = Math.atan2(offset.x, offset.z) + turn
+    const p = Math.min(controls.maxPolarAngle, Math.max(controls.minPolarAngle, Math.acos(offset.y / offset.length()) + tilt))
+    offset.set(r * Math.sin(p) * Math.sin(a), r * Math.cos(p), r * Math.sin(p) * Math.cos(a))
+    this.inner.move = null
+    camera.position.copy(controls.target).add(offset)
+    camera.lookAt(controls.target)
+    controls.update()
+    this.inner.wake()
+  }
+
+  dispose() {
+    if (this.gone) return
+    this.gone = true
+    this.player.dispose()
+    this.inner.renderer.forceContextLoss()
+  }
+
+  private key(e: KeyboardEvent) {
+    const step: Record<string, [number, number, number]> = {
+      ArrowLeft: [-0.2, 0, 1], ArrowRight: [0.2, 0, 1], ArrowUp: [0, -0.12, 1], ArrowDown: [0, 0.12, 1],
+      '+': [0, 0, 0.85], '=': [0, 0, 0.85], '-': [0, 0, 1.18],
+    }
+    if (!step[e.key]) return
+    e.preventDefault()
+    this.nudge(...step[e.key])
+  }
+}
+
+;(window as any).TLDemo3D = Demo

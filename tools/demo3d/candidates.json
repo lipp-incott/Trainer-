@@ -1,0 +1,608 @@
+{
+ "schema": "trainer-log-demo3d/1",
+ "note": "Candidates from docs/1.6.0-3d-motion/review-queue.json (PR 48). Nothing here is approved. Approvals go into approvals.json.",
+ "upstream": {
+  "repo": "https://github.com/cihataykas/talktofit-3d-exercises",
+  "commit": "61230a8e997d0199d31db7978fc77ba22f13c1dd"
+ },
+ "snapshot": "v1-61230a8",
+ "body": "male",
+ "motions": [
+  {
+   "name": "Cossack Squat",
+   "id": "tl:cossack-squat",
+   "variation": "",
+   "motion": "cossack-squat",
+   "pilot": true,
+   "muscles": [
+    [
+     "Adductors",
+     1.0
+    ],
+    [
+     "Quads",
+     0.9
+    ],
+    [
+     "Glutes",
+     0.85
+    ],
+    [
+     "Hamstrings",
+     0.35
+    ]
+   ]
+  },
+  {
+   "name": "Copenhagen Plank",
+   "id": "tl:copenhagen-plank",
+   "variation": "",
+   "motion": "copenhagen-plank",
+   "pilot": true,
+   "muscles": [
+    [
+     "Adductors",
+     1.0
+    ],
+    [
+     "Obliques",
+     0.8
+    ],
+    [
+     "Core",
+     0.7
+    ],
+    [
+     "Glutes",
+     0.3
+    ]
+   ]
+  },
+  {
+   "name": "Pendlay Row",
+   "id": "tl:pendlay-row",
+   "variation": "",
+   "motion": "pendlay-row",
+   "pilot": true,
+   "muscles": [
+    [
+     "Upper Back",
+     1.0
+    ],
+    [
+     "Lats",
+     0.9
+    ],
+    [
+     "Rear Delts",
+     0.6
+    ],
+    [
+     "Biceps",
+     0.6
+    ],
+    [
+     "Traps",
+     0.5
+    ],
+    [
+     "Lower Back",
+     0.4
+    ]
+   ]
+  },
+  {
+   "name": "Bench Press",
+   "id": "fedb:barbell-bench-press-medium-grip",
+   "variation": "",
+   "motion": "barbell-bench-press",
+   "pilot": false,
+   "muscles": [
+    [
+     "Chest",
+     1.0
+    ],
+    [
+     "Front Delts",
+     0.6
+    ],
+    [
+     "Triceps",
+     0.6
+    ]
+   ]
+  },
+  {
+   "name": "Lat Pulldown",
+   "id": "fedb:wide-grip-lat-pulldown",
+   "variation": "",
+   "motion": "lat-pulldown",
+   "pilot": false,
+   "muscles": [
+    [
+     "Lats",
+     1.0
+    ],
+    [
+     "Upper Back",
+     0.7
+    ],
+    [
+     "Biceps",
+     0.6
+    ],
+    [
+     "Rear Delts",
+     0.4
+    ],
+    [
+     "Forearms",
+     0.4
+    ],
+    [
+     "Traps",
+     0.3
+    ]
+   ]
+  },
+  {
+   "name": "Deadlift",
+   "id": "fedb:barbell-deadlift",
+   "variation": "",
+   "motion": "barbell-deadlift",
+   "pilot": true,
+   "muscles": [
+    [
+     "Glutes",
+     1.0
+    ],
+    [
+     "Hamstrings",
+     0.9
+    ],
+    [
+     "Lower Back",
+     0.75
+    ],
+    [
+     "Quads",
+     0.6
+    ],
+    [
+     "Upper Back",
+     0.45
+    ],
+    [
+     "Traps",
+     0.4
+    ],
+    [
+     "Forearms",
+     0.4
+    ]
+   ]
+  },
+  {
+   "name": "Dumbbell Bench Press",
+   "id": "fedb:dumbbell-bench-press",
+   "variation": "",
+   "motion": "dumbbell-bench-press",
+   "pilot": true,
+   "muscles": [
+    [
+     "Chest",
+     1.0
+    ],
+    [
+     "Front Delts",
+     0.6
+    ],
+    [
+     "Triceps",
+     0.6
+    ]
+   ]
+  },
+  {
+   "name": "Seated Leg Curl",
+   "id": "fedb:seated-leg-curl",
+   "variation": "",
+   "motion": "seated-leg-curl",
+   "pilot": true,
+   "muscles": [
+    [
+     "Hamstrings",
+     1.0
+    ],
+    [
+     "Calves",
+     0.3
+    ]
+   ]
+  },
+  {
+   "name": "Bench Press",
+   "id": "fedb:barbell-bench-press-medium-grip",
+   "variation": "close-grip",
+   "motion": "barbell-close-grip-bench-press",
+   "pilot": false,
+   "muscles": [
+    [
+     "Triceps",
+     1.0
+    ],
+    [
+     "Chest",
+     0.7
+    ],
+    [
+     "Front Delts",
+     0.5
+    ]
+   ]
+  },
+  {
+   "name": "Bench Press",
+   "id": "fedb:barbell-bench-press-medium-grip",
+   "variation": "wide-grip",
+   "motion": "wide-grip-barbell-bench-press",
+   "pilot": false,
+   "muscles": [
+    [
+     "Chest",
+     1.0
+    ],
+    [
+     "Front Delts",
+     0.6
+    ],
+    [
+     "Triceps",
+     0.4
+    ]
+   ]
+  },
+  {
+   "name": "Deadlift",
+   "id": "fedb:barbell-deadlift",
+   "variation": "deficit",
+   "motion": "deficit-deadlift",
+   "pilot": false,
+   "muscles": [
+    [
+     "Glutes",
+     1.0
+    ],
+    [
+     "Hamstrings",
+     0.9
+    ],
+    [
+     "Lower Back",
+     0.75
+    ],
+    [
+     "Quads",
+     0.6
+    ],
+    [
+     "Upper Back",
+     0.45
+    ],
+    [
+     "Traps",
+     0.4
+    ],
+    [
+     "Forearms",
+     0.4
+    ]
+   ]
+  },
+  {
+   "name": "Dumbbell Bench Press",
+   "id": "fedb:dumbbell-bench-press",
+   "variation": "neutral",
+   "motion": "neutral-grip-dumbbell-bench-press",
+   "pilot": false,
+   "muscles": [
+    [
+     "Chest",
+     1.0
+    ],
+    [
+     "Triceps",
+     0.8
+    ],
+    [
+     "Front Delts",
+     0.6
+    ]
+   ]
+  },
+  {
+   "name": "Lat Pulldown",
+   "id": "fedb:wide-grip-lat-pulldown",
+   "variation": "wide",
+   "motion": "wide-grip-lat-pulldown",
+   "pilot": false,
+   "muscles": [
+    [
+     "Lats",
+     1.0
+    ],
+    [
+     "Upper Back",
+     0.9
+    ],
+    [
+     "Rear Delts",
+     0.5
+    ],
+    [
+     "Biceps",
+     0.5
+    ],
+    [
+     "Traps",
+     0.3
+    ]
+   ]
+  },
+  {
+   "name": "Lat Pulldown",
+   "id": "fedb:wide-grip-lat-pulldown",
+   "variation": "close",
+   "motion": "narrow-pulldown",
+   "pilot": false,
+   "muscles": [
+    [
+     "Lats",
+     1.0
+    ],
+    [
+     "Biceps",
+     0.8
+    ],
+    [
+     "Upper Back",
+     0.7
+    ],
+    [
+     "Forearms",
+     0.4
+    ]
+   ]
+  },
+  {
+   "name": "Lat Pulldown",
+   "id": "fedb:wide-grip-lat-pulldown",
+   "variation": "neutral",
+   "motion": "neutral-grip-lat-pulldown",
+   "pilot": false,
+   "muscles": [
+    [
+     "Lats",
+     1.0
+    ],
+    [
+     "Biceps",
+     0.7
+    ],
+    [
+     "Upper Back",
+     0.8
+    ],
+    [
+     "Forearms",
+     0.4
+    ]
+   ]
+  },
+  {
+   "name": "Barbell Curl",
+   "id": "fedb:barbell-curl",
+   "variation": "",
+   "motion": "barbell-curl",
+   "pilot": true,
+   "muscles": [
+    [
+     "Biceps",
+     1.0
+    ],
+    [
+     "Forearms",
+     0.5
+    ]
+   ]
+  },
+  {
+   "name": "Bodyweight Squat",
+   "id": "fedb:bodyweight-squat",
+   "variation": "",
+   "motion": "bodyweight-squat",
+   "pilot": true,
+   "muscles": [
+    [
+     "Quads",
+     1.0
+    ],
+    [
+     "Glutes",
+     0.85
+    ],
+    [
+     "Adductors",
+     0.5
+    ],
+    [
+     "Hamstrings",
+     0.35
+    ]
+   ]
+  },
+  {
+   "name": "EZ-Bar Curl",
+   "id": "fedb:ez-bar-curl",
+   "variation": "",
+   "motion": "ez-bar-curl",
+   "pilot": true,
+   "muscles": [
+    [
+     "Biceps",
+     1.0
+    ],
+    [
+     "Forearms",
+     0.5
+    ]
+   ]
+  },
+  {
+   "name": "Inverted Row",
+   "id": "fedb:inverted-row",
+   "variation": "",
+   "motion": "inverted-row",
+   "pilot": true,
+   "muscles": [
+    [
+     "Upper Back",
+     1.0
+    ],
+    [
+     "Lats",
+     0.8
+    ],
+    [
+     "Rear Delts",
+     0.7
+    ],
+    [
+     "Biceps",
+     0.6
+    ],
+    [
+     "Core",
+     0.4
+    ]
+   ]
+  },
+  {
+   "name": "Seated Dumbbell Curl",
+   "id": "fedb:seated-dumbbell-curl",
+   "variation": "",
+   "motion": "seated-dumbbell-curl",
+   "pilot": true,
+   "muscles": [
+    [
+     "Biceps",
+     1.0
+    ],
+    [
+     "Forearms",
+     0.5
+    ]
+   ]
+  },
+  {
+   "name": "Smith Machine Bench Press",
+   "id": "fedb:smith-machine-bench-press",
+   "variation": "",
+   "motion": "smith-machine-bench-press",
+   "pilot": true,
+   "muscles": [
+    [
+     "Chest",
+     1.0
+    ],
+    [
+     "Front Delts",
+     0.6
+    ],
+    [
+     "Triceps",
+     0.6
+    ]
+   ]
+  },
+  {
+   "name": "Spider Curl",
+   "id": "fedb:spider-curl",
+   "variation": "",
+   "motion": "spider-curl",
+   "pilot": true,
+   "muscles": [
+    [
+     "Biceps",
+     1.0
+    ],
+    [
+     "Forearms",
+     0.5
+    ]
+   ]
+  },
+  {
+   "name": "Trap Bar Deadlift",
+   "id": "fedb:trap-bar-deadlift",
+   "variation": "",
+   "motion": "trap-bar-deadlift",
+   "pilot": true,
+   "muscles": [
+    [
+     "Quads",
+     1.0
+    ],
+    [
+     "Glutes",
+     0.95
+    ],
+    [
+     "Hamstrings",
+     0.6
+    ],
+    [
+     "Traps",
+     0.5
+    ],
+    [
+     "Lower Back",
+     0.5
+    ],
+    [
+     "Forearms",
+     0.4
+    ]
+   ]
+  },
+  {
+   "name": "Squat",
+   "id": "fedb:barbell-squat",
+   "variation": "",
+   "motion": "barbell-squat",
+   "pilot": true,
+   "muscles": [
+    [
+     "Quads",
+     1.0
+    ],
+    [
+     "Glutes",
+     0.9
+    ],
+    [
+     "Adductors",
+     0.5
+    ],
+    [
+     "Lower Back",
+     0.4
+    ],
+    [
+     "Hamstrings",
+     0.35
+    ]
+   ]
+  }
+ ]
+}

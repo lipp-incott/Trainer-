@@ -1,0 +1,7 @@
+{
+  "name": "trainer-log-demo3d",
+  "private": true,
+  "description": "Builds media/demo3d/<snapshot>/player.js. Not needed to run or publish the app.",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "esbuild": "0.28.2", "three": "0.188.0" }
+}
