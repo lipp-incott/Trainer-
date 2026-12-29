@@ -9,6 +9,14 @@ WebKitGTK 2.52.6 (the iPhone's engine family, NOT iOS Safari), review copy, both
 Review copy at its raw.githack.com address, Chromium, both apps: list of 24, a motion loads.
 Posing one frame: 2.6 ms on this computer, 23 ms with the processor slowed down 6 times (33 ms are available at 30 frames per second). Not a phone measurement.
 Later the same day: Close grip Lat Pulldown removed (owner). index.html and client/app.html did not change (same sha256), so the full regression was not repeated; demo3d160_test again: 67 passed, 0 failed, 23 candidates.
+
+Lat Pulldown Neutral grip = Close Grip (D-046), same day, evening
+index.html b685f394903ce508a294dd99cef9fbc1605ffcea1e25ad8bbd76669492118024
+client/app.html ea614fabc5811df604768b51356523fe91471995bbe5f224fa1df6d296925149
+Full regression, 71 suites, 3,515 checks: 3,514 passed, 1 failed. The failure was the guard on the reviewed sync code (phase22_test): imMerge had been touched.
+That change was taken back. Then run again on the files above: 20 suites, 1,036 checks, 0 failed (latgrip160, demo3d160, consolidation144, exercise_merge_ui, lib12, lib121, lib121_roundtrip, lib122, lib122_sync, lib122_isolation, lib123 to lib127, phase22, p2pub, p5auto, holds147, data_safety).
+The other 51 suites ran before imMerge was put back and were not repeated. node --test on the 3 .test.mjs files: 8 passed, 0 failed.
+
 Not run: real iPhone, iOS Safari, Android, VoiceOver, live Supabase, Windows.
 
   acct_test                  PASS     38 passed   0 failed  (expected 38)  131s

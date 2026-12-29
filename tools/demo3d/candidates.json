@@ -352,7 +352,7 @@
   {
    "name": "Lat Pulldown",
    "id": "fedb:wide-grip-lat-pulldown",
-   "variation": "neutral",
+   "variation": "close",
    "motion": "neutral-grip-lat-pulldown",
    "pilot": false,
    "muscles": [

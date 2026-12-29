@@ -6,6 +6,7 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 
 - 3D player in the coach and client apps: turn, pinch to zoom, play, pause, speed, highlighted muscles. Loaded only after a tap; the thumbnail stays as the fallback.
 - 23 candidate motions are in the repository, 0 are approved, so nothing is visible yet. Decision D-045. Exercises, variations, history, thumbnails and the Recovery Heat Map are unchanged. No SQL.
+- Lat Pulldown: Neutral grip and Close grip are now one variation, Close Grip (D-046). Saved workouts are not rewritten; history, records and trends of both are shown together, so a few personal records can look different. Lat Pulldown Machine keeps both.
 
 ## 1.5.0 smart exercise search and first steps (2026-12-29)
 

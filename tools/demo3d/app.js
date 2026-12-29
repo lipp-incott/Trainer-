@@ -9,7 +9,7 @@ let D3=null,D3GL=null;
 function d3Can(){if(D3GL===null){D3GL=false;try{const x=document.createElement('canvas').getContext('webgl2');if(x){D3GL=true;const l=x.getExtension('WEBGL_lose_context');if(l)l.loseContext()}}catch(e){}}return D3GL}
 function d3In(T,k,id,v){if(!T||typeof T!='object')return null;for(const n of Object.keys(T)){const x=T[n];if(exKey(n)===k&&x&&x.id===id&&x.v&&cxOwnP(x.v,v)){const a=x.v[v];return a&&/^[a-z0-9-]+$/.test(a.m)&&Array.isArray(a.mu)?a:null}}return null}
 const cxOwnP=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
-function d3Find(n,v){if(!n||(!window.TL_D3_REVIEW&&!(D3ON&&D3N)))return null;v=v||'';
+function d3Find(n,v){if(!n||(!window.TL_D3_REVIEW&&!(D3ON&&D3N)))return null;v=vc(n,v||'');
  if(ownV(pref.exmap,n)!==undefined||cxOwnP(pref.gmap||{},n)||alT(n)!==n||cxOwn(exKey(n)))return null;
  const k=exKey(n),id=exId(n);if(!id)return null;const a=D3ON?d3In(D3T,k,id,v):null,b=a?null:d3In(window.TL_D3_REVIEW,k,id,v),x=a||b;
  return x&&d3Can()?{...x,rv:!a}:null}

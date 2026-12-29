@@ -14,7 +14,8 @@ from paths import ROOT,HERE
 try:sys.stdout.reconfigure(encoding='utf-8',errors='replace')
 except Exception:pass
 PKG=HERE.parent
-SUITES=[('demo3d160_test','1.6.0 3D exercise demonstrations, prototype: approvals, exact exercise and variation, real touch rotation and zoom, playback, muscles, failures, memory; coach and client apps'),
+SUITES=[('latgrip160_test','1.6.0 Lat Pulldown: Neutral and Close grip are one variation, records unchanged, same results; coach and client apps'),
+('demo3d160_test','1.6.0 3D exercise demonstrations, prototype: approvals, exact exercise and variation, real touch rotation and zoom, playback, muscles, failures, memory; coach and client apps'),
  ('isolation_audit','Static audit: no real credentials, every test goes through the network guard, only mocked hosts'),('guard_selftest','Network guard blocks unmocked Supabase and other hosts'),
  ('thumbs146_test','1.4.6 exercise thumbnails: mapping, variations, fallback, renames win, every screen, nothing stored; coach and client apps'),
  ('consolidation144_test','1.4.4 exercise consolidation: owner list, variations, counts before and after, backup, failed saves, undo, removed names; coach and client apps'),

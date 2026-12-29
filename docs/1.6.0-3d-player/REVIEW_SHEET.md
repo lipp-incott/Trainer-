@@ -20,7 +20,7 @@ Check for each: right exercise, right grip and equipment, correct execution thro
 | Deadlift / **deficit** | `fedb:barbell-deadlift` | `deficit-deadlift` | Glutes, Hamstrings, Lower Back, Quads, Upper Back, Traps, Forearms | Lower back, Glutes, Hamstrings, Lats, Quads, Calves, Forearms, Traps / upper back | 2.6 MB | `b1226e0ae936` | open |
 | Dumbbell Bench Press / **neutral** | `fedb:dumbbell-bench-press` | `neutral-grip-dumbbell-bench-press` | Chest, Triceps, Front Delts | Chest, Shoulders, Triceps | 2.5 MB | `da34574d3671` | open |
 | Lat Pulldown / **wide** | `fedb:wide-grip-lat-pulldown` | `wide-grip-lat-pulldown` | Lats, Upper Back, Rear Delts, Biceps, Traps | Lats, Biceps, Shoulders, Traps / upper back | 3.0 MB | `56780889d718` | open |
-| Lat Pulldown / **neutral** | `fedb:wide-grip-lat-pulldown` | `neutral-grip-lat-pulldown` | Lats, Biceps, Upper Back, Forearms | Lats, Biceps, Shoulders, Traps / upper back | 3.0 MB | `a381c7c1d207` | open |
+| Lat Pulldown / **close** (Close Grip, before also Neutral grip) | `fedb:wide-grip-lat-pulldown` | `neutral-grip-lat-pulldown` | Lats, Biceps, Upper Back, Forearms | Lats, Biceps, Shoulders, Traps / upper back | 3.0 MB | `a381c7c1d207` | open |
 | Barbell Curl | `fedb:barbell-curl` | `barbell-curl` | Biceps, Forearms | Biceps, Forearms | 2.4 MB | `db603046fcc1` | open |
 | Bodyweight Squat | `fedb:bodyweight-squat` | `bodyweight-squat` | Quads, Glutes, Adductors, Hamstrings | Quads, Glutes, Hamstrings | 2.2 MB | `b4c8eeb51200` | open |
 | EZ-Bar Curl | `fedb:ez-bar-curl` | `ez-bar-curl` | Biceps, Forearms | Biceps | 2.4 MB | `d7d5da18662f` | open |
@@ -34,7 +34,7 @@ Check for each: right exercise, right grip and equipment, correct execution thro
 "First opening" is what a phone downloads with nothing in its cache. Player, body and skin (about 2.1 MB) are shared, so later movements cost about 0.2 to 1.5 MB, plus 1.2 MB once for the second body (open hands).
 
 ## Points to look at first
-- **Lat Pulldown / close is hidden.** The owner confirmed on 2026-12-29 that Close grip means the V-handle; the motion `narrow-pulldown` uses the long bar and was removed. Close grip has no 3D and does not fall back to another motion. For the reviewer: `neutral-grip-lat-pulldown` (already listed for Neutral grip) appears to use a close neutral handle. Whether it also fits Close grip is a decision for a coach and the owner; it is not mapped.
+- **Lat Pulldown / close.** The owner confirmed on 2026-12-29 that Neutral grip and Close grip are the same movement (V-handle), now one variation, Close Grip (D-046). Its candidate is `neutral-grip-lat-pulldown`. The long-bar motion `narrow-pulldown` stays rejected. A coach still has to check the motion.
 - **Bench Press / close-grip**: the 3D figure shows triceps first; Trainer Log counts chest first, because its muscle table has no difference per variation.
 - **Copenhagen Plank, Cossack Squat, squats**: the 3D figure colours adductors. Trainer Log has no adductor group, so the Recovery Heat Map cannot show them.
 - **Inverted Row**: the 3D figure also colours biceps, rear delts and core; Trainer Log counts upper back and lats.

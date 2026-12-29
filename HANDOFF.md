@@ -54,6 +54,8 @@ Copy this block for every milestone or transfer:
 - `d3Find(name, variation)` is the only way to a motion: exact stored name, id and variation. No fallback to the base exercise.
 - Rebuilding player.js changes the hash of every motion, so approvals given before have to be repeated. Settle the player first, then review motions.
 - Owner, 2026-12-29: Close grip on Lat Pulldown means the V-handle. The long-bar motion is removed and listed under `rejected` in candidates.json; embed.py refuses it.
+- Owner, 2026-12-29: Neutral grip and Close grip Lat Pulldown are the same (D-046). The `jv` entry of Lat Pulldown in the `XC` table maps `neutral` to `close` when reading; stored ids stay. New code that compares variations must use `eV(entry)` or `vc(name, id)`, never `e.v` directly. Tests: latgrip160_test (30). The sync code is unchanged on purpose (pinned by phase22_test): a client correction with the other id on a record the coach tagged waits for review.
+- Seen, not changed: in the client app the history sheet lists every variation under each variation tab (also in 1.5.0; `hRows` there ignores the variation).
 - After a public release, changed files need a new `snapshot` folder name in candidates.json.
 - Tests: demo3d160_test (67; TL_APP=coach, client or rest runs a part). Not covered: real iPhone, Safari, Android, VoiceOver, live Supabase.
 - Next: reviews by ChatGPT and the owner, then coach checks with docs/1.6.0-3d-player/REVIEW_SHEET.md. No merge or deploy before the owner approves.
