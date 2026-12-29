@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-22 (1.4.0 Axis ready for review; program import + standard names, week grid and Day labels: approved by the owner and released with PR 27, D-027, D-028)
 
-**Ready for ChatGPT's review 2026-12-29: 1.5.0 smart exercise search and first steps** (D-043, D-044), branch `claude/project-thread-iitnyh`. Not merged, not published. No SQL, no stored data changes. Rollback after a release: main caa374e. Not tested on a real iPhone. Evidence: docs/1.5.0-search/gate.txt.
+**1.5.0 smart exercise search and first steps LIVE 2026-12-29** (D-043, D-044), PR 47, main d7ad639, approved by ChatGPT's final review (5fe3747) and the owner. No SQL. Rollback: main caa374e (1.4.9). After publishing: the served files of both apps are identical to main, both report 1.5.0, and the onboarding (90) and search (215) checks passed on the files from the live address with a pretend cloud and invented accounts. Not checked: a real iPhone, Safari, VoiceOver, a real account on the live database. Evidence before release: docs/1.5.0-search/gate.txt.
 
 **1.4.9 exercise search redesign 2026-12-25** (D-042), PR 46, released with the owner's approval after an iPhone preview. Requested as "1.4.2"; that number was already live. No SQL. Rollback: main b6bdf8e. Not tested on a real iPhone. Evidence: docs/1.4.9-search/gate.txt.
 

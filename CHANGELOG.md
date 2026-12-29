@@ -2,7 +2,7 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
-## 1.5.0 smart exercise search and first steps (not released)
+## 1.5.0 smart exercise search and first steps (2026-12-29)
 
 - New users only: the rest timer and the effort question (RIR) start switched off. After the first logged set a one-time question offers both. Established users keep everything as it is.
 - Guided tour for new users, separate for coach and client app, optional, resumable and repeatable in Settings, Help. Examples in it are never saved. Decision D-044.
