@@ -2196,7 +2196,7 @@ function pkL(f){const F=new Set(FAV());return xsF(PD.filter(x=>(!f.M||x.m==f.M)&
 let PKH=new Map;
 const pkHv=n=>PSEL.includes(n)?PSV[n]||'':(PKH.get(n)||{}).v||'';
 /* the text is already a name, another name or a variation of an exercise the search offers: no "new exercise" rows */
-function pkKn(){const s=PKH;pkL({F:'all',M:'',E:''});const r=[...PKH.values()].some(h=>h.t>3||h.v);PKH=s;return r}
+function pkKn(){const s=PKH;pkL({F:'all',M:'',E:''});const w=new Set(PD.filter(x=>x.nw).map(x=>x.n)),r=[...PKH].some(([n,h])=>!w.has(n)&&(h.t>3||h.v));PKH=s;return r}
 /* order without a search text, and of equally good matches */
 const pkO=(a,b)=>b.u-a.u||exN(a.n).localeCompare(exN(b.n));
 function pkl(){if(PRV)return pkRev();const q=PQ.trim().toLowerCase(),F=new Set(FAV()),L=pkL({F:PF,M:PM,E:PE});if(!q)L.sort(pkO);
