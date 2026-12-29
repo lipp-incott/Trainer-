@@ -1,0 +1,82 @@
+Trainer Log 1.6.0 prototype, 3D exercise demonstrations, 2026-12-29
+Linux container, Chromium with software WebGL, mocked Supabase, made-up accounts.
+index.html 740c2c2d253e85a461886cdc7d4178c59facdc46b2122c8ea6ce6d8e0e1e48ac
+client/app.html d673614f8eb9b3dab671e137b9781582b85a71ba6478151dfb19df023ec2ce83
+
+Full regression: 70 suites, 3485 checks passed, 0 failed. Run in 4 parallel copies without network.
+Client app rebuilds identically: yes. Release check: clean. node --test on the 3 .test.mjs files: 8 passed, 0 failed.
+WebKitGTK 2.52.6 (the iPhone's engine family, NOT iOS Safari), review copy, both apps: a motion loads, plays, pauses, turns, highlights a muscle and closes without errors.
+Review copy at its raw.githack.com address, Chromium, both apps: list of 24, a motion loads.
+Posing one frame: 2.6 ms on this computer, 23 ms with the processor slowed down 6 times (33 ms are available at 30 frames per second). Not a phone measurement.
+Not run: real iPhone, iOS Safari, Android, VoiceOver, live Supabase, Windows.
+
+  acct_test                  PASS     38 passed   0 failed  (expected 38)  131s
+  axis140_fixes_test         PASS    110 passed   0 failed  (expected 110)  77s
+  axis140_test               PASS     83 passed   0 failed  (expected 83)  59s
+  backup_quota_test          PASS     36 passed   0 failed  (expected 36)  14s
+  catalog_display_test       PASS    126 passed   0 failed  (expected 126)  62s
+  coachnav_test              PASS     17 passed   0 failed  (expected 17)  8s
+  consolidation144_test      PASS     38 passed   0 failed  (expected 38)  12s
+  core_test                  PASS     20 passed   0 failed  (expected 20)  18s
+  dash129_test               PASS    124 passed   0 failed  (expected 124)  54s
+  data_safety_test           PASS    142 passed   0 failed  (expected 142)  334s
+  demo3d160_test             PASS     67 passed   0 failed  (expected 67)  84s
+  edit_test                  PASS     11 passed   0 failed  (expected 11)  12s
+  exercise_merge_ui_test     PASS     80 passed   0 failed  (expected 80)  76s
+  followup2_test             PASS     17 passed   0 failed  (expected 17)  71s
+  followup_test              PASS     27 passed   0 failed  (expected 27)  75s
+  gestures129_test           PASS     67 passed   0 failed  (expected 67)  275s
+  guard_selftest             PASS      6 passed   0 failed  (expected 6)  2s
+  heatmap129_test            PASS     35 passed   0 failed  (expected 35)  13s
+  hm3d129_test               PASS     34 passed   0 failed  (expected 34)  30s
+  holds147_test              PASS     24 passed   0 failed  (expected 24)  7s
+  hotfix142_test             PASS     66 passed   0 failed  (expected 66)  77s
+  isolation_audit            PASS      7 passed   0 failed  (expected 7)  0s
+  lib11_regress_test         PASS     18 passed   0 failed  (expected 18)  5s
+  lib11_screens              PASS     24 passed   0 failed  (expected 24)  36s
+  lib11_test                 PASS    183 passed   0 failed  (expected 183)  33s
+  lib121_roundtrip_test      PASS     45 passed   0 failed  (expected 45)  33s
+  lib121_test                PASS     51 passed   0 failed  (expected 51)  9s
+  lib122_isolation_test      PASS     17 passed   0 failed  (expected 17)  11s
+  lib122_sync_test           PASS     26 passed   0 failed  (expected 26)  65s
+  lib122_test                PASS     76 passed   0 failed  (expected 76)  11s
+  lib123_test                PASS     28 passed   0 failed  (expected 28)  51s
+  lib124_test                PASS     63 passed   0 failed  (expected 63)  124s
+  lib125_test                PASS     24 passed   0 failed  (expected 24)  73s
+  lib126_test                PASS     37 passed   0 failed  (expected 37)  46s
+  lib127_test                PASS     51 passed   0 failed  (expected 51)  135s
+  lib128_integration_test    PASS     17 passed   0 failed  (expected 17)  34s
+  lib128_media_test          PASS     45 passed   0 failed  (expected 45)  90s
+  lib128_mus_test            PASS      7 passed   0 failed  (expected 7)  2s
+  lib128_test                PASS     10 passed   0 failed  (expected 10)  2s
+  lib129_fixes_test          PASS     10 passed   0 failed  (expected 10)  7s
+  lib129_recovery_test       PASS     18 passed   0 failed  (expected 18)  5s
+  lib12_diff_test            PASS     19 passed   0 failed  (expected 19)  9s
+  lib12_test                 PASS     73 passed   0 failed  (expected 73)  15s
+  libvar143_test             PASS     58 passed   0 failed  (expected 58)  39s
+  media_manifest_test        PASS     16 passed   0 failed  (expected 16)  0s
+  nav141_test                PASS     41 passed   0 failed  (expected 41)  79s
+  navv2_test                 PASS     17 passed   0 failed  (expected 17)  11s
+  onboarding150_test         PASS     90 passed   0 failed  (expected 90)  174s
+  p20_regress_test           PASS     10 passed   0 failed  (expected 10)  11s
+  p20_ux_test                PASS     68 passed   0 failed  (expected 68)  34s
+  p21_regress_test           PASS     16 passed   0 failed  (expected 16)  5s
+  p21_ux_test                PASS     26 passed   0 failed  (expected 26)  23s
+  p2pub_test                 PASS     31 passed   0 failed  (expected 31)  32s
+  p5auto_test                PASS     25 passed   0 failed  (expected 25)  44s
+  pers2_test                 PASS     22 passed   0 failed  (expected 22)  24s
+  pers_test                  PASS      9 passed   0 failed  (expected 9)  8s
+  phase20_1_test             PASS     70 passed   0 failed  (expected 70)  30s
+  phase20_test               PASS     68 passed   0 failed  (expected 68)  22s
+  phase21_1_test             PASS     93 passed   0 failed  (expected 93)  19s
+  phase21_test               PASS     97 passed   0 failed  (expected 97)  18s
+  phase22_test               PASS    108 passed   0 failed  (expected 108)  117s
+  progdash_test              PASS     11 passed   0 failed  (expected 11)  11s
+  program_import_test        PASS    136 passed   0 failed  (expected 136)  119s
+  reliab_test                PASS      9 passed   0 failed  (expected 9)  7s
+  scenario_check             PASS     50 passed   0 failed  (expected 50)  38s
+  search149_test             PASS     76 passed   0 failed  (expected 76)  51s
+  search150_test             PASS    215 passed   0 failed  (expected 215)  58s
+  start_week_test            PASS     42 passed   0 failed  (expected 42)  47s
+  thumbs146_test             PASS     41 passed   0 failed  (expected 41)  21s
+  workflow_test              PASS     23 passed   0 failed  (expected 23)  22s
