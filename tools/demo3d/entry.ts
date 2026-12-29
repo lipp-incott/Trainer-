@@ -52,6 +52,7 @@ class Demo {
     const at = camera.position.clone().sub(controls.target)
     return {
       playing: this.player.playing, frame: this.player.frame, frames: this.player.frames, fps: this.player.fps, speed: this.player.speed,
+      mistake: (this.inner.mistake?.id ?? '') as string, wrong: this.inner.wrong as boolean, weights: { ...this.inner.weights } as Record<string, number>,
       muscle: this.inner.muscle as number, angle: Math.atan2(at.x, at.z) as number, tilt: Math.acos(at.y / at.length()) as number, distance: at.length() as number,
       memory: { ...this.inner.renderer.info.memory } as { geometries: number; textures: number },
     }
@@ -61,9 +62,18 @@ class Demo {
   pause() { this.player.pause() }
   speed(value: number) { this.player.speed = value }
   muscle(index: number) { this.player.select(index) }
+  /** Show a common mistake (wrong), or the correct form with the same place marked. null shows the whole correct movement with its muscles. */
+  form(mistake: { id: string; region: string } | null, wrong: boolean) { this.player.compare(mistake, wrong) }
+  /** The mistakes this motion file can really play and mark. */
+  get forms(): string[] {
+    const skin = this.inner.loaded?.skin
+    return skin ? skin.modes.filter((id: string) => skin.clip.header.guides?.[id]) : []
+  }
   reset() {
-    if (!this.inner.home) return
-    this.inner.go(this.inner.home)
+    const { home, loaded, mistake } = this.inner
+    if (!home) return
+    const guide = mistake && loaded?.skin.clip.header.guides?.[mistake.id]
+    this.inner.go(guide ? this.inner.view(guide) : home)
     this.inner.wake()
   }
 

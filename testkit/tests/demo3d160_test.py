@@ -28,7 +28,13 @@ tmp=Path(tempfile.mkdtemp());(tmp/'app.js').write_text((TD/'app.js').read_text()
 def appr(**k):(tmp/'approvals.json').write_text(json.dumps({'approved':[{**good,**k}]}));E.main([])
 bad={k:refused(lambda:appr(**v)) for k,v in {'no coach':{'coach':''},'no owner':{'owner':' '},'other files':{'sha256':'0'*64},'other variation':{'variation':'paused'},'other motion':{'motion':'pendlay-row'},'other id':{'id':'fedb:pushups'}}.items()}
 chk('F7 an approval without coach, owner, exact files or exact exercise is refused',all(bad.values()),bad)
+l0=[x for x in m0['mistakes'] if x[0]=='back'];bm={k:refused(lambda:appr(mistakes=v)) for k,v in {'unknown':{'flare':'Elbows flare out'},'reworded':{'back':'Back is round'}}.items()}
+T3=lambda h:json.loads(h.split('D3T=')[1].split(';')[0])[m0['name']]['v'][m0['variation']]
+appr(mistakes={'back':l0[0][1]});MISTAKE=(tmp/'index.html').read_text(encoding='utf-8')
+chk('F9 each mistake needs its own approval: one approved gives that one, unknown or reworded is refused',all(bm.values()) and T3(MISTAKE)['mi']==l0,[bm,T3(MISTAKE)])
 appr();APPROVED=(tmp/'index.html').read_text(encoding='utf-8');chk('F8 a complete approval puts exactly that one motion in','D3N=1' in APPROVED and m0['motion'] in APPROVED and 'pendlay-row"' not in APPROVED.split('D3T=')[1].split(';')[0]);shutil.rmtree(tmp)
+chk('F10 approving a movement does not approve its mistakes','mi' not in T3(APPROVED),T3(APPROVED))
+chk('F11 every candidate has two or three mistakes with words and a body region',all(2<=len(m['mistakes'])<=3 and len({x[0] for x in m['mistakes']})==len(m['mistakes']) for m in C['motions']))
 # ---- the apps ----
 class Touch:
     def __init__(s,b):s.b=b
@@ -86,10 +92,27 @@ def app(b,base,kind):
     chk(T('13 touches on the figure do not scroll, zoom or close the page'),ev("()=>!!D3&&SH.length==2&&visualViewport.scale==1&&scrollY==0&&SH.at(-1).querySelector('.sb').scrollTop")==top)
     tap('.d3z');pg.wait_for_function("d=>Math.abs(D3.demo.state.distance-d)<.01&&!D3.demo.inner.move",arg=d0,timeout=15000);wait(150);z=st();chk(T('14 Reset view goes back to the start view'),abs(z['distance']-d0)<.3 and abs(z['angle']-ang[0])<.02,[z,d0,ang[0]])
     RED="()=>{const c=document.querySelector('.d3v canvas'),x=document.createElement('canvas');x.width=c.width;x.height=c.height;const k=x.getContext('2d');const i=D3.demo.inner;i.renderer.render(i.scene,i.camera);k.drawImage(c,0,0);const q=k.getImageData(0,0,x.width,x.height).data;let n=0;for(let j=0;j<q.length;j+=4)if(q[j+3]>200&&q[j]>q[j+2]+45)n++;return n}"
-    allm=ev(RED);pg.locator('.d3k .chip').nth(3).click();wait(150);one=ev(RED);shot('4-triceps');lab=ev("()=>[D3.demo.state.muscle,D3.el.querySelector('.d3k .on').textContent]");pg.locator('.d3k .chip').nth(0).click();wait(100);back=ev(RED)
+    allm=ev(RED);pg.locator('.d3g .chip').nth(3).click();wait(150);one=ev(RED);shot('4-triceps');lab=ev("()=>[D3.demo.state.muscle,D3.el.querySelector('.d3g .on').textContent]");pg.locator('.d3g .chip').nth(0).click();wait(100);back=ev(RED)
     chk(T('15 muscles: all are coloured, one can be shown alone, and back'),allm>150 and 0<one<allm*.8 and lab==[3,'Triceps'] and back==allm,[allm,one,back,lab])
     ev("()=>{window._cv=document.querySelector('.d3v canvas');shR();shR()}");chk(T('16 a redraw of the sheet keeps the running figure'),ev("()=>document.querySelector('.d3v canvas')===_cv&&_cv.isConnected&&D3.st=='on'"))
     pg.locator('.d3v canvas').focus();k0=st();pg.keyboard.press('ArrowRight');pg.keyboard.press('+');k1=st();chk(T('17 the keyboard turns and zooms'),abs(k1['angle']-k0['angle']-.2)<.01 and k1['distance']<k0['distance'],[k0,k1])
+    # correct and incorrect form
+    ev("()=>D3.demo.reset()");wait(700);tab=lambda i:pg.locator('.d3f button').nth(i).click();ws=lambda:pg.locator('.d3w').inner_text()
+    settle=lambda:pg.wait_for_function("()=>!D3.demo.inner.change&&!D3.demo.inner.move",timeout=15000)
+    # strong red and strong green on the figure; the accent of the muscles is more orange
+    COL=RED.replace("let n=0;for(let j=0;j<q.length;j+=4)if(q[j+3]>200&&q[j]>q[j+2]+45)n++;return n","let r=0,g=0;for(let j=0;j<q.length;j+=4){if(q[j+3]<200)continue;if(q[j]>q[j+1]+70&&q[j]>q[j+2]+70)r++;if(q[j+1]>q[j]+40&&q[j+1]>q[j+2]+20)g++}return[r,g]")
+    g=ev("()=>{const v=D3.el.querySelector('.d3v').getBoundingClientRect(),b=[...D3.el.querySelectorAll('.d3f button')].map(x=>[x.textContent.replace(/[^A-Za-z ]/g,'').trim(),x.getBoundingClientRect().top-v.bottom,x.getBoundingClientRect().height,x.getAttribute('aria-selected'),getComputedStyle(x).borderColor]);return[b,D3.el.querySelector('.d3v').nextElementSibling.className]}")
+    chk(T('30 two tabs directly below the figure, Correct Form chosen first'),g[1]=='d3f' and [x[0] for x in g[0]]==['Correct Form','Incorrect Form'] and all(0<=x[1]<=16 and x[2]>=54 for x in g[0]) and [x[3] for x in g[0]]==['true','false'] and [x[4] for x in g[0]]==['rgb(3, 209, 115)','rgba(0, 0, 0, 0)'] and not pg.locator('.d3x').is_visible(),g)
+    ev("()=>{if(D3.play)d3Play()}");tab(1);wait(120);n1=[pg.locator('.d3x .chip').all_inner_texts(),pg.locator('.d3g').is_visible(),st()['playing']];settle();s1=st();f0=s1['frame'];wait(300);shot('7-incorrect');f1=st()['frame'];c1=ev(COL)
+    chk(T('31 Incorrect Form lists the mistakes and plays the first one'),n1==[['Elbows flare out','Only half of the way down','Hips come off the bench'],False,True] and s1['mistake']=='flare' and s1['wrong'] and s1['weights']=={'flare':1} and f0!=f1,[n1,s1,f1])
+    chk(T('32 the body region is red and named'),c1[0]>60 and c1[1]<c1[0]*.2 and ev("()=>getComputedStyle(D3.el.querySelectorAll('.d3f button')[1]).borderColor")=='rgb(255, 90, 77)' and 'elbows' in ws() and 'Elbows flare out' in ws(),[c1,ws()])
+    pg.locator('.d3x .chip').nth(2).click();settle();s2=st();t2=ws();ev("()=>{const h=D3.demo.inner;h.pause();h.seek(54)}");wait(80);bad=ev("()=>[...D3.demo.inner.loaded.skin.points]");tab(0);settle();s3=st();t3=ws();wait(60);good=ev("()=>[...D3.demo.inner.loaded.skin.points]");c3=ev(COL);shot('8-correct-same-place')
+    chk(T('33 another mistake can be chosen'),s2['mistake']=='hips' and s2['weights']=={'hips':1} and 'hips' in t2,[s2,t2])
+    chk(T('34 Correct Form shows the correct movement at the same place, marked green'),s3['mistake']=='hips' and not s3['wrong'] and s3['weights']=={'good':1} and c3[1]>60 and 'Green' in t3 and s3['frame']==54,[s3,c3,t3])
+    dm=max(abs(a-b) for a,b in zip(bad,good));chk(T('35 the figure really moves differently at the same moment'),dm>.03,dm)
+    tab(1);settle();chk(T('36 back to Incorrect Form keeps the chosen mistake'),st()['mistake']=='hips' and st()['wrong']);ev("()=>D3.demo.nudge(.6,0,1.3)");ev("()=>D3.demo.reset()");settle();y=ev("()=>{const i=D3.demo.inner,g=i.view(i.loaded.skin.clip.header.guides.hips);return Math.abs(i.controls.getDistance()-g.distance)}");chk(T('37 Reset view goes back to the marked place'),y<.02,y)
+    ev("()=>d3Mus(2)");chk(T('38 tapping the figure does not leave Incorrect Form'),st()['mistake']=='hips' and ev("()=>D3.mu")==0)
+    tab(0);settle();pg.locator('.d3g .chip').nth(2).click();settle();s4=st();chk(T('39 a muscle leaves the comparison and shows the whole movement'),s4['mistake']=='' and s4['muscle']==2 and ws()=='',[s4]);tab(1);tab(0);settle();tap('.d3z');settle();chk(T('40 Reset view in Correct Form shows the whole movement again'),st()['mistake']=='' and ws()=='',st());ev("()=>{d3Mus(0);if(!D3.play)d3Play()}")
     # close and memory
     ev("()=>{window._gl=D3.demo.inner.renderer.getContext();shClose()}");wait(330);chk(T('18 closing returns to the exercise page and frees the graphics memory'),ev("()=>D3===null&&_gl.isContextLost()&&SH.length==1&&!document.querySelector('.d3')"))
     shut();go('Squat');ev("()=>{window._gl=D3.demo.inner.renderer.getContext()}");pg.go_back();wait(400);chk(T('19 the phone Back closes it'),ev("()=>D3===null&&_gl.isContextLost()&&!SH.length"));shut()
@@ -104,8 +127,8 @@ def app(b,base,kind):
     ctx.route('**/clips/pendlay-row-male.bin',lambda r:r.abort());f=go('Pendlay Row');shot('5-failed')
     vis=pg.locator('.d3p').is_visible() and 'could not be loaded' in pg.locator('.d3s').inner_text();ctx.unroute('**/clips/pendlay-row-male.bin');tap('.d3s button');pg.wait_for_function(ON,timeout=60000)
     chk(T('23 a failed download shows the thumbnail, and Try again works'),f=='err' and vis and ev("()=>D3.st")=='on')
-    ev("()=>D3.demo.inner.renderer.forceContextLoss()");wait(300);x=ev("()=>D3.st");tap('.d3s button');pg.wait_for_function(ON,timeout=60000);chk(T('24 lost graphics memory shows the thumbnail, and Try again works'),x=='err' and ev("()=>D3.st")=='on');shut()
-    pg.set_viewport_size({'width':320,'height':568});go('Deadlift');wait(300);shot('6-small');w=ev("()=>{const s=SH.at(-1).querySelector('.sb');return[s.scrollWidth-s.clientWidth,...[...D3.el.querySelectorAll('button')].map(b=>b.getBoundingClientRect()).filter(r=>r.height<44||r.right>320).map(r=>r.height)]}");chk(T('25 320 px wide: nothing is cut off, every button is at least 44 px high'),w==[0],w);pg.set_viewport_size({'width':390,'height':844});shut()
+    ev("()=>d3Miss('swing')");ev("()=>D3.demo.inner.renderer.forceContextLoss()");wait(300);x=ev("()=>D3.st");tap('.d3s button');pg.wait_for_function(ON,timeout=60000);chk(T('24 lost graphics memory shows the thumbnail, and Try again works'),x=='err' and ev("()=>D3.st")=='on');chk(T('24b the chosen mistake is shown again after that'),st()['mistake']=='swing' and st()['wrong']);shut()
+    pg.set_viewport_size({'width':320,'height':568});go('Deadlift');ev("()=>d3Form(1)");wait(300);shot('6-small');w=ev("()=>{const s=SH.at(-1).querySelector('.sb');return[s.scrollWidth-s.clientWidth,...[...D3.el.querySelectorAll('button')].filter(b=>b.offsetParent).map(b=>b.getBoundingClientRect()).filter(r=>r.height<44||r.right>320).map(r=>r.height)]}");chk(T('25 320 px wide: nothing is cut off, every button is at least 44 px high'),w==[0],w);pg.set_viewport_size({'width':390,'height':844});shut()
     chk(T('26 no workout, exercise, setting or stored value changed; muscles and recovery are the same'),ev(STORE)==before and ev(MUS)==mus0)
     chk(T('27 no page error'),errs==[],errs)
     ctx.close()
@@ -117,10 +140,19 @@ def other(b,base):
     for name,html,want in(('G3 an approved motion shows without the review note, everything else stays off',APPROVED,True),('G4 the switch D3ON turns approved motions off',APPROVED.replace('const D3ON=1,','const D3ON=0,'),False)):
         ctx=b.new_context(viewport={'width':390,'height':844});ctx.route('**/index.html',(lambda h:lambda r:r.fulfill(status=200,content_type='text/html; charset=utf-8',body=h))(html));pg=ctx.new_page();pg.goto(base+'index.html');pg.wait_for_timeout(900)
         r=pg.evaluate("([n])=>{const a=d3Find(n,'');return[!!a,!!a&&!a.rv,!!d3Find('Squat','')]}",[m0['name']]);chk(name,r==[want,want,False],r);ctx.close()
+    ctx=b.new_context(viewport={'width':390,'height':844});ctx.route('**/index.html',lambda r:r.fulfill(status=200,content_type='text/html; charset=utf-8',body=MISTAKE));pg=ctx.new_page();pg.goto(base+'index.html');pg.wait_for_timeout(900);pg.evaluate("n=>d3Open(n,'')",m0['name']);pg.wait_for_function(ON,timeout=60000)
+    r=[pg.locator('.d3f button').count(),pg.locator('.d3x .chip').all_text_contents(),pg.locator('.d3r').count()];chk('G5 production with one approved mistake shows only that one',r==[2,['Back rounds'],0],r);ctx.close()
+    ctx=b.new_context(viewport={'width':390,'height':844});ctx.route('**/index.html',lambda r:r.fulfill(status=200,content_type='text/html; charset=utf-8',body=APPROVED));pg=ctx.new_page();pg.goto(base+'index.html');pg.wait_for_timeout(900);pg.evaluate("n=>d3Open(n,'')",m0['name']);pg.wait_for_function(ON,timeout=60000)
+    r=[pg.locator('.d3f').count(),pg.evaluate("()=>{d3Miss('back');d3Form(1);return D3.demo.state.wrong}")];chk('G6 production without an approved mistake shows the correct form only',r==[0,False],r);ctx.close()
 def every(b,base):
     ctx,pg,errs=open_app(b,base,'coach');pg.evaluate("t=>{window.TL_D3_REVIEW=JSON.parse(t)}",REV)
-    r=pg.evaluate("""async L=>{const bad=[];for(const[n,v]of L){d3Open(n,v);for(let j=0;j<600&&D3.st=='load';j++)await new Promise(r=>setTimeout(r,20));if(D3.st!='on'||!D3.demo.state.frames)bad.push([n,v,D3.st]);shClose();await new Promise(r=>setTimeout(r,20))}return bad}""",[[m['name'],m['variation']] for m in C['motions']])
-    chk('A1 every candidate loads and draws',r==[] and errs==[],[r,errs]);ctx.close()
+    r=pg.evaluate("""async L=>{const bad=[];for(const[n,v]of L){d3Open(n,v);for(let j=0;j<600&&D3.st=='load';j++)await new Promise(r=>setTimeout(r,20));if(D3.st!='on'||!D3.demo.state.frames)bad.push([n,v,D3.st]);
+      else{const k=D3.demo.inner,s=k.loaded.skin,N=k.frames;k.pause();if(D3.a.mi.length!=L.find(x=>x[0]==n&&x[1]==v)[2])bad.push([n,v,'mistakes missing']);
+        for(const[id,,rg]of D3.a.mi){let d=0;for(let f=0;f<N;f+=4){s.pose(f,{good:1});const g=s.points.slice();s.pose(f,{[id]:1});for(let i=0;i<g.length;i++)d=Math.max(d,Math.abs(g[i]-s.points[i]))}
+          const fast=id=='tempo'&&s.rushes;if(d<.015&&!fast)bad.push([n,v,id,d]);window._d=(window._d||[]);_d.push([n,v,id,+d.toFixed(3),fast]);d3Miss(id);const p=k.body||k.loaded.body;const a=p.getAttribute('paint').array;let m=0;for(const x of a)m=Math.max(m,x);if(m<.5||k.paint.tint.value.getHex()!=0xff2417)bad.push([n,v,id,'no mark',m])}}
+      shClose();await new Promise(r=>setTimeout(r,20))}return bad}""",[[m['name'],m['variation'],len(m['mistakes'])] for m in C['motions']])
+    D=pg.evaluate('()=>_d');print('mistakes played:',len(D),'smallest movement:',sorted((x for x in D if not x[4]),key=lambda x:x[3])[:4],'double speed only:',[x[:3] for x in D if x[4]])
+    chk('A1 every candidate loads and draws, and each of its mistakes moves differently and is marked red',r==[] and errs==[],[r,errs]);ctx.close()
 srv,base=serve();only=os.environ.get('TL_APP')
 with sync_playwright() as p:
     exe=os.environ.get('TL_CHROMIUM');b=p.chromium.launch(args=GL,**({'executable_path':exe} if exe else {}))

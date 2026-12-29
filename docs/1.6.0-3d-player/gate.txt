@@ -17,6 +17,14 @@ Full regression, 71 suites, 3,515 checks: 3,514 passed, 1 failed. The failure wa
 That change was taken back. Then run again on the files above: 20 suites, 1,036 checks, 0 failed (latgrip160, demo3d160, consolidation144, exercise_merge_ui, lib12, lib121, lib121_roundtrip, lib122, lib122_sync, lib122_isolation, lib123 to lib127, phase22, p2pub, p5auto, holds147, data_safety).
 The other 51 suites ran before imMerge was put back and were not repeated. node --test on the 3 .test.mjs files: 8 passed, 0 failed.
 
+Correct Form / Incorrect Form tabs, 2026-12-29, later
+index.html 03356703e263ef812250fbc419adc8d0bca13bc67cfb32213380273680bcb6d8
+client/app.html 44f7480fa5b8f4be279800c473e08783a39ef6c18bfcd32b4f229d66956b3045
+player.js 48a758a027b3e1c0d13ae3d86905ab329db0dee33bbd510f57f23ca392be3c03
+demo3d160_test: 96 checks, 0 failed (run in three parts). All 69 mistakes were played: 67 move differently from the correct form (smallest 5 cm), 2 are the same movement at double speed; every marked region is painted.
+latgrip160, isolation_audit, guard_selftest, holds147, libvar143, media_manifest: 141 checks, 0 failed.
+The full regression was not repeated for this step (only the 3D block of the app files changed); it is due when ChatGPT's corrections are in. WebKit not repeated.
+
 Not run: real iPhone, iOS Safari, Android, VoiceOver, live Supabase, Windows.
 
   acct_test                  PASS     38 passed   0 failed  (expected 38)  131s

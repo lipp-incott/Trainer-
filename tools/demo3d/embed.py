@@ -3,7 +3,8 @@
   python3 tools/demo3d/embed.py --check    fail if index.html is not up to date
   python3 tools/demo3d/embed.py --hashes   the value a review of each candidate is pinned to
   python3 tools/demo3d/embed.py --review   print the table of ALL candidates, for a review copy (window.TL_D3_REVIEW). Never goes into index.html.
-An approval counts only with a coach, the owner's approval and the exact files that were reviewed: motion, body, skin, equipment and player."""
+An approval counts only with a coach, the owner's approval and the exact files that were reviewed: motion, body, skin, equipment and player.
+Common mistakes need their own approval: "mistakes":{"flare":"Elbows flare out"} in the same row. Without it only the correct form is shown."""
 import hashlib,json,re,struct,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];APP=ROOT/'index.html'
@@ -28,7 +29,10 @@ def table(rows):
         if x['id']!=m['id'] or m['variation'] in x['v']:sys.exit('Listed twice: %s %s'%key(m))
         if m['id'] not in ids:sys.exit('Unknown exercise id: '+m['id'])
         if len(files(m['motion'])[0]['counts'])!=len(m['muscles'])+1:sys.exit('Muscles do not fit the motion: '+m['motion'])
-        x['v'][m['variation']]={'m':m['motion'],'mu':m['muscles']}
+        g=files(m['motion'])[0].get('guides') or {}
+        for i,l,w in m.get('mistakes',[]):
+            if i not in g or not l.strip() or not re.fullmatch('[a-z]+',i+w):sys.exit('Mistake does not fit the motion: %s %s'%(m['motion'],i))
+        x['v'][m['variation']]={'m':m['motion'],'mu':m['muscles'],**({'mi':m['mistakes']} if m.get('mistakes') else {})}
     return T
 def main(a):
     if '--hashes' in a:
@@ -41,7 +45,11 @@ def main(a):
         if not m:sys.exit('Approval without a candidate: %s'%r)
         if not str(r.get('coach') or '').strip() or not str(r.get('owner') or '').strip():sys.exit('Approval without coach and owner: %s'%r)
         if r.get('sha256')!=digest(m['motion']):sys.exit('The files changed after the review: '+m['motion'])
-        ok.append(m)
+        # Every mistake is approved on its own, by id and the exact words the person reads. None listed: the correct form only.
+        mi=r.get('mistakes') or {};have={x[0]:x[1] for x in m.get('mistakes',[])}
+        for i,l in mi.items():
+            if have.get(i)!=l:sys.exit('Approval of an unknown or reworded mistake: %s %s'%(m['motion'],i))
+        ok.append({**m,'mistakes':[x for x in m.get('mistakes',[]) if x[0] in mi]})
     line='const D3ON=%d,D3V=%s,D3B=%s,D3AC=\'#f2503a\',D3N=%d,D3T=%s;'%(ON,json.dumps(C['snapshot']),json.dumps(SEX),len(ok),json.dumps(table(ok),ensure_ascii=False,separators=(',',':')))
     block=(HERE/'app.js').read_text(encoding='utf-8').replace('/*D3T*/',line,1)
     s=open(APP,encoding='utf-8',newline='').read()

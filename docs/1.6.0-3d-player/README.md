@@ -14,7 +14,8 @@ Nothing yet. No motion is approved, so both apps look and behave like 1.5.0. Wit
 - **Loading**: nothing at start. After a tap only the files of that motion, all from our own address under media/demo3d/v1-61230a8/. Normal browser cache, no other storage. A changed file needs a new folder name (`snapshot`) once a version is public.
 - **One figure at a time**: closing, phone Back or leaving the page gives the graphics memory back; in the background it pauses; reduced motion starts paused.
 - **Nothing is stored or changed**: workouts, names, ids, variations, thumbnails, `mus()` and the Recovery Heat Map are not touched.
-- Upstream's "common mistakes" are not shown.
+- **Correct Form / Incorrect Form**: two tabs directly below the figure. Incorrect Form lists the common mistakes TalktoFit ships for that motion (69 for the 23 motions), plays the chosen one and marks its body region red. Back in Correct Form the same place is green at the same moment; a muscle, Reset view or a second tap on Correct Form shows the whole movement again. The mistakes are in the same motion files, so nothing more is downloaded. "Rushing the reps" (Seated Leg Curl, Spider Curl) is the correct movement at double speed, as upstream made it.
+- **Each mistake is approved on its own**: `"mistakes":{"flare":"Elbows flare out"}` in the approval row, id and exact words. A movement approved without mistakes shows no tabs. The review copy shows all of them.
 
 ## Files
 | File | Purpose |

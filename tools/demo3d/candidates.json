@@ -15,22 +15,15 @@
    "motion": "cossack-squat",
    "pilot": true,
    "muscles": [
-    [
-     "Adductors",
-     1.0
-    ],
-    [
-     "Quads",
-     0.9
-    ],
-    [
-     "Glutes",
-     0.85
-    ],
-    [
-     "Hamstrings",
-     0.35
-    ]
+    ["Adductors", 1.0],
+    ["Quads", 0.9],
+    ["Glutes", 0.85],
+    ["Hamstrings", 0.35]
+   ],
+   "mistakes": [
+    ["knees", "Knees cave in", "knees"],
+    ["back", "Back rounds", "back"],
+    ["half", "Not deep enough", "hips"]
    ]
   },
   {
@@ -40,22 +33,15 @@
    "motion": "copenhagen-plank",
    "pilot": true,
    "muscles": [
-    [
-     "Adductors",
-     1.0
-    ],
-    [
-     "Obliques",
-     0.8
-    ],
-    [
-     "Core",
-     0.7
-    ],
-    [
-     "Glutes",
-     0.3
-    ]
+    ["Adductors", 1.0],
+    ["Obliques", 0.8],
+    ["Core", 0.7],
+    ["Glutes", 0.3]
+   ],
+   "mistakes": [
+    ["sag", "Hips drop", "hips"],
+    ["roll", "Chest rolls forward", "torso"],
+    ["neck", "Head drops forward", "neck"]
    ]
   },
   {
@@ -65,30 +51,17 @@
    "motion": "pendlay-row",
    "pilot": true,
    "muscles": [
-    [
-     "Upper Back",
-     1.0
-    ],
-    [
-     "Lats",
-     0.9
-    ],
-    [
-     "Rear Delts",
-     0.6
-    ],
-    [
-     "Biceps",
-     0.6
-    ],
-    [
-     "Traps",
-     0.5
-    ],
-    [
-     "Lower Back",
-     0.4
-    ]
+    ["Upper Back", 1.0],
+    ["Lats", 0.9],
+    ["Rear Delts", 0.6],
+    ["Biceps", 0.6],
+    ["Traps", 0.5],
+    ["Lower Back", 0.4]
+   ],
+   "mistakes": [
+    ["back", "Back rounds", "back"],
+    ["swing", "Body jerks up", "back"],
+    ["half", "Elbows stop too early", "elbows"]
    ]
   },
   {
@@ -98,18 +71,14 @@
    "motion": "barbell-bench-press",
    "pilot": false,
    "muscles": [
-    [
-     "Chest",
-     1.0
-    ],
-    [
-     "Front Delts",
-     0.6
-    ],
-    [
-     "Triceps",
-     0.6
-    ]
+    ["Chest", 1.0],
+    ["Front Delts", 0.6],
+    ["Triceps", 0.6]
+   ],
+   "mistakes": [
+    ["flare", "Elbows flare out", "elbows"],
+    ["half", "Only half of the way down", "chest"],
+    ["hips", "Hips come off the bench", "hips"]
    ]
   },
   {
@@ -119,30 +88,17 @@
    "motion": "lat-pulldown",
    "pilot": false,
    "muscles": [
-    [
-     "Lats",
-     1.0
-    ],
-    [
-     "Upper Back",
-     0.7
-    ],
-    [
-     "Biceps",
-     0.6
-    ],
-    [
-     "Rear Delts",
-     0.4
-    ],
-    [
-     "Forearms",
-     0.4
-    ],
-    [
-     "Traps",
-     0.3
-    ]
+    ["Lats", 1.0],
+    ["Upper Back", 0.7],
+    ["Biceps", 0.6],
+    ["Rear Delts", 0.4],
+    ["Forearms", 0.4],
+    ["Traps", 0.3]
+   ],
+   "mistakes": [
+    ["swing", "Leaning far back", "back"],
+    ["half", "Bar stops too high", "elbows"],
+    ["shrug", "Shoulders creep up to the ears", "shoulders"]
    ]
   },
   {
@@ -152,34 +108,18 @@
    "motion": "barbell-deadlift",
    "pilot": true,
    "muscles": [
-    [
-     "Glutes",
-     1.0
-    ],
-    [
-     "Hamstrings",
-     0.9
-    ],
-    [
-     "Lower Back",
-     0.75
-    ],
-    [
-     "Quads",
-     0.6
-    ],
-    [
-     "Upper Back",
-     0.45
-    ],
-    [
-     "Traps",
-     0.4
-    ],
-    [
-     "Forearms",
-     0.4
-    ]
+    ["Glutes", 1.0],
+    ["Hamstrings", 0.9],
+    ["Lower Back", 0.75],
+    ["Quads", 0.6],
+    ["Upper Back", 0.45],
+    ["Traps", 0.4],
+    ["Forearms", 0.4]
+   ],
+   "mistakes": [
+    ["back", "Back rounds", "back"],
+    ["squat", "Hips start too low", "hips"],
+    ["over", "Leaning back at the top", "back"]
    ]
   },
   {
@@ -189,18 +129,14 @@
    "motion": "dumbbell-bench-press",
    "pilot": true,
    "muscles": [
-    [
-     "Chest",
-     1.0
-    ],
-    [
-     "Front Delts",
-     0.6
-    ],
-    [
-     "Triceps",
-     0.6
-    ]
+    ["Chest", 1.0],
+    ["Front Delts", 0.6],
+    ["Triceps", 0.6]
+   ],
+   "mistakes": [
+    ["flare", "Elbows flare out", "elbows"],
+    ["half", "Only half of the way down", "chest"],
+    ["hips", "Hips come off the bench", "hips"]
    ]
   },
   {
@@ -210,14 +146,13 @@
    "motion": "seated-leg-curl",
    "pilot": true,
    "muscles": [
-    [
-     "Hamstrings",
-     1.0
-    ],
-    [
-     "Calves",
-     0.3
-    ]
+    ["Hamstrings", 1.0],
+    ["Calves", 0.3]
+   ],
+   "mistakes": [
+    ["half", "Only half of the way", "knees"],
+    ["lean", "Body leans forward to help", "torso"],
+    ["tempo", "Rushing the reps", "torso"]
    ]
   },
   {
@@ -227,18 +162,14 @@
    "motion": "barbell-close-grip-bench-press",
    "pilot": false,
    "muscles": [
-    [
-     "Triceps",
-     1.0
-    ],
-    [
-     "Chest",
-     0.7
-    ],
-    [
-     "Front Delts",
-     0.5
-    ]
+    ["Triceps", 1.0],
+    ["Chest", 0.7],
+    ["Front Delts", 0.5]
+   ],
+   "mistakes": [
+    ["flare", "Elbows flare out", "elbows"],
+    ["half", "Only half of the way down", "chest"],
+    ["hips", "Hips come off the bench", "hips"]
    ]
   },
   {
@@ -248,18 +179,14 @@
    "motion": "wide-grip-barbell-bench-press",
    "pilot": false,
    "muscles": [
-    [
-     "Chest",
-     1.0
-    ],
-    [
-     "Front Delts",
-     0.6
-    ],
-    [
-     "Triceps",
-     0.4
-    ]
+    ["Chest", 1.0],
+    ["Front Delts", 0.6],
+    ["Triceps", 0.4]
+   ],
+   "mistakes": [
+    ["flare", "Elbows flare out", "elbows"],
+    ["half", "Only half of the way down", "chest"],
+    ["hips", "Hips come off the bench", "hips"]
    ]
   },
   {
@@ -269,34 +196,18 @@
    "motion": "deficit-deadlift",
    "pilot": false,
    "muscles": [
-    [
-     "Glutes",
-     1.0
-    ],
-    [
-     "Hamstrings",
-     0.9
-    ],
-    [
-     "Lower Back",
-     0.75
-    ],
-    [
-     "Quads",
-     0.6
-    ],
-    [
-     "Upper Back",
-     0.45
-    ],
-    [
-     "Traps",
-     0.4
-    ],
-    [
-     "Forearms",
-     0.4
-    ]
+    ["Glutes", 1.0],
+    ["Hamstrings", 0.9],
+    ["Lower Back", 0.75],
+    ["Quads", 0.6],
+    ["Upper Back", 0.45],
+    ["Traps", 0.4],
+    ["Forearms", 0.4]
+   ],
+   "mistakes": [
+    ["back", "Back rounds", "back"],
+    ["squat", "Hips start too low", "hips"],
+    ["over", "Leaning back at the top", "back"]
    ]
   },
   {
@@ -306,18 +217,14 @@
    "motion": "neutral-grip-dumbbell-bench-press",
    "pilot": false,
    "muscles": [
-    [
-     "Chest",
-     1.0
-    ],
-    [
-     "Triceps",
-     0.8
-    ],
-    [
-     "Front Delts",
-     0.6
-    ]
+    ["Chest", 1.0],
+    ["Triceps", 0.8],
+    ["Front Delts", 0.6]
+   ],
+   "mistakes": [
+    ["flare", "Elbows flare out", "elbows"],
+    ["half", "Only half of the way down", "chest"],
+    ["hips", "Hips come off the bench", "hips"]
    ]
   },
   {
@@ -327,26 +234,16 @@
    "motion": "wide-grip-lat-pulldown",
    "pilot": false,
    "muscles": [
-    [
-     "Lats",
-     1.0
-    ],
-    [
-     "Upper Back",
-     0.9
-    ],
-    [
-     "Rear Delts",
-     0.5
-    ],
-    [
-     "Biceps",
-     0.5
-    ],
-    [
-     "Traps",
-     0.3
-    ]
+    ["Lats", 1.0],
+    ["Upper Back", 0.9],
+    ["Rear Delts", 0.5],
+    ["Biceps", 0.5],
+    ["Traps", 0.3]
+   ],
+   "mistakes": [
+    ["swing", "Leaning far back", "back"],
+    ["half", "Bar stops too high", "elbows"],
+    ["shrug", "Shoulders creep up to the ears", "shoulders"]
    ]
   },
   {
@@ -356,22 +253,15 @@
    "motion": "neutral-grip-lat-pulldown",
    "pilot": false,
    "muscles": [
-    [
-     "Lats",
-     1.0
-    ],
-    [
-     "Biceps",
-     0.7
-    ],
-    [
-     "Upper Back",
-     0.8
-    ],
-    [
-     "Forearms",
-     0.4
-    ]
+    ["Lats", 1.0],
+    ["Biceps", 0.7],
+    ["Upper Back", 0.8],
+    ["Forearms", 0.4]
+   ],
+   "mistakes": [
+    ["swing", "Leaning far back", "back"],
+    ["half", "Hands stop too high", "elbows"],
+    ["shrug", "Shoulders creep up to the ears", "shoulders"]
    ]
   },
   {
@@ -381,14 +271,13 @@
    "motion": "barbell-curl",
    "pilot": true,
    "muscles": [
-    [
-     "Biceps",
-     1.0
-    ],
-    [
-     "Forearms",
-     0.5
-    ]
+    ["Biceps", 1.0],
+    ["Forearms", 0.5]
+   ],
+   "mistakes": [
+    ["swing", "Body swings to help", "back"],
+    ["drift", "Elbows drift forward", "elbows"],
+    ["wrists", "Wrists bend back", "wrists"]
    ]
   },
   {
@@ -398,22 +287,15 @@
    "motion": "bodyweight-squat",
    "pilot": true,
    "muscles": [
-    [
-     "Quads",
-     1.0
-    ],
-    [
-     "Glutes",
-     0.85
-    ],
-    [
-     "Adductors",
-     0.5
-    ],
-    [
-     "Hamstrings",
-     0.35
-    ]
+    ["Quads", 1.0],
+    ["Glutes", 0.85],
+    ["Adductors", 0.5],
+    ["Hamstrings", 0.35]
+   ],
+   "mistakes": [
+    ["knees", "Knees cave in", "knees"],
+    ["heels", "Heels come off the floor", "feet"],
+    ["back", "Back rounds", "back"]
    ]
   },
   {
@@ -423,14 +305,13 @@
    "motion": "ez-bar-curl",
    "pilot": true,
    "muscles": [
-    [
-     "Biceps",
-     1.0
-    ],
-    [
-     "Forearms",
-     0.5
-    ]
+    ["Biceps", 1.0],
+    ["Forearms", 0.5]
+   ],
+   "mistakes": [
+    ["swing", "Body swings to help", "back"],
+    ["drift", "Elbows drift forward", "elbows"],
+    ["wrists", "Wrists bend back", "wrists"]
    ]
   },
   {
@@ -440,26 +321,16 @@
    "motion": "inverted-row",
    "pilot": true,
    "muscles": [
-    [
-     "Upper Back",
-     1.0
-    ],
-    [
-     "Lats",
-     0.8
-    ],
-    [
-     "Rear Delts",
-     0.7
-    ],
-    [
-     "Biceps",
-     0.6
-    ],
-    [
-     "Core",
-     0.4
-    ]
+    ["Upper Back", 1.0],
+    ["Lats", 0.8],
+    ["Rear Delts", 0.7],
+    ["Biceps", 0.6],
+    ["Core", 0.4]
+   ],
+   "mistakes": [
+    ["sag", "Hips sag", "hips"],
+    ["half", "Chest stays far from the bar", "chest"],
+    ["neck", "Head drops forward", "neck"]
    ]
   },
   {
@@ -469,14 +340,13 @@
    "motion": "seated-dumbbell-curl",
    "pilot": true,
    "muscles": [
-    [
-     "Biceps",
-     1.0
-    ],
-    [
-     "Forearms",
-     0.5
-    ]
+    ["Biceps", 1.0],
+    ["Forearms", 0.5]
+   ],
+   "mistakes": [
+    ["half", "Only half of the way", "elbows"],
+    ["drift", "Elbows drift forward", "elbows"],
+    ["wrists", "Wrists bend back", "wrists"]
    ]
   },
   {
@@ -486,18 +356,14 @@
    "motion": "smith-machine-bench-press",
    "pilot": true,
    "muscles": [
-    [
-     "Chest",
-     1.0
-    ],
-    [
-     "Front Delts",
-     0.6
-    ],
-    [
-     "Triceps",
-     0.6
-    ]
+    ["Chest", 1.0],
+    ["Front Delts", 0.6],
+    ["Triceps", 0.6]
+   ],
+   "mistakes": [
+    ["flare", "Elbows flare out", "elbows"],
+    ["half", "Only half of the way down", "chest"],
+    ["hips", "Hips come off the bench", "hips"]
    ]
   },
   {
@@ -507,14 +373,13 @@
    "motion": "spider-curl",
    "pilot": true,
    "muscles": [
-    [
-     "Biceps",
-     1.0
-    ],
-    [
-     "Forearms",
-     0.5
-    ]
+    ["Biceps", 1.0],
+    ["Forearms", 0.5]
+   ],
+   "mistakes": [
+    ["half", "Only half of the way", "elbows"],
+    ["wrists", "Wrists bend back", "wrists"],
+    ["tempo", "Rushing the reps", "torso"]
    ]
   },
   {
@@ -524,30 +389,17 @@
    "motion": "trap-bar-deadlift",
    "pilot": true,
    "muscles": [
-    [
-     "Quads",
-     1.0
-    ],
-    [
-     "Glutes",
-     0.95
-    ],
-    [
-     "Hamstrings",
-     0.6
-    ],
-    [
-     "Traps",
-     0.5
-    ],
-    [
-     "Lower Back",
-     0.5
-    ],
-    [
-     "Forearms",
-     0.4
-    ]
+    ["Quads", 1.0],
+    ["Glutes", 0.95],
+    ["Hamstrings", 0.6],
+    ["Traps", 0.5],
+    ["Lower Back", 0.5],
+    ["Forearms", 0.4]
+   ],
+   "mistakes": [
+    ["back", "Back rounds", "back"],
+    ["squat", "Hips start too low", "hips"],
+    ["over", "Leaning back at the top", "back"]
    ]
   },
   {
@@ -557,26 +409,16 @@
    "motion": "barbell-squat",
    "pilot": true,
    "muscles": [
-    [
-     "Quads",
-     1.0
-    ],
-    [
-     "Glutes",
-     0.9
-    ],
-    [
-     "Adductors",
-     0.5
-    ],
-    [
-     "Lower Back",
-     0.4
-    ],
-    [
-     "Hamstrings",
-     0.35
-    ]
+    ["Quads", 1.0],
+    ["Glutes", 0.9],
+    ["Adductors", 0.5],
+    ["Lower Back", 0.4],
+    ["Hamstrings", 0.35]
+   ],
+   "mistakes": [
+    ["knees", "Knees cave in", "knees"],
+    ["lean", "Chest falls forward", "torso"],
+    ["half", "Squat is too shallow", "hips"]
    ]
   }
  ],
