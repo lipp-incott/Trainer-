@@ -2,6 +2,14 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## 1.5.0 smart exercise search (not released)
+
+- One search engine for Add, Replace, program builder, Exercise Library, Strength progression, import choice and the merge lists, in both apps. It understands gym short words (db, rdl, ohp), any word order, unfinished words, small spelling errors, other names, variations and equipment, and puts the best match first whatever is a favorite or logged most.
+- A variation named in the search is shown on the row and taken over when the row is selected; it can be changed in Review.
+- With a text the picker shows one ranked list. "Add as a new exercise" is left out when the text already names an exercise. Built-in exercises that read the same show once.
+- A deleted custom exercise is no longer offered in the client app before a restart.
+- Works on the device only and stores nothing. No SQL. Exercise IDs, names, history, records and programs are unchanged. Decision D-043.
+
 ## 1.4.9 exercise search (2026-12-25)
 
 - Exercise search (add to a workout, program day or replace), both apps: the category row, the muscle and equipment menus and the All exercises / Selected tabs are gone. A filter button beside the search field opens a Filters sheet with the same choices, Reset and Apply Filters; muscle group and equipment each open a list inside the sheet. Closing the sheet (small X, swipe down or a tap outside) without Apply changes nothing.

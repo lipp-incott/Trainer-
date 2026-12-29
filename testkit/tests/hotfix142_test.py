@@ -49,14 +49,14 @@ with sync_playwright() as p:
         # ---- picker
         ev("axResume('%s')"%cid);W(300);ev("pickS('now')");W(500)
         chk(K+'P0 workout fields keep their size',ev("(()=>{const i=document.querySelector('.axs input'),c=getComputedStyle(i);return i.offsetHeight==44&&c.fontSize=='17px'})()"))
-        pg.set_viewport_size({'width':390,'height':500});W(200);pg.fill('#pq','e');pg.focus('#pq');W(100);h1=ev("document.querySelector('.bd:last-of-type .sb').clientHeight");drag(200,420,200,250)
+        pg.set_viewport_size({'width':390,'height':500});W(200);pg.fill('#pq','s');pg.focus('#pq');W(100);h1=ev("document.querySelector('.bd:last-of-type .sb').clientHeight");drag(200,420,200,250)
         pg.set_viewport_size({'width':390,'height':844});W(450);s=ev("(()=>{const x=g('pl').closest('.sb');return[x.scrollTop,x.clientHeight,g('pq').value]})()")
-        chk(K+'P1 scrolling the results puts the keyboard away; text and position stay; the list grows',not foc() and s[0]>60 and s[2]=='e' and s[1]>h1+300,[foc(),s,h1])
+        chk(K+'P1 scrolling the results puts the keyboard away; text and position stay; the list grows',not foc() and s[0]>60 and s[2]=='s' and s[1]>h1+300,[foc(),s,h1])
         pg.focus('#pq');P="(i=>{const r=[...document.querySelectorAll('.pkr')].filter(e=>e.getBoundingClientRect().top>300)[i].getBoundingClientRect();return[r.left,r.top,r.width,r.height]})"
         sc=ev("g('pl').closest('.sb').scrollTop");r=ev(P+'(0)');tap(r[0]+3,r[1]+4);a=ev('PSEL.length');f1=foc();r=ev(P+'(1)');tap(r[0]+r[2]-8,r[1]+r[3]/2);r=ev(P+'(2)');tap(r[0]+r[2]*.5,r[1]+r[3]-3)
         chk(K+'P2 corner, check box and text side of a row all select; keyboard away; three selected; position kept',a==1 and not f1 and ev('PSEL.length')==3 and abs(ev("g('pl').closest('.sb').scrollTop")-sc)<2,[a,f1,ev('PSEL')])
         S0=ev('PSEL.slice()');q=ev("(()=>{const r=[...document.querySelectorAll('.pkr .stb')].filter(e=>e.getBoundingClientRect().top>300)[3].getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width,r.height]})()");f0=ev('FAV().length');tap(q[0],q[1])
-        chk(K+'P3 the star only marks a favourite: selection and search text stay, 44 px',ev('FAV().length')==f0+1 and ev('PSEL.slice()')==S0 and ev("g('pq').value")=='e' and q[2]>=44 and q[3]>=44,[q,ev('PSEL')])
+        chk(K+'P3 the star only marks a favourite: selection and search text stay, 44 px',ev('FAV().length')==f0+1 and ev('PSEL.slice()')==S0 and ev("g('pq').value")=='s' and q[2]>=44 and q[3]>=44,[q,ev('PSEL')])
         pg.focus('#pq');pg.keyboard.type(' ');W(80);chk(K+'P4 typing keeps the keyboard',foc())
         z=ev("(()=>{const f=(s,p)=>getComputedStyle(document.querySelector(s))[p];return[f('.pkr .tx','width'),f('.pki b','fontSize'),f('.pki .m','fontSize'),f('.pkr','paddingTop'),f('#pq','fontSize'),f('.hd2','fontSize'),Math.min(...[...document.querySelectorAll('.pkr,.axpk button,.axpk select')].filter(e=>e.offsetHeight).map(e=>e.offsetHeight))]})()")
         chk(K+'P5 sizes: picture 64 with padding 4 [1.4.8, owner], name 15 to 13.5, detail 12 to 10.8, title 18 to 16; search field 16; every target 44 or more',z[:6]==['64px','13.5px','10.8px','4px','16px','16px'] and z[6]>=44,z)
