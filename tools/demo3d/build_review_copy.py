@@ -11,9 +11,11 @@ HEAD="""<meta http-equiv="Content-Security-Policy" content="connect-src 'self' d
 <script>
 if(/github\\.io$/.test(location.hostname)){document.write('<p>This review copy does not run on the live address.</p>');window.stop();throw new Error('stopped')}
 window.TL_D3_REVIEW=%s;
-(()=>{const real=window.fetch.bind(window),J=(s,b)=>new Response(b===undefined?null:JSON.stringify(b),{status:s,headers:{'content-type':'application/json'}}),D={};
+(()=>{const real=window.fetch.bind(window),K='review_docs',J=(s,b)=>new Response(b===undefined?null:JSON.stringify(b),{status:s,headers:{'content-type':'application/json'}}),get=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}};
 window.fetch=async(u,o)=>{u=String(u&&u.url||u);if(!u.startsWith('https://preview.invalid'))return real(u,o);const m=(o&&o.method)||'GET';
- if(u.includes('/rest/v1/tl_docs')){if(m=='GET')return J(200,Object.values(D));if(m=='POST'){[].concat(JSON.parse(o.body)).forEach(d=>D[d.kind+'/'+d.id]=d);return J(201,[])}return J(200,[])}
+ if(u.includes('/rest/v1/tl_docs')){const q=new URL(u).searchParams,s=get(),eq=k=>(q.get(k)||'').replace(/^eq\\./,''),L=Object.values(s).filter(d=>['kind','id','updated_at'].every(k=>!q.get(k)||!/^eq\\./.test(q.get(k))||d[k]==eq(k)));
+  if(m=='GET')return J(200,L);if(m=='DELETE'){L.forEach(d=>delete s[d.kind+'/'+d.id]);localStorage.setItem(K,JSON.stringify(s));return J(200,L)}
+  const B=[].concat(JSON.parse(o.body)),out=m=='PATCH'?L.map(d=>Object.assign(d,B[0])):B.map(d=>s[d.kind+'/'+d.id]=Object.assign(s[d.kind+'/'+d.id]||{},d));localStorage.setItem(K,JSON.stringify(s));return J(m=='POST'?201:200,out)}
  if(u.includes('/rest/v1/client_links'))return J(200,[]);return J(404,{message:'Review copy: not connected'})};
 %s})();
 </script>
