@@ -6,7 +6,7 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 
 - New users only: the rest timer and the effort question (RIR) start switched off. After the first logged set a one-time question offers both. Established users keep everything as it is.
 - Guided tour for new users, separate for coach and client app, optional, resumable and repeatable in Settings, Help. Examples in it are never saved. Decision D-044.
-- Switching the timer or the effort question on now also reaches the other devices of the account. Signing in to another account on an empty device no longer keeps the previous account's settings.
+- Switching the timer or the effort question on or off now also reaches the other devices of the account; if both changed it, the later choice counts. Signing in to another account on an empty device no longer keeps the previous account's settings.
 - One search engine for Add, Replace, program builder, Exercise Library, Strength progression, import choice and the merge lists, in both apps. It understands gym short words (db, rdl, ohp), any word order, unfinished words, small spelling errors, other names, variations and equipment, and puts the best match first whatever is a favorite or logged most.
 - A variation named in the search is shown on the row and taken over when the row is selected; it can be changed in Review.
 - With a text the picker shows one ranked list. "Add as a new exercise" is left out when the text already names an exercise. Built-in exercises that read the same show once.

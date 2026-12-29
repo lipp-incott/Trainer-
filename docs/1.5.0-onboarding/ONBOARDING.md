@@ -19,11 +19,21 @@ New: `pref.rtNo` and `pref.rpeOff` are set to 1 (rest timer and effort question 
 
 ## State
 
-In the app's settings (`pref`), which already sync with the account: `obK` new account, `obL` provisional, `obTC`/`obTP` tour of the coach / client app, `obSC`/`obSP` first-set question in the coach / client app. Tour and question are independent of each other and of clients and workouts. When two devices differ, the furthest state counts (`obJoin`). Merging a backup does not bring in this state or the starting defaults of another account.
+In the app's settings (`pref`), which already sync with the account: `obK` new account, `obL` provisional, `obTC`/`obTP` tour of the coach / client app, `obSC`/`obSP` first-set question in the coach / client app. Tour and question are independent of each other and of clients and workouts. When two devices differ, the furthest state counts (`obJoin`). `obSC`/`obSP` only say that the question was shown, never what was answered. Merging a backup does not bring in this state or the starting defaults of another account.
+
+## Timer and effort choices on several devices
+
+`rtAt` and `rpeAt` hold when a person last switched the timer or the effort question (`rtSet`, `rpeSet`: Settings, More, or a switch turned on in the first-set question). Starting defaults have none, and neither has a question that was closed or a switch that was left alone. Per setting, `obJoin` applies:
+
+1. Chosen on both devices: the later choice wins, on or off.
+2. Chosen on one: that choice wins over a default or an older value nobody chose since this version.
+3. Chosen on neither: the normal merge stands, so established accounts are not touched.
+
+It does not matter which device syncs first. Restoring a backup that changes one of the two counts as a choice made then. "Later" goes by the clocks of the devices.
 
 ## First-set question
 
-Shown once, straight after a set is marked done (on the page, in the full logger, or "log all") **and** the save on the device succeeded. Not for imports, planned workouts or opening a workout. It counts as shown the moment it opens, so a reload does not repeat it. Both switches start off. Continue uses `rtSet` and `rpeSet`; they take effect with the next set. Closing it without Continue changes nothing. Someone who already switched one of the two on in Settings is not asked.
+Shown once, straight after at least one set went from open to done (on the page, in the full logger, or "log all") **and** the save on the device succeeded. "Log all" on sets that are already done does not count. Not for imports, planned workouts or opening a workout. It counts as shown the moment it opens, so a reload does not repeat it. Both switches start off. Continue uses `rtSet` and `rpeSet`; they take effect with the next set. Closing it without Continue changes nothing. Someone who already switched one of the two on in Settings is not asked.
 
 ## Tour
 
@@ -45,4 +55,4 @@ Offered once to new accounts on the home screen, never while a workout of today 
 
 ## Tests
 
-`onboarding150_test.py`, 78 checks. The older suites describe established users, so `netguard.py` now starts their empty browsers as one (`obK` 0).
+`onboarding150_test.py`, 90 checks; the two apps run side by side. The older suites describe established users, so `netguard.py` now starts their empty browsers as one (`obK` 0).

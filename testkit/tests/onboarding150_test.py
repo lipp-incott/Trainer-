@@ -4,6 +4,13 @@ import netguard
 netguard.ESTABLISHED=False  # these tests are about new users; see netguard.py
 from p20_common import *
 from urllib.parse import urlparse,parse_qs
+import subprocess
+APP=os.environ.get('TL_APP')
+if not APP:  # the two apps are tested side by side, each in its own process
+    R_=[subprocess.Popen([sys.executable,__file__],env={**os.environ,'TL_APP':w},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True) for w in('coach','client')];n=bad=0
+    for r in R_:
+        out=r.communicate()[0];print('\n'.join(l for l in out.splitlines() if l not in('ALL PASS','SOME FAILED') and ' checks, ' not in l));n+=out.count('\nPASS ')+out.startswith('PASS ');k=out.count('\nFAIL ')+out.startswith('FAIL ');n+=k;bad+=k or r.returncode!=0
+    print('%d checks, %d failed'%(n,bad));print('SOME FAILED' if bad else 'ALL PASS');sys.exit(1 if bad else 0)
 chk=Checks();srv,B=serve();SB='https://clcgjcjitukirxtwhpay.supabase.co/**'
 class Cloud:
     """tl_docs of several accounts; delay in ms, down = no connection"""
@@ -53,7 +60,7 @@ with sync_playwright() as p:
     def skip(pg):
         if tour(pg):pg.click('.obk button');pg.wait_for_timeout(150)
     LOG=lambda pg,i=0:(pg.evaluate("document.querySelectorAll('.toast').forEach(e=>e.remove())"),pg.locator('.axk[aria-pressed=false]').nth(i).click(),pg.wait_for_timeout(650))
-    for who in['coach','client']:
+    for who in[APP]:
         K=who+' ';P=who=='client';T,S_=('obTP','obSP') if P else ('obTC','obSC');uid='new1' if P else '';cl=Cloud()
         # ---------- a new user
         A=dev(who,cl,uid);ev=A.evaluate
@@ -109,6 +116,12 @@ with sync_playwright() as p:
         D=dev(who,Cloud(),'v1' if P else '');skip(D);dv=D.evaluate;dv(WORK);dv("()=>{const s=S_('now');s.ex[0].gp=s.ex[1].gp='g';sv();R()}");dv("exS('now',0)");D.wait_for_timeout(350);dv("logNext('now',0)");D.wait_for_timeout(750);z=[pop(D)];D.locator('.bd').last.locator('.x').click();D.wait_for_timeout(500)
         z+=[pop(D),dv(OFF),dv('XS.j'),dv("SH.length"),dv("SH.at(-1).querySelector('.fxt').innerText")];chk(K+'F4 superset in the full logger: asked at once, X means neither, the logger goes on with the next exercise',z==[True,False,[1,1,True],1,1,'Squat'],z);D.context.close()
         D=dev(who,Cloud(),'v2' if P else '');skip(D);dv=D.evaluate;dv(WORK);dv("()=>{rtSet(0);exS('now',0);logAll('now',0)}");D.wait_for_timeout(500);z=[pop(D),dv('pref.'+S_)];chk(K+'F5 someone who already switched one of them on in Settings is not asked, and keeps it',z==[False,1] and dv('rtIsOff()')==False,z);D.context.close()
+        # ---------- review finding 2: only a set that goes from open to done, and was saved
+        D=dev(who,Cloud(),'v3' if P else '');skip(D);dv=D.evaluate;dv(WORK);dv("()=>{const s=S_('now');s.ex.forEach(e=>{exInit(e);e.sl.forEach(x=>x.d=true)});sv();R();logAll('now',0)}");D.wait_for_timeout(300);z=[pop(D),dv('pref.%s||0'%S_)]
+        dv("logNext('now',0)");D.wait_for_timeout(300);z+=[pop(D)];dv("()=>{while(SH.length)shClose();tgd('now',0,0)}");D.wait_for_timeout(300);z+=[pop(D),dv('pref.%s||0'%S_)]
+        dv("()=>{window._t=svTry;svTry=()=>false;logAll('now',0);svTry=window._t;document.querySelectorAll('.dlgb').forEach(x=>x.remove())}");D.wait_for_timeout(300);z+=[pop(D)];dv("logAll('now',0)");D.wait_for_timeout(300);z+=[pop(D),dv('pref.%s||0'%S_)]
+        chk(K+'L1 "log all" on finished sets, undoing a set, and "log all" that could not be saved never ask',z==[False,0,False,False,0,False,False,0],z)
+        dv("()=>{tgd('now',0,2);logAll('now',0)}");D.wait_for_timeout(500);z=[pop(D),dv('pref.%s'%S_),dv("S_('now').ex[0].sl.every(x=>x.d)")];chk(K+'L2 "log all" that completes at least one open set asks, once',z==[True,1,True] and not D.errs,[z,D.errs]);D.context.close()
         # ---------- established users
         for nm,cloud,u,loc in[('history on this device',None,'',({'clients':[OLDC],'tpl':[]},OLDP)),('no history, but settings were changed',None,'',({'clients':[],'tpl':[]},{**OLDP,'swipeOff':1})),('signed in on a new device',1,'old1',None),('signed in, device already used',1,'old1',({'clients':[OLDC],'tpl':[]},OLDP))]:
             if P and not u:u='old2'
@@ -125,7 +138,25 @@ with sync_playwright() as p:
         c5=Cloud();D=dev(who,c5,'two',wait=2300);skip(D);D.evaluate(WORK);LOG(D);D.click('#obq-rt');D.click('#obq-go');D.wait_for_timeout(1600);E_=dev(who,c5,'two',wait=2300);e2=E_.evaluate;z=[tour(E_),e2('[rtIsOff(),!!pref.rpeOff]'),e2("[pref.%s,pref.%s]"%(T,S_)),c5.pref('two').get('rtNo')]
         chk(K+'M1 second device of the same account: no tour, no question, the answers are there',z==[False,[False,True],['s0',1],0],z)
         D.evaluate("rpeSet(0)");D.wait_for_timeout(1500);e2("sbNow(true)");E_.wait_for_timeout(1500);z=e2("[pref.rpeOff,rtIsOff()]");chk(K+'M2 switching on again reaches a device that still had it off',z==[0,False],z)
-        z=e2("(()=>{const o=pref;pref={obK:1,rtNo:1,rpeOff:1,%s:'n5'};obJoin({%s:'n5',rtNo:1},{%s:'s2',%s:1,rtNo:0,rpeOff:1});const r=[pref.%s,pref.%s,pref.rtNo,pref.rpeOff];pref=o;return r})()"%(T,T,T,S_,T,S_));chk(K+'M3 changes on both devices: an answer given on the other one beats an untouched default',z==['s2',1,0,1],z);D.context.close();E_.context.close()
+        D.context.close();E_.context.close()
+        # ---------- review finding 1: "the question was shown" is not a choice. Two real devices of one new account, both opened before anything was answered
+        SY=lambda x:(x.evaluate("sbNow(true)"),x.wait_for_timeout(1300));ST='[!rtIsOff(),!pref.rpeOff]'
+        def pair(u):
+            c=Cloud();r=[dev(who,c,u,wait=2300)];skip(r[0]);r[0].wait_for_timeout(1000);r.append(dev(who,c,u,wait=2300));skip(r[1]);r[1].wait_for_timeout(300);return[c]+r
+        def shown(x):x.evaluate(WORK);LOG(x);a=pop(x);x.locator('.bd').last.locator('.x').click();x.wait_for_timeout(400);return a
+        for order in['choice first','question first']:
+            c,D,E_=pair('j'+order[0]);offl=lambda x,on:(x.context.set_offline(on),x.evaluate("on=>{if(on){ready=false;col=null;syncing=false;SYG++;clearTimeout(tid)}}",on))
+            if order=='choice first':D.evaluate("rtSet(0);rpeSet(0)");D.wait_for_timeout(1500);offl(E_,True);a=shown(E_)
+            else:offl(D,True);D.evaluate("rtSet(0);rpeSet(0)");a=shown(E_);E_.wait_for_timeout(1500)
+            z=[a,E_.evaluate(ST)]
+            for x in[E_,D]:offl(x,False)
+            for x in([E_,D,E_] if order=='choice first' else[D,E_,D]):SY(x)
+            q=c.pref('j'+order[0]);z+=[D.evaluate(ST),E_.evaluate(ST),[q.get('rtNo'),q.get('rpeOff')]];chk(K+'J1 '+order+': timer and effort switched on in Settings on one device survive a question that was only shown and closed on the other',z==[True,[False,False],[True,True],[True,True],[0,0]] and not D.errs+E_.errs,[z,D.errs,E_.errs]);D.context.close();E_.context.close()
+        c,D,E_=pair('k1');D.evaluate("rtSet(0)");D.wait_for_timeout(1500);offl(E_,True);E_.evaluate(WORK);LOG(E_);E_.click('#obq-rir');E_.click('#obq-go');E_.wait_for_timeout(300);offl(E_,False);[SY(x) for x in[E_,D]];z=[D.evaluate(ST),E_.evaluate(ST)]
+        chk(K+'J2 timer chosen on one device, effort in the question on the other (timer left alone there): both choices stand on both',z==[[True,True]]*2,z)
+        D.evaluate("rtSet(1)");D.wait_for_timeout(1500);offl(E_,True);E_.evaluate("rtSet(0);rtSet(1);rtSet(0);rpeSet(1)");offl(E_,False);[SY(x) for x in[E_,D]];z=[D.evaluate(ST),E_.evaluate(ST)]
+        offl(E_,True);E_.evaluate("rpeSet(0)");D.wait_for_timeout(30);D.evaluate("rpeSet(1);rtSet(1)");D.wait_for_timeout(1500);offl(E_,False);[SY(x) for x in[E_,D]];z+=[D.evaluate(ST),E_.evaluate(ST)];chk(K+'J3 both devices changed it: the later choice wins on both, whichever synced first, also when it is "off"',z==[[True,False]]*2+[[False,False]]*2,z);D.context.close();E_.context.close()
+        z=ev("""(()=>{const o=pref,J=(l,s,m)=>{pref={...m};obJoin(l,s);return[pref.rtNo,pref.rpeOff,pref.rtAt||0]};const S='%s',r=[J({rtNo:1,rpeOff:1},{[S]:1,rtNo:1,rpeOff:1},{rtNo:1,rpeOff:1}),J({rtNo:0,rtAt:5,rpeOff:1},{[S]:1,rtNo:1,rpeOff:1},{rtNo:1,rpeOff:1}),J({[S]:1,rtNo:1,rpeOff:1},{rtNo:0,rtAt:5,rpeOff:1},{rtNo:1,rpeOff:1}),J({rtNo:1,rtAt:9},{rtNo:0,rtAt:5},{rtNo:0,rtAt:5}),J({rtNo:1},{},{rtNo:1})];pref=o;return r})()"""%S_);chk(K+'J4 rules: shown is never a choice, a choice beats a default from either side, the later choice wins, without choices nothing is touched',z==[[1,1,0],[0,1,5],[0,1,5],[1,None,9],[1,None,0]],z)
         # ---------- small screens and landscape
         for w,h in[(320,568),(667,375)]:
             D=dev(who,Cloud(),'s%d'%w if P else '',w=w,h=h,wait=2300);dv=D.evaluate;bad=[]
@@ -140,18 +171,19 @@ with sync_playwright() as p:
         chk(K+'B2 replacing everything with an own older backup does not repeat tour or question; a backup of an established account brings its settings',z==[['d',1,True],[0,0,False,False]],z)
         z=ev("(()=>{const o=JSON.parse(JSON.stringify(pref));Object.assign(pref,{obK:1,rtNo:1,rpeOff:1,%s:'d'});delete pref.%s;localStorage.setItem('%s',JSON.stringify({...pref,%s:1}));view={...view,t:'client',id:db.clients.find(c=>c.sessions.some(x=>x.date<=td())).id};obSet1((C().sessions.find(x=>x.date<=td())||{}).id,true);const r=[!!OBQ,pref.%s];pref=o;prefSave();return r})()"%(T,S_,'tlcp' if P else 'tlp',S_,S_));chk(K+'F6 already asked in another tab: not asked again',z==[False,1],z)
         A.context.close()
-    # ---------- coach app: a device without an account that signs in; switching accounts
-    c6=Cloud();c6.put('est','client','c1',OLDC);c6.put('est','prefs','prefs',OLDP)
-    D=dev('coach',c6);dv=D.evaluate;z=[tour(D),dv('pref.obL')];D.click('.oblk');D.wait_for_timeout(400);z+=[tour(D),dv("SH.length")];sign(D,'est');z+=[tour(D),dv("Object.keys(pref).filter(k=>/^ob|rtNo|rpeOff/.test(k))"),dv("[rtIsOff(),pref.rest]"),dv("db.clients.length")];D.wait_for_timeout(1200)
-    chk('coach S1 new device, then signing in to an established account: what the device assumed is dropped, the account keeps its settings',z==[True,1,False,1,False,[],[False,OLDP['rest']],1] and not any(k in c6.pref('est') for k in['obK','rtNo','rpeOff']),[z,c6.pref('est')])
-    dv("sbOut()");D.wait_for_timeout(300);sign(D,'fresh');dv("()=>{const b=[...document.querySelectorAll('.bd button')].find(b=>b.innerText.includes('Keep them separate'));b&&b.click()}");D.wait_for_timeout(2600);z=[dv(OFF),dv('[pref.obK,pref.obL]'),tour(D),dv('db.clients.length'),dv('pref.fav||0')];skip(D);D.wait_for_timeout(300)
-    chk('coach S2 switching to a brand new account on the same device: its own defaults and tour',z==[[1,1,True],[1,None],True,0,0],z)
-    dv("sbOut()");D.wait_for_timeout(300);sign(D,'est');D.wait_for_timeout(600);dv("()=>{const b=[...document.querySelectorAll('.bd button')].find(b=>b.innerText.includes('Keep them separate'));b&&b.click()}");D.wait_for_timeout(1800);z=[dv("Object.keys(pref).filter(k=>/^ob|rtNo|rpeOff/.test(k))"),dv("rtIsOff()"),tour(D),dv("db.clients.length"),dv('pref.fav')]
-    chk('coach S3 and back: nothing of the new account sticks to the established one',z==[[],False,False,1,['Squat']],z);chk('coach Z2 no page errors',not D.errs,D.errs);D.context.close()
-    D=dev('coach',c6);skip(D);dv=D.evaluate;dv(WORK);LOG(D);D.click('#obq-go');D.wait_for_timeout(300);dv("go('hub')");sign(D,'est');dv("acctGo('move')");D.wait_for_timeout(300);D.click('#mo');D.wait_for_timeout(2300);z=[dv("Object.keys(pref).filter(k=>/^ob|rtNo|rpeOff/.test(k))"),sorted(dv("db.clients.map(c=>c.id)")),dv('pref.rest')]
-    chk('coach S4 workouts logged before signing in are added to the established account; its timer and effort settings win',z==[[],['c1','k1'],OLDP['rest']],z);D.context.close()
-    # ---------- the example data never leaves memory
-    D=dev('coach');dv=D.evaluate;z=dv("""()=>{let w=0;const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(/Example|"demo"/.test(v))w++;return o.apply(this,arguments)};const a=JSON.stringify([db,view]);for(let i=0;i<OB.S.length;i++)obTo(i);const r=obDraw(1,()=>{sv();prefSave();return db.clients[0].id});Storage.prototype.setItem=o;let t=0;try{obDraw(1,()=>{throw 1})}catch(e){t=1}obEnd('s');return[w,r,JSON.stringify([db,view])==a,t,OBDM,localStorage.getItem('trainerlog1')]}""")
-    chk('coach X1 the examples are never stored, also after an error while drawing',z[0]==0 and z[1]=='demo' and z[2] and z[3]==1 and z[4]==0 and 'demo' not in (z[5] or ''),z);D.context.close()
+    if APP=='coach':
+        # ---------- coach app: a device without an account that signs in; switching accounts
+        c6=Cloud();c6.put('est','client','c1',OLDC);c6.put('est','prefs','prefs',OLDP)
+        D=dev('coach',c6);dv=D.evaluate;z=[tour(D),dv('pref.obL')];D.click('.oblk');D.wait_for_timeout(400);z+=[tour(D),dv("SH.length")];sign(D,'est');z+=[tour(D),dv("Object.keys(pref).filter(k=>/^ob|rtNo|rpeOff/.test(k))"),dv("[rtIsOff(),pref.rest]"),dv("db.clients.length")];D.wait_for_timeout(1200)
+        chk('coach S1 new device, then signing in to an established account: what the device assumed is dropped, the account keeps its settings',z==[True,1,False,1,False,[],[False,OLDP['rest']],1] and not any(k in c6.pref('est') for k in['obK','rtNo','rpeOff']),[z,c6.pref('est')])
+        dv("sbOut()");D.wait_for_timeout(300);sign(D,'fresh');dv("()=>{const b=[...document.querySelectorAll('.bd button')].find(b=>b.innerText.includes('Keep them separate'));b&&b.click()}");D.wait_for_timeout(2600);z=[dv(OFF),dv('[pref.obK,pref.obL]'),tour(D),dv('db.clients.length'),dv('pref.fav||0')];skip(D);D.wait_for_timeout(300)
+        chk('coach S2 switching to a brand new account on the same device: its own defaults and tour',z==[[1,1,True],[1,None],True,0,0],z)
+        dv("sbOut()");D.wait_for_timeout(300);sign(D,'est');D.wait_for_timeout(600);dv("()=>{const b=[...document.querySelectorAll('.bd button')].find(b=>b.innerText.includes('Keep them separate'));b&&b.click()}");D.wait_for_timeout(1800);z=[dv("Object.keys(pref).filter(k=>/^ob|rtNo|rpeOff/.test(k))"),dv("rtIsOff()"),tour(D),dv("db.clients.length"),dv('pref.fav')]
+        chk('coach S3 and back: nothing of the new account sticks to the established one',z==[[],False,False,1,['Squat']],z);chk('coach Z2 no page errors',not D.errs,D.errs);D.context.close()
+        D=dev('coach',c6);skip(D);dv=D.evaluate;dv(WORK);LOG(D);D.click('#obq-go');D.wait_for_timeout(300);dv("go('hub')");sign(D,'est');dv("acctGo('move')");D.wait_for_timeout(300);D.click('#mo');D.wait_for_timeout(2300);z=[dv("Object.keys(pref).filter(k=>/^ob|rtNo|rpeOff/.test(k))"),sorted(dv("db.clients.map(c=>c.id)")),dv('pref.rest')]
+        chk('coach S4 workouts logged before signing in are added to the established account; its timer and effort settings win',z==[[],['c1','k1'],OLDP['rest']],z);D.context.close()
+        # ---------- the example data never leaves memory
+        D=dev('coach');dv=D.evaluate;z=dv("""()=>{let w=0;const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(/Example|"demo"/.test(v))w++;return o.apply(this,arguments)};const a=JSON.stringify([db,view]);for(let i=0;i<OB.S.length;i++)obTo(i);const r=obDraw(1,()=>{sv();prefSave();return db.clients[0].id});Storage.prototype.setItem=o;let t=0;try{obDraw(1,()=>{throw 1})}catch(e){t=1}obEnd('s');return[w,r,JSON.stringify([db,view])==a,t,OBDM,localStorage.getItem('trainerlog1')]}""")
+        chk('coach X1 the examples are never stored, also after an error while drawing',z[0]==0 and z[1]=='demo' and z[2] and z[3]==1 and z[4]==0 and 'demo' not in (z[5] or ''),z);D.context.close()
     b.close()
 srv.shutdown();sys.exit(chk.done())

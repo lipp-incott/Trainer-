@@ -1680,7 +1680,7 @@ if(add)bc.sessions.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:0);
 const ds=new Set(bc.bw.map(x=>x.d));let aw=0;(ic.bw||[]).forEach(x=>{if(!x||!x.d||ds.has(x.d))return;bc.bw.push(cl_(x));ds.add(x.d);aw++;st.wNew++});if(aw)bc.bw.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);
 if(Array.isArray(ic.ap)&&ic.ap.length){bc.ap=bc.ap||[];const ai=new Set(bc.ap.map(x=>x.id));ic.ap.forEach(x=>{if(x&&!ai.has(x.id)){bc.ap.push(cl_(x));ai.add(x.id);st.aNew++}})}});
 const tn=new Set(b.tpl.map(x=>(x.name||'').trim().toLowerCase()));(inc.tpl||[]).forEach(x=>{const k=(x.name||'').trim().toLowerCase();if(x&&!tn.has(k)){b.tpl.push(cl_(x));tn.add(k);st.tNew++}});
-if(bp&&inc.pref&&typeof inc.pref=='object')Object.entries(inc.pref).forEach(([k,v])=>{if(k=='lastBk'||k=='bkSnz'||/^ob[KLTS]/.test(k)||(inc.pref.obK&&(k=='rtNo'||k=='rpeOff')))return;/* first steps and starting defaults belong to one account */const c=bp[k];if(c===undefined)bp[k]=cl_(v);else if(Array.isArray(c)&&Array.isArray(v)){const m=new Map([...c,...v].map(x=>[JSON.stringify(x),x]));bp[k]=[...m.values()]}else if(c&&v&&typeof c=='object'&&typeof v=='object'&&!Array.isArray(c)&&!Array.isArray(v))Object.keys(v).forEach(kk=>{if(c[kk]===undefined)c[kk]=cl_(v[kk])})});
+if(bp&&inc.pref&&typeof inc.pref=='object')Object.entries(inc.pref).forEach(([k,v])=>{if(k=='lastBk'||k=='bkSnz'||/^(ob[KLTS].*|rtAt|rpeAt)$/.test(k)||(inc.pref.obK&&(k=='rtNo'||k=='rpeOff')))return;/* first steps and starting defaults belong to one account */const c=bp[k];if(c===undefined)bp[k]=cl_(v);else if(Array.isArray(c)&&Array.isArray(v)){const m=new Map([...c,...v].map(x=>[JSON.stringify(x),x]));bp[k]=[...m.values()]}else if(c&&v&&typeof c=='object'&&typeof v=='object'&&!Array.isArray(c)&&!Array.isArray(v))Object.keys(v).forEach(kk=>{if(c[kk]===undefined)c[kk]=cl_(v[kk])})});
 return st}
 function impParse(t){let d;try{d=JSON.parse(String(t).replace(/^﻿/,''))}catch(e){return{err:'This file is not readable. It may be damaged or incomplete.'}}
 if(Array.isArray(d))d={clients:d};if(!d||typeof d!='object'||!Array.isArray(d.clients))return{err:'This does not look like a Trainer Log backup.'};
@@ -1703,7 +1703,7 @@ ${st.nameDup.length?`<div class="bkw">${esc(st.nameDup.slice(0,3).join(', '))}${
 <div class="m" style="font-size:12px;margin:8px 2px 0">A recovery copy of your current data is saved first either way (Settings → Recovery).</div>`})}
 function applyDb(nd,np,msg){if(acctMoved()){acctMovedAsk();return false}if(!tabMerge()){toast('Another tab saved different changes and there is no room to keep both. Nothing was changed.','err');return false}
 const od=db,op=cl_(pref),H=new Map(nd.clients.map(c=>[c.id,new Set(c.sessions.map(x=>JSON.stringify(x)))])),lose=db.tpl.some(t=>!nd.tpl||!nd.tpl.some(x=>JSON.stringify(x)===JSON.stringify(t)))||db.clients.some(c=>{const h=H.get(c.id),n=nd.clients.find(x=>x.id==c.id);return!h||cF(c)!==cF(n)||c.sessions.some(x=>!h.has(JSON.stringify(x)))});
-if(lose&&db.clients.length&&!bkSafe('Before restore')){toast('There is no room for a recovery copy of your current data. Nothing was changed. Export a backup, then free some storage.','err');return false}if(!lose)snap('Before restore');try{try{localStorage.setItem('tl_dirty','1')}catch(e){}db=nd;if(np){const ow={...pref};Object.keys(pref).forEach(k=>delete pref[k]);Object.assign(pref,np);if(pref.obK){obJoin(ow,{});if(sbOn())delete pref.obL}}fixDb(db);if(!svTry())throw 0;try{localStorage.setItem('tlp',JSON.stringify(pref))}catch(e){}try{applyAlias()}catch(e){}try{MUC.clear()}catch(e){}svOk();push();toast(msg);go('home');return true}catch(e){db=od;Object.keys(pref).forEach(k=>delete pref[k]);Object.assign(pref,op);svTry();toast('Restore failed. Nothing was changed.','err');R();return false}}
+if(lose&&db.clients.length&&!bkSafe('Before restore')){toast('There is no room for a recovery copy of your current data. Nothing was changed. Export a backup, then free some storage.','err');return false}if(!lose)snap('Before restore');try{try{localStorage.setItem('tl_dirty','1')}catch(e){}db=nd;if(np){const ow={...pref};Object.keys(pref).forEach(k=>delete pref[k]);Object.assign(pref,np);obBack(ow);if(pref.obK){obJoin(ow,{...pref});if(sbOn())delete pref.obL}}fixDb(db);if(!svTry())throw 0;try{localStorage.setItem('tlp',JSON.stringify(pref))}catch(e){}try{applyAlias()}catch(e){}try{MUC.clear()}catch(e){}svOk();push();toast(msg);go('home');return true}catch(e){db=od;Object.keys(pref).forEach(k=>delete pref[k]);Object.assign(pref,op);svTry();toast('Restore failed. Nothing was changed.','err');R();return false}}
 function impGo(m){const r=IMP;if(!r)return;shClose();
 if(m=='m'){if(!tabMerge()){toast('Another tab saved different changes and there is no room to keep both. Nothing was changed.','err');return}const nd=cl_(db),np=cl_(pref),st=mergeInto(nd,r.d,np);applyDb(nd,np,st.sNew+st.cNew+st.wNew+st.aNew+st.tNew?'Merged: '+st.cNew+' new clients, '+st.sNew+' workouts added':'Nothing new to add — everything was already here');IMP=null;return}
 if(r.chkBad)return;const ids=new Set(r.d.clients.flatMap(c=>c.sessions.map(x=>x.id))),lost=db.clients.reduce((a,c)=>a+c.sessions.filter(x=>!ids.has(x.id)).length,0);
@@ -2321,7 +2321,7 @@ function tgd(id,j,k){const e=ES(id,j),x=e.sl[k];x.d=!x.d;if(x.d){stp(id);fillS(e
 function aSx(id,j){const e=ES(id,j);e.sl.push({...(e.sl.at(-1)||{r:'',w:''}),d:false});sy(e);sv();shR()}
 function rmSx(id,j){const e=ES(id,j);if(e.sl.length>1){e.sl.pop();sy(e);sv();shClose();shR();toast('Set '+(e.sl.length+1)+' removed')}else toast('Can’t remove the only set','info')}
 function rir(id,j,v){ES(id,j).rpe=v;sv();shR()}
-function logAll(id,j){stp(id);const e=ES(id,j);e.sl.forEach((x,k)=>{x.d=true;fillS(e,k)});sy(e);const ok=sv();shR();obSet1(id,ok)}
+function logAll(id,j){stp(id);const e=ES(id,j),open=e.sl.some(x=>!x.d);e.sl.forEach((x,k)=>{x.d=true;fillS(e,k)});sy(e);const ok=sv();shR();obSet1(id,ok&&open)}
 function logNext(id,j){const e=ES(id,j),k=e.sl.findIndex(x=>!x.d);if(k<0){const s0=S_(id);if(s0&&j<s0.ex.length-1)exNav(1);else{shClose();toast('All exercises done. Tap Finish workout when you are ready')}return}if(k>=0){stp(id);e.sl[k].d=true;fillS(e,k);sy(e)}const ok=sv();shR();if(k>=0){afterLog(id,j,k);obSet1(id,ok)}}
 function hist(id,j){exH(C()?C().id:null,ES(id,j).n,ES(id,j).v||'')}
 let HX={c:null,n:'',m:''};
@@ -3660,14 +3660,14 @@ async function clgAll(linkId){const L=CLG.list.filter(r=>!linkId||r.client_id==l
 /* on is stored as 0, not by removing the key: another device of the account would otherwise keep its old "off" */
 function rtIsOff(){return !!pref.rtNo}
 function prefSave(){if(OBDM)return;try{localStorage.setItem('tlp',JSON.stringify(pref))}catch(e){}sv()}
-function rtSet(off){if(off)pref.rtNo=1;else pref.rtNo=0;prefSave();if(off){RQ.forEach((q,c)=>{q.rt=null;if(!q.rp)RQ.delete(c)});rqRun();if(RT){clearInterval(ti);RT=null;if(RP)rtShow();else rtHide()}}
+function rtSet(off){if(off)pref.rtNo=1;else pref.rtNo=0;pref.rtAt=Date.now();prefSave();if(off){RQ.forEach((q,c)=>{q.rt=null;if(!q.rp)RQ.delete(c)});rqRun();if(RT){clearInterval(ti);RT=null;if(RP)rtShow();else rtHide()}}
  shR();setTimeout(whPos,60);toast(off?'Rest timer is off for every exercise. Your rest times are kept. Turn it back on in More or Settings.':'Rest timer is on again.','info')}
 function whPos(){document.querySelectorAll('.wh').forEach(w=>{const v=restOf(w.dataset.n)[w.dataset.k],i=Math.max(0,RV5.indexOf(v));w.scrollTop=i*44})}
 function restBtn(id,j){const n=ES(id,j).n,q=JSON.stringify(n).replace(/"/g,'&quot;');sheet('Rest timer',()=>{const r=restOf(n),off=rtIsOff();
  return`<div class="m" style="text-align:center">Rest after each set of <b>${esc(exN(n))}</b> (saved for every client)</div>${off?`<div class="m" style="text-align:center;margin:6px 0"><b>The rest timer is off for every exercise.</b> Your times below are kept.</div>`:''}<div class="whs" style="${off?'opacity:.45;pointer-events:none':''}" ${off?'aria-disabled="true"':''}>${['w','u'].map(k=>`<div class="whw"><div class="lb">${k=='w'?'Working sets':'Warm-up sets'}</div><div class="whx"><div class="wh" data-k="${k}" data-n="${esc(n)}" onscroll="whS(this)" onpointerdown="whU(this,event)" ontouchstart="whU(this,event)" onwheel="whU(this,event)" onkeydown="whU(this,event)" onpointerup="whE(this)" onpointercancel="whE(this)" ontouchend="whE(this)" ontouchcancel="whE(this)" tabindex="0"><div class="wi"></div><div class="wi"></div>${RV5.map(v=>`<div class="wi ${v==r[k]?'on':''}">${v?restLbl(v):'None'}</div>`).join('')}<div class="wi"></div><div class="wi"></div></div></div></div>`).join('')}</div><div class="row">${off?'':`<button class="p" style="flex:1" onclick="shClose();rt(restOf(${q}).w,${q})">Start rest now</button>`}<button id="rtoff" class="${off?'p':''}" style="flex:1" onclick="rtSet(${off?0:1})">${off?'Turn timer on':'No timer'}</button></div>`});
  setTimeout(whPos,60)}
 /* ---- Turn RPE prompts off / on (all exercises; ratings already logged are kept and still shown) ---- */
-function rpeSet(off,fromMore){if(off)pref.rpeOff=1;else pref.rpeOff=0;prefSave();if(off){RQ.forEach((q,c)=>{q.rp=null;if(!q.rt)RQ.delete(c)});RP=null;if(RT)rbR();else rtHide()}if(fromMore)shR();toast(off?'RIR question is off. Ratings already logged are kept. Turn it back on in More or Settings.':'RIR question is on again. You will be asked after each logged set.','info')}
+function rpeSet(off,fromMore){if(off)pref.rpeOff=1;else pref.rpeOff=0;pref.rpeAt=Date.now();prefSave();if(off){RQ.forEach((q,c)=>{q.rp=null;if(!q.rt)RQ.delete(c)});RP=null;if(RT)rbR();else rtHide()}if(fromMore)shR();toast(off?'RIR question is off. Ratings already logged are kept. Turn it back on in More or Settings.':'RIR question is on again. You will be asked after each logged set.','info')}
 /* Library 1.2.7 */
 /* ---- Library 1.2.7: exact revisions, integer revision acknowledgement, recovery of 1.2.5 verification entries, rest wheels change only on a real touch ---- */
 /* Exact cloud time in MICROSECONDS since 1970 (a whole Number, exact up to the year 2255). JavaScript Date keeps only milliseconds,
@@ -4466,9 +4466,10 @@ function axMoreV(){return`<h1 class="axtt">More</h1><div class="stw">${mrow('cal
      obK 1    the account was new when it was first seen here: rest timer and effort question start switched off (pref.rtNo, pref.rpeOff)
      obL 1    that was decided on a device without an account. Signing in to an account that already has data drops all of it again
      obTC/P   tour of the coach / client app: 'n3' shown up to step 3, 's3' skipped there, 'd' finished
-     obSC/P   the question after the first logged set was shown in the coach / client app
+     obSC/P   the question after the first logged set was shown in the coach / client app. Says nothing about the answer
+   For every account, rtAt / rpeAt: when the person last switched the timer / the effort question themselves (rtSet, rpeSet). A starting default has none.
    Accounts without obK are established: nothing is changed or shown by itself, the tour can be started in Settings. */
-const obT=()=>window.PMODE?'obTP':'obTC',obS=()=>window.PMODE?'obSP':'obSC',OBKEYS=['obK','obL','obTC','obTP','obSC','obSP'];
+const obT=()=>window.PMODE?'obTP':'obTC',obS=()=>window.PMODE?'obSP':'obSC',OBKEYS=['obK','obL','obTC','obTP','obSC','obSP'],OBCH=[['rtNo','rtAt'],['rpeOff','rpeAt']];
 /* nothing recorded and no setting ever changed */
 const obBlank=()=>!hasData()&&Object.keys(pref).every(k=>k=='s'&&pref.s=='name'||k=='v'&&pref.v=='list');
 /* Called only when it is known what the account holds: loc = this device has no account; otherwise the cloud answered and holds nothing */
@@ -4476,15 +4477,19 @@ function obNew(loc){if('obK'in pref){if(!loc)delete pref.obL;return}if(!obBlank(
  if(loc){if(window.PMODE||window.claude||ownerOf())return;try{if(Object.keys(localStorage).some(k=>k.startsWith(STK)))return}catch(e){return}}
  Object.assign(pref,{obK:1,rtNo:1,rpeOff:1});if(loc){pref.obL=1;prefRaw()}}
 /* before an account's own settings are applied: what this device assumed without knowing the account does not count */
-function obDrop(){if(pref.obL)[...OBKEYS,'rtNo','rpeOff'].forEach(k=>delete pref[k])}
-/* after them: a step that was reached on either device stays reached, and the answer given on the other device wins over an untouched default */
+function obDrop(){if(pref.obL)[...OBKEYS,...OBCH.flat()].forEach(k=>delete pref[k])}
+/* after them: a step that was reached on either device stays reached. Timer and effort question, each on its own: the latest choice a person made wins,
+   and any choice wins over a value nobody chose. Without a choice on either side the normal merge stands */
 function obJoin(was,sp){const rk=v=>{const m=/^([nsd])(\d*)$/.exec(v||'');return m?'nsd'.indexOf(m[1])*1000+(+m[2]||0):-1};
  ['obTC','obTP'].forEach(k=>{const b=[was[k],sp[k]].sort((x,y)=>rk(y)-rk(x))[0];if(b)pref[k]=b});
- ['obSC','obSP'].forEach(k=>{if(was[k]||sp[k])pref[k]=1;if(sp[k]&&!was[k])['rtNo','rpeOff'].forEach(q=>{if(q in sp)pref[q]=sp[q]})})}
+ ['obSC','obSP'].forEach(k=>{if(was[k]||sp[k])pref[k]=1});
+ OBCH.forEach(([k,t])=>{const a=+was[t]||0,b=+sp[t]||0;if(a!==b){const w=a>b?was:sp;pref[k]=w[k]?1:0;pref[t]=w[t]}})}
+/* a restored backup that changes one of the two is a choice made now */
+function obBack(was){OBCH.forEach(([k,t])=>{const m=!was[k]!==!pref[k]?Date.now():Math.max(+was[t]||0,+pref[t]||0);if(m)pref[t]=m})}
 
 /* ---- after the first set that was really logged ---- */
 let OBQ=null;
-/* saved = the set is stored on this device. Imports, plans and opened workouts never come through here */
+/* saved = at least one open set was completed and is stored on this device. Imports, plans and opened workouts never come through here */
 function obSet1(id,saved){if(!saved||pref.obK!==1||pref[obS()]||OB)return;const s=S_(id);if(!s||s.date>td())return;let seen=0;try{seen=(JSON.parse(localStorage.getItem('tlp'))||{})[obS()]}catch(e){}pref[obS()]=1;if(seen)return; /* asked in another tab */
  prefSave();
  if(!rtIsOff()||!pref.rpeOff)return; /* one of them was already switched on in Settings: they are known */

@@ -56,7 +56,7 @@ Copy this block for every milestone or transfer:
 - `PKH` = tier and named variation of the last picker search; `PSV` still holds the chosen variation of selected rows. `xsWarm` prepares the index when a search field gets the focus. The index is in memory only.
 - Review corrections (ChatGPT, 2026-12-29): `eq` in `xsF` also checks variations, `par:1` puts an approved exercise before its separate variation entries, tables read by name use `bare`/`ownV`. New lookup tables keyed by a name have to do the same.
 - Not covered: a real iPhone, the owner's account data, live Supabase, Windows.
-- First steps (D-044): read docs/1.5.0-onboarding/ONBOARDING.md. A new way to log a set must call `obSet1(id, saved)`. A new tour step is one line in `obSteps`. New test suites start as an established user (`netguard.ESTABLISHED`).
+- First steps (D-044): read docs/1.5.0-onboarding/ONBOARDING.md. A new way to log a set must call `obSet1(id, saved)`, with saved true only if an open set was completed and stored. Change the timer or effort setting only through `rtSet`/`rpeSet`: they record the time that decides sync conflicts. A new tour step is one line in `obSteps`. New test suites start as an established user (`netguard.ESTABLISHED`).
 - Next: ChatGPT's follow-up review of the PR, then the owner's approval. Do not merge before both.
 
 ### 2026-12-25, 1.4.9 exercise search (D-042)
