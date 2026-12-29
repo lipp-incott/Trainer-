@@ -12,7 +12,7 @@ Check for each: right exercise, right grip and equipment, correct execution thro
 | Pendlay Row | `tl:pendlay-row` | `pendlay-row` | Upper Back, Lats, Rear Delts, Biceps, Traps, Lower Back | Traps / upper back, Lats, Biceps, Lower back, Forearms | 2.4 MB | `6794c8980a8e` | open |
 | Bench Press | `fedb:barbell-bench-press-medium-grip` | `barbell-bench-press` | Chest, Front Delts, Triceps | Chest, Shoulders, Triceps | 2.9 MB | `75d5d0ebac08` | open |
 | Lat Pulldown | `fedb:wide-grip-lat-pulldown` | `lat-pulldown` | Lats, Upper Back, Biceps, Rear Delts, Forearms, Traps | Lats, Biceps, Shoulders, Traps / upper back | 3.0 MB | `766d9bb088fd` | open |
-| Deadlift | `fedb:barbell-deadlift` | `barbell-deadlift` | Glutes, Hamstrings, Lower Back, Quads, Upper Back, Traps, Forearms | Lower back, Glutes, Hamstrings, Lats, Quads, Calves, Forearms, Traps / upper back | 2.6 MB | `13b21d82ab30` | open |
+| Deadlift (**corrected 2026-12-29, owner to review**) | `fedb:barbell-deadlift` | `barbell-deadlift-tl1` | Glutes, Hamstrings, Lower Back, Quads, Upper Back, Traps, Forearms | Lower back, Glutes, Hamstrings, Lats, Quads, Calves, Forearms, Traps / upper back | 2.6 MB | `7832545aff7a` | open |
 | Dumbbell Bench Press | `fedb:dumbbell-bench-press` | `dumbbell-bench-press` | Chest, Front Delts, Triceps | Chest, Shoulders, Triceps | 2.5 MB | `909471f335d4` | open |
 | Seated Leg Curl | `fedb:seated-leg-curl` | `seated-leg-curl` | Hamstrings, Calves | Hamstrings | 3.1 MB | `d95613d49108` | open |
 | Bench Press / **close-grip** | `fedb:barbell-bench-press-medium-grip` | `barbell-close-grip-bench-press` | Triceps, Chest, Front Delts | Chest, Shoulders, Triceps | 2.9 MB | `70ac595da7e6` | open |
@@ -34,6 +34,7 @@ Check for each: right exercise, right grip and equipment, correct execution thro
 "First opening" is what a phone downloads with nothing in its cache. Player, body and skin (about 2.1 MB) are shared, so later movements cost about 0.2 to 1.5 MB, plus 1.2 MB once for the second body (open hands).
 
 ## Points to look at first
+- **Deadlift.** Corrected after the owner's review: [side view with a vertical line, before and after](deadlift-side.jpg). Its other three mistakes were rebuilt on the corrected movement. Deadlift / deficit still uses the original motion, which comes from the same simple two-pose recipe; not changed, as asked.
 - **Lat Pulldown / close.** The owner confirmed on 2026-12-29 that Neutral grip and Close grip are the same movement (V-handle), now one variation, Close Grip (D-046). Its candidate is `neutral-grip-lat-pulldown`. The long-bar motion `narrow-pulldown` stays rejected. A coach still has to check the motion.
 - **Bench Press / close-grip**: the 3D figure shows triceps first; Trainer Log counts chest first, because its muscle table has no difference per variation.
 - **Copenhagen Plank, Cossack Squat, squats**: the 3D figure colours adductors. Trainer Log has no adductor group, so the Recovery Heat Map cannot show them.
@@ -43,7 +44,7 @@ Check for each: right exercise, right grip and equipment, correct execution thro
 ## Approving a motion
 Add to tools/demo3d/approvals.json: name, id, variation, motion, coach (who, date), owner (approval reference), sha256 (full value from `python3 tools/demo3d/embed.py --hashes`). Then run embed.py and testkit/tests/build_client_app.py. A changed file, player included, makes the approval invalid until it is reviewed again.
 
-## Common mistakes to review (0 of 69 approved)
+## Common mistakes to review (0 of 70 approved)
 For each: is this really a mistake for this exercise, does the figure show it, is the marked region right, are the words right? They come from general coaching knowledge written by the TalktoFit author, not from a source.
 
 | Exercise / variation | Mistake (id, marked region) | Coach |
@@ -63,6 +64,7 @@ For each: is this really a mistake for this exercise, does the figure show it, i
 | Lat Pulldown | Leaning far back (`swing`, back) | open |
 | Lat Pulldown | Bar stops too high (`half`, elbows) | open |
 | Lat Pulldown | Shoulders creep up to the ears (`shrug`, shoulders) | open |
+| Deadlift | Knees too far forward, bar goes around them (`knees`, knees): the movement before the correction | open |
 | Deadlift | Back rounds (`back`, back) | open |
 | Deadlift | Hips start too low (`squat`, hips) | open |
 | Deadlift | Leaning back at the top (`over`, back) | open |

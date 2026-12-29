@@ -5,6 +5,7 @@
 | Part | Source | Licence | Checked |
 |---|---|---|---|
 | Player, motions, body model, skin | [talktofit-3d-exercises](https://github.com/cihataykas/talktofit-3d-exercises), commit 61230a8 (v2) | MIT, © 2026 Mustafa Cihat Aykaş; README allows commercial use | licence file read in that commit |
+| Corrected deadlift motion (barbell-deadlift-tl1) | Trainer Log, made with the TalktoFit motion tools and body | derived from the MIT files above; the change is named in LICENSES.txt | yes |
 | Gym machines and benches | [gym3d](https://github.com/devteamdrew/gym3d) | MIT, © devteamdrew | licence file read in the TalktoFit repository |
 | three.js 0.188.0 | npm | MIT | licence file in the package |
 

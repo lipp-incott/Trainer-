@@ -34,7 +34,30 @@ appr(mistakes={'back':l0[0][1]});MISTAKE=(tmp/'index.html').read_text(encoding='
 chk('F9 each mistake needs its own approval: one approved gives that one, unknown or reworded is refused',all(bm.values()) and T3(MISTAKE)['mi']==l0,[bm,T3(MISTAKE)])
 appr();APPROVED=(tmp/'index.html').read_text(encoding='utf-8');chk('F8 a complete approval puts exactly that one motion in','D3N=1' in APPROVED and m0['motion'] in APPROVED and 'pendlay-row"' not in APPROVED.split('D3T=')[1].split(';')[0]);shutil.rmtree(tmp)
 chk('F10 approving a movement does not approve its mistakes','mi' not in T3(APPROVED),T3(APPROVED))
-chk('F11 every candidate has two or three mistakes with words and a body region',all(2<=len(m['mistakes'])<=3 and len({x[0] for x in m['mistakes']})==len(m['mistakes']) for m in C['motions']))
+chk('F11 every candidate has two to four mistakes with words and a body region',all(2<=len(m['mistakes'])<=4 and len({x[0] for x in m['mistakes']})==len(m['mistakes']) for m in C['motions']))
+# ---- the corrected conventional deadlift, measured in the file from the side ----
+import struct,math
+def clip(p):
+    b=p.read_bytes();o=struct.unpack('<I',b[4:8])[0];h=json.loads(b[8:o]);return h,lambda k:(lambda a,n:struct.unpack('<%df'%(n//4),b[o+a:o+a+n]))(*h['layout'][k]),lambda k:b[o+h['layout'][k][0]:o+sum(h['layout'][k])]
+def side(p,path='good'):
+    """Per pose: height and depth of the bar, depth of the knee, bend of the knee, lean of the trunk, straightness of the arm (1 is straight), place of the foot. Joints of the rest pose of body-grip-male, right side."""
+    h,f,_=clip(p);J=JOINTS;M=f(path);B=f(path+'Bar');N=len(J)*12;out=[]
+    R=dict(hip=('thighR',(.092,.955,-.015)),knee=('thighR',(.126,.53,-.045)),ankle=('footR',(.145,.085,-.066)),sh=('chest',(.19292,1.42324,-.05278)),up=('upperR',(.19292,1.42324,-.05278)),el=('upperR',(.29484,1.16662,-.05824)),wr=('gripR',(.38584,.9464,-.00728)))
+    for i in range(len(B)//3):
+        q={}
+        for k,(j,x) in R.items():m=M[i*N+J.index(j)*12:][:12];q[k]=[sum(m[r*4+c]*x[c] for c in range(3))+m[r*4+3] for r in range(3)]
+        d=math.dist;a,b_,c=d(q['hip'],q['knee']),d(q['knee'],q['ankle']),d(q['hip'],q['ankle'])
+        out.append((B[i*3+1],B[i*3+2],q['knee'][2],math.degrees(math.acos((a*a+b_*b_-c*c)/(2*a*b_))),math.degrees(math.atan2(q['sh'][2]-q['hip'][2],q['sh'][1]-q['hip'][1])),d(q['up'],q['wr'])/(d(q['up'],q['el'])+d(q['el'],q['wr'])),q['ankle']))
+    return out
+DL=DIR/'clips/barbell-deadlift-tl1-male.bin';JOINTS=json.loads((DIR/'rigs/body-grip-male.json').read_text())['joints'];JOINTS=[j if isinstance(j,str) else j['name'] for j in JOINTS];S=side(DL);top=max(range(len(S)),key=lambda i:S[i][0]);up,down=S[:top+1],S[top:]
+chk('D1 deadlift: the bar moves on a vertical line (less than 5 mm forward and back)',max(x[1] for x in S)-min(x[1] for x in S)<.005 and max(x[0] for x in S)-min(x[0] for x in S)>.6)
+chk('D2 on the way up the knees only open and only move back, on the way down the reverse',all(b[3]>a[3]-.05 and b[2]<a[2]+.0005 for a,b in zip(up,up[1:])) and all(b[3]<a[3]+.05 and b[2]>a[2]-.0005 for a,b in zip(down,down[1:])))
+KN=.53;at=lambda L,y:min(L,key=lambda x:abs(x[0]-y));lo=at(up,KN)
+chk('D3 floor to knees: the knees open while the trunk keeps its lean; knees to lockout: the trunk comes up',up[0][3]+40<lo[3] and up[0][4]-lo[4]<8 and lo[4]-S[top][4]>45 and S[top][3]>168,[up[0],lo,S[top]])
+d0,d1=down[0],at(down,KN);chk('D4 on the way down the hip hinge comes first, most of the knee bend after the bar has passed the knees',d0[4]-d1[4]<-45 and d0[3]-d1[3]<48 and d1[3]-down[-1][3]>45 and at(down,.75)[4]-d0[4]>2*(d0[3]-at(down,.75)[3])*.8,[d0,at(down,.75),d1])
+chk('D5 the arms stay straight and the feet stay still',min(x[5] for x in S)>.985 and max(math.dist(x[6],S[0][6]) for x in S)<.003,[min(x[5] for x in S)])
+W=side(DL,'knees');chk('D6 the earlier movement is kept as the mistake "knees", number for number',hashlib.sha256(clip(DL)[2]('knees')+clip(DL)[2]('kneesBar')).hexdigest()=='29229c5b9aa6620bfbf1ea08ef9102bd0000783651540368a4dc7a64050b1e6a' and max(x[1] for x in W)-min(x[1] for x in W)>.1)
+DD=next(m for m in C['motions'] if m['motion']=='barbell-deadlift-tl1');chk('D7 only the conventional barbell deadlift uses the new file, and it is not approved',[m['motion'] for m in C['motions'] if m['motion'] in C['own']]==['barbell-deadlift-tl1'] and DD['variation']=='' and ['knees','Knees too far forward, bar goes around them','knees'] in DD['mistakes'])
 # ---- the apps ----
 class Touch:
     def __init__(s,b):s.b=b

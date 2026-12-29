@@ -25,6 +25,18 @@ demo3d160_test: 96 checks, 0 failed (run in three parts). All 69 mistakes were p
 latgrip160, isolation_audit, guard_selftest, holds147, libvar143, media_manifest: 141 checks, 0 failed.
 The full regression was not repeated for this step (only the 3D block of the app files changed); it is due when ChatGPT's corrections are in. WebKit not repeated.
 
+Conventional deadlift corrected (D-047), 2026-12-29, evening. index.html and client/app.html did not change (same sha256 as above); one motion file replaced, the other 22 are byte for byte the same.
+Measured in the motion file, true side view, 64 poses, before -> after:
+  forward and back travel of the bar          118 mm -> under 1 mm
+  bar in front of the middle of the foot      31 to 149 mm -> 17 mm all the way
+  knees on the way up                         go back, come forward again by 5 cm -> only go back
+  knee angle at the start / lockout           80 / 163 degrees -> 80 / 171 degrees
+  bar centre to the skin of the leg           14 to 46 mm (after)
+  arms straight, feet do not slide            yes
+TalktoFit's own checks (motions/check.py, body in equipment, floor, feet; also for the mistakes): nothing to look at.
+demo3d160_test: 103 checks, 0 failed (three parts; 7 new ones measure the deadlift). 70 mistakes played. latgrip160, isolation_audit, guard_selftest, media_manifest: 59 checks, 0 failed.
+Full regression and WebKit not repeated for this step.
+
 Not run: real iPhone, iOS Safari, Android, VoiceOver, live Supabase, Windows.
 
   acct_test                  PASS     38 passed   0 failed  (expected 38)  131s

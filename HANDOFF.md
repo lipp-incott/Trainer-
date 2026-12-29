@@ -59,6 +59,7 @@ Copy this block for every milestone or transfer:
 - Seen, not changed: in the client app the history sheet lists every variation under each variation tab (also in 1.5.0; `hRows` there ignores the variation).
 - After a public release, changed files need a new `snapshot` folder name in candidates.json.
 - Tests: demo3d160_test (96; TL_APP=coach, client or rest runs a part). Not covered: real iPhone, Safari, Android, VoiceOver, live Supabase.
+- Deadlift corrected (D-047): owner's review pending. To change it, edit WAY in tools/demo3d/motions/deadlift.py, run it with an upstream checkout, update the hash in REVIEW_SHEET.md. assets.py leaves motions listed under `own` alone. Open: ChatGPT's three technical corrections (text not received), then the full regression.
 - Next: reviews by ChatGPT and the owner, then coach checks with docs/1.6.0-3d-player/REVIEW_SHEET.md. No merge or deploy before the owner approves.
 
 ### 2026-12-29, 1.5.0 smart exercise search (D-043)

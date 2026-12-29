@@ -5,7 +5,8 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 ## 1.6.0 interactive 3D exercise demonstrations (prototype, NOT released, 2026-12-29)
 
 - 3D player in the coach and client apps: turn, pinch to zoom, play, pause, speed, highlighted muscles. Loaded only after a tap; the thumbnail stays as the fallback.
-- Tabs Correct Form and Incorrect Form directly below the figure: common mistakes to choose from, played on the figure, with the body region marked. 69 mistakes, each with its own approval, 0 approved.
+- Tabs Correct Form and Incorrect Form directly below the figure: common mistakes to choose from, played on the figure, with the body region marked. 70 mistakes, each with its own approval, 0 approved.
+- Conventional barbell deadlift corrected after the owner's review (D-047): vertical bar path over the middle of the foot, knees move back, hips lead the way down. The earlier movement is a separate mistake to review. Not approved yet; no other motion changed.
 - 23 candidate motions are in the repository, 0 are approved, so nothing is visible yet. Decision D-045. Exercises, variations, history, thumbnails and the Recovery Heat Map are unchanged. No SQL.
 - Lat Pulldown: Neutral grip and Close grip are now one variation, Close Grip (D-046). Saved workouts are not rewritten; history, records and trends of both are shown together, so a few personal records can look different. Lat Pulldown Machine keeps both.
 
