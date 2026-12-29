@@ -18,7 +18,7 @@ function harness(path){
  function svTry(){return !badSave}function sv(){saved++}function R(){}function shR(){}
  function alT(n){let t=n;for(let i=0;i<8;i++){const q=Object.entries(pref.alias||{}).find(([a])=>exKey(a)===exKey(t));if(!q||q[1]===t)break;t=q[1]}return t}function norm(n){return alT(n)}
  `,ctx);
- const code=[line('function exKey('),line('const emHidden='),block('function emPlan(','function emTargets('),line('function exWalk('),line('function exRoots('),line('const exMigCur='),block('function exMigApply(','const exPl='),line('function exImpl('),line('function exStamp('),block('function applyAlias(','function exMigRb(')].join('\n');
+ const code=[line('const ownV='),line('function exKey('),line('const emHidden='),block('function emPlan(','function emTargets('),line('function exWalk('),line('function exRoots('),line('const exMigCur='),block('function exMigApply(','const exPl='),line('function exImpl('),line('function exStamp('),block('function applyAlias(','function exMigRb(')].join('\n');
  vm.runInContext(code,ctx);
  return {src,ev:x=>vm.runInContext(x,ctx)};
 }

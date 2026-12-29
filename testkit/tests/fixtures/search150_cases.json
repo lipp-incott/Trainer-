@@ -28,7 +28,7 @@
 {"id":"Q26","q":"lat pull","has":["Lat Pulldown","Lat Pulldown Machine"],"not":["Lat Pullover","Bent-Arm Barbell Pullover"]},
 {"id":"Q27","q":"underhand lat pulldown","first":"Lat Pulldown","has":["Lat Pulldown Machine"],"v":{"Lat Pulldown":"underhand","Lat Pulldown Machine":"underhand"}},
 {"id":"Q28","q":"lat pulldown machine","first":"Lat Pulldown Machine"},
-{"id":"Q29","q":"high cable row","first":"Cable Row","exact":"High Cable Row","v":{"Cable Row":"high"}},
+{"id":"Q29","q":"high cable row","first":"Cable Row","not":["High Cable Row"],"v":{"Cable Row":"high"}},
 {"id":"Q30","q":"sl leg press","first":"Leg Press","v":{"Leg Press":"single-leg"}},
 {"id":"Q31","q":"rfess","has":["Split Squat with Dumbbells"],"not":["Squat"]},
 {"id":"Q32","q":"ab roller","first":"Ab Wheel"},

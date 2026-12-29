@@ -8,6 +8,7 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 - A variation named in the search is shown on the row and taken over when the row is selected; it can be changed in Review.
 - With a text the picker shows one ranked list. "Add as a new exercise" is left out when the text already names an exercise. Built-in exercises that read the same show once.
 - A deleted custom exercise is no longer offered in the client app before a restart.
+- After ChatGPT's review: the equipment filter also finds variations made with that equipment (Cable + "reverse fly"); an entry that is an approved variation of another exercise no longer comes before it (High Cable Row and Cable Row, High); names such as "Constructor Curl" no longer break a search.
 - Works on the device only and stores nothing. No SQL. Exercise IDs, names, history, records and programs are unchanged. Decision D-043.
 
 ## 1.4.9 exercise search (2026-12-25)
