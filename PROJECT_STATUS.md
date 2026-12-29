@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-22 (1.4.0 Axis ready for review; program import + standard names, week grid and Day labels: approved by the owner and released with PR 27, D-027, D-028)
 
-**1.6.0 interactive 3D exercise demonstrations: PROTOTYPE for review 2026-12-29** (D-045), branch claude/project-thread-jauddr, builds on PR 48. Not merged, not deployed, no SQL. 24 candidate motions, 0 approved, so both apps look like 1.5.0. Waiting for: ChatGPT's review, the owner's review on an iPhone, a coach check per motion, licence evidence. Read docs/1.6.0-3d-player/README.md. Tests: docs/1.6.0-3d-player/gate.txt. Not tested on a real iPhone.
+**1.6.0 interactive 3D exercise demonstrations: PROTOTYPE for review 2026-12-29** (D-045), branch claude/project-thread-jauddr, builds on PR 48. Not merged, not deployed, no SQL. 23 candidate motions, 0 approved, so both apps look like 1.5.0. Waiting for: ChatGPT's review, the owner's review on an iPhone, a coach check per motion, licence evidence. Read docs/1.6.0-3d-player/README.md. Tests: docs/1.6.0-3d-player/gate.txt. Not tested on a real iPhone.
 
 **1.5.0 smart exercise search and first steps LIVE 2026-12-29** (D-043, D-044), PR 47, main d7ad639, approved by ChatGPT's final review (5fe3747) and the owner. No SQL. Rollback: main caa374e (1.4.9). After publishing: the served files of both apps are identical to main, both report 1.5.0, and the onboarding (90) and search (215) checks passed on the files from the live address with a pretend cloud and invented accounts. Not checked: a real iPhone, Safari, VoiceOver, a real account on the live database. Evidence before release: docs/1.5.0-search/gate.txt.
 

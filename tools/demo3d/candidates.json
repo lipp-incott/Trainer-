@@ -352,31 +352,6 @@
   {
    "name": "Lat Pulldown",
    "id": "fedb:wide-grip-lat-pulldown",
-   "variation": "close",
-   "motion": "narrow-pulldown",
-   "pilot": false,
-   "muscles": [
-    [
-     "Lats",
-     1.0
-    ],
-    [
-     "Biceps",
-     0.8
-    ],
-    [
-     "Upper Back",
-     0.7
-    ],
-    [
-     "Forearms",
-     0.4
-    ]
-   ]
-  },
-  {
-   "name": "Lat Pulldown",
-   "id": "fedb:wide-grip-lat-pulldown",
    "variation": "neutral",
    "motion": "neutral-grip-lat-pulldown",
    "pilot": false,
@@ -603,6 +578,15 @@
      0.35
     ]
    ]
+  }
+ ],
+ "rejected": [
+  {
+   "name": "Lat Pulldown",
+   "id": "fedb:wide-grip-lat-pulldown",
+   "variation": "close",
+   "motion": "narrow-pulldown",
+   "reason": "Owner, 2026-12-29: Close grip means the V-handle; this motion uses the long bar."
   }
  ]
 }

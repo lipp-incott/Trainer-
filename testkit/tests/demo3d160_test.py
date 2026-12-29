@@ -54,7 +54,7 @@ def app(b,base,kind):
     ev("t=>{window.TL_D3_REVIEW=JSON.parse(t)}",REV)
     r=ev("L=>L.filter(([n,v,id])=>!d3Find(n,v)||!d3Find(n,v).rv||exId(n)!==id||(v&&!vOpts(n).some(o=>o[0]===v)))",[[m['name'],m['variation'],m['id']] for m in C['motions']])
     chk(T('2 all %d candidates belong to a real exercise, id and variation, marked as review copy'%len(C['motions'])),r==[],r)
-    no=[['SSB Squat',''],['Lat Pulldown Machine',''],['Bench Press','paused'],['Bench Press','tempo'],['Bench Press','toString'],['Squat','paused'],['Lat Pulldown','unknown'],['Cable Row',''],['Chest Press',''],['__proto__',''],['',''],['My Bench Press','']]
+    no=[['SSB Squat',''],['Lat Pulldown Machine',''],['Bench Press','paused'],['Bench Press','tempo'],['Bench Press','toString'],['Squat','paused'],['Lat Pulldown','unknown'],['Lat Pulldown','close'],['Cable Row',''],['Chest Press',''],['__proto__',''],['',''],['My Bench Press','']]
     r=ev("L=>L.filter(([n,v])=>d3Find(n,v))",no);chk(T('3 shared ids, other variations and similar names get nothing'),r==[],r)
     r=ev("()=>{const o={};const t=(k,v)=>{const b=pref[k];pref[k]={...(b||{}),...v};o[k]=!!d3Find('Barbell Curl','');if(b===undefined)delete pref[k];else pref[k]=b};t('gmap',{'Barbell Curl':'x'});t('exmap',{'Barbell Curl':5});t('alias',{'Barbell Curl':'Curl'});o.back=!!d3Find('Barbell Curl','');return o}")
     chk(T('4 an own picture, own match or own rename turns the 3D button off'),r=={'gmap':False,'exmap':False,'alias':False,'back':True},r)

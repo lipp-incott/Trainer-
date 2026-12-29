@@ -8,6 +8,7 @@ Client app rebuilds identically: yes. Release check: clean. node --test on the 3
 WebKitGTK 2.52.6 (the iPhone's engine family, NOT iOS Safari), review copy, both apps: a motion loads, plays, pauses, turns, highlights a muscle and closes without errors.
 Review copy at its raw.githack.com address, Chromium, both apps: list of 24, a motion loads.
 Posing one frame: 2.6 ms on this computer, 23 ms with the processor slowed down 6 times (33 ms are available at 30 frames per second). Not a phone measurement.
+Later the same day: Close grip Lat Pulldown removed (owner). index.html and client/app.html did not change (same sha256), so the full regression was not repeated; demo3d160_test again: 67 passed, 0 failed, 23 candidates.
 Not run: real iPhone, iOS Safari, Android, VoiceOver, live Supabase, Windows.
 
   acct_test                  PASS     38 passed   0 failed  (expected 38)  131s

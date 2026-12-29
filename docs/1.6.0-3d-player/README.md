@@ -20,17 +20,17 @@ Nothing yet. No motion is approved, so both apps look and behave like 1.5.0. Wit
 | File | Purpose |
 |---|---|
 | tools/demo3d/app.js | the app side, written into index.html by embed.py |
-| tools/demo3d/candidates.json, approvals.json | the 24 candidates; approvals (empty) |
+| tools/demo3d/candidates.json, approvals.json | the 23 candidates and the motions the owner rejected; approvals (empty) |
 | tools/demo3d/upstream/ | unmodified copy of the TalktoFit web player, commit 61230a8 |
 | tools/demo3d/entry.ts, build.mjs | our wrapper; bundles player and three.js 0.188.0 (598 KB, 152 KB gzipped) |
 | tools/demo3d/assets.py | copies the files of the chosen motions from an upstream checkout |
 | tools/demo3d/build_review_copy.py | review copy with made-up data and no cloud |
-| media/demo3d/v1-61230a8/ | the 24 motions, male body, 81 files, 12.1 MB |
+| media/demo3d/v1-61230a8/ | the 23 motions, male body, 80 files, 12.0 MB |
 
 Rebuild: `cd tools/demo3d && npm ci && node build.mjs`, then embed.py, then testkit/tests/build_client_app.py.
 
 ## Limits and open choices
 - Male body only. The female body is available upstream: about 1.5 MB to load instead of the male files, plus one more file per motion in the repository.
-- All 145 candidate rows of the queue would be roughly 40 to 60 MB in the repository (estimate from these 24); adding them is data work, no code.
+- All 145 candidate rows of the queue would be roughly 40 to 60 MB in the repository (estimate from these 23); adding them is data work, no code.
 - The app version still says 1.5.0. Change `AXV` with the release.
 - Review material: [REVIEW_SHEET.md](REVIEW_SHEET.md), [LICENSES.md](LICENSES.md), test evidence [gate.txt](gate.txt).

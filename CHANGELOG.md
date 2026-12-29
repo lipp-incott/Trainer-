@@ -5,7 +5,7 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 ## 1.6.0 interactive 3D exercise demonstrations (prototype, NOT released, 2026-12-29)
 
 - 3D player in the coach and client apps: turn, pinch to zoom, play, pause, speed, highlighted muscles. Loaded only after a tap; the thumbnail stays as the fallback.
-- 24 candidate motions are in the repository, 0 are approved, so nothing is visible yet. Decision D-045. Exercises, variations, history, thumbnails and the Recovery Heat Map are unchanged. No SQL.
+- 23 candidate motions are in the repository, 0 are approved, so nothing is visible yet. Decision D-045. Exercises, variations, history, thumbnails and the Recovery Heat Map are unchanged. No SQL.
 
 ## 1.5.0 smart exercise search and first steps (2026-12-29)
 

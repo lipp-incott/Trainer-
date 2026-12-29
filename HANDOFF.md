@@ -53,6 +53,7 @@ Copy this block for every milestone or transfer:
 - Nothing is approved. A motion appears only through tools/demo3d/approvals.json (coach, owner, hash of the files). Do not add approvals without both.
 - `d3Find(name, variation)` is the only way to a motion: exact stored name, id and variation. No fallback to the base exercise.
 - Rebuilding player.js changes the hash of every motion, so approvals given before have to be repeated. Settle the player first, then review motions.
+- Owner, 2026-12-29: Close grip on Lat Pulldown means the V-handle. The long-bar motion is removed and listed under `rejected` in candidates.json; embed.py refuses it.
 - After a public release, changed files need a new `snapshot` folder name in candidates.json.
 - Tests: demo3d160_test (67; TL_APP=coach, client or rest runs a part). Not covered: real iPhone, Safari, Android, VoiceOver, live Supabase.
 - Next: reviews by ChatGPT and the owner, then coach checks with docs/1.6.0-3d-player/REVIEW_SHEET.md. No merge or deploy before the owner approves.

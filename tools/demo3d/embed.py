@@ -19,9 +19,11 @@ def digest(motion):
     for f in files(motion)[1]:d.update(f.relative_to(DIR).as_posix().encode()+hashlib.sha256(f.read_bytes()).digest())
     return d.hexdigest()
 def key(m):return m['name'],m['variation']
+NO={(r['name'],r['variation'],r['motion']) for r in C.get('rejected',[])}
 def table(rows):
     T={}
     for m in rows:
+        if (*key(m),m['motion']) in NO:sys.exit('Rejected by the owner: %s %s'%key(m))
         x=T.setdefault(m['name'],{'id':m['id'],'v':{}})
         if x['id']!=m['id'] or m['variation'] in x['v']:sys.exit('Listed twice: %s %s'%key(m))
         if m['id'] not in ids:sys.exit('Unknown exercise id: '+m['id'])
