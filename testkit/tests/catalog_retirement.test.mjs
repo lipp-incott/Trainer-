@@ -22,10 +22,10 @@ for(const path of ['index.html','client/app.html']){
   for(const n of ['Bench Press','Dumbbell Bench Press','Incline Bench Press','Clean and Jerk','Power Clean','Trap Bar Deadlift','Squat','Deadlift','Lateral Raise','Band Pull-Apart'])assert(!env.exRetired(n),n);
   // Test the actual library filtering function with a formerly logged retired exercise,
   // an unlogged retired exercise and two current movements, in both builds.
-  vm.runInContext("let LQ='bench',LC='all',LA='act',LF='all',LS='az';const emHidden=()=>false,libData=()=>[{n:'Bench Dips',u:9},{n:'Bench Jump',u:0},{n:'Bench Press',u:3},{n:'Incline Bench Press',u:2}],libAl=D=>D,exAlHit=()=>false,isF=()=>false,isA=()=>false,EC=()=> 'push',exN=n=>n;",env);
+  vm.runInContext("let LQ='bench',LC='all',LA='act',LF='all',LS='az';const emHidden=()=>false,libData=()=>[{n:'Bench Dips',u:9},{n:'Bench Jump',u:0},{n:'Bench Press',u:3},{n:'Incline Bench Press',u:2}],libAl=D=>D,xsF=(A,q,o)=>A.filter(x=>o.n(x).toLowerCase().includes(q)).sort(o.tie),isF=()=>false,isA=()=>false,EC=()=> 'push',exN=n=>n;",env);
   vm.runInContext(line('function libF('),env);
   assert.deepEqual(Array.from(vm.runInContext("libF().map(x=>x.n)",env)),['Bench Press','Incline Bench Press']);
-  assert(/function pkL\(f\)\{[^\n]*return PD\.filter\([^\n]*&&!exRetired\(x\.n\)&&!emHidden\(x\.n\)&&/.test(src));
+  assert(/function pkL\(f\)\{[^\n]*return xsF\(PD\.filter\([^\n]*&&!exRetired\(x\.n\)&&!emHidden\(x\.n\)\),PQ,/.test(src));
   assert(src.includes('const ex=q&&!exRetired(PQ)&&!emHidden(PQ)'));
   assert(src.includes('const L=PSEL.filter(n=>!exRetired(n)'));
   assert(src.includes('if(exRetired(n)||exRetired(norm(n)))'));

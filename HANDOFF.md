@@ -47,6 +47,18 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-29, 1.5.0 smart exercise search (D-043)
+
+- Base main caa374e (rollback, no SQL). Files: index.html, client/app.html (generated), tools/search/ (new), build_client_app.py, search150_test.py and fixtures/search150_cases.json (new), run_all.py, expected_counts.json. Read docs/1.5.0-search/IMPLEMENTATION.md first.
+- New search surface: `xsF(rows,text,{n:row=>storedName,tie})`. Do not write another matcher. `exAlHit` and `vHit` are gone.
+- New words: edit tools/search/vocabulary.json, run embed.py, then build_client_app.py. Exercise names do not belong there; they go into `XC` or the catalog.
+- New acceptance case: one line in fixtures/search150_cases.json, no code.
+- `PKH` = tier and named variation of the last picker search; `PSV` still holds the chosen variation of selected rows. `xsWarm` prepares the index when a search field gets the focus. The index is in memory only.
+- Review corrections (ChatGPT, 2026-12-29): `eq` in `xsF` also checks variations, `par:1` puts an approved exercise before its separate variation entries, tables read by name use `bare`/`ownV`. New lookup tables keyed by a name have to do the same.
+- Not covered: a real iPhone, the owner's account data, live Supabase, Windows.
+- First steps (D-044): read docs/1.5.0-onboarding/ONBOARDING.md. A new way to log a set must call `obSet1(id, saved)`, with saved true only if an open set was completed and stored. Change the timer or effort setting only through `rtSet`/`rpeSet`: they record the time that decides sync conflicts. A new tour step is one line in `obSteps`. New test suites start as an established user (`netguard.ESTABLISHED`).
+- Next: ChatGPT's follow-up review of the PR, then the owner's approval. Do not merge before both.
+
 ### 2026-12-25, 1.4.9 exercise search (D-042)
 
 - Base main b6bdf8e (rollback, no SQL). Files: index.html, client/app.html (generated), search149_test.py (new, 76), run_all.py, expected_counts.json; axis140, axis140_fixes, edit, hotfix142, libvar143 and lib12 tests use the new controls.

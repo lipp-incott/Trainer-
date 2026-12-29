@@ -39,8 +39,8 @@ pa,pb='/* ===== Program import (coach app only','/* ===== end of program import 
 assert js.count(pa)==1 and js.count(pb)==1;js=js[:js.index(pa)]+js[js.index(pb)+len(pb):]
 R1('<a onclick="piOpen()">Import</a>','')
 # catalogue of built-in exercises (LX) for the picker, library and search
-R1("PD=Object.entries(m).map(([n,u])=>({n,u,c:EC(n),e:eqOf(n),m:topM(n)}));","PD=Object.entries(m).map(([n,u])=>({n,u,c:EC(n),e:eqOf(n),m:topM(n)}));if(window.PMODE){PD.forEach(x=>{if(!x.u&&XCO[exKey(x.n)])x.g=1});const hv=new Set(PD.map(x=>x.n.toLowerCase())),gi=new Set();Object.keys(GM).forEach(k=>{if(gi.has(GM[k]))return;gi.add(GM[k]);const n=k.replace(/\\b\\w/g,z=>z.toUpperCase());if(!A.has(n)&&!hv.has(k)&&!xcOff(n)){hv.add(k);PD.push({n,u:0,g:1,c:EC(n),e:eqOf(n),m:topM(n)})}});LX.forEach(x=>{const n=x[0];if(n&&!A.has(n)&&!hv.has(n.toLowerCase())&&!xcOff(n)){hv.add(n.toLowerCase());PD.push({n,u:0,c:EC(n),e:eqOf(n),m:topM(n)})}})}")
-R1("if(s.date>o.last)o.last=s.date})));return Object.values(m)}","if(s.date>o.last)o.last=s.date})));if(window.PMODE){const KS=new Set(Object.keys(m).map(exKey));[...LX,...XC.filter(G=>G.own).map(G=>[G.to])].forEach(x=>{const n=x[0];if(n&&!m[n]&&!KS.has(exKey(n))&&!xcOff(n)){KS.add(exKey(n));m[n]={n,u:0,c:new Set,last:''}}})}return Object.values(m)}")
+R1("PD=Object.entries(m).map(([n,u])=>({n,u,c:EC(n),e:eqOf(n),m:topM(n)}));","PD=Object.entries(m).map(([n,u])=>({n,u,c:EC(n),e:eqOf(n),m:topM(n)}));if(window.PMODE){PD.forEach(x=>{if(!x.u&&XCO[exKey(x.n)])x.g=1});const hv=new Set(PD.map(x=>x.n.toLowerCase())),gi=new Set();Object.keys(GM).forEach(k=>{if(gi.has(GM[k]))return;gi.add(GM[k]);const n=k.replace(/\\b\\w/g,z=>z.toUpperCase());if(!A.has(n)&&!hv.has(k)&&!xcOff(n)){hv.add(k);PD.push({n,u:0,g:1,c:EC(n),e:eqOf(n),m:topM(n)})}});lxLive().forEach(x=>{const n=x[0];if(n&&!A.has(n)&&!hv.has(n.toLowerCase())&&!xcOff(n)){hv.add(n.toLowerCase());PD.push({n,u:0,c:EC(n),e:eqOf(n),m:topM(n)})}})}")
+R1("if(s.date>o.last)o.last=s.date})));return Object.values(m)}","if(s.date>o.last)o.last=s.date})));if(window.PMODE){const KS=new Set(Object.keys(m).map(exKey));[...lxLive(),...XC.filter(G=>G.own).map(G=>[G.to])].forEach(x=>{const n=x[0];if(n&&!m[n]&&!KS.has(exKey(n))&&!xcOff(n)){KS.add(exKey(n));m[n]={n,u:0,c:new Set,last:''}}})}return Object.values(m)}")
 R1("return new Set(db.clients.flatMap(c=>c.sessions.flatMap(s=>s.ex.map(e=>e.n))).filter(n=>!A.has(n)))}","const SS=new Set(db.clients.flatMap(c=>c.sessions.flatMap(s=>s.ex.map(e=>e.n))).filter(n=>!A.has(n)));if(window.PMODE)[...LX,...XC.filter(G=>G.own).map(G=>[G.to])].forEach(x=>{if(x[0]&&!A.has(x[0])&&!xcOff(x[0]))SS.add(x[0])});return SS}")
 # finished workouts no longer count as 'resume'
 # profile wording
@@ -57,7 +57,7 @@ for a,b in [("Client details","My details"),("Client since ","Member since "),('
  ("'<option value=\"\">Choose client…</option>'","'<option value=\"\">Choose…</option>'"),
  ("(all clients, history, library, search)","(history, library, search)"),("${nC} clients · ${nS} workouts","${nS} workouts"),("Export client list (.csv)","Export profile (.csv)")]:
     js=js.replace(a,b)
-R1("L.sort((a,b)=>b.u-a.u||exN(a.n).localeCompare(exN(b.n)))","L.sort((a,b)=>b.u-a.u||(b.g||0)-(a.g||0)||exN(a.n).localeCompare(exN(b.n)))")
+R1("const pkO=(a,b)=>b.u-a.u||","const pkO=(a,b)=>b.u-a.u||(b.g||0)-(a.g||0)||")
 # 4 overrides before the boot line
 # the start-up line, found by its first and last calls so that new start-up steps do not break the build
 B=re.findall(r"sbBoot\(\);applyAlias\(\);[^;\n]*?(?:;[^;\n]*?)*?bootChk\(\);",js)

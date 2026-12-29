@@ -1,0 +1,102 @@
+1.5.0 smart exercise search and first steps for new users, 2026-12-29. Linux, headless Chromium at iPhone size (390 x 844), mocked cloud, made-up data.
+fd19e06b43926f01552448d893f99c953bfd050b8bb6d5121fbbf874d6baf5a1  index.html
+d4f2335e5bad36efb9c8d48c9a43e980d9f816f2273bf54d5e3886a3cc03ba7e  client/app.html
+Base: main caa374e (1.4.9)
+
+Full regression on these files: 69 suites, 3418 checks passed, 0 failed. Each suite ran in a copy of the repository without network.
+  isolation_audit            PASS      7 passed   0 failed  (expected 7)  0s
+  guard_selftest             PASS      6 passed   0 failed  (expected 6)  2s
+  consolidation144_test      PASS     38 passed   0 failed  (expected 38)  14s
+  thumbs146_test             PASS     41 passed   0 failed  (expected 41)  22s
+  holds147_test              PASS     24 passed   0 failed  (expected 24)  7s
+  search150_test             PASS    215 passed   0 failed  (expected 215)  54s
+  search149_test             PASS     76 passed   0 failed  (expected 76)  50s
+  libvar143_test             PASS     58 passed   0 failed  (expected 58)  41s
+  hotfix142_test             PASS     66 passed   0 failed  (expected 66)  78s
+  nav141_test                PASS     41 passed   0 failed  (expected 41)  79s
+  onboarding150_test         PASS     90 passed   0 failed  (expected 90)  173s
+  axis140_test               PASS     83 passed   0 failed  (expected 83)  60s
+  axis140_fixes_test         PASS    110 passed   0 failed  (expected 110)  77s
+  start_week_test            PASS     42 passed   0 failed  (expected 42)  47s
+  backup_quota_test          PASS     36 passed   0 failed  (expected 36)  16s
+  catalog_display_test       PASS    126 passed   0 failed  (expected 126)  63s
+  program_import_test        PASS    136 passed   0 failed  (expected 136)  121s
+  exercise_merge_ui_test     PASS     80 passed   0 failed  (expected 80)  76s
+  lib129_recovery_test       PASS     18 passed   0 failed  (expected 18)  5s
+  lib128_test                PASS     10 passed   0 failed  (expected 10)  2s
+  dash129_test               PASS    124 passed   0 failed  (expected 124)  53s
+  lib129_fixes_test          PASS     10 passed   0 failed  (expected 10)  8s
+  heatmap129_test            PASS     35 passed   0 failed  (expected 35)  13s
+  lib128_integration_test    PASS     17 passed   0 failed  (expected 17)  34s
+  hm3d129_test               PASS     34 passed   0 failed  (expected 34)  30s
+  lib128_mus_test            PASS      7 passed   0 failed  (expected 7)  2s
+  data_safety_test           PASS    142 passed   0 failed  (expected 142)  335s
+  media_manifest_test        PASS     16 passed   0 failed  (expected 16)  0s
+  lib128_media_test          PASS     45 passed   0 failed  (expected 45)  91s
+  phase22_test               PASS    108 passed   0 failed  (expected 108)  121s
+  lib126_test                PASS     37 passed   0 failed  (expected 37)  47s
+  lib127_test                PASS     51 passed   0 failed  (expected 51)  137s
+  gestures129_test           PASS     67 passed   0 failed  (expected 67)  279s
+  lib125_test                PASS     24 passed   0 failed  (expected 24)  73s
+  lib122_test                PASS     76 passed   0 failed  (expected 76)  12s
+  lib122_isolation_test      PASS     17 passed   0 failed  (expected 17)  11s
+  lib123_test                PASS     28 passed   0 failed  (expected 28)  51s
+  lib121_test                PASS     51 passed   0 failed  (expected 51)  9s
+  lib12_test                 PASS     73 passed   0 failed  (expected 73)  15s
+  lib121_roundtrip_test      PASS     45 passed   0 failed  (expected 45)  33s
+  lib12_diff_test            PASS     19 passed   0 failed  (expected 19)  9s
+  lib11_regress_test         PASS     18 passed   0 failed  (expected 18)  5s
+  lib122_sync_test           PASS     26 passed   0 failed  (expected 26)  66s
+  lib11_test                 PASS    183 passed   0 failed  (expected 183)  33s
+  lib124_test                PASS     63 passed   0 failed  (expected 63)  124s
+  p21_regress_test           PASS     16 passed   0 failed  (expected 16)  5s
+  phase21_test               PASS     97 passed   0 failed  (expected 97)  18s
+  lib11_screens              PASS     24 passed   0 failed  (expected 24)  37s
+  phase21_1_test             PASS     93 passed   0 failed  (expected 93)  19s
+  p21_ux_test                PASS     26 passed   0 failed  (expected 26)  23s
+  p20_regress_test           PASS     10 passed   0 failed  (expected 10)  10s
+  phase20_test               PASS     68 passed   0 failed  (expected 68)  22s
+  scenario_check             PASS     50 passed   0 failed  (expected 50)  37s
+  phase20_1_test             PASS     70 passed   0 failed  (expected 70)  29s
+  core_test                  PASS     20 passed   0 failed  (expected 20)  18s
+  progdash_test              PASS     11 passed   0 failed  (expected 11)  11s
+  workflow_test              PASS     23 passed   0 failed  (expected 23)  22s
+  edit_test                  PASS     11 passed   0 failed  (expected 11)  12s
+  p20_ux_test                PASS     68 passed   0 failed  (expected 68)  34s
+  coachnav_test              PASS     17 passed   0 failed  (expected 17)  8s
+  pers_test                  PASS      9 passed   0 failed  (expected 9)  8s
+  navv2_test                 PASS     17 passed   0 failed  (expected 17)  11s
+  reliab_test                PASS      9 passed   0 failed  (expected 9)  7s
+  pers2_test                 PASS     22 passed   0 failed  (expected 22)  23s
+  p2pub_test                 PASS     31 passed   0 failed  (expected 31)  32s
+  p5auto_test                PASS     25 passed   0 failed  (expected 25)  43s
+  followup2_test             PASS     17 passed   0 failed  (expected 17)  70s
+  followup_test              PASS     27 passed   0 failed  (expected 27)  74s
+  acct_test                  PASS     38 passed   0 failed  (expected 38)  131s
+
+Also: client app rebuilds identically; release scan clean; vocabulary in the app equals vocabulary.json; node tests catalog_retirement 2/2, exercise_merge 4/4, muscle_model_static 2/2.
+Expected per suite on 1.4.9: 3,113. New: search150_test, 215, and onboarding150_test, 90.
+
+First runs that failed, and what was done:
+- axis140_test K10: a newly typed name lost its row when a filter hid it. A real mistake in the new code, corrected; the suite passed on the final files.
+- hotfix142_test P1 (and P3, same typed letter): the check types "e" to get a long list to scroll. "e" now finds words that start with e, too few to scroll. The check types "s" now; what it checks is the same.
+- catalog_retirement.test.mjs: replaces parts of the app by stand-ins and named the old matcher. The stand-in is renamed; the assertions are the same.
+- search150_test Q50 in the client app: a deleted custom exercise stayed in the list until a restart, an older fault. Corrected in the app.
+
+First steps for new users (onboarding150_test):
+- The older suites describe established users. An empty browser is a new user from now on, so netguard.py starts their empty browsers as an established one.
+- A trial run before the last changes: 68 older suites, one failed (hotfix142_test T8 expected the timer setting to be removed when switched on; it is now stored as 0). The check accepts that; what it checks is the same. The numbers above are from the final files.
+- Corrections after ChatGPT's onboarding review: checks J1 (both sync orders) to J4 and L1, L2 are new. Run against the previous commit a25be22 all 14 failed (seven per app); the other 76 passed. The former M3, which expected the corrected behaviour's opposite, was replaced by J4.
+
+Acceptance cases: all 50 in both apps with a used account, Q01 to Q12 also with a clean account, in the picker and in the Library. Q29 has no exception any more.
+
+Corrections after ChatGPT's review, 20 new checks (10 per app: F1 to F5, H1 to H3, X1, X2). Run against the previous commit 7c08413, F1, F3, F5, H2 and X1 failed in the coach app and the run then stopped on "t[0].startsWith is not a function". F2 and F4 guard against too many results and passed before too.
+- exercise_merge.test.mjs: it loads single functions of the app; the line with the two new helpers is loaded as well. The assertions are the same.
+- search150_test P2 and P5 required every filtered row to have the filter's own equipment; they now also accept a variation with that equipment. N2 accepts the approved exercise with its variation in place of a separate entry.
+
+Speed, processor slowed 4 times, milliseconds. n = exercises offered, cold = first search with nothing prepared, p50/p95 = matching and ranking, draw = the whole keystroke with the list on screen:
+  speed, CPU slowed 4 times: coach {"n": 93, "cold": 28, "p50": 0.7, "p95": 1.6, "draw50": 10.5, "draw95": 32.8}
+  speed, CPU slowed 4 times: client {"n": 996, "cold": 87, "p50": 2.2, "p95": 6.3, "draw50": 22.7, "draw95": 230.5}
+Same keystrokes, measured on the first commit, middle / slowest-but-one of 28: 1.4.9 coach 12 / 60, client 43 / 665; 1.5.0 coach 12 / 34, client 23 / 237.
+
+Not tested: a real iPhone, the owner's account, live Supabase, Windows, Safari.

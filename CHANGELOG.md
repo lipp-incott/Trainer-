@@ -2,6 +2,18 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## 1.5.0 smart exercise search and first steps (not released)
+
+- New users only: the rest timer and the effort question (RIR) start switched off. After the first logged set a one-time question offers both. Established users keep everything as it is.
+- Guided tour for new users, separate for coach and client app, optional, resumable and repeatable in Settings, Help. Examples in it are never saved. Decision D-044.
+- Switching the timer or the effort question on or off now also reaches the other devices of the account; if both changed it, the later choice counts. Signing in to another account on an empty device no longer keeps the previous account's settings.
+- One search engine for Add, Replace, program builder, Exercise Library, Strength progression, import choice and the merge lists, in both apps. It understands gym short words (db, rdl, ohp), any word order, unfinished words, small spelling errors, other names, variations and equipment, and puts the best match first whatever is a favorite or logged most.
+- A variation named in the search is shown on the row and taken over when the row is selected; it can be changed in Review.
+- With a text the picker shows one ranked list. "Add as a new exercise" is left out when the text already names an exercise. Built-in exercises that read the same show once.
+- A deleted custom exercise is no longer offered in the client app before a restart.
+- After ChatGPT's review: the equipment filter also finds variations made with that equipment (Cable + "reverse fly"); an entry that is an approved variation of another exercise no longer comes before it (High Cable Row and Cable Row, High); names such as "Constructor Curl" no longer break a search.
+- Works on the device only and stores nothing. No SQL. Exercise IDs, names, history, records and programs are unchanged. Decision D-043.
+
 ## 1.4.9 exercise search (2026-12-25)
 
 - Exercise search (add to a workout, program day or replace), both apps: the category row, the muscle and equipment menus and the All exercises / Selected tabs are gone. A filter button beside the search field opens a Filters sheet with the same choices, Reset and Apply Filters; muscle group and equipment each open a list inside the sheet. Closing the sheet (small X, swipe down or a tap outside) without Apply changes nothing.
