@@ -47,6 +47,16 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
+### 2026-12-29, 1.6.0 3D exercise demonstrations, prototype (D-045)
+
+- Base main d7b92e0 (1.5.0). Read docs/1.6.0-3d-player/README.md first. The app code is tools/demo3d/app.js; index.html gets it from tools/demo3d/embed.py. Never edit that block in index.html.
+- Nothing is approved. A motion appears only through tools/demo3d/approvals.json (coach, owner, hash of the files). Do not add approvals without both.
+- `d3Find(name, variation)` is the only way to a motion: exact stored name, id and variation. No fallback to the base exercise.
+- Rebuilding player.js changes the hash of every motion, so approvals given before have to be repeated. Settle the player first, then review motions.
+- After a public release, changed files need a new `snapshot` folder name in candidates.json.
+- Tests: demo3d160_test (67; TL_APP=coach, client or rest runs a part). Not covered: real iPhone, Safari, Android, VoiceOver, live Supabase.
+- Next: reviews by ChatGPT and the owner, then coach checks with docs/1.6.0-3d-player/REVIEW_SHEET.md. No merge or deploy before the owner approves.
+
 ### 2026-12-29, 1.5.0 smart exercise search (D-043)
 
 - Base main caa374e (rollback, no SQL). Files: index.html, client/app.html (generated), tools/search/ (new), build_client_app.py, search150_test.py and fixtures/search150_cases.json (new), run_all.py, expected_counts.json. Read docs/1.5.0-search/IMPLEMENTATION.md first.
