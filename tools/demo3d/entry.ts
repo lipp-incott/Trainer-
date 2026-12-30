@@ -14,6 +14,8 @@ class Demo {
   private readonly player: ExercisePlayer
   private readonly canvas: HTMLCanvasElement
   private gone = false
+  private turn = 0
+  private readonly listeners = new AbortController()
 
   constructor(canvas: HTMLCanvasElement, options: Options) {
     this.canvas = canvas
@@ -26,8 +28,8 @@ class Demo {
     canvas.addEventListener('webglcontextlost', (e) => {
       e.preventDefault()
       if (!this.gone) options.onLost?.()
-    })
-    canvas.addEventListener('keydown', (e) => this.key(e))
+    }, { signal: this.listeners.signal })
+    canvas.addEventListener('keydown', (e) => this.key(e), { signal: this.listeners.signal })
   }
 
   /** The parts of the upstream class that have no public access. Checked by tests/demo3d160_test.py. */
@@ -36,8 +38,16 @@ class Demo {
   }
 
   async load(motion: string, sex: 'male' | 'female', shares: number[]) {
-    const ok = await this.player.load(motion, sex, shares)
-    if (!ok || this.gone) return false
+    if (this.gone) return false
+    const turn = ++this.turn
+    try {
+      const ok = await this.player.load(motion, sex, shares)
+      if (!ok || this.gone || turn !== this.turn) return false
+    } catch (error) {
+      // The error of a load that was closed or replaced is nobody's business any more.
+      if (this.gone || turn !== this.turn) return false
+      throw error
+    }
     const { controls } = this.inner
     controls.autoRotate = false
     const home = controls.getDistance()
@@ -58,18 +68,19 @@ class Demo {
     }
   }
 
-  play() { this.player.play() }
-  pause() { this.player.pause() }
+  play() { if (!this.gone) this.player.play() }
+  pause() { if (!this.gone) this.player.pause() }
   speed(value: number) { this.player.speed = value }
-  muscle(index: number) { this.player.select(index) }
+  muscle(index: number) { if (!this.gone) this.player.select(index) }
   /** Show a common mistake (wrong), or the correct form with the same place marked. null shows the whole correct movement with its muscles. */
-  form(mistake: { id: string; region: string } | null, wrong: boolean) { this.player.compare(mistake, wrong) }
+  form(mistake: { id: string; region: string } | null, wrong: boolean) { if (!this.gone) this.player.compare(mistake, wrong) }
   /** The mistakes this motion file can really play and mark. */
   get forms(): string[] {
     const skin = this.inner.loaded?.skin
     return skin ? skin.modes.filter((id: string) => skin.clip.header.guides?.[id]) : []
   }
   reset() {
+    if (this.gone) return
     const { home, loaded, mistake } = this.inner
     if (!home) return
     const guide = mistake && loaded?.skin.clip.header.guides?.[mistake.id]
@@ -79,6 +90,7 @@ class Demo {
 
   /** Turn sideways and up, in radians, and zoom: 0.8 is closer. */
   nudge(turn: number, tilt: number, zoom = 1) {
+    if (this.gone) return
     const { controls, camera } = this.inner
     const offset = camera.position.clone().sub(controls.target)
     const r = Math.min(controls.maxDistance, Math.max(controls.minDistance, offset.length() * zoom))
@@ -95,8 +107,25 @@ class Demo {
   dispose() {
     if (this.gone) return
     this.gone = true
-    this.player.dispose()
-    this.inner.renderer.forceContextLoss()
+    this.listeners.abort()
+    const inner = this.inner
+    const { renderer, loaded, skins, library, scene } = inner
+    // Late events (a finished download, a resize) must not start the drawing loop again.
+    inner.wake = () => {}
+    try {
+      // The upstream player gives the skin picture back only later, and a skin that never arrived would be an unhandled error.
+      loaded?.group.traverse((o: any) => { for (const material of [o.material ?? []].flat()) material.map?.dispose() })
+      for (const skin of skins.values()) skin.then((texture: any) => texture.dispose(), () => {})
+      skins.clear()
+      this.player.dispose()
+      library.shared.clear()
+      scene.clear()
+    } finally {
+      cancelAnimationFrame(inner.raf)
+      renderer.forceContextLoss()
+      // Safari keeps the picture memory of a canvas until its size is taken away.
+      this.canvas.width = this.canvas.height = 1
+    }
   }
 
   private key(e: KeyboardEvent) {

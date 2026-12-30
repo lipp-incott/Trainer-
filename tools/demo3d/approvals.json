@@ -1,4 +1,16 @@
 {
- "note": "One entry per approved motion. coach: who checked it and when. owner: date or reference of the owner approval. sha256: the value tools/demo3d/embed.py --hashes prints for the reviewed files.",
- "approved": []
+ "note": "One entry per approved motion. coach: who checked the movement and when. owner: the owner's approval and when. sha256: what tools/demo3d/embed.py --hashes prints; it covers the reviewed files, name, id, variation and muscles. mistakes: each one approved on its own with coach, owner and its own sha256.",
+ "approved": [
+  {
+   "name": "Deadlift",
+   "id": "fedb:barbell-deadlift",
+   "variation": "",
+   "motion": "barbell-deadlift-tl1",
+   "coach": "The product owner, a personal trainer, checked the biomechanics: correction list of 2026-12-29 20:57 UTC, corrected movement accepted 2026-12-30",
+   "owner": "2026-12-30 04:45 UTC: \"The owner has approved the corrected conventional deadlift.\"",
+   "scope": "Correct form only. The four deadlift mistakes are not approved.",
+   "sha256": "b48e977b6a4e15b6df60d15796fb817b8bb7f70202d2940e7b0bc6305ef215a1",
+   "mistakes": []
+  }
+ ]
 }

@@ -16,24 +16,39 @@ def refused(fn):
     except SystemExit as e:return e.code not in(0,None)
 idx=(ROOT/'index.html').read_text(encoding='utf-8');cli=(ROOT/'client/app.html').read_text(encoding='utf-8')
 chk('F1 index.html is up to date with tools/demo3d',not refused(lambda:E.main(['--check'])))
-chk('F2 no motion is approved and no candidate is in either app',json.loads((TD/'approvals.json').read_text())['approved']==[] and all('D3N=0,D3T={};' in t and 'window.TL_D3_REVIEW=' not in t and 'barbell-close-grip-bench-press' not in t for t in(idx,cli)))
+OK=json.loads((TD/'approvals.json').read_text())['approved'];LIVE=[(r['name'],r['variation'],r['motion']) for r in OK]
+T3=lambda h:json.loads(h.split('D3T=')[1].split(';const D3P=')[0].split(';\n')[0])
+chk('F2 only the approved motions are in the apps: today the corrected Deadlift in correct form, no mistake',LIVE==[('Deadlift','','barbell-deadlift-tl1')] and all(T3(t)=={'Deadlift':{'id':'fedb:barbell-deadlift','v':{'':{'m':'barbell-deadlift-tl1','mu':next(m['muscles'] for m in C['motions'] if m['motion']=='barbell-deadlift-tl1')}}}} and 'D3N=1,' in t and 'window.TL_D3_REVIEW=' not in t for t in(idx,cli)))
 chk('F3 the client app reads the files one folder up',"'../media/demo3d/'" in cli)
 used={'player.js','LICENSES.txt'}|{f.relative_to(DIR).as_posix() for m in C['motions'] for f in E.files(m['motion'])[1]};have={f.relative_to(DIR).as_posix() for f in DIR.rglob('*') if f.is_file()}
 chk('F4 every file is used by a motion and every motion has its files',used==have,sorted(used^have))
 lic=(DIR/'LICENSES.txt').read_text();chk('F5 the three licence texts are with the files','Mustafa Cihat' in lic and 'devteamdrew' in lic and 'three.js authors' in lic and C['upstream']['commit'] in lic and lic.count('Permission is hereby granted')==3)
 UP={'asset.ts':'','index.ts':'','paint.ts':'','skin.ts':''};SUM=json.loads((TD/'upstream/SHA256.json').read_text())
 chk('F6 the upstream player is the unmodified pinned copy',all(hashlib.sha256((TD/'upstream'/f).read_bytes()).hexdigest()==SUM[f] for f in UP))
-m0=C['motions'][0];good={'name':m0['name'],'id':m0['id'],'variation':m0['variation'],'motion':m0['motion'],'coach':'Test coach','owner':'Test approval','sha256':E.digest(m0['motion'])}
+import copy
+m0=C['motions'][0];good={'name':m0['name'],'id':m0['id'],'variation':m0['variation'],'motion':m0['motion'],'coach':'Test coach','owner':'Test approval','sha256':E.seal(m0)}
 tmp=Path(tempfile.mkdtemp());(tmp/'app.js').write_text((TD/'app.js').read_text());E.HERE,E.APP=tmp,tmp/'index.html';shutil.copy(ROOT/'index.html',tmp/'index.html')
 def appr(**k):(tmp/'approvals.json').write_text(json.dumps({'approved':[{**good,**k}]}));E.main([])
-bad={k:refused(lambda:appr(**v)) for k,v in {'no coach':{'coach':''},'no owner':{'owner':' '},'other files':{'sha256':'0'*64},'other variation':{'variation':'paused'},'other motion':{'motion':'pendlay-row'},'other id':{'id':'fedb:pushups'}}.items()}
+bad={k:refused(lambda:appr(**v)) for k,v in {'no coach':{'coach':''},'no owner':{'owner':' '},'other files':{'sha256':'0'*64},'files only, the old kind of hash':{'sha256':E.digest(m0['motion'])},'other variation':{'variation':'paused'},'other motion':{'motion':'pendlay-row'},'other id':{'id':'fedb:pushups'}}.items()}
 chk('F7 an approval without coach, owner, exact files or exact exercise is refused',all(bad.values()),bad)
-l0=[x for x in m0['mistakes'] if x[0]=='back'];bm={k:refused(lambda:appr(mistakes=v)) for k,v in {'unknown':{'flare':'Elbows flare out'},'reworded':{'back':'Back is round'}}.items()}
-T3=lambda h:json.loads(h.split('D3T=')[1].split(';')[0])[m0['name']]['v'][m0['variation']]
-appr(mistakes={'back':l0[0][1]});MISTAKE=(tmp/'index.html').read_text(encoding='utf-8')
-chk('F9 each mistake needs its own approval: one approved gives that one, unknown or reworded is refused',all(bm.values()) and T3(MISTAKE)['mi']==l0,[bm,T3(MISTAKE)])
-appr();APPROVED=(tmp/'index.html').read_text(encoding='utf-8');chk('F8 a complete approval puts exactly that one motion in','D3N=1' in APPROVED and m0['motion'] in APPROVED and 'pendlay-row"' not in APPROVED.split('D3T=')[1].split(';')[0]);shutil.rmtree(tmp)
-chk('F10 approving a movement does not approve its mistakes','mi' not in T3(APPROVED),T3(APPROVED))
+x0=next(x for x in m0['mistakes'] if x[0]=='back');mk={'id':x0[0],'words':x0[1],'coach':'Test coach','owner':'Test approval','sha256':E.seal(m0,x0)}
+bm={k:refused(lambda:appr(mistakes=v)) for k,v in {'unknown':[{**mk,'id':'flare'}],'reworded':[{**mk,'words':'Back is round'}],'no coach':[{**mk,'coach':''}],'no owner':[{**mk,'owner':''}],'hash of the movement':[{**mk,'sha256':good['sha256']}],'twice':[mk,mk]}.items()}
+appr(mistakes=[mk]);MISTAKE=(tmp/'index.html').read_text(encoding='utf-8');V0=lambda h:T3(h)[m0['name']]['v'][m0['variation']]
+chk('F9 each mistake needs its own approval: one approved gives that one, everything else is refused',all(bm.values()) and V0(MISTAKE)['mi']==[x0],[bm,V0(MISTAKE)])
+appr();APPROVED=(tmp/'index.html').read_text(encoding='utf-8');chk('F8 a complete approval puts exactly that one motion in','D3N=1' in APPROVED and list(T3(APPROVED))==[m0['name']])
+chk('F10 approving a movement does not approve its mistakes','mi' not in V0(APPROVED),V0(APPROVED))
+# the hash covers what is said about the files, not only the files
+was=copy.deepcopy(m0);mi=[mk]
+def moved(f):
+    f(m0);(tmp/'approvals.json').write_text(json.dumps({'approved':[{**good,**{k:m0[k] for k in('name','id','variation','motion')},'mistakes':mi}]}));r=refused(lambda:E.main([]));m0.clear();m0.update(copy.deepcopy(was));return r
+bi=next(i for i,x in enumerate(m0['mistakes']) if x[0]=='back')
+mv={'muscle name':lambda m:m['muscles'][0].__setitem__(0,'Calves'),'muscle strength':lambda m:m['muscles'][0].__setitem__(1,.5),'exercise name':lambda m:m.update(name='Squat'),'exercise id':lambda m:m.update(id='fedb:barbell-deadlift'),'variation':lambda m:m.update(variation='paused'),'body region of a mistake':lambda m:m['mistakes'][bi].__setitem__(2,'knees'),'words of a mistake':lambda m:m['mistakes'][bi].__setitem__(1,'Rounded')}
+mr={k:moved(f) for k,f in mv.items()};snap0=C['snapshot'];h0=E.seal(m0);E.SEX='female'if E.SEX=='male'else'male'
+try:sx=E.seal(m0)!=h0
+except(OSError,SystemExit):sx=True
+E.SEX=C['body'];C['snapshot']='other';sn=E.seal(m0)!=h0;C['snapshot']=snap0
+chk('F12 a change of name, id, variation, muscles, strength, body, folder, words or region takes the approval away',all(mr.values()) and sx and sn and E.seal(m0)==h0,[mr,sx,sn])
+shutil.rmtree(tmp)
 chk('F11 every candidate has two to four mistakes with words and a body region',all(2<=len(m['mistakes'])<=4 and len({x[0] for x in m['mistakes']})==len(m['mistakes']) for m in C['motions']))
 # ---- the corrected conventional deadlift, measured in the file from the side ----
 import struct,math
@@ -57,7 +72,7 @@ chk('D3 floor to knees: the knees open while the trunk keeps its lean; knees to 
 d0,d1=down[0],at(down,KN);chk('D4 on the way down the hip hinge comes first, most of the knee bend after the bar has passed the knees',d0[4]-d1[4]<-45 and d0[3]-d1[3]<48 and d1[3]-down[-1][3]>45 and at(down,.75)[4]-d0[4]>2*(d0[3]-at(down,.75)[3])*.8,[d0,at(down,.75),d1])
 chk('D5 the arms stay straight and the feet stay still',min(x[5] for x in S)>.985 and max(math.dist(x[6],S[0][6]) for x in S)<.003,[min(x[5] for x in S)])
 W=side(DL,'knees');chk('D6 the earlier movement is kept as the mistake "knees", number for number',hashlib.sha256(clip(DL)[2]('knees')+clip(DL)[2]('kneesBar')).hexdigest()=='29229c5b9aa6620bfbf1ea08ef9102bd0000783651540368a4dc7a64050b1e6a' and max(x[1] for x in W)-min(x[1] for x in W)>.1)
-DD=next(m for m in C['motions'] if m['motion']=='barbell-deadlift-tl1');chk('D7 only the conventional barbell deadlift uses the new file, and it is not approved',[m['motion'] for m in C['motions'] if m['motion'] in C['own']]==['barbell-deadlift-tl1'] and DD['variation']=='' and ['knees','Knees too far forward, bar goes around them','knees'] in DD['mistakes'])
+DD=next(m for m in C['motions'] if m['motion']=='barbell-deadlift-tl1');chk('D7 only the conventional barbell deadlift uses the new file, and it is approved without mistakes',next(r for r in OK if r['motion']=='barbell-deadlift-tl1')['mistakes']==[] and [m['motion'] for m in C['motions'] if m['motion'] in C['own']]==['barbell-deadlift-tl1'] and DD['variation']=='' and ['knees','Knees too far forward, bar goes around them','knees'] in DD['mistakes'])
 # ---- the apps ----
 class Touch:
     def __init__(s,b):s.b=b
@@ -78,7 +93,11 @@ def app(b,base,kind):
     # normal app
     n=ev("L=>L.filter(([n,v])=>d3Find(n,v)).length",[[m['name'],m['variation']] for m in C['motions']])
     ev("()=>libS('Bench Press')");wait(400);lib=pg.locator('.d3b,.d3v3').count();shut();how=ev("()=>exHowP('Bench Press','')")
-    chk(T('1 the normal app shows no 3D button and loads no 3D file'),n==0 and lib==0 and 'd3b' not in how and not reqs,[n,lib,reqs])
+    chk(T('1 the normal app offers 3D for the approved motions only and loads no 3D file before a tap'),n==len(LIVE) and lib==0 and 'd3b' not in how and not reqs,[n,lib,reqs])
+    ev("()=>libS('Deadlift')");wait(400);r=[pg.locator('.d3b').count(),pg.locator('.d3v3').count(),len(reqs)];tap('.d3b');pg.wait_for_function(ON,timeout=60000);wait(300);shot('0-released')
+    r+=[ev("()=>D3.st") if {u.split(C['snapshot']+'/')[1] for u in reqs}=={f.relative_to(DIR).as_posix() for f in E.files('barbell-deadlift-tl1')[1]} else reqs[:],pg.locator('.d3r').count(),pg.locator('.d3f').count(),ev("()=>D3.a.m"),st()['frames'],pg.locator('.d3g .chip').all_inner_texts()]
+    chk(T('1b released: Deadlift opens the corrected movement, correct form only, no review note, no 3D on its variations'),r==[1,0,0,'on',0,0,'barbell-deadlift-tl1',126,['All','Glutes','Hamstrings','Lower Back','Quads','Upper Back','Traps','Forearms']],r)
+    ev("()=>{window._gl=D3.demo.inner.renderer.getContext();go('home')}");wait(200);chk(T('1c going to another page frees the figure too'),ev("()=>D3===null&&_gl.isContextLost()&&!SH.length&&!document.querySelector('.d3')"));reqs.clear()
     # candidates
     ev("t=>{window.TL_D3_REVIEW=JSON.parse(t)}",REV)
     r=ev("L=>L.filter(([n,v,id])=>!d3Find(n,v)||!d3Find(n,v).rv||exId(n)!==id||(v&&!vOpts(n).some(o=>o[0]===v)))",[[m['name'],m['variation'],m['id']] for m in C['motions']])
@@ -91,7 +110,7 @@ def app(b,base,kind):
     before=ev(STORE);mus0=ev(MUS);ev("()=>libS('Bench Press')");wait(400);shot('1-library');h=ev("()=>exHowP('Bench Press','close-grip')")
     chk(T('5 buttons: exercise page, its variations and How-To of the chosen variation; still nothing loaded'),pg.locator('.d3b').count()==1 and pg.locator('.d3v3').count()==2 and 'data-v="close-grip"' in h and not reqs,reqs)
     tap('.d3b');pg.wait_for_function(ON,timeout=60000);wait(500);shot('2-player');s=st()
-    chk(T('6 a tap loads only the files of this motion, from this address'),ev("()=>D3.st")=='on' and all(u.startswith(base) for u in reqs) and {u.split(C['snapshot']+'/')[1] for u in reqs}=={f.relative_to(DIR).as_posix() for f in E.files('barbell-bench-press')[1]},reqs)
+    chk(T('6 a tap loads only the files of this motion, from this address'),ev("()=>D3.st")=='on' and all(u.startswith(base) for u in reqs) and {u.split(C['snapshot']+'/')[1] for u in reqs}|{'player.js','skins/male.jpg'}=={f.relative_to(DIR).as_posix() for f in E.files('barbell-bench-press')[1]},reqs)
     chk(T('7 the figure is drawn and the thumbnail is gone'),s['frames']==108 and s['memory']['geometries']>1 and not pg.locator('.d3p').is_visible())
     a=st()['frame'];wait(500);c=st()['frame'];tap('.d3pl');wait(120);d=st();wait(400);e=st()
     chk(T('8 it plays, and Pause holds the picture'),a!=c and not d['playing'] and d['frame']==e['frame'],[a,c,d['frame'],e['frame']]);tap('.d3pl');wait(150);chk(T('9 Play continues'),st()['playing'])
@@ -136,6 +155,35 @@ def app(b,base,kind):
     tab(1);settle();chk(T('36 back to Incorrect Form keeps the chosen mistake'),st()['mistake']=='hips' and st()['wrong']);ev("()=>D3.demo.nudge(.6,0,1.3)");ev("()=>D3.demo.reset()");settle();y=ev("()=>{const i=D3.demo.inner,g=i.view(i.loaded.skin.clip.header.guides.hips);return Math.abs(i.controls.getDistance()-g.distance)}");chk(T('37 Reset view goes back to the marked place'),y<.02,y)
     ev("()=>d3Mus(2)");chk(T('38 tapping the figure does not leave Incorrect Form'),st()['mistake']=='hips' and ev("()=>D3.mu")==0)
     tab(0);settle();pg.locator('.d3g .chip').nth(2).click();settle();s4=st();chk(T('39 a muscle leaves the comparison and shows the whole movement'),s4['mistake']=='' and s4['muscle']==2 and ws()=='',[s4]);tab(1);tab(0);settle();tap('.d3z');settle();chk(T('40 Reset view in Correct Form shows the whole movement again'),st()['mistake']=='' and ws()=='',st());ev("()=>{d3Mus(0);if(!D3.play)d3Play()}")
+    # loading races and cleanup
+    shut()
+    r=ev("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),F=window.fetch,out={},un=[];const h=e=>un.push(String(e.reason));addEventListener('unhandledrejection',h);
+      const until=async f=>{for(let i=0;i<900&&!f();i++)await W(20);return f()};
+      /* 1: the first try hangs, "Try again" works, then the first try comes back: with an answer, and with an error */
+      for(const kind of['late answer','late error']){let free,n=0;window.fetch=(u,o)=>String(u).includes('/rigs/')&&String(u).endsWith('.bin')&&!n++?new Promise((ok,no)=>{free=()=>kind=='late error'?no(new Error('late')):F(u).then(ok,no)}):F(u,o);
+        d3Open('Pendlay Row','');const d=D3;await until(()=>free);const first=d.demo,gl=first.inner.renderer.getContext();d.demo.canvas.dispatchEvent(new Event('webglcontextlost'));const err=d.st;d3Load();await until(()=>d.st=='on'||d.st=='err');const second=d.demo;free();await W(400);
+        out[kind]=[err,d.st,d.demo===second,second!==first,second.state.frames>0,first.inner.loaded===null,gl.isContextLost()];shClose();await W(300)}
+      /* 2: closed while loading, answer comes later: nothing starts */
+      {let free;window.fetch=(u,o)=>String(u).includes('/equipment/')&&!free?new Promise(ok=>{free=()=>F(u).then(ok)}):F(u,o);d3Open('Pendlay Row','');const d=D3;await until(()=>free);const m=d.demo;shClose();free();await W(500);out.closed=[D3===null,d.demo===null,m.inner.loaded===null,m.inner.renderer.info.memory.geometries,m.inner.renderer.info.memory.textures];await W(100)}
+      /* 3: another exercise is opened while the first still loads */
+      {let free;window.fetch=(u,o)=>String(u).includes('/clips/pendlay')&&!free?new Promise(ok=>{free=()=>F(u).then(ok)}):F(u,o);d3Open('Pendlay Row','');const a=D3;await until(()=>free);d3Open('Squat','');const b=D3;await until(()=>b.st=='on');free();await W(400);out.other=[D3===b,b.demo.state.frames>0,b.a.m,a.demo===null,a.st];while(SH.length)shClose();await W(300)}
+      window.fetch=F;
+      /* 4: after closing everything is given back, and late calls do nothing */
+      {d3Open('Squat','');const d=D3;await until(()=>d.st=='on');await W(200);const m=d.demo,i=m.inner,g=i.renderer.getContext(),busy=[i.renderer.info.memory.geometries>0,i.renderer.info.memory.textures>0];shClose();m.play();m.muscle(1);m.form(null,false);m.reset();m.nudge(1,0);m.dispose();await W(200);const f=i.renderer.info.render.frame;await W(200);
+        out.clean=[...busy,i.renderer.info.memory.geometries,i.renderer.info.memory.textures,g.isContextLost(),i.scene.children.length,i.loaded===null,i.skins.size,i.library.shared.size,m.canvas.width,i.renderer.info.render.frame===f];await W(200)}
+      /* 5: closed before the skin picture has arrived and it then fails: no unhandled error */
+      {const I=window.Image,set=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');let fire;Object.defineProperty(HTMLImageElement.prototype,'src',{...set,set(v){String(v).includes('/skins/')?fire=()=>this.dispatchEvent(new Event('error')):set.set.call(this,v)}});d3Open('Squat','');await until(()=>fire);shClose();fire();await W(300);Object.defineProperty(HTMLImageElement.prototype,'src',set);out.skin=un.slice()}
+      /* 6: two attempts wait for the player script: one script, one figure */
+      {const K=window.TLDemo3D;window.TLDemo3D=undefined;D3SC=null;const p0=document.querySelectorAll('script[src*="player.js"]').length;d3Open('Squat','');shClose();d3Open('Barbell Curl','');const d=D3;await until(()=>d.st=='on'||d.st=='err');await W(300);out.script=[d.st,document.querySelectorAll('script[src*="player.js"]').length-p0,document.querySelectorAll('.d3v canvas').length];while(SH.length)shClose();await W(300);window.TLDemo3D=K}
+      removeEventListener('unhandledrejection',h);return out}""")
+    OKR=['err','on',True,True,True,True,True]
+    chk(T('41 a first try that comes back after "Try again", with an answer or an error, does not disturb the second'),r['late answer']==OKR and r['late error']==OKR,r)
+    chk(T('42 closed while loading: the late files start nothing and leave nothing'),r['closed']==[True,True,True,0,0],r['closed'])
+    chk(T('43 another exercise opened while the first loads: the last one is shown, the first is gone'),r['other']==[True,True,'barbell-squat',True,'load'],r['other'])
+    chk(T('44 closing gives back shapes, pictures, context and canvas, and stops drawing; later calls do nothing'),r['clean']==[True,True,0,0,True,0,True,0,0,1,True],r['clean'])
+    chk(T('45 a skin picture that fails after closing causes no error'),r['skin']==[],r['skin'])
+    chk(T('46 two openings during the first download use one player script and show one figure'),r['script']==['on',1,1],r['script'])
+    ev("()=>libS('Bench Press')");go('Bench Press')
     # close and memory
     ev("()=>{window._gl=D3.demo.inner.renderer.getContext();shClose()}");wait(330);chk(T('18 closing returns to the exercise page and frees the graphics memory'),ev("()=>D3===null&&_gl.isContextLost()&&SH.length==1&&!document.querySelector('.d3')"))
     shut();go('Squat');ev("()=>{window._gl=D3.demo.inner.renderer.getContext()}");pg.go_back();wait(400);chk(T('19 the phone Back closes it'),ev("()=>D3===null&&_gl.isContextLost()&&!SH.length"));shut()

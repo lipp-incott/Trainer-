@@ -3,8 +3,10 @@
   python3 tools/demo3d/embed.py --check    fail if index.html is not up to date
   python3 tools/demo3d/embed.py --hashes   the value a review of each candidate is pinned to
   python3 tools/demo3d/embed.py --review   print the table of ALL candidates, for a review copy (window.TL_D3_REVIEW). Never goes into index.html.
-An approval counts only with a coach, the owner's approval and the exact files that were reviewed: motion, body, skin, equipment and player.
-Common mistakes need their own approval: "mistakes":{"flare":"Elbows flare out"} in the same row. Without it only the correct form is shown."""
+An approval counts only with a coach, the owner's approval and one hash over everything that was reviewed: the files (motion, body, skin, equipment, player)
+and what the app says about them (exercise name, permanent id, variation, motion, body, muscles and their strength). A change of any of it takes the approval away.
+Common mistakes need their own approval in the same row, each with its own hash over all of the above plus its id, words and marked body region:
+  "mistakes":[{"id":"flare","words":"Elbows flare out","coach":"...","owner":"...","sha256":"..."}]. Without it only the correct form is shown."""
 import hashlib,json,re,struct,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];APP=ROOT/'index.html'
@@ -19,6 +21,11 @@ def digest(motion):
     d=hashlib.sha256()
     for f in files(motion)[1]:d.update(f.relative_to(DIR).as_posix().encode()+hashlib.sha256(f.read_bytes()).digest())
     return d.hexdigest()
+def seal(m,mistake=None):
+    """What an approval is pinned to: the files and the words, numbers and identity shown with them."""
+    d={'schema':'trainer-log-demo3d-approval/2','snapshot':C['snapshot'],'body':SEX,**{k:m[k] for k in('name','id','variation','motion','muscles')},'files':digest(m['motion'])}
+    if mistake is not None:d['mistake']=mistake
+    return hashlib.sha256(json.dumps(d,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 def key(m):return m['name'],m['variation']
 NO={(r['name'],r['variation'],r['motion']) for r in C.get('rejected',[])}
 def table(rows):
@@ -36,20 +43,27 @@ def table(rows):
     return T
 def main(a):
     if '--hashes' in a:
-        for m in C['motions']:print(digest(m['motion']),m['motion'],'|',*key(m),sep=' ')
+        for m in C['motions']:
+            print(seal(m),m['motion'],'|',*key(m),sep=' ')
+            for x in m.get('mistakes',[]):print('  ',seal(m,x),x[0],'|',x[1],'|',x[2])
         return
     if '--review' in a:return print(json.dumps(table(C['motions']),ensure_ascii=False,separators=(',',':')))
+    signed=lambda r:all(str(r.get(k) or '').strip() for k in('coach','owner'))
     by={(*key(m),m['id'],m['motion']):m for m in C['motions']};ok=[]
     for r in json.loads((HERE/'approvals.json').read_text(encoding='utf-8'))['approved']:
         m=by.get((r.get('name'),r.get('variation',''),r.get('id'),r.get('motion')))
         if not m:sys.exit('Approval without a candidate: %s'%r)
-        if not str(r.get('coach') or '').strip() or not str(r.get('owner') or '').strip():sys.exit('Approval without coach and owner: %s'%r)
-        if r.get('sha256')!=digest(m['motion']):sys.exit('The files changed after the review: '+m['motion'])
-        # Every mistake is approved on its own, by id and the exact words the person reads. None listed: the correct form only.
-        mi=r.get('mistakes') or {};have={x[0]:x[1] for x in m.get('mistakes',[])}
-        for i,l in mi.items():
-            if have.get(i)!=l:sys.exit('Approval of an unknown or reworded mistake: %s %s'%(m['motion'],i))
-        ok.append({**m,'mistakes':[x for x in m.get('mistakes',[]) if x[0] in mi]})
+        if not signed(r):sys.exit('Approval without coach and owner: %s'%r)
+        if r.get('sha256')!=seal(m):sys.exit('The files, name, id, variation or muscles changed after the review: '+m['motion'])
+        # Every mistake is approved on its own. None listed: the correct form only.
+        have={x[0]:x for x in m.get('mistakes',[])};yes=set()
+        for x in r.get('mistakes') or []:
+            i=x.get('id');h=have.get(i)
+            if not h or i in yes or x.get('words')!=h[1]:sys.exit('Approval of an unknown, repeated or reworded mistake: %s %s'%(m['motion'],i))
+            if not signed(x):sys.exit('Mistake approved without coach and owner: %s %s'%(m['motion'],i))
+            if x.get('sha256')!=seal(m,h):sys.exit('The files, words or body region changed after the review: %s %s'%(m['motion'],i))
+            yes.add(i)
+        ok.append({**m,'mistakes':[x for x in m.get('mistakes',[]) if x[0] in yes]})
     line='const D3ON=%d,D3V=%s,D3B=%s,D3AC=\'#f2503a\',D3N=%d,D3T=%s;'%(ON,json.dumps(C['snapshot']),json.dumps(SEX),len(ok),json.dumps(table(ok),ensure_ascii=False,separators=(',',':')))
     block=(HERE/'app.js').read_text(encoding='utf-8').replace('/*D3T*/',line,1)
     s=open(APP,encoding='utf-8',newline='').read()
