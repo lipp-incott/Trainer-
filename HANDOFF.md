@@ -58,8 +58,10 @@ Copy this block for every milestone or transfer:
 - Owner, 2026-12-29: Neutral grip and Close grip Lat Pulldown are the same (D-046). The `jv` entry of Lat Pulldown in the `XC` table maps `neutral` to `close` when reading; stored ids stay. New code that compares variations must use `eV(entry)` or `vc(name, id)`, never `e.v` directly. Tests: latgrip160_test (30). The sync code is unchanged on purpose (pinned by phase22_test): a client correction with the other id on a record the coach tagged waits for review.
 - Seen, not changed: in the client app the history sheet lists every variation under each variation tab (also in 1.5.0; `hRows` there ignores the variation).
 - After a public release, changed files need a new `snapshot` folder name in candidates.json.
+- Thumbnails (D-049): a list that shows an exercise wraps its finished thumbnail in `d3Th(html, storedName, variation)`; without an approved motion the html comes back unchanged. Always `d3Open` for the player. Do not use a class that the app styles already (`x` is the close button).
+- Sheets: remove them only with `shClose()` or `shDrop()`. A sheet that holds something sets `b.free`. `b.keep` = closing redraws nothing below; `R()` and `shR()` mark it `dirty` when they run meanwhile. Checked in the source by thumb3d160_test S1.
 - Loading: `d.run` marks an attempt; nothing after an `await` in `d3Load` may act without `live()`. Cleanup: always through `d3Stop`.
-- Tests: demo3d160_test (120; TL_APP=coach, client or rest runs a part). Not covered: real iPhone, Safari, Android, VoiceOver, live Supabase.
+- Tests: demo3d160_test (120; TL_APP=coach, client or rest runs a part), thumb3d160_test (98; TL_SHOTS=dir saves screenshots). Not covered: real iPhone, Safari, Android, VoiceOver, live Supabase.
 - Deadlift corrected (D-047) and approved. To change it, edit WAY in tools/demo3d/motions/deadlift.py, run it with an upstream checkout, update the hash in REVIEW_SHEET.md. assets.py leaves motions listed under `own` alone.
 - Next: final review by ChatGPT and the owner, the TalktoFit confirmation (LICENSES.md), then merge PR 50. Rollback: main d7b92e0, no SQL. Old records stay readable by 1.5.0. Later motions one by one with REVIEW_SHEET.md.
 

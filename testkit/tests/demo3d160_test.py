@@ -83,7 +83,8 @@ ON="()=>D3&&(D3.st=='on'||D3.st=='err')"
 def app(b,base,kind):
     P='K ' if kind=='coach' else 'C ';T=lambda s:P+s
     ctx,pg,errs=open_app(Touch(b),base,kind);cdp=ctx.new_cdp_session(pg);reqs=[];pg.on('request',lambda r:reqs.append(r.url) if 'demo3d' in r.url else None)
-    pg.evaluate(SEED);shot=lambda n:SHOTS and pg.screenshot(path=f'{SHOTS}/{kind}-{n}.png')
+    # in date order, as the app keeps them: its own sync would otherwise sort the made-up workouts while the test runs
+    pg.evaluate(SEED);pg.evaluate("()=>{OWN().sessions.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);sv()}");shot=lambda n:SHOTS and pg.screenshot(path=f'{SHOTS}/{kind}-{n}.png')
     ev=pg.evaluate;wait=pg.wait_for_timeout
     def st():return ev("()=>D3.demo.state")
     def tap(sel):pg.locator(sel).first.click()

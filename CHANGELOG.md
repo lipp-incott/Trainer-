@@ -8,6 +8,9 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 - Tabs Correct Form and Incorrect Form directly below the figure: common mistakes to choose from, played on the figure, with the body region marked. 70 mistakes, each with its own approval, 0 approved, so the tabs show only in the review copy.
 - Conventional barbell deadlift corrected after the owner's review (D-047): vertical bar path over the middle of the foot, knees move back, hips lead the way down. The earlier movement is a separate mistake to review. Approved by the owner on 2026-12-30, correct form; no other motion changed.
 - Technical corrections: late answers of a closed or replaced load change nothing, closing gives back all graphics memory (also when going to another page), approvals are bound to name, id, variation, muscles and words as well as to the files (D-048). Both apps say 1.6.0.
+- Thumbnails open the 3D demonstration directly wherever an approved one exists, with a small cube mark: Exercise Library (list and grid), workouts, the exercise picker and the Program Builder, both apps (D-049). The pictures stay static. Exercises in the Program Builder now have a thumbnail.
+- Closing a demonstration leaves the screen below untouched: progress, selection, scroll position and typed values.
+- Assigning a program could leave a figure running without a visible sheet; every way a sheet leaves the screen now goes through one cleanup.
 - 23 candidate motions are in the repository; one is approved and on: Deadlift, correct form. Decision D-045. Exercises, variations, history, thumbnails and the Recovery Heat Map are unchanged. No SQL.
 - Lat Pulldown: Neutral grip and Close grip are now one variation, Close Grip (D-046). Saved workouts are not rewritten; history, records and trends of both are shown together, so a few personal records can look different. Lat Pulldown Machine keeps both.
 
