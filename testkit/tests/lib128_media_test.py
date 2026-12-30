@@ -66,7 +66,8 @@ with sync_playwright() as p:
     chk('B9 approved clip: hero shows the poster and a Play button named for the exercise, no video element yet',SQ['poster'] in h and 'aria-label="Play demonstration: Bodyweight Squat"' in h and '<video' not in h and 'data-gesture="own"' in h,h[:400])
     hp=T.evaluate("exHowP('Bodyweight Squat')")
     chk('B10 How-To panel: poster + coaching cue as text, steps unchanged',SQ['poster'] in hp and json.dumps(SQ['cue'])[1:-1].replace("'","&#39;")[:20] in hp and hp.split('<ol class="lxo">')[1]==T.evaluate("MXO.exHowP('Bodyweight Squat')").split('<ol class="lxo">')[1],hp[:400])
-    chk('B11 picker, library cards and workout row use the poster (never a video)',all(SQ['poster'] in T.evaluate(x) and '<video' not in T.evaluate(x) for x in["pkTh('Bodyweight Squat')","lxImg(lxFind('Bodyweight Squat'))","xth('Bodyweight Squat')"]))
+    XOFF='(()=>{XTOFF=1;try{return %s}finally{XTOFF=0}})()' # the exercise has its own thumbnail since 1.6.0, and a thumbnail comes before a poster
+    chk('B11 picker, library cards and workout row use the poster (never a video)',all(SQ['poster'] in T.evaluate(XOFF%x) and '<video' not in T.evaluate(XOFF%x) for x in["pkTh('Bodyweight Squat')","lxImg(lxFind('Bodyweight Squat'))","xth('Bodyweight Squat')"]))
     T.evaluate("libS('Bodyweight Squat')");T.wait_for_timeout(500);sh=T.evaluate("document.querySelector('.sh').outerHTML")
     chk('B12 library detail: player in the hero, back and favourite buttons kept, old two-frame controls gone',SQ['poster'] in sh and 'class="fxbk"' in sh and 'class="fxfv' in sh and 'fxths' not in sh and 'mxgo' in sh,sh[:300])
     T.reqs.clear();T.click('.sh .mxgo');T.wait_for_timeout(1800)

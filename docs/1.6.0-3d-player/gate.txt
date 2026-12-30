@@ -1,3 +1,92 @@
+1.6.0 200 MOVEMENTS (bulk import, D-050), 2026-12-30
+Linux container, Chromium with software WebGL, mocked Supabase, made-up accounts.
+index.html 8355bc244029ffba2b36464749ac3f1999aa924a0beb472f0fc2ac3193eed917
+client/app.html 9cd27fe055842755501107909fe154bf67c76a08289ff09daf79cc3263646b99
+player.js 51374b97e03bf6f51c0585441b03a92d02c2b842f2e43bd0c331282a7a3c95ea (unchanged; so are approvals.json, the Deadlift files and the hashes of the 23 earlier candidates)
+Full regression: 73 suites, 3,712 checks, 0 failed in the final result.
+How it was reached: one run in 4 parallel copies: 72 suites passed, 1 check of lib128_media_test failed (B11). It expects a video poster in the picker for Bodyweight Squat, which has its own thumbnail now, and a thumbnail comes before a poster, as for every other exercise. The check now switches thumbnails off first, as the others in that suite do; run again: 45 passed, 0 failed. No app file changed after the run.
+Client app rebuilds identically: yes. release_check: clean. embed.py --check: up to date. node --test on the 3 .test.mjs files: 8 passed, 0 failed.
+WebKitGTK 2.52.6 (the iPhone's engine family, NOT iOS Safari), review copies of both apps: the Deadlift loads, plays, turns, highlights, plays a mistake and closes; no shapes or pictures left in memory. The new motions were not played one by one there.
+Not every new motion was played in the test: 24 were, in correct and incorrect form, in Chromium. All 177 were looked at as pictures in two poses (bulk-1.jpg to bulk-5.jpg).
+Not run: real iPhone, iOS Safari, Android, VoiceOver, live Supabase, Windows.
+
+  acct_test                  PASS     38 passed   0 failed  (expected 38)  131s
+  axis140_fixes_test         PASS    110 passed   0 failed  (expected 110)  78s
+  axis140_test               PASS     83 passed   0 failed  (expected 83)  61s
+  backup_quota_test          PASS     36 passed   0 failed  (expected 36)  14s
+  bulk3d160_test             PASS     46 passed   0 failed  (expected 46)  30s
+  catalog_display_test       PASS    126 passed   0 failed  (expected 126)  63s
+  coachnav_test              PASS     17 passed   0 failed  (expected 17)  8s
+  consolidation144_test      PASS     38 passed   0 failed  (expected 38)  13s
+  core_test                  PASS     20 passed   0 failed  (expected 20)  18s
+  dash129_test               PASS    124 passed   0 failed  (expected 124)  53s
+  data_safety_test           PASS    142 passed   0 failed  (expected 142)  335s
+  demo3d160_test             PASS    120 passed   0 failed  (expected 120)  303s
+  edit_test                  PASS     11 passed   0 failed  (expected 11)  12s
+  exercise_merge_ui_test     PASS     80 passed   0 failed  (expected 80)  77s
+  followup2_test             PASS     17 passed   0 failed  (expected 17)  71s
+  followup_test              PASS     27 passed   0 failed  (expected 27)  75s
+  gestures129_test           PASS     67 passed   0 failed  (expected 67)  282s
+  guard_selftest             PASS      6 passed   0 failed  (expected 6)  2s
+  heatmap129_test            PASS     35 passed   0 failed  (expected 35)  13s
+  hm3d129_test               PASS     34 passed   0 failed  (expected 34)  29s
+  holds147_test              PASS     24 passed   0 failed  (expected 24)  7s
+  hotfix142_test             PASS     66 passed   0 failed  (expected 66)  80s
+  isolation_audit            PASS      7 passed   0 failed  (expected 7)  0s
+  latgrip160_test            PASS     30 passed   0 failed  (expected 30)  7s
+  lib11_regress_test         PASS     18 passed   0 failed  (expected 18)  5s
+  lib11_screens              PASS     24 passed   0 failed  (expected 24)  37s
+  lib11_test                 PASS    183 passed   0 failed  (expected 183)  33s
+  lib121_roundtrip_test      PASS     45 passed   0 failed  (expected 45)  33s
+  lib121_test                PASS     51 passed   0 failed  (expected 51)  9s
+  lib122_isolation_test      PASS     17 passed   0 failed  (expected 17)  11s
+  lib122_sync_test           PASS     26 passed   0 failed  (expected 26)  66s
+  lib122_test                PASS     76 passed   0 failed  (expected 76)  11s
+  lib123_test                PASS     28 passed   0 failed  (expected 28)  51s
+  lib124_test                PASS     63 passed   0 failed  (expected 63)  125s
+  lib125_test                PASS     24 passed   0 failed  (expected 24)  73s
+  lib126_test                PASS     37 passed   0 failed  (expected 37)  46s
+  lib127_test                PASS     51 passed   0 failed  (expected 51)  136s
+  lib128_integration_test    PASS     17 passed   0 failed  (expected 17)  34s
+  lib128_media_test          PASS     45 passed   0 failed  (expected 45)  90s
+  lib128_mus_test            PASS      7 passed   0 failed  (expected 7)  2s
+  lib128_test                PASS     10 passed   0 failed  (expected 10)  2s
+  lib129_fixes_test          PASS     10 passed   0 failed  (expected 10)  7s
+  lib129_recovery_test       PASS     18 passed   0 failed  (expected 18)  5s
+  lib12_diff_test            PASS     19 passed   0 failed  (expected 19)  9s
+  lib12_test                 PASS     73 passed   0 failed  (expected 73)  15s
+  libvar143_test             PASS     58 passed   0 failed  (expected 58)  41s
+  media_manifest_test        PASS     16 passed   0 failed  (expected 16)  0s
+  nav141_test                PASS     41 passed   0 failed  (expected 41)  80s
+  navv2_test                 PASS     17 passed   0 failed  (expected 17)  11s
+  onboarding150_test         PASS     90 passed   0 failed  (expected 90)  172s
+  p20_regress_test           PASS     10 passed   0 failed  (expected 10)  10s
+  p20_ux_test                PASS     68 passed   0 failed  (expected 68)  34s
+  p21_regress_test           PASS     16 passed   0 failed  (expected 16)  5s
+  p21_ux_test                PASS     26 passed   0 failed  (expected 26)  22s
+  p2pub_test                 PASS     31 passed   0 failed  (expected 31)  33s
+  p5auto_test                PASS     25 passed   0 failed  (expected 25)  44s
+  pers2_test                 PASS     22 passed   0 failed  (expected 22)  23s
+  pers_test                  PASS      9 passed   0 failed  (expected 9)  9s
+  phase20_1_test             PASS     70 passed   0 failed  (expected 70)  30s
+  phase20_test               PASS     68 passed   0 failed  (expected 68)  22s
+  phase21_1_test             PASS     93 passed   0 failed  (expected 93)  19s
+  phase21_test               PASS     97 passed   0 failed  (expected 97)  18s
+  phase22_test               PASS    108 passed   0 failed  (expected 108)  120s
+  progdash_test              PASS     11 passed   0 failed  (expected 11)  11s
+  program_import_test        PASS    136 passed   0 failed  (expected 136)  121s
+  reliab_test                PASS      9 passed   0 failed  (expected 9)  7s
+  scenario_check             PASS     50 passed   0 failed  (expected 50)  37s
+  search149_test             PASS     76 passed   0 failed  (expected 76)  52s
+  search150_test             PASS    215 passed   0 failed  (expected 215)  53s
+  start_week_test            PASS     42 passed   0 failed  (expected 42)  47s
+  thumb3d160_test            PASS     98 passed   0 failed  (expected 98)  123s
+  thumbs146_test             PASS     41 passed   0 failed  (expected 41)  22s
+  workflow_test              PASS     23 passed   0 failed  (expected 23)  22s
+
+
+===== Earlier steps, for the record =====
+
 1.6.0 FINAL IMPLEMENTATION (thumbnails open the demonstration, one cleanup for all sheets, D-049), 2026-12-30
 Linux container, Chromium with software WebGL, mocked Supabase, made-up accounts.
 index.html 8c989e4b22b254695c98d4deb18003f8b30529124a79f7e9055de09491b08a78

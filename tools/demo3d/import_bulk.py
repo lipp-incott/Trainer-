@@ -36,9 +36,13 @@ def index(rows,S):
 def report():
     C=read(HERE/'candidates.json')['motions'];M=read(HERE/'mapping.json')['rows'];Q=read(HERE/'review-queue.json')['rows'];A=read(HERE/'approvals.json')['approved']
     P={(n,v):a for n,v,a in read(ROOT/'tools/thumbnails/mapping.json')['map']};K={exkey(n):n for n,_ in P};S=same()
+    s=(ROOT/'index.html').read_text(encoding='utf-8');i=s.index('\nconst CDN={')+11;D=json.JSONDecoder().raw_decode(s[i:])[0]
     def pic(m):
-        k=exkey(m['name']);base=K.get(k) or next((K[a] for a,(t,v) in S.items() if t==k and not v and a in K),None)
-        return bool(P.get((m['name'],m['variation'])) or base and (P.get((base,m['variation'])) or P.get((base,''))))
+        """The same lookup as xtFile() in the app; bulk3d160_test C11 asks the app itself."""
+        for n in(m['name'],D.get(m['id'],'')):
+            k=exkey(n);t,v=S.get(k,(k,''));v=m['variation'] or v;b=K.get(k) or K.get(t) or next((K[a] for a,x in S.items() if x==(t,'') and a in K),None)
+            if n and b and(P.get((b,v)) or P.get((b,''))):return True
+        return False
     have={(m['name'],m['variation']) for m in C};al=have|{(m['name'],m['variation']) for m in M}
     return {'imported movements':len({m['motion'] for m in C}),'imported exercises and variations':len(C),'incorrect-form demonstrations':len({(m['motion'],x[0]) for m in C for x in m.get('mistakes',[])}),
       'matched exercises and variations':len(al),'matched, not imported':len(al-have),'questionable':sum(q['status']=='questionable' for q in Q),'unmatched':sum(q['status']=='unmatched' for q in Q),
