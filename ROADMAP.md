@@ -4,7 +4,7 @@ Last updated: 2026-12-18 (1.2.7 released; 1.2.8 combined release planned)
 
 ## 1.6.0, interactive 3D exercise demonstrations (release candidate in final review, 2026-12-30)
 
-23 candidate motions; the corrected conventional deadlift is approved and on, the others are off until they are approved one by one. Order: final review (ChatGPT, owner), written confirmation from TalktoFit, release. Then more motions from the review queue of PR 48, in batches. Details: docs/1.6.0-3d-player/README.md.
+200 imported movements; the corrected conventional deadlift is approved and on, the others are off until they are approved one by one. Order: final review (ChatGPT, owner), written confirmation from TalktoFit, release. Then the review queue (69 to decide, 52 without a motion). Details: docs/1.6.0-3d-player/README.md.
 
 ## 1.4.1, next update after 1.4.0: larger on-device storage (asked for by the owner 2026-12-22, design not approved yet)
 

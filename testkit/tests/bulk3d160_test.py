@@ -1,0 +1,70 @@
+"""1.6.0 bulk import of 3D demonstrations: mapping, review queue, candidates, thumbnails made from the motions, and the lookup in both apps.
+Checks: every pair is an exact name and id of the app; the queue and the rejected ones never show a motion; old rows and the approval are untouched; the private ranking never gets into the
+repository; names the owner confirmed as the same exercise lead to the motion without changing a record; nothing loads before it is asked for; motions of every kind of equipment play, right and wrong."""
+import json,re,subprocess,sys,tempfile
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from p20_common import *
+chk=Checks()
+D=ROOT/'tools/demo3d';sys.path.insert(0,str(D));import embed as E,import_bulk as B
+read=lambda p:json.loads(Path(p).read_text(encoding='utf-8'))
+C=read(D/'candidates.json')['motions'];M=read(D/'mapping.json')['rows'];Q=read(D/'review-queue.json')['rows'];A=read(D/'approvals.json')['approved'];TH=read(ROOT/'tools/thumbnails/mapping.json')['map']
+key=lambda m:(m['name'],m['variation']);names=lambda m:[m['name'],*m.get('also',[])];al={key(m):m for m in C[:23]+M}
+chk('B1 200 different movements are imported',len({m['motion'] for m in C})==200,len({m['motion'] for m in C}))
+chk('B2 each exercise and variation is listed once, in the candidates and in the mapping',len({key(m) for m in C})==len(C) and len({key(m) for m in M})==len(M))
+chk('B3 nothing is both matched and in the review queue',not {key(m) for m in C+M}&{key(q) for q in Q},{key(m) for m in C+M}&{key(q) for q in Q})
+chk('B4 every row in the queue has a reason, and a similar motion where it is only questionable',all(q['reason'].strip() and q['status'] in('questionable','unmatched') and (q['nearest'] or q['status']=='unmatched') for q in Q))
+chk('B5 every imported row comes from the mapping or from the first 23',all(al.get(key(m),{}).get('motion')==m['motion'] and al[key(m)]['id']==m['id'] for m in C))
+chk('B6 every motion has at least two mistakes, each its own id and a body region',all(len(m['mistakes'])>=2 and len({x[0] for x in m['mistakes']})==len(m['mistakes']) for m in C))
+T=E.table(C);r=subprocess.run([sys.executable,str(D/'embed.py'),'--check'],capture_output=True,text=True);chk('B7 all files of all candidates are there and belong together, the app has the current table',len(T)>=200 and r.returncode==0,[len(T),r.stderr])
+chk('B8 the import approves nothing: the corrected conventional Deadlift stays the only one, without its mistakes',[(a['name'],a['variation'],a['motion'],a.get('mistakes')) for a in A]==[('Deadlift','','barbell-deadlift-tl1',[])] and next(m for m in C if key(m)==('Deadlift',''))['motion']=='barbell-deadlift-tl1')
+used={p.name[:-len('-male.bin')] for p in (E.DIR/'clips').glob('*.bin')};chk('B9 no motion file without a candidate',used=={m['motion'] for m in C},used^{m['motion'] for m in C})
+allowed={'name','variation','id','motion','also'};chk('B10 mapping and queue hold names, ids and reasons only: no counts, no dates, no rank',all(set(r)<=allowed for r in M) and all(set(r)=={'name','variation','nearest','status','reason'} for r in Q))
+with tempfile.TemporaryDirectory() as t:
+    run=lambda *a:subprocess.run([sys.executable,'-I',str(D/'import_bulk.py'),*a],capture_output=True,text=True)
+    r=run('--report');chk('B11 the progress report runs',r.returncode==0 and 'imported movements' in r.stdout and '200' in r.stdout,r.stderr)
+    r=run(t);chk('B12 another checkout than the pinned commit is refused',r.returncode!=0 and 'pinned' in r.stderr,r.stderr)
+r=(D/'import_bulk.py').read_text();chk('B13 a priority list inside the repository is refused','if ROOT in f.parents:sys.exit' in r)
+def rgb(f):
+    from PIL import Image
+    im=Image.open(f);return im.format,im.size
+mine=sorted({a for _,_,a in TH if a.startswith('m3d-')});motions={m['motion'] for m in C}
+chk('B14 pictures made from motions: 512 px WebP, small, each from an imported motion',mine and all(rgb(ROOT/f'media/thumbs/{a}.webp')==('WEBP',(512,512)) and (ROOT/f'media/thumbs/{a}.webp').stat().st_size<40000 and a[4:] in motions for a in mine),len(mine))
+REV=json.dumps(T);S=B.same();srv,base=serve()
+GL=['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']
+SEED="""()=>{const c=OWN();c.sessions.push({id:'b1',date:td(),name:'Bulk day',ex:['Bench','Hip Thrust','Kettlebell Swings','Curl','Ab Wheel'].map(n=>({n,sl:[{w:'100',r:'5',d:1}],id:'x'+n}))});const s=JSON.stringify(db)+JSON.stringify(pref);return s}"""
+with sync_playwright() as p:
+    b=p.chromium.launch(args=GL)
+    for app in('coach','client'):
+        T_=lambda s:f'[{app}] {s}';ctx,pg,errs=open_app(b,base,app);ev=pg.evaluate;req=[];pg.on('request',lambda r:req.append(r.url))
+        ks=sorted({n for m in C+M for n in names(m)}|{q['name'] for q in Q}|set(S)|{'KB Rows','DB Bench Presses','T.Bar/Row','Pull-ups','  Rdl '});a=ev("L=>L.map(exKey)",ks);chk(T_('C1 the import reads names as the app does'),a==[B.exkey(k) for k in ks],[(k,x,B.exkey(k)) for k,x in zip(ks,a) if x!=B.exkey(k)][:5])
+        a=ev("()=>{const o={};for(const r of XC){for(const n of r.same||[])o[exKey(n)]=[exKey(r.to),''];for(const v of Object.keys(r.vr||{}))for(const n of r.vr[v])o[exKey(n)]=[exKey(r.to),v]}return o}");chk(T_('C2 and the names the owner confirmed as the same'),a=={k:list(v) for k,v in S.items()})
+        a=ev("L=>L.map(n=>exId(n)||'name:'+exKey(n))",[n for m in C+M for n in names(m)]);w=[m['id'] for m in C+M for n in names(m)];chk(T_('C3 every row carries the id the app uses'),a==w,[x for x in zip(w,a) if x[0]!=x[1]][:5])
+        a=ev("L=>L.filter(([n,v])=>v&&!vOpts(n).some(o=>o[0]===v))",[[m['name'],m['variation']] for m in C+M if m['name'] not in('Leg Extension','Bench Press')]);chk(T_('C4 every variation exists in the app'),not a,a)
+        a=ev("L=>L.filter(([n,v])=>d3Find(n,v))",[list(key(m)) for m in C]);own=[x for x in a];chk(T_('C5 release: only the approved Deadlift has a 3D button'),own==[['Deadlift','']],own)
+        a=ev("()=>[['Barbell Deadlift',''],['Conventional Deadlift',''],['Deficit Deadlift',''],['Pause Deadlift',''],['Deadlift','paused'],['Romanian Deadlift',''],['SSB Squat','']].map(([n,v])=>(d3Find(n,v)||{}).m||'')");chk(T_('C6 its confirmed other names lead to it, its variations do not'),a==['barbell-deadlift-tl1','barbell-deadlift-tl1','','','','',''],a)
+        ev("t=>{window.TL_D3_REVIEW=JSON.parse(t)}",REV);before=ev(SEED)
+        a=ev("L=>L.map(([n,v])=>(d3Find(n,v)||{}).m||'')",[[n,m['variation']] for m in C for n in names(m)]);w=[m['motion'] for m in C for n in names(m)];chk(T_('C7 review copy: every candidate opens its own motion'),a==w,[x for x in zip(w,a) if x[0]!=x[1]][:5])
+        a=ev("L=>L.filter(([n,v])=>d3Find(n,v))",[[q['name'],q['variation']] for q in Q]);chk(T_('C8 nothing in the review queue has a motion'),not a,a)
+        a=ev("()=>[['Bench',''],['Close Grip Bench',''],['CG Bench','paused'],['Pause Bench',''],['Curl',''],['Lawn Mower',''],['Incline',''],['Tempo Squat',''],['Hb Squat',''],['Underhand Machine',''],['Tricep','rope'],['Neutral Grip Lat Pulldown',''],['Bench','close-grip'],['Dumbbell Bench Press with Neutral Grip',''],['Chest Fly',''],['Shoulder Press','standing']].map(([n,v])=>(d3Find(n,v)||{}).m||'')")
+        w=['barbell-bench-press','barbell-close-grip-bench-press','','','dumbbell-curl','dumbbell-single-arm-row','dumbbell-incline-bench-press','','','','cable-rope-pushdown','neutral-grip-lat-pulldown','barbell-close-grip-bench-press','neutral-grip-dumbbell-bench-press','machine-pec-fly','standing-dumbbell-overhead-press'];chk(T_('C9 logged names lead to the exercise the owner confirmed, never to another variation'),a==w,list(zip(w,a)))
+        a=ev("()=>{const o=[],t=(k,v)=>{const b=pref[k];pref[k]={...(b||{}),...v};o.push(!!d3Find('Bench',''));if(b===undefined)delete pref[k];else pref[k]=b};t('gmap',{'Bench Press':'x'});t('exmap',{'Bench Press':5});t('gmap',{Bench:'x'});t('alias',{Bench:'My press'});o.push(!!d3Find('Bench',''));return o}");chk(T_('C10 an own picture, match or rename of either name turns that off'),a==[False]*4+[True],a)
+        a=ev("L=>L.filter(([n,v])=>!xtFile(n,v))",[[n,m['variation']] for m in C for n in names(m)]);chk(T_('C11 every imported exercise has a thumbnail'),not a,a)
+        a=ev("()=>['Bench Press','Squat','Lunge','Leg Press','Curl','Deadlift','Bicep Curl','Hip Thrust','Lat Pulldown','Reverse Fly'].map(n=>xtFile(n,''))");chk(T_('C12 approved thumbnails stay in front'),not any(x.startswith('m3d-') or not x for x in a),a)
+        chk(T_('C13 nothing of this loads or stores anything'),not [u for u in req if 'demo3d' in u] and ev("()=>JSON.stringify(db)+JSON.stringify(pref)")==before,[u for u in req if 'demo3d' in u][:3])
+        if app=='coach':pick=[m for i,m in enumerate(C) if i%12==5][:18]
+        else:pick=[m for i,m in enumerate(C) if i%40==11]
+        bad=[]
+        for m in pick:
+            ev("([n,v])=>d3Open(n,v)",list(key(m)))
+            try:
+                pg.wait_for_function("()=>D3&&(D3.st=='on'||D3.st=='err')",timeout=60000)
+                r=ev("()=>[D3.st,D3.demo.forms.length,D3.el.querySelectorAll('.d3x button').length,D3.el.querySelectorAll('.d3g button').length]");ev("()=>d3Form(1)");pg.wait_for_function("()=>D3.demo.state.wrong&&D3.demo.state.mistake",timeout=8000);x=ev("()=>D3.demo.state.mistake")
+                if r!=['on',len(m['mistakes']),len(m['mistakes']),len(m['muscles'])+1] or x!=m['mistakes'][0][0]:bad.append([m['motion'],r,x])
+            except Exception as e:bad.append([m['motion'],str(e)[:120]])
+            ev("()=>shClose()");pg.wait_for_function("()=>!D3",timeout=8000)
+        chk(T_(f'C14 {len(pick)} motions across the list play, with muscles, correct and incorrect form'),not bad,bad)
+        chk(T_('C15 watching changes no record'),ev("()=>JSON.stringify(db)+JSON.stringify(pref)")==before)
+        chk(T_('C16 no page errors'),not errs,errs[:3]);ctx.close()
+    b.close()
+sys.exit(chk.done())

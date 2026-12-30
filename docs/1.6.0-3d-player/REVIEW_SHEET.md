@@ -1,4 +1,6 @@
-# 1.6.0 3D demonstrations: review sheet (1 of 23 approved)
+# 1.6.0 3D demonstrations: review sheet for the first 23 (1 approved)
+
+The 177 movements added on 2026-12-30 are in [BULK_REVIEW.md](BULK_REVIEW.md).
 
 Pictures of start and middle of every movement: [candidates.jpg](candidates.jpg). Judge the movement in the review copy, not from the pictures.
 Source: the 15 pilot motions and 8 further cases from ChatGPT's queue (PR 48, docs/1.6.0-3d-motion/review-queue.json).

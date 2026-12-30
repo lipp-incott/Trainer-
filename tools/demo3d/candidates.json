@@ -1,438 +1,244 @@
 {
  "schema": "trainer-log-demo3d/1",
- "note": "Candidates from docs/1.6.0-3d-motion/review-queue.json (PR 48). Nothing here is approved. Approvals go into approvals.json.",
- "upstream": {
-  "repo": "https://github.com/cihataykas/talktofit-3d-exercises",
-  "commit": "61230a8e997d0199d31db7978fc77ba22f13c1dd"
- },
+ "note": "Written by import_bulk.py from mapping.json. The first 23 rows come from docs/1.6.0-3d-motion/review-queue.json (PR 48). Nothing here is approved. Approvals go into approvals.json.",
+ "upstream": {"repo": "https://github.com/cihataykas/talktofit-3d-exercises", "commit": "61230a8e997d0199d31db7978fc77ba22f13c1dd"},
  "snapshot": "v1-61230a8",
  "body": "male",
- "own": {
-  "barbell-deadlift-tl1": "motions/deadlift.py: corrected by Trainer Log after the owner's review of 2026-12-29; replaces barbell-deadlift, whose movement is kept as the mistake knees"
- },
+ "own": {"barbell-deadlift-tl1": "motions/deadlift.py: corrected by Trainer Log after the owner's review of 2026-12-29; replaces barbell-deadlift, whose movement is kept as the mistake knees"},
+ "rejected": [{"name": "Lat Pulldown", "id": "fedb:wide-grip-lat-pulldown", "variation": "close", "motion": "narrow-pulldown", "reason": "Owner, 2026-12-29: Close grip means the V-handle; this motion uses the long bar."}],
  "motions": [
-  {
-   "name": "Cossack Squat",
-   "id": "tl:cossack-squat",
-   "variation": "",
-   "motion": "cossack-squat",
-   "pilot": true,
-   "muscles": [
-    ["Adductors", 1.0],
-    ["Quads", 0.9],
-    ["Glutes", 0.85],
-    ["Hamstrings", 0.35]
-   ],
-   "mistakes": [
-    ["knees", "Knees cave in", "knees"],
-    ["back", "Back rounds", "back"],
-    ["half", "Not deep enough", "hips"]
-   ]
-  },
-  {
-   "name": "Copenhagen Plank",
-   "id": "tl:copenhagen-plank",
-   "variation": "",
-   "motion": "copenhagen-plank",
-   "pilot": true,
-   "muscles": [
-    ["Adductors", 1.0],
-    ["Obliques", 0.8],
-    ["Core", 0.7],
-    ["Glutes", 0.3]
-   ],
-   "mistakes": [
-    ["sag", "Hips drop", "hips"],
-    ["roll", "Chest rolls forward", "torso"],
-    ["neck", "Head drops forward", "neck"]
-   ]
-  },
-  {
-   "name": "Pendlay Row",
-   "id": "tl:pendlay-row",
-   "variation": "",
-   "motion": "pendlay-row",
-   "pilot": true,
-   "muscles": [
-    ["Upper Back", 1.0],
-    ["Lats", 0.9],
-    ["Rear Delts", 0.6],
-    ["Biceps", 0.6],
-    ["Traps", 0.5],
-    ["Lower Back", 0.4]
-   ],
-   "mistakes": [
-    ["back", "Back rounds", "back"],
-    ["swing", "Body jerks up", "back"],
-    ["half", "Elbows stop too early", "elbows"]
-   ]
-  },
-  {
-   "name": "Bench Press",
-   "id": "fedb:barbell-bench-press-medium-grip",
-   "variation": "",
-   "motion": "barbell-bench-press",
-   "pilot": false,
-   "muscles": [
-    ["Chest", 1.0],
-    ["Front Delts", 0.6],
-    ["Triceps", 0.6]
-   ],
-   "mistakes": [
-    ["flare", "Elbows flare out", "elbows"],
-    ["half", "Only half of the way down", "chest"],
-    ["hips", "Hips come off the bench", "hips"]
-   ]
-  },
-  {
-   "name": "Lat Pulldown",
-   "id": "fedb:wide-grip-lat-pulldown",
-   "variation": "",
-   "motion": "lat-pulldown",
-   "pilot": false,
-   "muscles": [
-    ["Lats", 1.0],
-    ["Upper Back", 0.7],
-    ["Biceps", 0.6],
-    ["Rear Delts", 0.4],
-    ["Forearms", 0.4],
-    ["Traps", 0.3]
-   ],
-   "mistakes": [
-    ["swing", "Leaning far back", "back"],
-    ["half", "Bar stops too high", "elbows"],
-    ["shrug", "Shoulders creep up to the ears", "shoulders"]
-   ]
-  },
-  {
-   "name": "Deadlift",
-   "id": "fedb:barbell-deadlift",
-   "variation": "",
-   "motion": "barbell-deadlift-tl1",
-   "pilot": true,
-   "muscles": [
-    ["Glutes", 1.0],
-    ["Hamstrings", 0.9],
-    ["Lower Back", 0.75],
-    ["Quads", 0.6],
-    ["Upper Back", 0.45],
-    ["Traps", 0.4],
-    ["Forearms", 0.4]
-   ],
-   "mistakes": [
-    ["knees", "Knees too far forward, bar goes around them", "knees"],
-    ["back", "Back rounds", "back"],
-    ["squat", "Hips start too low", "hips"],
-    ["over", "Leaning back at the top", "back"]
-   ]
-  },
-  {
-   "name": "Dumbbell Bench Press",
-   "id": "fedb:dumbbell-bench-press",
-   "variation": "",
-   "motion": "dumbbell-bench-press",
-   "pilot": true,
-   "muscles": [
-    ["Chest", 1.0],
-    ["Front Delts", 0.6],
-    ["Triceps", 0.6]
-   ],
-   "mistakes": [
-    ["flare", "Elbows flare out", "elbows"],
-    ["half", "Only half of the way down", "chest"],
-    ["hips", "Hips come off the bench", "hips"]
-   ]
-  },
-  {
-   "name": "Seated Leg Curl",
-   "id": "fedb:seated-leg-curl",
-   "variation": "",
-   "motion": "seated-leg-curl",
-   "pilot": true,
-   "muscles": [
-    ["Hamstrings", 1.0],
-    ["Calves", 0.3]
-   ],
-   "mistakes": [
-    ["half", "Only half of the way", "knees"],
-    ["lean", "Body leans forward to help", "torso"],
-    ["tempo", "Rushing the reps", "torso"]
-   ]
-  },
-  {
-   "name": "Bench Press",
-   "id": "fedb:barbell-bench-press-medium-grip",
-   "variation": "close-grip",
-   "motion": "barbell-close-grip-bench-press",
-   "pilot": false,
-   "muscles": [
-    ["Triceps", 1.0],
-    ["Chest", 0.7],
-    ["Front Delts", 0.5]
-   ],
-   "mistakes": [
-    ["flare", "Elbows flare out", "elbows"],
-    ["half", "Only half of the way down", "chest"],
-    ["hips", "Hips come off the bench", "hips"]
-   ]
-  },
-  {
-   "name": "Bench Press",
-   "id": "fedb:barbell-bench-press-medium-grip",
-   "variation": "wide-grip",
-   "motion": "wide-grip-barbell-bench-press",
-   "pilot": false,
-   "muscles": [
-    ["Chest", 1.0],
-    ["Front Delts", 0.6],
-    ["Triceps", 0.4]
-   ],
-   "mistakes": [
-    ["flare", "Elbows flare out", "elbows"],
-    ["half", "Only half of the way down", "chest"],
-    ["hips", "Hips come off the bench", "hips"]
-   ]
-  },
-  {
-   "name": "Deadlift",
-   "id": "fedb:barbell-deadlift",
-   "variation": "deficit",
-   "motion": "deficit-deadlift",
-   "pilot": false,
-   "muscles": [
-    ["Glutes", 1.0],
-    ["Hamstrings", 0.9],
-    ["Lower Back", 0.75],
-    ["Quads", 0.6],
-    ["Upper Back", 0.45],
-    ["Traps", 0.4],
-    ["Forearms", 0.4]
-   ],
-   "mistakes": [
-    ["back", "Back rounds", "back"],
-    ["squat", "Hips start too low", "hips"],
-    ["over", "Leaning back at the top", "back"]
-   ]
-  },
-  {
-   "name": "Dumbbell Bench Press",
-   "id": "fedb:dumbbell-bench-press",
-   "variation": "neutral",
-   "motion": "neutral-grip-dumbbell-bench-press",
-   "pilot": false,
-   "muscles": [
-    ["Chest", 1.0],
-    ["Triceps", 0.8],
-    ["Front Delts", 0.6]
-   ],
-   "mistakes": [
-    ["flare", "Elbows flare out", "elbows"],
-    ["half", "Only half of the way down", "chest"],
-    ["hips", "Hips come off the bench", "hips"]
-   ]
-  },
-  {
-   "name": "Lat Pulldown",
-   "id": "fedb:wide-grip-lat-pulldown",
-   "variation": "wide",
-   "motion": "wide-grip-lat-pulldown",
-   "pilot": false,
-   "muscles": [
-    ["Lats", 1.0],
-    ["Upper Back", 0.9],
-    ["Rear Delts", 0.5],
-    ["Biceps", 0.5],
-    ["Traps", 0.3]
-   ],
-   "mistakes": [
-    ["swing", "Leaning far back", "back"],
-    ["half", "Bar stops too high", "elbows"],
-    ["shrug", "Shoulders creep up to the ears", "shoulders"]
-   ]
-  },
-  {
-   "name": "Lat Pulldown",
-   "id": "fedb:wide-grip-lat-pulldown",
-   "variation": "close",
-   "motion": "neutral-grip-lat-pulldown",
-   "pilot": false,
-   "muscles": [
-    ["Lats", 1.0],
-    ["Biceps", 0.7],
-    ["Upper Back", 0.8],
-    ["Forearms", 0.4]
-   ],
-   "mistakes": [
-    ["swing", "Leaning far back", "back"],
-    ["half", "Hands stop too high", "elbows"],
-    ["shrug", "Shoulders creep up to the ears", "shoulders"]
-   ]
-  },
-  {
-   "name": "Barbell Curl",
-   "id": "fedb:barbell-curl",
-   "variation": "",
-   "motion": "barbell-curl",
-   "pilot": true,
-   "muscles": [
-    ["Biceps", 1.0],
-    ["Forearms", 0.5]
-   ],
-   "mistakes": [
-    ["swing", "Body swings to help", "back"],
-    ["drift", "Elbows drift forward", "elbows"],
-    ["wrists", "Wrists bend back", "wrists"]
-   ]
-  },
-  {
-   "name": "Bodyweight Squat",
-   "id": "fedb:bodyweight-squat",
-   "variation": "",
-   "motion": "bodyweight-squat",
-   "pilot": true,
-   "muscles": [
-    ["Quads", 1.0],
-    ["Glutes", 0.85],
-    ["Adductors", 0.5],
-    ["Hamstrings", 0.35]
-   ],
-   "mistakes": [
-    ["knees", "Knees cave in", "knees"],
-    ["heels", "Heels come off the floor", "feet"],
-    ["back", "Back rounds", "back"]
-   ]
-  },
-  {
-   "name": "EZ-Bar Curl",
-   "id": "fedb:ez-bar-curl",
-   "variation": "",
-   "motion": "ez-bar-curl",
-   "pilot": true,
-   "muscles": [
-    ["Biceps", 1.0],
-    ["Forearms", 0.5]
-   ],
-   "mistakes": [
-    ["swing", "Body swings to help", "back"],
-    ["drift", "Elbows drift forward", "elbows"],
-    ["wrists", "Wrists bend back", "wrists"]
-   ]
-  },
-  {
-   "name": "Inverted Row",
-   "id": "fedb:inverted-row",
-   "variation": "",
-   "motion": "inverted-row",
-   "pilot": true,
-   "muscles": [
-    ["Upper Back", 1.0],
-    ["Lats", 0.8],
-    ["Rear Delts", 0.7],
-    ["Biceps", 0.6],
-    ["Core", 0.4]
-   ],
-   "mistakes": [
-    ["sag", "Hips sag", "hips"],
-    ["half", "Chest stays far from the bar", "chest"],
-    ["neck", "Head drops forward", "neck"]
-   ]
-  },
-  {
-   "name": "Seated Dumbbell Curl",
-   "id": "fedb:seated-dumbbell-curl",
-   "variation": "",
-   "motion": "seated-dumbbell-curl",
-   "pilot": true,
-   "muscles": [
-    ["Biceps", 1.0],
-    ["Forearms", 0.5]
-   ],
-   "mistakes": [
-    ["half", "Only half of the way", "elbows"],
-    ["drift", "Elbows drift forward", "elbows"],
-    ["wrists", "Wrists bend back", "wrists"]
-   ]
-  },
-  {
-   "name": "Smith Machine Bench Press",
-   "id": "fedb:smith-machine-bench-press",
-   "variation": "",
-   "motion": "smith-machine-bench-press",
-   "pilot": true,
-   "muscles": [
-    ["Chest", 1.0],
-    ["Front Delts", 0.6],
-    ["Triceps", 0.6]
-   ],
-   "mistakes": [
-    ["flare", "Elbows flare out", "elbows"],
-    ["half", "Only half of the way down", "chest"],
-    ["hips", "Hips come off the bench", "hips"]
-   ]
-  },
-  {
-   "name": "Spider Curl",
-   "id": "fedb:spider-curl",
-   "variation": "",
-   "motion": "spider-curl",
-   "pilot": true,
-   "muscles": [
-    ["Biceps", 1.0],
-    ["Forearms", 0.5]
-   ],
-   "mistakes": [
-    ["half", "Only half of the way", "elbows"],
-    ["wrists", "Wrists bend back", "wrists"],
-    ["tempo", "Rushing the reps", "torso"]
-   ]
-  },
-  {
-   "name": "Trap Bar Deadlift",
-   "id": "fedb:trap-bar-deadlift",
-   "variation": "",
-   "motion": "trap-bar-deadlift",
-   "pilot": true,
-   "muscles": [
-    ["Quads", 1.0],
-    ["Glutes", 0.95],
-    ["Hamstrings", 0.6],
-    ["Traps", 0.5],
-    ["Lower Back", 0.5],
-    ["Forearms", 0.4]
-   ],
-   "mistakes": [
-    ["back", "Back rounds", "back"],
-    ["squat", "Hips start too low", "hips"],
-    ["over", "Leaning back at the top", "back"]
-   ]
-  },
-  {
-   "name": "Squat",
-   "id": "fedb:barbell-squat",
-   "variation": "",
-   "motion": "barbell-squat",
-   "pilot": true,
-   "muscles": [
-    ["Quads", 1.0],
-    ["Glutes", 0.9],
-    ["Adductors", 0.5],
-    ["Lower Back", 0.4],
-    ["Hamstrings", 0.35]
-   ],
-   "mistakes": [
-    ["knees", "Knees cave in", "knees"],
-    ["lean", "Chest falls forward", "torso"],
-    ["half", "Squat is too shallow", "hips"]
-   ]
-  }
- ],
- "rejected": [
-  {
-   "name": "Lat Pulldown",
-   "id": "fedb:wide-grip-lat-pulldown",
-   "variation": "close",
-   "motion": "narrow-pulldown",
-   "reason": "Owner, 2026-12-29: Close grip means the V-handle; this motion uses the long bar."
-  }
+  {"name": "Cossack Squat", "id": "tl:cossack-squat", "variation": "", "motion": "cossack-squat", "pilot": true, "muscles": [["Adductors", 1.0], ["Quads", 0.9], ["Glutes", 0.85], ["Hamstrings", 0.35]], "mistakes": [["knees", "Knees cave in", "knees"], ["back", "Back rounds", "back"], ["half", "Not deep enough", "hips"]]},
+  {"name": "Copenhagen Plank", "id": "tl:copenhagen-plank", "variation": "", "motion": "copenhagen-plank", "pilot": true, "muscles": [["Adductors", 1.0], ["Obliques", 0.8], ["Core", 0.7], ["Glutes", 0.3]], "mistakes": [["sag", "Hips drop", "hips"], ["roll", "Chest rolls forward", "torso"], ["neck", "Head drops forward", "neck"]]},
+  {"name": "Pendlay Row", "id": "tl:pendlay-row", "variation": "", "motion": "pendlay-row", "pilot": true, "muscles": [["Upper Back", 1.0], ["Lats", 0.9], ["Rear Delts", 0.6], ["Biceps", 0.6], ["Traps", 0.5], ["Lower Back", 0.4]], "mistakes": [["back", "Back rounds", "back"], ["swing", "Body jerks up", "back"], ["half", "Elbows stop too early", "elbows"]]},
+  {"name": "Bench Press", "id": "fedb:barbell-bench-press-medium-grip", "variation": "", "motion": "barbell-bench-press", "pilot": false, "muscles": [["Chest", 1.0], ["Front Delts", 0.6], ["Triceps", 0.6]], "mistakes": [["flare", "Elbows flare out", "elbows"], ["half", "Only half of the way down", "chest"], ["hips", "Hips come off the bench", "hips"]]},
+  {"name": "Lat Pulldown", "id": "fedb:wide-grip-lat-pulldown", "variation": "", "motion": "lat-pulldown", "pilot": false, "muscles": [["Lats", 1.0], ["Upper Back", 0.7], ["Biceps", 0.6], ["Rear Delts", 0.4], ["Forearms", 0.4], ["Traps", 0.3]], "mistakes": [["swing", "Leaning far back", "back"], ["half", "Bar stops too high", "elbows"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Deadlift", "id": "fedb:barbell-deadlift", "variation": "", "motion": "barbell-deadlift-tl1", "pilot": true, "muscles": [["Glutes", 1.0], ["Hamstrings", 0.9], ["Lower Back", 0.75], ["Quads", 0.6], ["Upper Back", 0.45], ["Traps", 0.4], ["Forearms", 0.4]], "mistakes": [["knees", "Knees too far forward, bar goes around them", "knees"], ["back", "Back rounds", "back"], ["squat", "Hips start too low", "hips"], ["over", "Leaning back at the top", "back"]]},
+  {"name": "Dumbbell Bench Press", "id": "fedb:dumbbell-bench-press", "variation": "", "motion": "dumbbell-bench-press", "pilot": true, "muscles": [["Chest", 1.0], ["Front Delts", 0.6], ["Triceps", 0.6]], "mistakes": [["flare", "Elbows flare out", "elbows"], ["half", "Only half of the way down", "chest"], ["hips", "Hips come off the bench", "hips"]]},
+  {"name": "Seated Leg Curl", "id": "fedb:seated-leg-curl", "variation": "", "motion": "seated-leg-curl", "pilot": true, "muscles": [["Hamstrings", 1.0], ["Calves", 0.3]], "mistakes": [["half", "Only half of the way", "knees"], ["lean", "Body leans forward to help", "torso"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Bench Press", "id": "fedb:barbell-bench-press-medium-grip", "variation": "close-grip", "motion": "barbell-close-grip-bench-press", "pilot": false, "muscles": [["Triceps", 1.0], ["Chest", 0.7], ["Front Delts", 0.5]], "mistakes": [["flare", "Elbows flare out", "elbows"], ["half", "Only half of the way down", "chest"], ["hips", "Hips come off the bench", "hips"]]},
+  {"name": "Bench Press", "id": "fedb:barbell-bench-press-medium-grip", "variation": "wide-grip", "motion": "wide-grip-barbell-bench-press", "pilot": false, "muscles": [["Chest", 1.0], ["Front Delts", 0.6], ["Triceps", 0.4]], "mistakes": [["flare", "Elbows flare out", "elbows"], ["half", "Only half of the way down", "chest"], ["hips", "Hips come off the bench", "hips"]]},
+  {"name": "Deadlift", "id": "fedb:barbell-deadlift", "variation": "deficit", "motion": "deficit-deadlift", "pilot": false, "muscles": [["Glutes", 1.0], ["Hamstrings", 0.9], ["Lower Back", 0.75], ["Quads", 0.6], ["Upper Back", 0.45], ["Traps", 0.4], ["Forearms", 0.4]], "mistakes": [["back", "Back rounds", "back"], ["squat", "Hips start too low", "hips"], ["over", "Leaning back at the top", "back"]]},
+  {"name": "Dumbbell Bench Press", "id": "fedb:dumbbell-bench-press", "variation": "neutral", "motion": "neutral-grip-dumbbell-bench-press", "pilot": false, "muscles": [["Chest", 1.0], ["Triceps", 0.8], ["Front Delts", 0.6]], "mistakes": [["flare", "Elbows flare out", "elbows"], ["half", "Only half of the way down", "chest"], ["hips", "Hips come off the bench", "hips"]]},
+  {"name": "Lat Pulldown", "id": "fedb:wide-grip-lat-pulldown", "variation": "wide", "motion": "wide-grip-lat-pulldown", "pilot": false, "muscles": [["Lats", 1.0], ["Upper Back", 0.9], ["Rear Delts", 0.5], ["Biceps", 0.5], ["Traps", 0.3]], "mistakes": [["swing", "Leaning far back", "back"], ["half", "Bar stops too high", "elbows"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Lat Pulldown", "id": "fedb:wide-grip-lat-pulldown", "variation": "close", "motion": "neutral-grip-lat-pulldown", "pilot": false, "muscles": [["Lats", 1.0], ["Biceps", 0.7], ["Upper Back", 0.8], ["Forearms", 0.4]], "mistakes": [["swing", "Leaning far back", "back"], ["half", "Hands stop too high", "elbows"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Barbell Curl", "id": "fedb:barbell-curl", "variation": "", "motion": "barbell-curl", "pilot": true, "muscles": [["Biceps", 1.0], ["Forearms", 0.5]], "mistakes": [["swing", "Body swings to help", "back"], ["drift", "Elbows drift forward", "elbows"], ["wrists", "Wrists bend back", "wrists"]]},
+  {"name": "Bodyweight Squat", "id": "fedb:bodyweight-squat", "variation": "", "motion": "bodyweight-squat", "pilot": true, "muscles": [["Quads", 1.0], ["Glutes", 0.85], ["Adductors", 0.5], ["Hamstrings", 0.35]], "mistakes": [["knees", "Knees cave in", "knees"], ["heels", "Heels come off the floor", "feet"], ["back", "Back rounds", "back"]]},
+  {"name": "EZ-Bar Curl", "id": "fedb:ez-bar-curl", "variation": "", "motion": "ez-bar-curl", "pilot": true, "muscles": [["Biceps", 1.0], ["Forearms", 0.5]], "mistakes": [["swing", "Body swings to help", "back"], ["drift", "Elbows drift forward", "elbows"], ["wrists", "Wrists bend back", "wrists"]]},
+  {"name": "Inverted Row", "id": "fedb:inverted-row", "variation": "", "motion": "inverted-row", "pilot": true, "muscles": [["Upper Back", 1.0], ["Lats", 0.8], ["Rear Delts", 0.7], ["Biceps", 0.6], ["Core", 0.4]], "mistakes": [["sag", "Hips sag", "hips"], ["half", "Chest stays far from the bar", "chest"], ["neck", "Head drops forward", "neck"]]},
+  {"name": "Seated Dumbbell Curl", "id": "fedb:seated-dumbbell-curl", "variation": "", "motion": "seated-dumbbell-curl", "pilot": true, "muscles": [["Biceps", 1.0], ["Forearms", 0.5]], "mistakes": [["half", "Only half of the way", "elbows"], ["drift", "Elbows drift forward", "elbows"], ["wrists", "Wrists bend back", "wrists"]]},
+  {"name": "Smith Machine Bench Press", "id": "fedb:smith-machine-bench-press", "variation": "", "motion": "smith-machine-bench-press", "pilot": true, "muscles": [["Chest", 1.0], ["Front Delts", 0.6], ["Triceps", 0.6]], "mistakes": [["flare", "Elbows flare out", "elbows"], ["half", "Only half of the way down", "chest"], ["hips", "Hips come off the bench", "hips"]]},
+  {"name": "Spider Curl", "id": "fedb:spider-curl", "variation": "", "motion": "spider-curl", "pilot": true, "muscles": [["Biceps", 1.0], ["Forearms", 0.5]], "mistakes": [["half", "Only half of the way", "elbows"], ["wrists", "Wrists bend back", "wrists"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Trap Bar Deadlift", "id": "fedb:trap-bar-deadlift", "variation": "", "motion": "trap-bar-deadlift", "pilot": true, "muscles": [["Quads", 1.0], ["Glutes", 0.95], ["Hamstrings", 0.6], ["Traps", 0.5], ["Lower Back", 0.5], ["Forearms", 0.4]], "mistakes": [["back", "Back rounds", "back"], ["squat", "Hips start too low", "hips"], ["over", "Leaning back at the top", "back"]]},
+  {"name": "Squat", "id": "fedb:barbell-squat", "variation": "", "motion": "barbell-squat", "pilot": true, "muscles": [["Quads", 1.0], ["Glutes", 0.9], ["Adductors", 0.5], ["Lower Back", 0.4], ["Hamstrings", 0.35]], "mistakes": [["knees", "Knees cave in", "knees"], ["lean", "Chest falls forward", "torso"], ["half", "Squat is too shallow", "hips"]]},
+  {"name": "Abductor Machine", "id": "fedb:thigh-abductor", "variation": "", "motion": "machine-hip-abduction", "pilot": false, "muscles": [["Abductors", 1.0], ["Glutes", 0.8]], "mistakes": [["half", "Legs open only halfway", "knees"], ["slouch", "Upper back slouches", "back"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Adductor Machine", "id": "fedb:thigh-adductor", "variation": "", "motion": "machine-hip-adduction", "pilot": false, "muscles": [["Adductors", 1.0]], "mistakes": [["half", "Legs close only halfway", "knees"], ["slouch", "Upper back slouches", "back"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Assisted Pull Up", "id": "fedb:band-assisted-pull-up", "variation": "", "motion": "machine-assisted-pull-up", "pilot": false, "muscles": [["Lats", 1.0], ["Upper Back", 0.8], ["Biceps", 0.7], ["Rear Delts", 0.4], ["Forearms", 0.5], ["Traps", 0.3]], "mistakes": [["half", "Chin stays below the bar", "elbows"], ["neck", "Chin reaches for the bar", "neck"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Back Extensions", "id": "name:back extension", "variation": "", "motion": "machine-45-degree-back-extension", "pilot": false, "muscles": [["Lower Back", 1.0], ["Glutes", 0.9], ["Hamstrings", 0.8]], "mistakes": [["over", "Going up too far", "back"], ["neck", "Head is thrown back", "neck"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Barbell Split Squat", "id": "tl:barbell-split-squat", "variation": "", "also": ["Barbell Split Squat (Stationary)"], "motion": "barbell-split-squat", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.9], ["Hamstrings", 0.45], ["Adductors", 0.4], ["Calves", 0.3]], "mistakes": [["knees", "Knees cave in", "knees"], ["lean", "Torso tips over the front leg", "torso"], ["half", "Back knee stays too high", "knees"]]},
+  {"name": "Battle Rope", "id": "fedb:battling-ropes", "variation": "", "also": ["Battling Ropes"], "motion": "battle-ropes", "pilot": false, "muscles": [["Front Delts", 1.0], ["Side Delts", 0.7], ["Triceps", 0.6], ["Forearms", 0.8], ["Core", 0.7], ["Upper Back", 0.5], ["Quads", 0.4]], "mistakes": [["back", "Back rounds", "back"], ["stiff", "Legs stay too straight", "knees"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Bent Over Dumbbell Row", "id": "fedb:bent-over-two-dumbbell-row", "variation": "", "also": ["Bent Over Two-Dumbbell Row"], "motion": "dumbbell-row-bilateral", "pilot": false, "muscles": [["Upper Back", 1.0], ["Lats", 0.9], ["Rear Delts", 0.6], ["Biceps", 0.6], ["Traps", 0.5], ["Lower Back", 0.4]], "mistakes": [["back", "Back rounds", "back"], ["swing", "Body jerks up", "back"], ["half", "Elbows stop too early", "elbows"]]},
+  {"name": "Bent Over Row", "id": "fedb:bent-over-barbell-row", "variation": "", "motion": "barbell-bent-over-row-overhand", "pilot": false, "muscles": [["Upper Back", 1.0], ["Rear Delts", 0.8], ["Lats", 0.8], ["Biceps", 0.5], ["Traps", 0.6], ["Lower Back", 0.4]], "mistakes": [["back", "Back rounds", "back"], ["swing", "Body jerks up", "back"], ["half", "Elbows stop too early", "elbows"]]},
+  {"name": "Cable Curl", "id": "fedb:standing-biceps-cable-curl", "variation": "", "also": ["Standing Biceps Cable Curl"], "motion": "cable-bar-curl", "pilot": false, "muscles": [["Biceps", 1.0], ["Forearms", 0.5]], "mistakes": [["swing", "Body swings to help", "back"], ["drift", "Elbows drift forward", "elbows"], ["wrists", "Wrists bend back", "wrists"]]},
+  {"name": "Bicep Cable Curl", "id": "name:bicep cable curl", "variation": "", "motion": "cable-bar-curl", "pilot": false, "muscles": [["Biceps", 1.0], ["Forearms", 0.5]], "mistakes": [["swing", "Body swings to help", "back"], ["drift", "Elbows drift forward", "elbows"], ["wrists", "Wrists bend back", "wrists"]]},
+  {"name": "Bicep Curl", "id": "fedb:dumbbell-bicep-curl", "variation": "", "also": ["Dumbbell Bicep Curl"], "motion": "dumbbell-curl", "pilot": false, "muscles": [["Biceps", 1.0], ["Forearms", 0.5]], "mistakes": [["swing", "Body swings to help", "back"], ["drift", "Elbows drift forward", "elbows"], ["wrists", "Wrists bend back", "wrists"]]},
+  {"name": "Bicep Machine", "id": "name:bicep machine", "variation": "", "motion": "machine-preacher-curl", "pilot": false, "muscles": [["Biceps", 1.0], ["Forearms", 0.5]], "mistakes": [["half", "Only half of the way", "elbows"], ["shrug", "Shoulders creep up to the ears", "shoulders"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Machine Curl", "id": "name:machine curl", "variation": "", "motion": "machine-preacher-curl", "pilot": false, "muscles": [["Biceps", 1.0], ["Forearms", 0.5]], "mistakes": [["half", "Only half of the way", "elbows"], ["shrug", "Shoulders creep up to the ears", "shoulders"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Bird Dog", "id": "tl:bird-dog", "variation": "", "motion": "bird-dog", "pilot": false, "muscles": [["Core", 1.0], ["Glutes", 0.8], ["Lower Back", 0.7], ["Front Delts", 0.4]], "mistakes": [["arch", "Lower back arches", "back"], ["open", "Hips roll open", "hips"], ["neck", "Head drops forward", "neck"]]},
+  {"name": "Box Jump", "id": "fedb:front-box-jump", "variation": "", "also": ["Front Box Jump"], "motion": "box-jump", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.9], ["Calves", 0.8], ["Hamstrings", 0.5], ["Core", 0.3]], "mistakes": [["knees", "Knees cave in", "knees"], ["stiff", "Landing on stiff legs", "knees"], ["lean", "Chest falls forward", "torso"]]},
+  {"name": "Box Squat", "id": "fedb:box-squat", "variation": "", "motion": "barbell-box-squats", "pilot": false, "muscles": [["Glutes", 1.0], ["Quads", 0.95], ["Hamstrings", 0.5], ["Adductors", 0.5], ["Lower Back", 0.45]], "mistakes": [["knees", "Knees cave in", "knees"], ["lean", "Chest falls forward", "torso"], ["half", "Squat is too shallow", "hips"]]},
+  {"name": "Briefcase Carry", "id": "name:briefcase carry", "variation": "", "motion": "dumbbell-suitcase-carry", "pilot": false, "muscles": [["Obliques", 1.0], ["Forearms", 0.9], ["Core", 0.8], ["Traps", 0.5]], "mistakes": [["side", "Body tips to one side", "torso"], ["slouch", "Upper back slouches", "back"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Cable Chest Fly", "id": "name:cable chest fly", "variation": "", "motion": "cable-pec-fly", "pilot": false, "muscles": [["Chest", 1.0], ["Front Delts", 0.5]], "mistakes": [["bent", "Elbows bend into a press", "elbows"], ["slouch", "Upper back slouches", "back"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Cable Chest Press", "id": "fedb:cable-chest-press", "variation": "", "motion": "cable-chest-press", "pilot": false, "muscles": [["Chest", 1.0], ["Front Delts", 0.6], ["Triceps", 0.6]], "mistakes": [["half", "Only half of the way", "elbows"], ["shrug", "Shoulders creep up to the ears", "shoulders"], ["flare", "Elbows flare out", "elbows"]]},
+  {"name": "Cable Crunch", "id": "fedb:cable-crunch", "variation": "", "motion": "kneeling-cable-crunch", "pilot": false, "muscles": [["Core", 1.0], ["Obliques", 0.3]], "mistakes": [["hips", "Hips sit back to pull", "hips"], ["flat", "Back stays flat", "back"]]},
+  {"name": "Cable Lateral Raise", "id": "name:cable lateral raise", "variation": "", "motion": "cable-low-single-arm-lateral-raise", "pilot": false, "muscles": [["Side Delts", 1.0], ["Front Delts", 0.4], ["Traps", 0.4]], "mistakes": [["swing", "Body swings to help", "back"], ["high", "Arms go too high", "shoulders"], ["bent", "Elbows bend too much", "elbows"]]},
+  {"name": "Cable Row", "id": "fedb:seated-cable-rows", "variation": "", "also": ["Seated Cable Rows"], "motion": "machine-seated-cable-row", "pilot": false, "muscles": [["Upper Back", 1.0], ["Lats", 0.9], ["Rear Delts", 0.6], ["Biceps", 0.6], ["Traps", 0.5], ["Lower Back", 0.4]], "mistakes": [["swing", "Leaning far back", "back"], ["slouch", "Upper back slouches", "back"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Cable Row", "id": "fedb:seated-cable-rows", "variation": "single-arm", "motion": "cable-seated-single-arm-row", "pilot": false, "muscles": [["Upper Back", 1.0], ["Lats", 0.9], ["Rear Delts", 0.6], ["Biceps", 0.6], ["Traps", 0.5], ["Lower Back", 0.4]], "mistakes": [["swing", "Leaning far back", "back"], ["slouch", "Upper back slouches", "back"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Calf Raise", "id": "fedb:standing-calf-raises", "variation": "", "also": ["Standing Calf Raises"], "motion": "standing-calf-raise-machine", "pilot": false, "muscles": [["Calves", 1.0]], "mistakes": [["half", "Heels rise only half of the way", "feet"], ["soft", "Body rocks forward", "torso"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Captain's Chair Leg Raise", "id": "tl:captains-chair-leg-raise", "variation": "bent-knees", "motion": "captains-chair-knee-raise", "pilot": false, "muscles": [["Core", 1.0], ["Hip Flexors", 0.8]], "mistakes": [["shrug", "Shoulders creep up to the ears", "shoulders"], ["half", "Legs lift only a little", "hips"], ["swing", "Back leaves the pad", "back"]]},
+  {"name": "Chin Up", "id": "fedb:chin-up", "variation": "", "motion": "chin-ups", "pilot": false, "muscles": [["Lats", 1.0], ["Biceps", 0.9], ["Upper Back", 0.7], ["Forearms", 0.5], ["Chest", 0.2]], "mistakes": [["half", "Chin stays below the bar", "elbows"], ["kick", "Legs kick to help", "hips"], ["neck", "Chin reaches for the bar", "neck"]]},
+  {"name": "Clam Shells", "id": "name:clam shell", "variation": "", "motion": "banded-clamshell", "pilot": false, "muscles": [["Abductors", 1.0], ["Glutes", 0.9]], "mistakes": [["half", "Legs open only halfway", "knees"], ["roll", "Hips roll back", "hips"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Clean and Press", "id": "fedb:clean-and-press", "variation": "", "motion": "barbell-clean-and-press", "pilot": false, "muscles": [["Glutes", 1.0], ["Quads", 0.9], ["Hamstrings", 0.7], ["Traps", 0.8], ["Upper Back", 0.5], ["Front Delts", 0.5], ["Calves", 0.4], ["Lower Back", 0.6], ["Triceps", 0.6], ["Side Delts", 0.4]], "mistakes": [["back", "Back rounds in the pull", "back"], ["knees", "Knees cave in", "knees"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Crunch", "id": "fedb:crunches", "variation": "", "motion": "crunches", "pilot": false, "muscles": [["Core", 1.0], ["Obliques", 0.3]], "mistakes": [["neck", "Pulling on the neck", "neck"], ["half", "Only half of the way", "torso"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Dead Bug", "id": "fedb:dead-bug", "variation": "", "motion": "dead-bug", "pilot": false, "muscles": [["Core", 1.0], ["Hip Flexors", 0.5], ["Front Delts", 0.2]], "mistakes": [["arch", "Lower back lifts off the floor", "back"], ["neck", "Chin is pulled to the chest", "neck"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Donkey Kicks", "id": "name:donkey kicks", "variation": "", "motion": "cable-kickback", "pilot": false, "muscles": [["Glutes", 1.0], ["Hamstrings", 0.6]], "mistakes": [["arch", "Lower back arches", "back"], ["open", "Hips roll open", "hips"], ["half", "Leg stops halfway", "hips"]]},
+  {"name": "Dumbbell Push Press", "id": "name:dumbbell push press", "variation": "", "motion": "dumbbell-push-press", "pilot": false, "muscles": [["Front Delts", 1.0], ["Side Delts", 0.8], ["Triceps", 0.8], ["Quads", 0.6], ["Glutes", 0.5]], "mistakes": [["arch", "Lower back arches", "back"], ["half", "Arms stop short", "elbows"], ["front", "Weight drifts forward", "arms"]]},
+  {"name": "Single Arm Dumbbell Row", "id": "fedb:one-arm-dumbbell-row", "variation": "", "also": ["One-Arm Dumbbell Row"], "motion": "dumbbell-single-arm-row", "pilot": false, "muscles": [["Upper Back", 1.0], ["Lats", 0.9], ["Rear Delts", 0.6], ["Biceps", 0.6], ["Traps", 0.5], ["Lower Back", 0.4]], "mistakes": [["back", "Back rounds", "back"], ["swing", "Body jerks up", "back"], ["half", "Elbows stop too early", "elbows"]]},
+  {"name": "Dumbbell Shoulder Press", "id": "fedb:dumbbell-shoulder-press", "variation": "", "motion": "dumbbell-seated-overhead-press", "pilot": false, "muscles": [["Front Delts", 1.0], ["Side Delts", 0.7], ["Triceps", 0.7], ["Traps", 0.3]], "mistakes": [["arch", "Lower back arches", "back"], ["half", "Arms stop short", "elbows"], ["front", "Weight drifts forward", "arms"]]},
+  {"name": "Dumbbell Shoulder Press", "id": "fedb:dumbbell-shoulder-press", "variation": "seated", "motion": "dumbbell-seated-overhead-press", "pilot": false, "muscles": [["Front Delts", 1.0], ["Side Delts", 0.7], ["Triceps", 0.7], ["Traps", 0.3]], "mistakes": [["arch", "Lower back arches", "back"], ["half", "Arms stop short", "elbows"], ["front", "Weight drifts forward", "arms"]]},
+  {"name": "Dumbbell Shoulder Press", "id": "fedb:dumbbell-shoulder-press", "variation": "standing", "motion": "standing-dumbbell-overhead-press", "pilot": false, "muscles": [["Front Delts", 1.0], ["Side Delts", 0.7], ["Triceps", 0.7], ["Traps", 0.3]], "mistakes": [["arch", "Lower back arches", "back"], ["half", "Arms stop short", "elbows"], ["front", "Weight drifts forward", "arms"]]},
+  {"name": "Dumbbell Snatches", "id": "name:dumbbell snatches", "variation": "", "motion": "single-arm-dumbbell-snatch", "pilot": false, "muscles": [["Glutes", 1.0], ["Side Delts", 0.8], ["Traps", 0.8], ["Hamstrings", 0.7], ["Quads", 0.7], ["Front Delts", 0.6], ["Core", 0.4]], "mistakes": [["back", "Back rounds in the pull", "back"], ["knees", "Knees cave in", "knees"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Face Pull", "id": "fedb:face-pull", "variation": "", "motion": "cable-rope-face-pulls", "pilot": false, "muscles": [["Rear Delts", 1.0], ["Upper Back", 0.8], ["Traps", 0.7], ["Biceps", 0.3]], "mistakes": [["low", "Elbows drop", "elbows"], ["swing", "Leaning back to pull", "back"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Farmer Carry", "id": "fedb:farmer-s-walk", "variation": "", "motion": "dumbbell-farmer-carry", "pilot": false, "muscles": [["Forearms", 1.0], ["Traps", 0.8], ["Core", 0.7], ["Glutes", 0.4], ["Quads", 0.4]], "mistakes": [["side", "Body tips to one side", "torso"], ["slouch", "Upper back slouches", "back"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Fire Hydrant", "id": "name:fire hydrant", "variation": "", "motion": "fire-hydrants", "pilot": false, "muscles": [["Abductors", 1.0], ["Glutes", 0.9]], "mistakes": [["arch", "Lower back arches", "back"], ["open", "Hips roll open", "hips"], ["half", "Leg stops halfway", "hips"]]},
+  {"name": "Flat Machine Chest Press", "id": "fedb:machine-bench-press", "variation": "", "motion": "machine-chest-press", "pilot": false, "muscles": [["Chest", 1.0], ["Front Delts", 0.6], ["Triceps", 0.6]], "mistakes": [["half", "Only half of the way", "elbows"], ["off", "Back leaves the pad", "back"], ["neck", "Head drops forward", "neck"]]},
+  {"name": "Front Squat", "id": "fedb:front-barbell-squat", "variation": "", "also": ["Front Barbell Squat"], "motion": "front-squat", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.8], ["Adductors", 0.4], ["Core", 0.4], ["Upper Back", 0.35]], "mistakes": [["knees", "Knees cave in", "knees"], ["lean", "Chest falls forward", "torso"], ["half", "Squat is too shallow", "hips"]]},
+  {"name": "Glute Bridge", "id": "fedb:butt-lift-bridge", "variation": "", "motion": "glute-bridge", "pilot": false, "muscles": [["Glutes", 1.0], ["Hamstrings", 0.7], ["Quads", 0.3], ["Core", 0.3]], "mistakes": [["half", "Hips stop too low", "hips"], ["arch", "Lower back arches", "back"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Goblet Squat", "id": "fedb:goblet-squat", "variation": "", "motion": "kettlebell-goblet-squat", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.85], ["Adductors", 0.5], ["Core", 0.35]], "mistakes": [["knees", "Knees cave in", "knees"], ["heels", "Heels come off the floor", "feet"], ["back", "Back rounds", "back"]]},
+  {"name": "Good Morning", "id": "fedb:good-morning", "variation": "", "motion": "good-mornings", "pilot": false, "muscles": [["Hamstrings", 1.0], ["Glutes", 0.8], ["Lower Back", 0.8], ["Upper Back", 0.3]], "mistakes": [["back", "Back rounds", "back"], ["squat", "Squatting instead of hinging", "knees"], ["over", "Leaning back at the top", "back"]]},
+  {"name": "Hack Squat", "id": "fedb:hack-squat", "variation": "", "motion": "machine-hack-squat", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.75], ["Adductors", 0.35]], "mistakes": [["knees", "Knees cave in", "knees"], ["half", "Not deep enough", "hips"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Hammer Curl", "id": "fedb:hammer-curls", "variation": "", "motion": "dumbbell-hammer-curl", "pilot": false, "muscles": [["Biceps", 0.9], ["Forearms", 0.8]], "mistakes": [["swing", "Body swings to help", "back"], ["drift", "Elbows drift forward", "elbows"], ["wrists", "Wrists bend back", "wrists"]]},
+  {"name": "Hanging Knee Raise", "id": "name:hanging knee raise", "variation": "", "motion": "hanging-knee-raises", "pilot": false, "muscles": [["Core", 1.0], ["Hip Flexors", 0.8], ["Forearms", 0.3]], "mistakes": [["half", "Legs lift only a little", "hips"], ["swing", "Body swings", "torso"]]},
+  {"name": "Hip Thrust", "id": "fedb:barbell-hip-thrust", "variation": "", "also": ["Barbell Hip Thrust"], "motion": "barbell-hip-thrust", "pilot": false, "muscles": [["Glutes", 1.0], ["Hamstrings", 0.7], ["Quads", 0.3], ["Core", 0.3]], "mistakes": [["half", "Hips stop too low", "hips"], ["arch", "Lower back arches", "back"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Incline Bench Press", "id": "fedb:barbell-incline-bench-press-medium-grip", "variation": "", "motion": "barbell-incline-bench-press", "pilot": false, "muscles": [["Chest", 0.9], ["Front Delts", 0.8], ["Triceps", 0.6]], "mistakes": [["flare", "Elbows flare out", "elbows"], ["half", "Only half of the way down", "chest"]]},
+  {"name": "Incline Dumbbell Press", "id": "fedb:incline-dumbbell-press", "variation": "", "motion": "dumbbell-incline-bench-press", "pilot": false, "muscles": [["Chest", 0.9], ["Front Delts", 0.8], ["Triceps", 0.6]], "mistakes": [["flare", "Elbows flare out", "elbows"], ["half", "Only half of the way down", "chest"]]},
+  {"name": "Incline Machine Press", "id": "fedb:leverage-incline-chest-press", "variation": "", "also": ["Leverage Incline Chest Press"], "motion": "incline-machine-chest-press", "pilot": false, "muscles": [["Chest", 0.9], ["Front Delts", 0.8], ["Triceps", 0.6]], "mistakes": [["half", "Only half of the way", "elbows"], ["off", "Back leaves the pad", "back"], ["neck", "Head drops forward", "neck"]]},
+  {"name": "Incline Push Up", "id": "fedb:incline-push-up", "variation": "", "motion": "incline-push-up", "pilot": false, "muscles": [["Chest", 1.0], ["Triceps", 0.8], ["Front Delts", 0.7], ["Core", 0.4]], "mistakes": [["sag", "Hips sag", "hips"], ["pike", "Hips are too high", "hips"], ["half", "Only half of the way down", "elbows"]]},
+  {"name": "Jack Knife", "id": "name:jack knife", "variation": "", "motion": "v-up", "pilot": false, "muscles": [["Core", 1.0], ["Hip Flexors", 0.4], ["Obliques", 0.4], ["Hip Flexors", 0.7]], "mistakes": [["arch", "Lower back arches", "back"], ["neck", "Chin is pulled to the chest", "neck"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Kettlebell Swings", "id": "name:kettlebell swings", "variation": "", "motion": "kettlebell-swing", "pilot": false, "muscles": [["Glutes", 1.0], ["Hamstrings", 0.95], ["Lower Back", 0.6], ["Core", 0.5], ["Front Delts", 0.4], ["Forearms", 0.4]], "mistakes": [["back", "Back rounds", "back"], ["squat", "Squatting instead of hinging", "knees"], ["neck", "Head is thrown back", "neck"]]},
+  {"name": "Lat Pulldown Machine", "id": "tl:lat-pulldown-machine", "variation": "", "motion": "machine-pulldown", "pilot": false, "muscles": [["Lats", 1.0], ["Upper Back", 0.7], ["Biceps", 0.6], ["Rear Delts", 0.4], ["Forearms", 0.4], ["Traps", 0.3]], "mistakes": [["swing", "Leaning back to pull", "back"], ["half", "Handles stop too high", "elbows"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Lat Pullover", "id": "tl:cable-lat-pullover", "variation": "", "motion": "straight-arm-lat-pulldown", "pilot": false, "muscles": [["Lats", 1.0], ["Triceps", 0.4], ["Chest", 0.3], ["Rear Delts", 0.3], ["Core", 0.3]], "mistakes": [["bent", "Elbows bend, it becomes a pushdown", "elbows"], ["slouch", "Upper back slouches", "back"], ["swing", "Body swings to help", "back"]]},
+  {"name": "Lateral Kick", "id": "name:lateral kick", "variation": "", "motion": "cable-hip-abduction", "pilot": false, "muscles": [["Abductors", 1.0], ["Glutes", 0.7]], "mistakes": [["side", "Body leans away", "torso"], ["slouch", "Upper back slouches", "back"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Lateral Raise", "id": "fedb:side-lateral-raise", "variation": "", "also": ["Side Lateral Raise"], "motion": "dumbbell-lateral-raise", "pilot": false, "muscles": [["Side Delts", 1.0], ["Front Delts", 0.4], ["Traps", 0.4]], "mistakes": [["swing", "Body swings to help", "back"], ["high", "Arms go too high", "shoulders"], ["bent", "Elbows bend too much", "elbows"]]},
+  {"name": "Deltoid Raise", "id": "name:deltoid raise", "variation": "", "motion": "dumbbell-lateral-raise", "pilot": false, "muscles": [["Side Delts", 1.0], ["Front Delts", 0.4], ["Traps", 0.4]], "mistakes": [["swing", "Body swings to help", "back"], ["high", "Arms go too high", "shoulders"], ["bent", "Elbows bend too much", "elbows"]]},
+  {"name": "Lateral Raise Machine", "id": "tl:plate-loaded-lateral-raise", "variation": "", "motion": "machine-lateral-raise", "pilot": false, "muscles": [["Side Delts", 1.0], ["Front Delts", 0.3], ["Traps", 0.4]], "mistakes": [["shrug", "Shoulders creep up to the ears", "shoulders"], ["high", "Arms go too high", "shoulders"], ["bent", "Elbows bend too much", "elbows"]]},
+  {"name": "Leg Extension", "id": "fedb:leg-extensions", "variation": "", "motion": "machine-leg-extension", "pilot": false, "muscles": [["Quads", 1.0]], "mistakes": [["half", "Knees do not straighten", "knees"], ["lift", "Back leaves the pad", "back"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Leg Press", "id": "fedb:leg-press", "variation": "", "motion": "machine-leg-press", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.8], ["Adductors", 0.4], ["Hamstrings", 0.35]], "mistakes": [["knees", "Knees cave in", "knees"], ["half", "Only half of the way down", "knees"]]},
+  {"name": "Leg Press", "id": "fedb:leg-press", "variation": "single-leg", "motion": "machine-45-degree-single-leg-press", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.8], ["Adductors", 0.4], ["Hamstrings", 0.35]], "mistakes": [["knees", "Knees cave in", "knees"], ["half", "Only half of the way down", "knees"]]},
+  {"name": "Lying Leg Curl", "id": "fedb:lying-leg-curls", "variation": "", "motion": "lying-leg-curl", "pilot": false, "muscles": [["Hamstrings", 1.0], ["Calves", 0.35], ["Glutes", 0.3]], "mistakes": [["half", "Only half of the way", "knees"], ["lift", "Hips lift to help", "hips"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Lying Leg Raise", "id": "name:lying leg raise", "variation": "", "motion": "lying-straight-leg-raise", "pilot": false, "muscles": [["Core", 1.0], ["Hip Flexors", 0.8]], "mistakes": [["arch", "Lower back lifts off the floor", "back"], ["neck", "Chin is pulled to the chest", "neck"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Machine Chest Fly", "id": "fedb:butterfly", "variation": "", "also": ["Butterfly"], "motion": "machine-pec-fly", "pilot": false, "muscles": [["Chest", 1.0], ["Front Delts", 0.5]], "mistakes": [["bent", "Elbows bend into a press", "elbows"], ["slouch", "Upper back slouches", "back"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Machine Row", "id": "fedb:leverage-iso-row", "variation": "", "also": ["Leverage Iso Row"], "motion": "machine-neutral-row", "pilot": false, "muscles": [["Upper Back", 1.0], ["Lats", 0.9], ["Rear Delts", 0.6], ["Biceps", 0.6], ["Traps", 0.5], ["Lower Back", 0.4]], "mistakes": [["half", "Elbows stop too early", "elbows"], ["slouch", "Upper back slouches", "back"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Machine Shoulder Press", "id": "fedb:machine-shoulder-military-press", "variation": "", "also": ["Machine Shoulder (Military) Press"], "motion": "selectorized-overhead-press-machine", "pilot": false, "muscles": [["Front Delts", 1.0], ["Side Delts", 0.7], ["Triceps", 0.7], ["Traps", 0.3]], "mistakes": [["arch", "Lower back arches", "back"], ["half", "Arms stop short", "elbows"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Overhead Press", "id": "fedb:standing-military-press", "variation": "", "also": ["Standing Military Press"], "motion": "barbell-overhead-press", "pilot": false, "muscles": [["Front Delts", 1.0], ["Side Delts", 0.7], ["Triceps", 0.7], ["Traps", 0.3]], "mistakes": [["arch", "Lower back arches", "back"], ["half", "Arms stop short", "elbows"], ["front", "Weight drifts forward", "arms"]]},
+  {"name": "Pallof Press", "id": "fedb:pallof-press", "variation": "", "motion": "cable-pallof-press", "pilot": false, "muscles": [["Obliques", 1.0], ["Core", 0.9], ["Front Delts", 0.3]], "mistakes": [["twist", "Trunk gives way to the pull", "torso"], ["slouch", "Upper back slouches", "back"], ["half", "Arms do not straighten", "elbows"]]},
+  {"name": "Pallof Press", "id": "fedb:pallof-press", "variation": "standing", "motion": "cable-pallof-press", "pilot": false, "muscles": [["Obliques", 1.0], ["Core", 0.9], ["Front Delts", 0.3]], "mistakes": [["twist", "Trunk gives way to the pull", "torso"], ["slouch", "Upper back slouches", "back"], ["half", "Arms do not straighten", "elbows"]]},
+  {"name": "Pistol Squat", "id": "name:pistol squat", "variation": "", "motion": "pistol-squat", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.9], ["Adductors", 0.4], ["Hip Flexors", 0.4]], "mistakes": [["knees", "Knee caves in", "knees"], ["back", "Back rounds", "back"], ["half", "Not deep enough", "hips"]]},
+  {"name": "Plank", "id": "fedb:plank", "variation": "", "motion": "front-plank-on-elbows", "pilot": false, "muscles": [["Core", 1.0], ["Front Delts", 0.4], ["Glutes", 0.3], ["Quads", 0.3]], "mistakes": [["sag", "Hips sag", "hips"], ["pike", "Hips are too high", "hips"], ["neck", "Head drops forward", "neck"]]},
+  {"name": "Pull Up", "id": "fedb:pullups", "variation": "", "motion": "pull-ups", "pilot": false, "muscles": [["Lats", 1.0], ["Upper Back", 0.8], ["Biceps", 0.7], ["Rear Delts", 0.4], ["Forearms", 0.5], ["Traps", 0.3]], "mistakes": [["half", "Chin stays below the bar", "elbows"], ["kick", "Legs kick to help", "hips"], ["neck", "Chin reaches for the bar", "neck"]]},
+  {"name": "Push Up", "id": "fedb:pushups", "variation": "", "motion": "push-up", "pilot": false, "muscles": [["Chest", 1.0], ["Triceps", 0.8], ["Front Delts", 0.7], ["Core", 0.4]], "mistakes": [["sag", "Hips sag", "hips"], ["pike", "Hips are too high", "hips"], ["half", "Only half of the way down", "elbows"]]},
+  {"name": "Rack Pull", "id": "fedb:rack-pulls", "variation": "", "motion": "barbell-rack-pull", "pilot": false, "muscles": [["Lower Back", 1.0], ["Glutes", 0.9], ["Hamstrings", 0.7], ["Traps", 0.6], ["Upper Back", 0.5], ["Forearms", 0.5]], "mistakes": [["back", "Back rounds", "back"], ["squat", "Hips start too low", "hips"], ["over", "Leaning back at the top", "back"]]},
+  {"name": "Reverse Barbell Lunge", "id": "fedb:barbell-lunge", "variation": "", "motion": "barbell-reverse-lunge", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.9], ["Hamstrings", 0.45], ["Adductors", 0.4], ["Calves", 0.3]], "mistakes": [["knees", "Knees cave in", "knees"], ["lean", "Torso tips over the front leg", "torso"], ["half", "Back knee stays too high", "knees"]]},
+  {"name": "Reverse Fly", "id": "fedb:reverse-flyes", "variation": "cable", "motion": "cable-crossover-rear-delt-fly", "pilot": false, "muscles": [["Rear Delts", 1.0], ["Upper Back", 0.7], ["Traps", 0.4], ["Side Delts", 0.4]], "mistakes": [["bent", "Elbows bend into a row", "elbows"], ["swing", "Leaning back to help", "back"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Reverse Fly", "id": "fedb:reverse-flyes", "variation": "machine", "motion": "reverse-pec-deck", "pilot": false, "muscles": [["Rear Delts", 1.0], ["Upper Back", 0.7], ["Traps", 0.4]], "mistakes": [["bent", "Elbows bend into a press", "elbows"], ["far", "Arms go too far back", "shoulders"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Reverse Hyper", "id": "fedb:reverse-hyperextension", "variation": "", "also": ["Reverse Hyperextension"], "motion": "reverse-hyperextension", "pilot": false, "muscles": [["Glutes", 1.0], ["Hamstrings", 0.9], ["Lower Back", 0.7]], "mistakes": [["over", "Going up too far", "back"], ["neck", "Head is thrown back", "neck"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Reverse Lunge", "id": "fedb:dumbbell-rear-lunge", "variation": "", "also": ["Dumbbell Rear Lunge"], "motion": "dumbbell-reverse-lunge", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.9], ["Hamstrings", 0.45], ["Adductors", 0.4], ["Calves", 0.3], ["Forearms", 0.3]], "mistakes": [["knees", "Knees cave in", "knees"], ["lean", "Torso tips over the front leg", "torso"], ["half", "Back knee stays too high", "knees"]]},
+  {"name": "Romanian Deadlift", "id": "fedb:romanian-deadlift", "variation": "", "motion": "barbell-romanian-deadlift", "pilot": false, "muscles": [["Hamstrings", 1.0], ["Glutes", 0.9], ["Lower Back", 0.65], ["Adductors", 0.4], ["Forearms", 0.35], ["Upper Back", 0.3]], "mistakes": [["back", "Back rounds", "back"], ["squat", "Squatting instead of hinging", "knees"], ["over", "Leaning back at the top", "back"]]},
+  {"name": "Rowing", "id": "name:rowing", "variation": "", "motion": "steady-state-rowing-machine", "pilot": false, "muscles": [["Quads", 1.0], ["Upper Back", 0.9], ["Lats", 0.8], ["Hamstrings", 0.7], ["Glutes", 0.7], ["Biceps", 0.5], ["Lower Back", 0.5], ["Core", 0.4]], "mistakes": [["slouch", "Upper back slouches", "back"], ["over", "Leaning too far back", "back"]]},
+  {"name": "Russian Twist", "id": "fedb:russian-twist", "variation": "", "motion": "bodyweight-russian-twist", "pilot": false, "muscles": [["Obliques", 1.0], ["Core", 0.9], ["Hip Flexors", 0.4]], "mistakes": [["arms", "Only the arms move", "torso"], ["neck", "Head drops forward", "neck"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Shrug", "id": "tl:shrug", "variation": "barbell", "motion": "barbell-shrug", "pilot": false, "muscles": [["Traps", 1.0], ["Upper Back", 0.4], ["Forearms", 0.3]], "mistakes": [["roll", "Shoulders roll forward", "shoulders"], ["half", "Shoulders rise only a little", "shoulders"], ["neck", "Head pushes forward", "neck"]]},
+  {"name": "Shrug", "id": "tl:shrug", "variation": "dumbbell", "motion": "dumbbell-shrug", "pilot": false, "muscles": [["Traps", 1.0], ["Upper Back", 0.4], ["Forearms", 0.3]], "mistakes": [["roll", "Shoulders roll forward", "shoulders"], ["half", "Shoulders rise only a little", "shoulders"], ["neck", "Head pushes forward", "neck"]]},
+  {"name": "Side Plank", "id": "fedb:side-bridge", "variation": "", "also": ["Side Bridge"], "motion": "elbow-side-plank", "pilot": false, "muscles": [["Obliques", 1.0], ["Core", 0.9], ["Glutes", 0.4], ["Abductors", 0.5]], "mistakes": [["sag", "Hips drop", "hips"], ["roll", "Chest rolls forward", "torso"], ["neck", "Head drops forward", "neck"]]},
+  {"name": "Single Leg Glute Bridge", "id": "fedb:single-leg-glute-bridge", "variation": "", "motion": "single-leg-glute-bridge", "pilot": false, "muscles": [["Glutes", 1.0], ["Hamstrings", 0.8], ["Core", 0.4], ["Abductors", 0.3]], "mistakes": [["half", "Hips stop too low", "hips"], ["arch", "Lower back arches", "back"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Single Leg Romanian Deadlift", "id": "tl:single-leg-dumbbell-romanian-deadlift", "variation": "", "also": ["Single-Leg Dumbbell Romanian Deadlift"], "motion": "single-leg-dumbbell-romanian-deadlift", "pilot": false, "muscles": [["Hamstrings", 1.0], ["Glutes", 0.9], ["Lower Back", 0.65], ["Adductors", 0.4], ["Forearms", 0.35], ["Upper Back", 0.3], ["Abductors", 0.4]], "mistakes": [["back", "Back rounds", "back"], ["squat", "Squatting instead of hinging", "knees"], ["over", "Leaning back at the top", "back"]]},
+  {"name": "Sit Up", "id": "fedb:sit-up", "variation": "", "motion": "sit-up", "pilot": false, "muscles": [["Core", 1.0], ["Hip Flexors", 0.4], ["Obliques", 0.4]], "mistakes": [["neck", "Pulling on the neck", "neck"], ["half", "Only half of the way", "torso"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "SkiErg", "id": "tl:ski-erg", "variation": "", "motion": "ski-erg", "pilot": false, "muscles": [["Lats", 1.0], ["Triceps", 0.9], ["Core", 0.8], ["Hamstrings", 0.4], ["Glutes", 0.4], ["Lower Back", 0.4]], "mistakes": [["back", "Back rounds", "back"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Skull Crushers", "id": "name:skull crushers", "variation": "", "motion": "ez-bar-skullcrusher", "pilot": false, "muscles": [["Triceps", 1.0]], "mistakes": [["wide", "Elbows spread apart", "elbows"], ["half", "Only half of the way", "elbows"], ["hips", "Hips come off the bench", "hips"]]},
+  {"name": "Sled Pull", "id": "name:sled pull", "variation": "", "motion": "sled-pull", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.8], ["Upper Back", 0.7], ["Calves", 0.6], ["Biceps", 0.4], ["Forearms", 0.5]], "mistakes": [["back", "Back rounds", "back"], ["neck", "Head drops forward", "neck"]]},
+  {"name": "Sled Push", "id": "fedb:sled-push", "variation": "", "motion": "sled-push-pull", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.9], ["Calves", 0.8], ["Hamstrings", 0.6], ["Core", 0.5], ["Triceps", 0.4]], "mistakes": [["back", "Back rounds", "back"], ["neck", "Head drops forward", "neck"], ["stiff", "Legs stay too straight", "knees"]]},
+  {"name": "Split Squat", "id": "fedb:split-squat-with-dumbbells", "variation": "", "motion": "dumbbell-bulgarian-split-squat", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.9], ["Hamstrings", 0.45], ["Adductors", 0.4], ["Calves", 0.3], ["Forearms", 0.3]], "mistakes": [["knees", "Knees cave in", "knees"], ["lean", "Torso tips over the front leg", "torso"], ["half", "Back knee stays too high", "knees"]]},
+  {"name": "Squat", "id": "fedb:barbell-squat", "variation": "paused", "motion": "pause-squat", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.9], ["Adductors", 0.5], ["Lower Back", 0.4], ["Hamstrings", 0.35]], "mistakes": [["knees", "Knees cave in", "knees"], ["lean", "Chest falls forward", "torso"], ["half", "Squat is too shallow", "hips"]]},
+  {"name": "Squat", "id": "fedb:barbell-squat", "variation": "band", "motion": "barbell-banded-back-squat", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.9], ["Adductors", 0.5], ["Lower Back", 0.4], ["Hamstrings", 0.35]], "mistakes": [["knees", "Knees cave in", "knees"], ["lean", "Chest falls forward", "torso"], ["half", "Squat is too shallow", "hips"]]},
+  {"name": "Step Downs", "id": "name:step downs", "variation": "", "motion": "single-leg-step-down", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.8], ["Abductors", 0.5], ["Calves", 0.3]], "mistakes": [["knees", "Knee caves in", "knees"], ["back", "Back rounds", "back"], ["half", "Not deep enough", "hips"]]},
+  {"name": "Step Up", "id": "fedb:dumbbell-step-ups", "variation": "", "also": ["Dumbbell Step Ups"], "motion": "dumbbell-step-up-high", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.9], ["Hamstrings", 0.45], ["Adductors", 0.4], ["Calves", 0.3]], "mistakes": [["knees", "Knees cave in", "knees"], ["lean", "Leaning over to push off", "torso"], ["slouch", "Upper back slouches", "back"]]},
+  {"name": "Sumo Deadlift", "id": "fedb:sumo-deadlift", "variation": "", "motion": "sumo-deadlift", "pilot": false, "muscles": [["Glutes", 1.0], ["Adductors", 0.9], ["Quads", 0.8], ["Hamstrings", 0.6], ["Lower Back", 0.55], ["Forearms", 0.4]], "mistakes": [["back", "Back rounds", "back"], ["squat", "Hips start too low", "hips"], ["over", "Leaning back at the top", "back"]]},
+  {"name": "Sumo Squat", "id": "fedb:plie-dumbbell-squat", "variation": "", "also": ["Plie Dumbbell Squat"], "motion": "dumbbell-sumo-squat", "pilot": false, "muscles": [["Adductors", 1.0], ["Glutes", 0.95], ["Quads", 0.85], ["Hamstrings", 0.4]], "mistakes": [["knees", "Knees cave in", "knees"], ["heels", "Heels come off the floor", "feet"], ["back", "Back rounds", "back"]]},
+  {"name": "T Bar Row", "id": "fedb:t-bar-row-with-handle", "variation": "", "also": ["T-Bar Row with Handle"], "motion": "landmine-t-bar-rows", "pilot": false, "muscles": [["Upper Back", 1.0], ["Lats", 0.9], ["Rear Delts", 0.6], ["Biceps", 0.6], ["Traps", 0.5], ["Lower Back", 0.4]], "mistakes": [["back", "Back rounds", "back"], ["swing", "Body jerks up", "back"], ["half", "Elbows stop too early", "elbows"]]},
+  {"name": "TRX Row", "id": "fedb:suspended-row", "variation": "", "motion": "suspension-row", "pilot": false, "muscles": [["Upper Back", 1.0], ["Lats", 0.9], ["Rear Delts", 0.6], ["Biceps", 0.6], ["Core", 0.4]], "mistakes": [["sag", "Hips sag", "hips"], ["half", "Elbows stop too early", "elbows"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Triceps Pushdown", "id": "fedb:triceps-pushdown", "variation": "", "motion": "cable-bar-pushdown", "pilot": false, "muscles": [["Triceps", 1.0], ["Forearms", 0.25]], "mistakes": [["drift", "Elbows drift forward", "elbows"], ["lean", "Leaning on the weight", "torso"], ["half", "Arms do not straighten", "elbows"]]},
+  {"name": "Triceps Pushdown", "id": "fedb:triceps-pushdown", "variation": "rope", "motion": "cable-rope-pushdown", "pilot": false, "muscles": [["Triceps", 1.0], ["Forearms", 0.25]], "mistakes": [["drift", "Elbows drift forward", "elbows"], ["lean", "Leaning on the weight", "torso"], ["half", "Arms do not straighten", "elbows"]]},
+  {"name": "Triceps Pushdown", "id": "fedb:triceps-pushdown", "variation": "v-bar", "motion": "machine-cable-v-bar-push-downs", "pilot": false, "muscles": [["Triceps", 1.0], ["Forearms", 0.25]], "mistakes": [["drift", "Elbows drift forward", "elbows"], ["lean", "Leaning on the weight", "torso"], ["half", "Arms do not straighten", "elbows"]]},
+  {"name": "Triceps Pushdown", "id": "fedb:triceps-pushdown", "variation": "single-arm", "motion": "cable-single-arm-rope-pushdown", "pilot": false, "muscles": [["Triceps", 1.0], ["Forearms", 0.25]], "mistakes": [["drift", "Elbows drift forward", "elbows"], ["lean", "Leaning on the weight", "torso"], ["half", "Arms do not straighten", "elbows"]]},
+  {"name": "Tricep Kick Back", "id": "name:tricep kick back", "variation": "", "motion": "dumbbell-tricep-kickback", "pilot": false, "muscles": [["Triceps", 1.0], ["Rear Delts", 0.3]], "mistakes": [["drop", "Elbow drops", "elbows"], ["swing", "Body jerks up", "back"], ["half", "Arm does not straighten", "elbows"]]},
+  {"name": "Trx Pistol Squat", "id": "name:trx pistol squat", "variation": "", "motion": "suspension-assisted-single-leg-squat", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.9], ["Hamstrings", 0.4], ["Abductors", 0.5]], "mistakes": [["knees", "Knees cave in", "knees"], ["lean", "Hanging on the straps", "torso"], ["back", "Back rounds", "back"]]},
+  {"name": "Underhand Row", "id": "name:underhand row", "variation": "", "motion": "underhand-barbell-row", "pilot": false, "muscles": [["Lats", 1.0], ["Upper Back", 0.9], ["Biceps", 0.8], ["Rear Delts", 0.5], ["Lower Back", 0.4]], "mistakes": [["back", "Back rounds", "back"], ["swing", "Body jerks up", "back"], ["half", "Elbows stop too early", "elbows"]]},
+  {"name": "Upright Row", "id": "fedb:upright-barbell-row", "variation": "", "also": ["Upright Barbell Row"], "motion": "barbell-upright-row", "pilot": false, "muscles": [["Side Delts", 1.0], ["Traps", 0.9], ["Front Delts", 0.5], ["Biceps", 0.3]], "mistakes": [["high", "Elbows go too high", "elbows"], ["swing", "Body swings to help", "back"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Wall Sit", "id": "name:wall sit", "variation": "", "motion": "wall-sit", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.6], ["Adductors", 0.4], ["Calves", 0.3]], "mistakes": [["high", "Sitting too high", "hips"], ["lean", "Back leaves the wall", "torso"], ["knees", "Knees cave in", "knees"]]},
+  {"name": "Zercher Squat", "id": "fedb:zercher-squats", "variation": "", "motion": "zercher-squat", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.85], ["Core", 0.6], ["Upper Back", 0.5], ["Biceps", 0.4]], "mistakes": [["knees", "Knees cave in", "knees"], ["heels", "Heels come off the floor", "feet"], ["back", "Back rounds", "back"]]},
+  {"name": "Arnold Press", "id": "fedb:arnold-dumbbell-press", "variation": "standing", "motion": "arnold-press", "pilot": false, "muscles": [["Front Delts", 1.0], ["Side Delts", 0.7], ["Triceps", 0.7], ["Traps", 0.3]], "mistakes": [["arch", "Lower back arches", "back"], ["half", "Arms stop short", "elbows"], ["front", "Weight drifts forward", "arms"]]},
+  {"name": "Dumbbell Incline Row", "id": "fedb:dumbbell-incline-row", "variation": "", "motion": "dumbbell-incline-row-elbows-in", "pilot": false, "muscles": [["Lats", 1.0], ["Upper Back", 0.9], ["Rear Delts", 0.5], ["Biceps", 0.6]], "mistakes": [["half", "Elbows stop too early", "elbows"], ["neck", "Head is thrown back", "neck"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Reverse Fly", "id": "fedb:reverse-flyes", "variation": "", "motion": "dumbbell-laying-reverse-fly", "pilot": false, "muscles": [["Rear Delts", 1.0], ["Upper Back", 0.7], ["Traps", 0.4], ["Side Delts", 0.4]], "mistakes": [["bent", "Elbows bend into a row", "elbows"], ["neck", "Head is thrown back", "neck"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Reverse Fly", "id": "fedb:reverse-flyes", "variation": "dumbbell", "motion": "dumbbell-laying-reverse-fly", "pilot": false, "muscles": [["Rear Delts", 1.0], ["Upper Back", 0.7], ["Traps", 0.4], ["Side Delts", 0.4]], "mistakes": [["bent", "Elbows bend into a row", "elbows"], ["neck", "Head is thrown back", "neck"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Shrug", "id": "tl:shrug", "variation": "", "motion": "dumbbell-shrug", "pilot": false, "muscles": [["Traps", 1.0], ["Upper Back", 0.4], ["Forearms", 0.3]], "mistakes": [["roll", "Shoulders roll forward", "shoulders"], ["half", "Shoulders rise only a little", "shoulders"], ["neck", "Head pushes forward", "neck"]]},
+  {"name": "Cable Row", "id": "fedb:seated-cable-rows", "variation": "low", "motion": "machine-seated-cable-row", "pilot": false, "muscles": [["Upper Back", 1.0], ["Lats", 0.9], ["Rear Delts", 0.6], ["Biceps", 0.6], ["Traps", 0.5], ["Lower Back", 0.4]], "mistakes": [["swing", "Leaning far back", "back"], ["slouch", "Upper back slouches", "back"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Single Arm Machine Row", "id": "name:single arm machine row", "variation": "", "motion": "hammer-strength-single-arm-iso-lateral-row", "pilot": false, "muscles": [["Upper Back", 1.0], ["Lats", 0.9], ["Rear Delts", 0.6], ["Biceps", 0.6], ["Traps", 0.5], ["Lower Back", 0.4]], "mistakes": [["half", "Elbows stop too early", "elbows"], ["slouch", "Upper back slouches", "back"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Band Assisted Pull-Up", "id": "fedb:band-assisted-pull-up", "variation": "", "motion": "band-assisted-pull-up", "pilot": false, "muscles": [["Lats", 1.0], ["Upper Back", 0.8], ["Biceps", 0.7], ["Rear Delts", 0.4], ["Forearms", 0.5], ["Traps", 0.3]], "mistakes": [["half", "Chin stays below the bar", "elbows"], ["neck", "Chin reaches for the bar", "neck"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Hyperextensions (Back Extensions)", "id": "fedb:hyperextensions-back-extensions", "variation": "", "motion": "machine-45-degree-back-extension", "pilot": false, "muscles": [["Lower Back", 1.0], ["Glutes", 0.9], ["Hamstrings", 0.8]], "mistakes": [["over", "Going up too far", "back"], ["neck", "Head is thrown back", "neck"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Machine Preacher Curls", "id": "fedb:machine-preacher-curls", "variation": "", "motion": "machine-preacher-curl", "pilot": false, "muscles": [["Biceps", 1.0], ["Forearms", 0.5]], "mistakes": [["half", "Only half of the way", "elbows"], ["shrug", "Shoulders creep up to the ears", "shoulders"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Dumbbell Snatch", "id": "tl:dumbbell-snatch", "variation": "", "motion": "single-arm-dumbbell-snatch", "pilot": false, "muscles": [["Glutes", 1.0], ["Side Delts", 0.8], ["Traps", 0.8], ["Hamstrings", 0.7], ["Quads", 0.7], ["Front Delts", 0.6], ["Core", 0.4]], "mistakes": [["back", "Back rounds in the pull", "back"], ["knees", "Knees cave in", "knees"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Barbell Hack Squat", "id": "fedb:barbell-hack-squat", "variation": "", "motion": "barbell-hack-squat", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.8], ["Hamstrings", 0.4], ["Forearms", 0.4], ["Traps", 0.3]], "mistakes": [["knees", "Knees cave in", "knees"], ["lean", "Chest falls forward", "torso"], ["half", "Squat is too shallow", "hips"]]},
+  {"name": "Hanging Leg Raise", "id": "fedb:hanging-leg-raise", "variation": "", "motion": "hanging-leg-raise", "pilot": false, "muscles": [["Core", 1.0], ["Hip Flexors", 0.9], ["Forearms", 0.3]], "mistakes": [["half", "Legs lift only a little", "hips"], ["swing", "Body swings", "torso"]]},
+  {"name": "Two-Hand Kettlebell Swing", "id": "tl:two-hand-kettlebell-swing", "variation": "", "motion": "kettlebell-swing", "pilot": false, "muscles": [["Glutes", 1.0], ["Hamstrings", 0.95], ["Lower Back", 0.6], ["Core", 0.5], ["Front Delts", 0.4], ["Forearms", 0.4]], "mistakes": [["back", "Back rounds", "back"], ["squat", "Squatting instead of hinging", "knees"], ["neck", "Head is thrown back", "neck"]]},
+  {"name": "Barbell Shrug", "id": "fedb:barbell-shrug", "variation": "", "motion": "barbell-shrug", "pilot": false, "muscles": [["Traps", 1.0], ["Upper Back", 0.4], ["Forearms", 0.3]], "mistakes": [["roll", "Shoulders roll forward", "shoulders"], ["half", "Shoulders rise only a little", "shoulders"], ["neck", "Head pushes forward", "neck"]]},
+  {"name": "Dumbbell Shrug", "id": "fedb:dumbbell-shrug", "variation": "", "motion": "dumbbell-shrug", "pilot": false, "muscles": [["Traps", 1.0], ["Upper Back", 0.4], ["Forearms", 0.3]], "mistakes": [["roll", "Shoulders roll forward", "shoulders"], ["half", "Shoulders rise only a little", "shoulders"], ["neck", "Head pushes forward", "neck"]]},
+  {"name": "EZ-Bar Skullcrusher", "id": "fedb:ez-bar-skullcrusher", "variation": "", "motion": "ez-bar-skullcrusher", "pilot": false, "muscles": [["Triceps", 1.0]], "mistakes": [["wide", "Elbows spread apart", "elbows"], ["half", "Only half of the way", "elbows"], ["hips", "Hips come off the bench", "hips"]]},
+  {"name": "Single-Leg Hip Thrust", "id": "tl:single-leg-hip-thrust", "variation": "", "motion": "single-leg-hip-thrust", "pilot": false, "muscles": [["Glutes", 1.0], ["Hamstrings", 0.8], ["Core", 0.4]], "mistakes": [["half", "Hips stop too low", "hips"], ["arch", "Lower back arches", "back"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Landmine Press", "id": "tl:landmine-press", "variation": "", "motion": "landmine-press", "pilot": false, "muscles": [["Front Delts", 1.0], ["Chest", 0.7], ["Triceps", 0.7], ["Core", 0.4]], "mistakes": [["arch", "Lower back arches", "back"], ["half", "Arm stops short", "elbows"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Neutral Grip Pull Up", "id": "tl:neutral-grip-pull-up", "variation": "", "motion": "neutral-grip-pull-up", "pilot": false, "muscles": [["Lats", 1.0], ["Biceps", 0.8], ["Upper Back", 0.8], ["Forearms", 0.6]], "mistakes": [["half", "Chin stays below the bar", "elbows"], ["kick", "Legs kick to help", "hips"], ["neck", "Chin reaches for the bar", "neck"]]},
+  {"name": "Dead Hang", "id": "tl:dead-hang", "variation": "", "motion": "dead-hang", "pilot": false, "muscles": [["Forearms", 1.0], ["Lats", 0.4], ["Upper Back", 0.3]], "mistakes": [["neck", "Head pokes forward", "neck"], ["knees", "Knees pull up", "hips"]]},
+  {"name": "Toes to Bar", "id": "tl:toes-to-bar", "variation": "", "motion": "toes-to-bar", "pilot": false, "muscles": [["Core", 1.0], ["Hip Flexors", 0.9], ["Lats", 0.5], ["Forearms", 0.4]], "mistakes": [["half", "Legs lift only a little", "hips"], ["swing", "Body swings", "torso"]]},
+  {"name": "Wall Ball", "id": "tl:wall-ball", "variation": "", "motion": "wall-ball", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.9], ["Front Delts", 0.8], ["Side Delts", 0.4], ["Triceps", 0.5], ["Core", 0.4]], "mistakes": [["tempo", "Rushing the reps", "torso"], ["back", "Back rounds", "back"], ["half", "Squat is too shallow", "hips"]]},
+  {"name": "Trap Bar Carry", "id": "tl:trap-bar-carry", "variation": "", "motion": "trap-bar-carry", "pilot": false, "muscles": [["Forearms", 1.0], ["Traps", 0.8], ["Core", 0.7], ["Glutes", 0.4], ["Quads", 0.4]], "mistakes": [["side", "Body tips to one side", "torso"], ["slouch", "Upper back slouches", "back"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Wall-Supported Tibialis Raise", "id": "tl:wall-supported-tibialis-raise", "variation": "", "motion": "tibialis-raise", "pilot": false, "muscles": [["Tibialis", 1.0]], "mistakes": [["half", "Toes lift only half of the way", "feet"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Single-Leg Calf Raise", "id": "tl:single-leg-calf-raise", "variation": "", "motion": "single-leg-standing-calf-raise", "pilot": false, "muscles": [["Calves", 1.0]], "mistakes": [["half", "Heels rise only half of the way", "feet"], ["soft", "Body rocks forward", "torso"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Natural Glute Ham Raise", "id": "fedb:natural-glute-ham-raise", "variation": "", "motion": "nordic-hamstring-curl", "pilot": false, "muscles": [["Hamstrings", 1.0], ["Glutes", 0.4], ["Calves", 0.3], ["Lower Back", 0.3]], "mistakes": [["hips", "Hips bend", "hips"], ["half", "Stopping too early", "knees"]]},
+  {"name": "Alternate Hammer Curl", "id": "fedb:alternate-hammer-curl", "variation": "", "motion": "alternating-hammer-curl", "pilot": false, "muscles": [["Biceps", 0.9], ["Forearms", 0.8]], "mistakes": [["swing", "Body swings to help", "back"], ["drift", "Elbows drift forward", "elbows"], ["wrists", "Wrists bend back", "wrists"]]},
+  {"name": "Ball Leg Curl", "id": "fedb:ball-leg-curl", "variation": "", "motion": "stability-ball-leg-curl", "pilot": false, "muscles": [["Hamstrings", 1.0], ["Glutes", 0.8], ["Calves", 0.4], ["Core", 0.4]], "mistakes": [["half", "Hips stop too low", "hips"], ["arch", "Lower back arches", "back"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Band Good Morning", "id": "fedb:band-good-morning", "variation": "", "motion": "band-good-morning", "pilot": false, "muscles": [["Hamstrings", 1.0], ["Glutes", 0.8], ["Lower Back", 0.8], ["Upper Back", 0.3]], "mistakes": [["back", "Back rounds", "back"], ["squat", "Squatting instead of hinging", "knees"], ["over", "Leaning back at the top", "back"]]},
+  {"name": "Barbell Glute Bridge", "id": "fedb:barbell-glute-bridge", "variation": "", "motion": "barbell-glute-bridge", "pilot": false, "muscles": [["Glutes", 1.0], ["Hamstrings", 0.7], ["Quads", 0.3], ["Core", 0.3]], "mistakes": [["half", "Hips stop too low", "hips"], ["arch", "Lower back arches", "back"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Barbell Rear Delt Row", "id": "fedb:barbell-rear-delt-row", "variation": "", "motion": "barbell-rear-delt-row", "pilot": false, "muscles": [["Rear Delts", 1.0], ["Upper Back", 0.9], ["Traps", 0.5], ["Biceps", 0.4], ["Lower Back", 0.4]], "mistakes": [["back", "Back rounds", "back"], ["swing", "Body jerks up", "back"], ["half", "Elbows stop too early", "elbows"]]},
+  {"name": "Barbell Walking Lunge", "id": "fedb:barbell-walking-lunge", "variation": "", "motion": "barbell-walking-lunge", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.9], ["Hamstrings", 0.45], ["Adductors", 0.4], ["Calves", 0.3]], "mistakes": [["knees", "Knees cave in", "knees"], ["lean", "Torso tips over the front leg", "torso"], ["slouch", "Upper back slouches", "back"]]},
+  {"name": "Cable Wrist Curl", "id": "fedb:cable-wrist-curl", "variation": "", "motion": "cable-wrist-curl", "pilot": false, "muscles": [["Forearms", 1.0]], "mistakes": [["half", "Only half of the way", "wrists"], ["lift", "Forearms lift off the legs", "elbows"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Cross Body Hammer Curl", "id": "fedb:cross-body-hammer-curl", "variation": "", "motion": "cross-body-hammer-curl", "pilot": false, "muscles": [["Biceps", 0.9], ["Forearms", 0.8]], "mistakes": [["swing", "Body swings to help", "back"], ["drift", "Elbows drift forward", "elbows"], ["wrists", "Wrists bend back", "wrists"]]},
+  {"name": "Decline Barbell Bench Press", "id": "fedb:decline-barbell-bench-press", "variation": "", "motion": "decline-barbell-bench-press", "pilot": false, "muscles": [["Chest", 1.0], ["Triceps", 0.6], ["Front Delts", 0.4]], "mistakes": [["flare", "Elbows flare out", "elbows"], ["half", "Only half of the way down", "chest"]]},
+  {"name": "Decline Crunch", "id": "fedb:decline-crunch", "variation": "", "motion": "decline-crunch", "pilot": false, "muscles": [["Core", 1.0], ["Obliques", 0.3]], "mistakes": [["neck", "Pulling on the neck", "neck"], ["half", "Only half of the way", "torso"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Decline Push-Up", "id": "fedb:decline-push-up", "variation": "", "motion": "decline-push-up", "pilot": false, "muscles": [["Chest", 0.9], ["Front Delts", 0.9], ["Triceps", 0.7], ["Core", 0.5]], "mistakes": [["sag", "Hips sag", "hips"], ["pike", "Hips are too high", "hips"], ["half", "Only half of the way down", "elbows"]]},
+  {"name": "Dumbbell Side Bend", "id": "fedb:dumbbell-side-bend", "variation": "", "motion": "dumbbell-side-bend", "pilot": false, "muscles": [["Obliques", 1.0], ["Core", 0.5], ["Lower Back", 0.3]], "mistakes": [["lean", "Bending forward as well", "torso"], ["twist", "Trunk twists", "torso"]]},
+  {"name": "Dumbbell Squat", "id": "fedb:dumbbell-squat", "variation": "", "motion": "dumbbell-squat", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.85], ["Adductors", 0.4], ["Forearms", 0.4], ["Hamstrings", 0.35]], "mistakes": [["knees", "Knees cave in", "knees"], ["heels", "Heels come off the floor", "feet"], ["back", "Back rounds", "back"]]},
+  {"name": "Elliptical Trainer", "id": "fedb:elliptical-trainer", "variation": "", "motion": "elliptical", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.8], ["Hamstrings", 0.7], ["Calves", 0.6], ["Upper Back", 0.5], ["Chest", 0.4]], "mistakes": [["lean", "Hanging on the handles", "back"], ["knees", "Knees cave in", "knees"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Floor Press", "id": "fedb:floor-press", "variation": "", "motion": "barbell-floor-press", "pilot": false, "muscles": [["Triceps", 1.0], ["Chest", 0.9], ["Front Delts", 0.5]], "mistakes": [["flare", "Elbows flare out", "elbows"], ["half", "Only half of the way down", "chest"]]},
+  {"name": "Hang Clean", "id": "fedb:hang-clean", "variation": "", "motion": "hang-clean", "pilot": false, "muscles": [["Glutes", 1.0], ["Quads", 0.9], ["Hamstrings", 0.7], ["Traps", 0.8], ["Upper Back", 0.5], ["Front Delts", 0.5], ["Calves", 0.4], ["Lower Back", 0.6]], "mistakes": [["back", "Back rounds in the pull", "back"], ["knees", "Knees cave in", "knees"], ["stiff", "Catching with stiff legs", "knees"]]},
+  {"name": "Hang Snatch", "id": "fedb:hang-snatch", "variation": "", "motion": "hang-snatch", "pilot": false, "muscles": [["Glutes", 1.0], ["Quads", 0.8], ["Hamstrings", 0.7], ["Traps", 0.9], ["Upper Back", 0.7], ["Side Delts", 0.6], ["Front Delts", 0.4], ["Calves", 0.4], ["Lower Back", 0.6]], "mistakes": [["back", "Back rounds in the pull", "back"], ["knees", "Knees cave in", "knees"], ["stiff", "Catching with stiff legs", "knees"]]},
+  {"name": "JM Press", "id": "fedb:jm-press", "variation": "", "motion": "jm-press", "pilot": false, "muscles": [["Triceps", 1.0], ["Chest", 0.5], ["Front Delts", 0.4]], "mistakes": [["flare", "Elbows flare out", "elbows"], ["half", "Only half of the way", "elbows"], ["hips", "Hips come off the bench", "hips"]]},
+  {"name": "Kettlebell Halo", "id": "fedb:kettlebell-halo", "variation": "", "motion": "kettlebell-halo", "pilot": false, "muscles": [["Front Delts", 1.0], ["Side Delts", 0.7], ["Core", 0.6], ["Triceps", 0.4], ["Upper Back", 0.4]], "mistakes": [["arch", "Lower back arches", "back"], ["neck", "Head drops forward", "neck"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Kettlebell Thruster", "id": "fedb:kettlebell-thruster", "variation": "", "motion": "kettlebell-thruster", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.8], ["Front Delts", 0.8], ["Triceps", 0.6], ["Core", 0.4]], "mistakes": [["knees", "Knees cave in", "knees"], ["back", "Back rounds", "back"], ["half", "Squat is too shallow", "hips"]]},
+  {"name": "Kettlebell Windmill", "id": "fedb:kettlebell-windmill", "variation": "", "motion": "kettlebell-windmill", "pilot": false, "muscles": [["Obliques", 1.0], ["Glutes", 0.7], ["Hamstrings", 0.7], ["Side Delts", 0.6], ["Core", 0.7]], "mistakes": [["knees", "Knees bend too much", "knees"], ["back", "Back rounds", "back"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Lateral Raise - With Bands", "id": "fedb:lateral-raise-with-bands", "variation": "", "motion": "band-lateral-raise", "pilot": false, "muscles": [["Side Delts", 1.0], ["Front Delts", 0.4], ["Traps", 0.4]], "mistakes": [["swing", "Body swings to help", "back"], ["high", "Arms go too high", "shoulders"], ["bent", "Elbows bend too much", "elbows"]]},
+  {"name": "One Arm Lat Pulldown", "id": "fedb:one-arm-lat-pulldown", "variation": "", "motion": "single-arm-lat-pulldown", "pilot": false, "muscles": [["Lats", 1.0], ["Upper Back", 0.7], ["Biceps", 0.6], ["Core", 0.3]], "mistakes": [["swing", "Leaning far back", "back"], ["half", "Hands stop too high", "elbows"], ["hunch", "Chest caves in", "chest"]]},
+  {"name": "One-Arm Incline Lateral Raise", "id": "fedb:one-arm-incline-lateral-raise", "variation": "", "motion": "single-arm-incline-lateral-raise", "pilot": false, "muscles": [["Side Delts", 1.0], ["Front Delts", 0.3], ["Traps", 0.3]], "mistakes": [["shrug", "Shoulders creep up to the ears", "shoulders"], ["high", "Arms go too high", "shoulders"], ["bent", "Elbows bend too much", "elbows"]]},
+  {"name": "Plate Pinch", "id": "fedb:plate-pinch", "variation": "", "motion": "plate-pinch", "pilot": false, "muscles": [["Forearms", 1.0], ["Traps", 0.4]], "mistakes": [["slouch", "Upper back slouches", "back"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Reverse Crunch", "id": "fedb:reverse-crunch", "variation": "", "motion": "reverse-crunch", "pilot": false, "muscles": [["Core", 1.0], ["Hip Flexors", 0.4]], "mistakes": [["arch", "Lower back lifts off the floor", "back"], ["neck", "Chin is pulled to the chest", "neck"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Rope Jumping", "id": "fedb:rope-jumping", "variation": "", "motion": "jump-rope", "pilot": false, "muscles": [["Calves", 1.0], ["Quads", 0.5], ["Forearms", 0.5], ["Core", 0.3]], "mistakes": [["slouch", "Upper back slouches", "back"], ["tempo", "Rushing the reps", "torso"], ["lean", "Chest falls forward", "torso"]]},
+  {"name": "Running, Treadmill", "id": "fedb:running-treadmill", "variation": "", "motion": "treadmill-run", "pilot": false, "muscles": [["Quads", 1.0], ["Hamstrings", 0.9], ["Glutes", 0.8], ["Calves", 0.9], ["Hip Flexors", 0.5]], "mistakes": [["stride", "Foot lands too far in front", "feet"], ["slouch", "Upper back slouches", "back"], ["bounce", "Too much up and down", "hips"]]},
+  {"name": "Scapular Pull-Up", "id": "fedb:scapular-pull-up", "variation": "", "motion": "scapular-pull-up", "pilot": false, "muscles": [["Traps", 0.8], ["Upper Back", 1.0], ["Lats", 0.7]], "mistakes": [["neck", "Head pokes forward", "neck"], ["knees", "Knees pull up", "hips"]]},
+  {"name": "Seated Barbell Military Press", "id": "fedb:seated-barbell-military-press", "variation": "", "motion": "seated-barbell-military-press", "pilot": false, "muscles": [["Front Delts", 1.0], ["Side Delts", 0.7], ["Triceps", 0.7], ["Traps", 0.3]], "mistakes": [["arch", "Lower back arches", "back"], ["half", "Arms stop short", "elbows"], ["front", "Weight drifts forward", "arms"]]},
+  {"name": "Seated Calf Raise", "id": "fedb:seated-calf-raise", "variation": "", "motion": "machine-seated-calf-raise", "pilot": false, "muscles": [["Calves", 1.0]], "mistakes": [["half", "Heels rise only half of the way", "feet"], ["soft", "Body rocks forward", "torso"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Smith Machine Bent Over Row", "id": "fedb:smith-machine-bent-over-row", "variation": "", "motion": "smith-machine-bent-over-row", "pilot": false, "muscles": [["Upper Back", 1.0], ["Lats", 0.9], ["Rear Delts", 0.6], ["Biceps", 0.6], ["Traps", 0.5], ["Lower Back", 0.4]], "mistakes": [["back", "Back rounds", "back"], ["swing", "Body jerks up", "back"], ["half", "Elbows stop too early", "elbows"]]},
+  {"name": "Smith Machine Calf Raise", "id": "fedb:smith-machine-calf-raise", "variation": "", "motion": "smith-machine-calf-raise", "pilot": false, "muscles": [["Calves", 1.0]], "mistakes": [["half", "Heels rise only half of the way", "feet"], ["soft", "Body rocks forward", "torso"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Smith Machine Incline Bench Press", "id": "fedb:smith-machine-incline-bench-press", "variation": "", "motion": "smith-machine-incline-bench-press", "pilot": false, "muscles": [["Chest", 0.9], ["Front Delts", 0.8], ["Triceps", 0.6]], "mistakes": [["flare", "Elbows flare out", "elbows"], ["half", "Only half of the way down", "chest"]]},
+  {"name": "Smith Machine Squat", "id": "fedb:smith-machine-squat", "variation": "", "motion": "smith-machine-squat", "pilot": false, "muscles": [["Quads", 1.0], ["Glutes", 0.85], ["Adductors", 0.4], ["Hamstrings", 0.3]], "mistakes": [["knees", "Knees cave in", "knees"], ["lean", "Chest falls forward", "torso"], ["half", "Squat is too shallow", "hips"]]},
+  {"name": "Snatch Pull", "id": "fedb:snatch-pull", "variation": "", "motion": "snatch-pull", "pilot": false, "muscles": [["Glutes", 1.0], ["Hamstrings", 0.8], ["Quads", 0.8], ["Traps", 0.9], ["Lower Back", 0.7], ["Upper Back", 0.6], ["Calves", 0.4]], "mistakes": [["back", "Back rounds in the pull", "back"], ["knees", "Knees cave in", "knees"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Split Jerk", "id": "fedb:split-jerk", "variation": "", "motion": "split-jerk", "pilot": false, "muscles": [["Front Delts", 1.0], ["Side Delts", 0.7], ["Triceps", 0.8], ["Quads", 0.7], ["Glutes", 0.6], ["Calves", 0.4], ["Core", 0.4]], "mistakes": [["arch", "Lower back arches", "back"], ["knees", "Knees cave in", "knees"], ["stiff", "Catching with stiff legs", "knees"]]},
+  {"name": "Tate Press", "id": "fedb:tate-press", "variation": "", "motion": "tate-press", "pilot": false, "muscles": [["Triceps", 1.0], ["Chest", 0.4]], "mistakes": [["wide", "Elbows spread apart", "elbows"], ["half", "Only half of the way", "elbows"], ["hips", "Hips come off the bench", "hips"]]},
+  {"name": "Two-Arm Kettlebell Military Press", "id": "fedb:two-arm-kettlebell-military-press", "variation": "", "motion": "two-arm-kettlebell-military-press", "pilot": false, "muscles": [["Front Delts", 1.0], ["Side Delts", 0.7], ["Triceps", 0.7], ["Traps", 0.3]], "mistakes": [["arch", "Lower back arches", "back"], ["half", "Arms stop short", "elbows"], ["front", "Weight drifts forward", "arms"]]},
+  {"name": "Upright Cable Row", "id": "fedb:upright-cable-row", "variation": "", "motion": "cable-upright-row", "pilot": false, "muscles": [["Side Delts", 1.0], ["Traps", 0.9], ["Front Delts", 0.5], ["Biceps", 0.3]], "mistakes": [["high", "Elbows go too high", "elbows"], ["swing", "Body swings to help", "back"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Weighted Pull Ups", "id": "fedb:weighted-pull-ups", "variation": "", "motion": "weighted-pull-ups", "pilot": false, "muscles": [["Lats", 1.0], ["Upper Back", 0.8], ["Biceps", 0.7], ["Rear Delts", 0.4], ["Forearms", 0.5], ["Traps", 0.3]], "mistakes": [["half", "Chin stays below the bar", "elbows"], ["neck", "Chin reaches for the bar", "neck"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Wrist Roller", "id": "fedb:wrist-roller", "variation": "", "motion": "wrist-roller", "pilot": false, "muscles": [["Forearms", 1.0], ["Front Delts", 0.5]], "mistakes": [["half", "Only half of the way", "wrists"], ["slouch", "Upper back slouches", "back"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Zottman Curl", "id": "fedb:zottman-curl", "variation": "", "motion": "zottman-curl", "pilot": false, "muscles": [["Biceps", 1.0], ["Forearms", 0.9]], "mistakes": [["swing", "Body swings to help", "back"], ["drift", "Elbows drift forward", "elbows"], ["wrists", "Wrists bend back", "wrists"]]},
+  {"name": "Landmine Press", "id": "tl:landmine-press", "variation": "standing", "motion": "landmine-press", "pilot": false, "muscles": [["Front Delts", 1.0], ["Chest", 0.7], ["Triceps", 0.7], ["Core", 0.4]], "mistakes": [["arch", "Lower back arches", "back"], ["half", "Arm stops short", "elbows"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Cable Crossover", "id": "fedb:cable-crossover", "variation": "", "motion": "cable-high-to-low-fly", "pilot": false, "muscles": [["Chest", 1.0], ["Front Delts", 0.4]], "mistakes": [["bent", "Elbows bend into a press", "elbows"], ["slouch", "Upper back slouches", "back"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Seated One-arm Cable Pulley Rows", "id": "fedb:seated-one-arm-cable-pulley-rows", "variation": "", "motion": "cable-seated-single-arm-row", "pilot": false, "muscles": [["Upper Back", 1.0], ["Lats", 0.9], ["Rear Delts", 0.6], ["Biceps", 0.6], ["Traps", 0.5], ["Lower Back", 0.4]], "mistakes": [["swing", "Leaning far back", "back"], ["slouch", "Upper back slouches", "back"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Power Clean", "id": "fedb:power-clean", "variation": "", "motion": "power-clean-no-overhead-press", "pilot": false, "muscles": [["Glutes", 1.0], ["Quads", 0.9], ["Hamstrings", 0.7], ["Traps", 0.8], ["Upper Back", 0.5], ["Front Delts", 0.5], ["Calves", 0.4], ["Lower Back", 0.6]], "mistakes": [["back", "Back rounds in the pull", "back"], ["knees", "Knees cave in", "knees"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Glute Kickback", "id": "fedb:glute-kickback", "variation": "", "motion": "quadruped-bent-knee-hip-extension", "pilot": false, "muscles": [["Glutes", 1.0], ["Hamstrings", 0.6]], "mistakes": [["arch", "Lower back arches", "back"], ["open", "Hips roll open", "hips"], ["half", "Leg stops halfway", "hips"]]},
+  {"name": "Jackknife Sit-Up", "id": "fedb:jackknife-sit-up", "variation": "", "motion": "v-up", "pilot": false, "muscles": [["Core", 1.0], ["Hip Flexors", 0.4], ["Obliques", 0.4], ["Hip Flexors", 0.7]], "mistakes": [["arch", "Lower back arches", "back"], ["neck", "Chin is pulled to the chest", "neck"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Straight-Arm Pulldown", "id": "fedb:straight-arm-pulldown", "variation": "", "motion": "straight-arm-lat-pulldown", "pilot": false, "muscles": [["Lats", 1.0], ["Triceps", 0.4], ["Chest", 0.3], ["Rear Delts", 0.3], ["Core", 0.3]], "mistakes": [["bent", "Elbows bend, it becomes a pushdown", "elbows"], ["slouch", "Upper back slouches", "back"], ["swing", "Body swings to help", "back"]]},
+  {"name": "Rope Straight-Arm Pulldown", "id": "fedb:rope-straight-arm-pulldown", "variation": "", "motion": "cable-rope-pullover", "pilot": false, "muscles": [["Lats", 1.0], ["Triceps", 0.4], ["Chest", 0.3], ["Rear Delts", 0.3], ["Core", 0.3]], "mistakes": [["bent", "Elbows bend, it becomes a pushdown", "elbows"], ["slouch", "Upper back slouches", "back"], ["swing", "Body swings to help", "back"]]},
+  {"name": "Rowing, Stationary", "id": "fedb:rowing-stationary", "variation": "", "motion": "steady-state-rowing-machine", "pilot": false, "muscles": [["Quads", 1.0], ["Upper Back", 0.9], ["Lats", 0.8], ["Hamstrings", 0.7], ["Glutes", 0.7], ["Biceps", 0.5], ["Lower Back", 0.5], ["Core", 0.4]], "mistakes": [["slouch", "Upper back slouches", "back"], ["over", "Leaning too far back", "back"]]},
+  {"name": "Parallel Bar Dip", "id": "fedb:parallel-bar-dip", "variation": "", "motion": "parallel-bar-dips", "pilot": false, "muscles": [["Chest", 1.0], ["Triceps", 0.9], ["Front Delts", 0.6]], "mistakes": [["half", "Only half of the way down", "elbows"], ["shrug", "Shoulders creep up to the ears", "shoulders"], ["flare", "Elbows flare out", "elbows"]]},
+  {"name": "Tricep Dumbbell Kickback", "id": "fedb:tricep-dumbbell-kickback", "variation": "", "motion": "dumbbell-tricep-kickback", "pilot": false, "muscles": [["Triceps", 1.0], ["Rear Delts", 0.3]], "mistakes": [["drop", "Elbow drops", "elbows"], ["swing", "Body jerks up", "back"], ["half", "Arm does not straighten", "elbows"]]},
+  {"name": "Calf Press On The Leg Press Machine", "id": "fedb:calf-press-on-the-leg-press-machine", "variation": "", "motion": "calf-press", "pilot": false, "muscles": [["Calves", 1.0]], "mistakes": [["half", "Only half of the way", "feet"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Push-Ups With Feet Elevated", "id": "fedb:push-ups-with-feet-elevated", "variation": "", "motion": "decline-push-up", "pilot": false, "muscles": [["Chest", 0.9], ["Front Delts", 0.9], ["Triceps", 0.7], ["Core", 0.5]], "mistakes": [["sag", "Hips sag", "hips"], ["pike", "Hips are too high", "hips"], ["half", "Only half of the way down", "elbows"]]},
+  {"name": "Dumbbell Floor Press", "id": "fedb:dumbbell-floor-press", "variation": "", "motion": "floor-press", "pilot": false, "muscles": [["Triceps", 1.0], ["Chest", 0.9], ["Front Delts", 0.5]], "mistakes": [["flare", "Elbows flare out", "elbows"], ["half", "Only half of the way down", "chest"]]},
+  {"name": "Smith Machine Overhead Shoulder Press", "id": "fedb:smith-machine-overhead-shoulder-press", "variation": "", "motion": "smith-machine-seated-overhead-press", "pilot": false, "muscles": [["Front Delts", 1.0], ["Side Delts", 0.7], ["Triceps", 0.7], ["Traps", 0.3]], "mistakes": [["arch", "Lower back arches", "back"], ["half", "Arms stop short", "elbows"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "Leverage Chest Press", "id": "fedb:leverage-chest-press", "variation": "", "motion": "machine-chest-press", "pilot": false, "muscles": [["Chest", 1.0], ["Front Delts", 0.6], ["Triceps", 0.6]], "mistakes": [["half", "Only half of the way", "elbows"], ["off", "Back leaves the pad", "back"], ["neck", "Head drops forward", "neck"]]},
+  {"name": "V-Bar Pulldown", "id": "fedb:v-bar-pulldown", "variation": "", "motion": "neutral-grip-lat-pulldown", "pilot": false, "muscles": [["Lats", 1.0], ["Biceps", 0.7], ["Upper Back", 0.8], ["Forearms", 0.4]], "mistakes": [["swing", "Leaning far back", "back"], ["half", "Hands stop too high", "elbows"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Cable Rear Delt Fly", "id": "fedb:cable-rear-delt-fly", "variation": "", "motion": "cable-crossover-rear-delt-fly", "pilot": false, "muscles": [["Rear Delts", 1.0], ["Upper Back", 0.7], ["Traps", 0.4], ["Side Delts", 0.4]], "mistakes": [["bent", "Elbows bend into a row", "elbows"], ["swing", "Leaning back to help", "back"], ["shrug", "Shoulders creep up to the ears", "shoulders"]]},
+  {"name": "Reverse Machine Flyes", "id": "fedb:reverse-machine-flyes", "variation": "", "motion": "reverse-pec-deck", "pilot": false, "muscles": [["Rear Delts", 1.0], ["Upper Back", 0.7], ["Traps", 0.4]], "mistakes": [["bent", "Elbows bend into a press", "elbows"], ["far", "Arms go too far back", "shoulders"], ["tempo", "Rushing the reps", "torso"]]},
+  {"name": "One-Legged Cable Kickback", "id": "fedb:one-legged-cable-kickback", "variation": "", "motion": "cable-kickback", "pilot": false, "muscles": [["Glutes", 1.0], ["Hamstrings", 0.6]], "mistakes": [["arch", "Lower back arches", "back"], ["open", "Hips roll open", "hips"], ["half", "Leg stops halfway", "hips"]]},
+  {"name": "Seated Dumbbell Press", "id": "fedb:seated-dumbbell-press", "variation": "", "motion": "dumbbell-seated-overhead-press", "pilot": false, "muscles": [["Front Delts", 1.0], ["Side Delts", 0.7], ["Triceps", 0.7], ["Traps", 0.3]], "mistakes": [["arch", "Lower back arches", "back"], ["half", "Arms stop short", "elbows"], ["front", "Weight drifts forward", "arms"]]},
+  {"name": "Standing Dumbbell Press", "id": "fedb:standing-dumbbell-press", "variation": "", "motion": "standing-dumbbell-overhead-press", "pilot": false, "muscles": [["Front Delts", 1.0], ["Side Delts", 0.7], ["Triceps", 0.7], ["Traps", 0.3]], "mistakes": [["arch", "Lower back arches", "back"], ["half", "Arms stop short", "elbows"], ["front", "Weight drifts forward", "arms"]]},
+  {"name": "Barbell Shoulder Press", "id": "fedb:barbell-shoulder-press", "variation": "", "motion": "seated-barbell-military-press", "pilot": false, "muscles": [["Front Delts", 1.0], ["Side Delts", 0.7], ["Triceps", 0.7], ["Traps", 0.3]], "mistakes": [["arch", "Lower back arches", "back"], ["half", "Arms stop short", "elbows"], ["front", "Weight drifts forward", "arms"]]},
+  {"name": "Dips - Chest Version", "id": "fedb:dips-chest-version", "variation": "", "motion": "parallel-bar-dips", "pilot": false, "muscles": [["Chest", 1.0], ["Triceps", 0.9], ["Front Delts", 0.6]], "mistakes": [["half", "Only half of the way down", "elbows"], ["shrug", "Shoulders creep up to the ears", "shoulders"], ["flare", "Elbows flare out", "elbows"]]},
+  {"name": "Rope Crunch", "id": "fedb:rope-crunch", "variation": "", "motion": "kneeling-cable-crunch", "pilot": false, "muscles": [["Core", 1.0], ["Obliques", 0.3]], "mistakes": [["hips", "Hips sit back to pull", "hips"], ["flat", "Back stays flat", "back"]]},
+  {"name": "Machine Bicep Curl", "id": "fedb:machine-bicep-curl", "variation": "", "motion": "machine-preacher-curl", "pilot": false, "muscles": [["Biceps", 1.0], ["Forearms", 0.5]], "mistakes": [["half", "Only half of the way", "elbows"], ["shrug", "Shoulders creep up to the ears", "shoulders"], ["tempo", "Rushing the reps", "torso"]]}
  ]
 }

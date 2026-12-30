@@ -1,5 +1,5 @@
 """Take a folder of 512 px WebP pictures into media/thumbs/. Usage: python tools/thumbnails/refresh.py FOLDER   (needs Pillow and numpy)
-Only pictures named in mapping.json are taken. A picture with a lot of empty background is zoomed in around the person and the equipment:
+Only pictures named in mapping.json are taken, except m3d-*, which from_motion.py makes. A picture with a lot of empty background is zoomed in around the person and the equipment:
 the content is found by its edges, 5 % of its size stays free on each side, and nothing found is cut off. All others are copied unchanged.
 Then run embed.py and testkit/tests/build_client_app.py."""
 import json,shutil,sys
@@ -19,7 +19,7 @@ def crop(im):
     if S/side<MIN_GAIN:return None
     at=lambda a,b:min(max(round((a+b-side)/2),0),S-side)
     x,y=at(x0,x1),at(y0,y1);return x,y,x+side,y+side
-want=sorted({a for _,_,a in json.loads(Path(__file__).with_name('mapping.json').read_text(encoding='utf-8'))['map'] if a})
+want=sorted({a for _,_,a in json.loads(Path(__file__).with_name('mapping.json').read_text(encoding='utf-8'))['map'] if a and not a.startswith('m3d-')})
 gone=[a for a in want if not (SRC/(a+'.webp')).is_file()]
 if gone:sys.exit('Missing in %s: %s'%(SRC,gone))
 zoomed=[]

@@ -3,6 +3,8 @@
 Status: release candidate for final review by ChatGPT and the owner. Not merged, not deployed, no SQL. Foundation: PR 48 (discovery and review queue).
 
 ## What the person sees
+**Update 2026-12-30: 200 movements are imported, see [BULK_IMPORT.md](BULK_IMPORT.md).** The text below was written for the first 23; numbers there count those.
+
 **Deadlift** (the conventional barbell deadlift, no variation) has a 3D demonstration in correct form. Nothing else has: the other 22 motions and all 70 mistakes wait for their own approval, so the Correct Form / Incorrect Form tabs do not show yet. With an approved motion:
 - "View in 3D" on the exercise page in the Library and in How-To during a workout. A variation with its own motion shows "· 3D" in the variation list.
 - **Thumbnails** with a small cube mark open the same demonstration directly: Exercise Library (list and grid), workout in progress and workout sheet, Add and Replace exercise, Program Builder (programs, templates, a program in use), in both apps. The picture stays the static one. The rest of the row works as before, and holding the picture still moves or groups the exercise. In the library's selection mode a tap on the picture selects.
@@ -31,7 +33,8 @@ Status: release candidate for final review by ChatGPT and the owner. Not merged,
 | tools/demo3d/assets.py | copies the files of the chosen motions from an upstream checkout |
 | tools/demo3d/motions/deadlift.py | our corrected conventional deadlift (D-047); needs numpy and an upstream checkout, gives the same file every time |
 | tools/demo3d/build_review_copy.py | review copy with made-up data and no cloud; its list switches between the release state and all candidates |
-| media/demo3d/v1-61230a8/ | the 23 motions, male body, 80 files, 12.0 MB |
+| tools/demo3d/mapping.json, review-queue.json, import_bulk.py | the bulk import, see BULK_IMPORT.md |
+| media/demo3d/v1-61230a8/ | 200 motions, male body, 560 files, 60 MB |
 
 Rebuild: `cd tools/demo3d && npm ci && node build.mjs`, then embed.py, then testkit/tests/build_client_app.py.
 

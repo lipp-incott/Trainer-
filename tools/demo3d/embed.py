@@ -4,14 +4,14 @@
   python3 tools/demo3d/embed.py --hashes   the value a review of each candidate is pinned to
   python3 tools/demo3d/embed.py --review   print the table of ALL candidates, for a review copy (window.TL_D3_REVIEW). Never goes into index.html.
 An approval counts only with a coach, the owner's approval and one hash over everything that was reviewed: the files (motion, body, skin, equipment, player)
-and what the app says about them (exercise name, permanent id, variation, motion, body, muscles and their strength). A change of any of it takes the approval away.
+and what the app says about them (exercise name, other names of the same library entry, permanent id, variation, motion, body, muscles and their strength). A change of any of it takes the approval away.
 Common mistakes need their own approval in the same row, each with its own hash over all of the above plus its id, words and marked body region:
   "mistakes":[{"id":"flare","words":"Elbows flare out","coach":"...","owner":"...","sha256":"..."}]. Without it only the correct form is shown."""
 import hashlib,json,re,struct,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];APP=ROOT/'index.html'
 C=json.loads((HERE/'candidates.json').read_text(encoding='utf-8'));DIR=ROOT/'media/demo3d'/C['snapshot'];SEX=C['body'];ON=1
-ids=set(json.loads((ROOT/'media/exercise-ids.json').read_text(encoding='utf-8'))['definitions'].values())
+ids=set(json.loads((ROOT/'media/exercise-ids.json').read_text(encoding='utf-8'))['definitions'].values())|set(re.findall(r"'(tl:[a-z0-9-]+)'",re.search(r'^const EXOWN=.*$',APP.read_text(encoding='utf-8'),re.M)[0]))
 def files(motion):
     clip=DIR/'clips'/f'{motion}-{SEX}.bin';b=clip.read_bytes();h=json.loads(b[8:struct.unpack('<I',b[4:8])[0]])
     if hashlib.sha256((DIR/'rigs'/(h['rig']+'.bin')).read_bytes()).hexdigest()!=h['rigHash']:sys.exit('Body does not belong to the motion: '+motion)
@@ -23,7 +23,7 @@ def digest(motion):
     return d.hexdigest()
 def seal(m,mistake=None):
     """What an approval is pinned to: the files and the words, numbers and identity shown with them."""
-    d={'schema':'trainer-log-demo3d-approval/2','snapshot':C['snapshot'],'body':SEX,**{k:m[k] for k in('name','id','variation','motion','muscles')},'files':digest(m['motion'])}
+    d={'schema':'trainer-log-demo3d-approval/2','snapshot':C['snapshot'],'body':SEX,**{k:m[k] for k in('name','id','variation','motion','muscles','also') if k in m},'files':digest(m['motion'])}
     if mistake is not None:d['mistake']=mistake
     return hashlib.sha256(json.dumps(d,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 def key(m):return m['name'],m['variation']
@@ -32,14 +32,15 @@ def table(rows):
     T={}
     for m in rows:
         if (*key(m),m['motion']) in NO:sys.exit('Rejected by the owner: %s %s'%key(m))
-        x=T.setdefault(m['name'],{'id':m['id'],'v':{}})
-        if x['id']!=m['id'] or m['variation'] in x['v']:sys.exit('Listed twice: %s %s'%key(m))
-        if m['id'] not in ids:sys.exit('Unknown exercise id: '+m['id'])
+        if m['id'] not in ids and not (m['id'].startswith('name:') and not m.get('also')):sys.exit('Unknown exercise id: '+m['id'])
         if len(files(m['motion'])[0]['counts'])!=len(m['muscles'])+1:sys.exit('Muscles do not fit the motion: '+m['motion'])
         g=files(m['motion'])[0].get('guides') or {}
         for i,l,w in m.get('mistakes',[]):
             if i not in g or not l.strip() or not re.fullmatch('[a-z]+',i+w):sys.exit('Mistake does not fit the motion: %s %s'%(m['motion'],i))
-        x['v'][m['variation']]={'m':m['motion'],'mu':m['muscles'],**({'mi':m['mistakes']} if m.get('mistakes') else {})}
+        for n in [m['name'],*m.get('also',[])]:
+            x=T.setdefault(n,{'id':m['id'],'v':{}})
+            if x['id']!=m['id'] or m['variation'] in x['v']:sys.exit('Listed twice: %s %s'%(n,m['variation']))
+            x['v'][m['variation']]={'m':m['motion'],'mu':m['muscles'],**({'mi':m['mistakes']} if m.get('mistakes') else {})}
     return T
 def main(a):
     if '--hashes' in a:

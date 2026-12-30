@@ -1,17 +1,22 @@
 /* ===== 1.6.0 3D exercise demonstrations. This block is written by tools/demo3d/embed.py from tools/demo3d/app.js, change it there.
    D3T: exercise name -> {id, v:{variation id ('' = none chosen): {m:motion, mu:[[muscle, share]], mi:[[mistake id, words, body region]]}}}. Only motions with a coach review and the owner's
    approval get in (tools/demo3d/approvals.json), and only the mistakes approved one by one; D3ON=0 switches all of them off. A review copy of the app can pass candidates in window.TL_D3_REVIEW.
-   A motion needs the exact name, id and variation: no other variation, no similar name, nothing the person renamed, matched or gave a picture.
+   A motion needs the exact name, id and variation: no other variation, no similar name, nothing the person renamed, matched or gave a picture. A logged name without a library entry has the
+   id "name:" + its key. Names the owner confirmed as the same exercise (XC) lead to its motion here, for display only: the record keeps its name and variation.
    Nothing is stored and nothing is loaded before the person taps "View in 3D" or a thumbnail with the 3D mark (d3Th). All of them open this one player, d3Open. The muscles of a motion are display only, mus() does not read them. */
 /*D3T*/
 const D3P='media/demo3d/'+D3V+'/',D3SP=[.25,.5,1,1.5],D3WAIT=45000;
 let D3=null,D3GL=null;
 function d3Can(){if(D3GL===null){D3GL=false;try{const x=document.createElement('canvas').getContext('webgl2');if(x){D3GL=true;const l=x.getExtension('WEBGL_lose_context');if(l)l.loseContext()}}catch(e){}}return D3GL}
-function d3In(T,k,id,v){if(!T||typeof T!='object')return null;for(const n of Object.keys(T)){const x=T[n];if(exKey(n)===k&&x&&x.id===id&&x.v&&cxOwnP(x.v,v)){const a=x.v[v];return a&&/^[a-z0-9-]+$/.test(a.m)&&Array.isArray(a.mu)?a:null}}return null}
+const D3I=new WeakMap;/* a table by exercise key: long lists ask for every row */
+function d3In(T,k,id,v){if(!T||typeof T!='object')return null;let I=D3I.get(T);if(!I){I=new Map;for(const n of Object.keys(T)){const q=exKey(n);I.set(q,[...(I.get(q)||[]),T[n]])}D3I.set(T,I)}
+ for(const x of I.get(k)||[]){if(x&&x.id===id&&x.v&&cxOwnP(x.v,v)){const a=x.v[v];return a&&/^[a-z0-9-]+$/.test(a.m)&&Array.isArray(a.mu)?a:null}}return null}
 const cxOwnP=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+let D3S=null;function d3Same(){if(!D3S){D3S=new Map;for(const r of XC){const k=exKey(r.to);for(const n of r.same||[])if(exKey(n)!==k)D3S.set(exKey(n),[r.to,'']);for(const v of Object.keys(r.vr||{}))for(const n of r.vr[v])D3S.set(exKey(n),[r.to,v])}}return D3S}
 function d3Find(n,v){if(!n||(!window.TL_D3_REVIEW&&!(D3ON&&D3N)))return null;v=vc(n,v||'');
  if(ownV(pref.exmap,n)!==undefined||cxOwnP(pref.gmap||{},n)||alT(n)!==n||cxOwn(exKey(n)))return null;
- const k=exKey(n),id=exId(n);if(!id)return null;const a=D3ON?d3In(D3T,k,id,v):null,b=d3In(window.TL_D3_REVIEW,k,id,v),x=b||a;
+ const g=(n,v)=>{const k=exKey(n),id=exId(n)||'name:'+k;return[D3ON?d3In(D3T,k,id,v):null,d3In(window.TL_D3_REVIEW,k,id,v)]};let[a,b]=g(n,v);
+ if(!a&&!b){const t=d3Same().get(exKey(n));if(t&&(!v||!t[1])&&!cxOwn(exKey(t[0]))&&alT(t[0])===t[0]&&!cxOwnP(pref.gmap||{},t[0])&&ownV(pref.exmap,t[0])===undefined)[a,b]=g(t[0],vc(t[0],v||t[1]))}const x=b||a;
  return x&&d3Can()?{...x,/* 1: nothing approved yet, 2: the movement is, its mistakes are for review */rv:b?a?2:1:0}:null}
 function d3Btn(n,v){return d3Find(n,v)?`<button class="d3b" type="button" data-n="${esc(n)}" data-v="${esc(v||'')}" onclick="d3Open(this.dataset.n,this.dataset.v)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">${D3CUBE}</svg> View in 3D</button>`:''}
 /* a thumbnail that opens the demonstration, in lists, workouts and programs. t is the finished thumbnail; without an approved motion for exactly this name and variation it comes back unchanged */
