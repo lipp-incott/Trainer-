@@ -25,7 +25,7 @@ LOGIN="""const b=x=>btoa(JSON.stringify(x)).replace(/=+$/,''),e=Date.now()+31536
 TAIL="""
 <button id="d3rl" style="position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 2px);z-index:30;background:#f5c542;color:#111;font:700 12px/1 system-ui;padding:0 12px;min-height:36px;border-radius:9px" onclick="d3Rev()">3D REVIEW LIST</button>
 <script>
-function d3Rev(){sheet('3D review list',()=>'<p class="m">Nothing here is approved. Tap a movement to check it.</p><div class="mlist">'+Object.entries(TL_D3_REVIEW).flatMap(([n,x])=>Object.keys(x.v).map(v=>'<button type="button" data-n="'+esc(n)+'" data-v="'+esc(v)+'" onclick="d3Open(this.dataset.n,this.dataset.v)">'+esc(exN(n))+(v?' · '+esc(vLab(n,v)):'')+'</button>')).join('')+'</div>')}
+function d3Rev(){sheet('3D review list',()=>'<p class="m">Only the Deadlift in correct form is approved. Tap a movement to check it.</p><div class="mlist">'+Object.entries(TL_D3_REVIEW).flatMap(([n,x])=>Object.keys(x.v).map(v=>'<button type="button" data-n="'+esc(n)+'" data-v="'+esc(v)+'" onclick="d3Open(this.dataset.n,this.dataset.v)">'+esc(exN(n))+(v?' · '+esc(vLab(n,v)):'')+'</button>')).join('')+'</div>')}
 setTimeout(()=>{const own=%s,D=n=>{const d=new Date();d.setDate(d.getDate()-n);return ymd(d)},X=(n,w,v)=>({n,s:'2',r:'5',w:String(w),rpe:'',note:'',...(v?{v}:{}),sl:[{r:'5',w:String(w),d:false},{r:'5',w:String(w),d:false}]});
  let c=own?ensureOwn():db.clients.find(x=>x.id=='pv1');if(!c){c={id:'pv1',name:'Preview Client',sessions:[],bw:[],ap:[]};db.clients.push(c)}
  if(!c.sessions.some(s=>s.id=='rv1'))c.sessions.push({id:'rv1',date:td(),name:'3D review',ex:[X('Bench Press',95,'close-grip'),X('Deadlift',135),X('Lat Pulldown',90,'neutral'),X('Barbell Curl',45),X('Leg Press',200)]});

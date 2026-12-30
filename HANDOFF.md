@@ -47,20 +47,21 @@ Copy this block for every milestone or transfer:
 
 ## Handoff log
 
-### 2026-12-29, 1.6.0 3D exercise demonstrations, prototype (D-045)
+### 2026-12-29, 1.6.0 3D exercise demonstrations, release candidate (D-045 to D-048)
 
 - Base main d7b92e0 (1.5.0). Read docs/1.6.0-3d-player/README.md first. The app code is tools/demo3d/app.js; index.html gets it from tools/demo3d/embed.py. Never edit that block in index.html.
-- Nothing is approved. A motion appears only through tools/demo3d/approvals.json (coach, owner, hash of the files). Do not add approvals without both.
-- Mistakes: `mi` rows in candidates.json (from upstream data/catalog.json), `d3Miss` / `d3Form` in app.js, `form()` in entry.ts. Production needs `"mistakes":{id:words}` in the approval row.
+- Approved: Deadlift (`barbell-deadlift-tl1`), correct form only (owner, 2026-12-30). A motion appears only through tools/demo3d/approvals.json (coach, owner, hash over files and metadata, D-048). Do not add approvals without both; general praise is not an approval.
+- Mistakes: `mi` rows in candidates.json (from upstream data/catalog.json), `d3Miss` / `d3Form` in app.js, `form()` in entry.ts. Production needs an entry with id, words, coach, owner and its own hash in `mistakes` of the approval row.
 - `d3Find(name, variation)` is the only way to a motion: exact stored name, id and variation. No fallback to the base exercise.
 - Rebuilding player.js changes the hash of every motion, so approvals given before have to be repeated. Settle the player first, then review motions.
 - Owner, 2026-12-29: Close grip on Lat Pulldown means the V-handle. The long-bar motion is removed and listed under `rejected` in candidates.json; embed.py refuses it.
 - Owner, 2026-12-29: Neutral grip and Close grip Lat Pulldown are the same (D-046). The `jv` entry of Lat Pulldown in the `XC` table maps `neutral` to `close` when reading; stored ids stay. New code that compares variations must use `eV(entry)` or `vc(name, id)`, never `e.v` directly. Tests: latgrip160_test (30). The sync code is unchanged on purpose (pinned by phase22_test): a client correction with the other id on a record the coach tagged waits for review.
 - Seen, not changed: in the client app the history sheet lists every variation under each variation tab (also in 1.5.0; `hRows` there ignores the variation).
 - After a public release, changed files need a new `snapshot` folder name in candidates.json.
-- Tests: demo3d160_test (96; TL_APP=coach, client or rest runs a part). Not covered: real iPhone, Safari, Android, VoiceOver, live Supabase.
-- Deadlift corrected (D-047): owner's review pending. To change it, edit WAY in tools/demo3d/motions/deadlift.py, run it with an upstream checkout, update the hash in REVIEW_SHEET.md. assets.py leaves motions listed under `own` alone. Open: ChatGPT's three technical corrections (text not received), then the full regression.
-- Next: reviews by ChatGPT and the owner, then coach checks with docs/1.6.0-3d-player/REVIEW_SHEET.md. No merge or deploy before the owner approves.
+- Loading: `d.run` marks an attempt; nothing after an `await` in `d3Load` may act without `live()`. Cleanup: always through `d3Stop`.
+- Tests: demo3d160_test (120; TL_APP=coach, client or rest runs a part). Not covered: real iPhone, Safari, Android, VoiceOver, live Supabase.
+- Deadlift corrected (D-047) and approved. To change it, edit WAY in tools/demo3d/motions/deadlift.py, run it with an upstream checkout, update the hash in REVIEW_SHEET.md. assets.py leaves motions listed under `own` alone.
+- Next: final review by ChatGPT and the owner, the TalktoFit confirmation (LICENSES.md), then merge PR 50. Rollback: main d7b92e0, no SQL. Old records stay readable by 1.5.0. Later motions one by one with REVIEW_SHEET.md.
 
 ### 2026-12-29, 1.5.0 smart exercise search (D-043)
 
