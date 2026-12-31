@@ -2,6 +2,13 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## 1.5.1 set-logging touch hotfix (2026-12-31)
+
+- Tap or hold the set number, previous value or unoccupied space in the set row to open the existing set-type menu. Reps, weight and Done retain their normal behavior. Prevent native selection on non-editable row elements and cancel a hold on movement.
+- Keep the inline workout's existing set buttons in place during completion updates; refresh progress, muscles, set status and values without replacing the touch targets. Rapid taps may log or undo individual sets in any order.
+- Same trainer and generated client apps. No SQL or changes to saved workout format, timer/RIR preferences or history.
+- Source-level regression: `node --test testkit/tests/set_row151.test.mjs`. Verify native touch behavior on a real iPhone.
+
 ## 1.5.0 smart exercise search and first steps (2026-12-29)
 
 - New users only: the rest timer and the effort question (RIR) start switched off. After the first logged set a one-time question offers both. Established users keep everything as it is.
