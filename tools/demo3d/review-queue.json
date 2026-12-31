@@ -121,6 +121,8 @@
   {"name": "Alternating Lunge", "variation": "", "nearest": "dumbbell-alternating-forward-lunge", "status": "questionable", "reason": "The name says neither forward nor backward, nor the load. Coach to choose."},
   {"name": "Long Jump", "variation": "", "nearest": "broad-jump", "status": "questionable", "reason": "From a stand in the motion. The name does not rule out a run-up. Coach to confirm."},
   {"name": "Shoulder Stretch", "variation": "", "nearest": "", "status": "unmatched", "reason": "One arm across the body in the library. No motion shows it."},
-  {"name": "Kneeling Clean", "variation": "", "nearest": "", "status": "unmatched", "reason": "No clean from the knees."}
+  {"name": "Kneeling Clean", "variation": "", "nearest": "", "status": "unmatched", "reason": "No clean from the knees."},
+  {"name": "Delt Fly wBand", "variation": "", "nearest": "", "status": "unmatched", "reason": "Banded Delt Fly. No fly with a band: the band motions are a lateral raise and a face pull, the delt flies use dumbbells, cables or a machine."},
+  {"name": "Kettlebell Box Squat", "variation": "", "nearest": "", "status": "unmatched", "reason": "No box squat with a kettlebell: the box squats are without weight or with a barbell, the kettlebell squat has no box."}
  ]
 }

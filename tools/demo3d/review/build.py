@@ -1,0 +1,64 @@
+"""Builds the owner's review page: python3 tools/demo3d/review/build.py OUTDIR [--order /private/list.json]
+OUTDIR gets index.html, player.js, data.json and packs/ (the motion files, equipment and pictures in the order they are needed). It is a page of its own, never part of the app.
+Every movement carries the hashes an approval is pinned to, so a decision made on an older state is not taken over (apply.py). --order: a private ranking, used for the order only."""
+import base64,gzip,hashlib,io,json,shutil,sys
+from pathlib import Path
+HERE=Path(__file__).resolve().parent;sys.path.insert(0,str(HERE.parent))
+import embed as E
+def stamp(rows):
+    """What one decision is about: files, words, numbers and identity of every exercise that uses the motion."""
+    was=E.ALIAS['confirmed'];E.ALIAS['confirmed']=[] # a name confirmed later belongs to its own decision and must not undo this one
+    try:return hashlib.sha256(json.dumps([[E.seal(m),E.identity(m),*[E.seal(m,x) for x in m.get('mistakes',[])]] for m in rows]).encode()).hexdigest()[:20]
+    finally:E.ALIAS['confirmed']=was
+def groups():
+    G={}
+    for m in E.C['motions']:G.setdefault(m['motion'],[]).append(m)
+    return G
+if __name__=='__main__':
+    OUT=Path(sys.argv[1]).resolve();G=groups();A={(a['name'],a['variation']):a for a in json.loads((E.HERE/'approvals.json').read_text(encoding='utf-8'))['approved']}
+    if E.ROOT in OUT.parents:sys.exit('Build it outside the repository')
+    from playwright.sync_api import sync_playwright
+    from PIL import Image
+    import functools,http.server,threading
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(self,*a):pass
+    srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=str(E.ROOT)));threading.Thread(target=srv.serve_forever,daemon=True).start()
+    with sync_playwright() as p: # the app itself says which picture it shows
+        b=p.chromium.launch();pg=b.new_page();pg.route('https://**',lambda r:r.abort());pg.goto('http://127.0.0.1:%d/index.html'%srv.server_address[1]);pg.wait_for_timeout(1200)
+        pics=pg.evaluate("L=>L.map(([n,v])=>xtFile(n,v))",[E.key(m) for m in E.C['motions']]);b.close()
+    PIC={E.key(m):p for m,p in zip(E.C['motions'],pics)};order=list(G)
+    if '--order' in sys.argv:
+        f=Path(sys.argv[sys.argv.index('--order')+1]).resolve()
+        if E.ROOT in f.parents:sys.exit('The priority list is private: keep it outside the repository')
+        rank={}
+        for i,x in enumerate(json.loads(f.read_text())['rows']):rank.setdefault((E.exkey(x['target_name']),x['variation']),i)
+        order.sort(key=lambda k:(min(rank.get((E.exkey(m['name']),m['variation']),9999) for m in G[k]),list(G).index(k)))
+    shutil.rmtree(OUT,ignore_errors=True);(OUT/'packs').mkdir(parents=True);IX={};pack=[];n=0;size=0
+    def flush(): # as text: not every host hands out binary files
+        global pack,n,size
+        if pack:(OUT/'packs'/('p%02d.txt'%n)).write_bytes(base64.b64encode(gzip.compress(b''.join(pack),6,mtime=0)));n+=1;pack=[];size=0
+    def put(name,data):
+        global size
+        if name in IX:return
+        if size and size+len(data)>1.6e6:flush()
+        IX[name]=[n,size,len(data)];pack.append(data);size+=len(data)
+    D=[]
+    for k in order: # pictures first: the list needs them
+        for m in G[k]:
+            t=PIC[E.key(m)]
+            if 't/'+t not in IX:
+                im=io.BytesIO();Image.open(E.ROOT/f'media/thumbs/{t}.webp').convert('RGB').resize((320,320),Image.LANCZOS).save(im,'WEBP',quality=80);put('t/'+t,im.getvalue())
+    flush();P=n
+    for k in order:
+        m0=G[k][0]
+        for f in E.files(k)[1]:
+            r=f.relative_to(E.DIR).as_posix()
+            if r!='player.js':put(r,f.read_bytes())
+        rows=[]
+        for m in G[k]:
+            o,w=E.names(m,False);s,v=E.names(m);a=A.get(E.key(m))
+            rows.append({'n':m['name'],'v':m['variation'],'l':E.label(m['name'],m['variation']),'also':m.get('also',[]),'names':s+v,'open':[[x,''] for x in o if not m['variation']]+[[x,m['variation']] for x in w],'t':PIC[E.key(m)],'ask':E.FLAGS['ask'].get('%s|%s'%E.key(m)),'done':bool(a),'doneMi':[x['id'] for x in (a or {}).get('mistakes',[])]})
+        D.append({'m':k,'h':stamp(G[k]),'mu':m0['muscles'],'mi':m0['mistakes'],'doubt':E.FLAGS['doubt'].get(k),'dm':E.FLAGS['doubtMistake'].get(k,{}),'rows':rows})
+    flush();(OUT/'data.json').write_text(json.dumps({'ix':IX,'thumbPacks':P,'body':E.SEX,'list':D},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    shutil.copy(E.DIR/'player.js',OUT/'player.js');shutil.copy(E.DIR/'LICENSES.txt',OUT/'LICENSES.txt');shutil.copy(HERE/'index.html',OUT/'index.html')
+    print(len(D),'movements,',sum(len(d['rows']) for d in D),'exercises,',sum(len(d['mi']) for d in D),'mistakes,',n,'packs,',sum(f.stat().st_size for f in OUT.rglob('*') if f.is_file())//1000000,'MB')

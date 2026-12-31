@@ -43,4 +43,5 @@ Rebuild: `cd tools/demo3d && npm ci && node build.mjs`, then embed.py, then test
 - All 145 candidate rows of the queue would be roughly 40 to 60 MB in the repository (estimate from these 23); adding them is data work, no code.
 - Both apps say version 1.6.0 (`AXV`).
 - The files of all 23 motions are in the repository and are published with the app, also those not approved; the app never asks for them.
+- Approvals: `approvals.json` with two hashes, `sha256` (what was reviewed) and `identity` (who gets it: other names, permanent ids, meaning of the variation); `aliases.json` holds which other names count (D-051). The owner decides in the page described in [OWNER_REVIEW.md](OWNER_REVIEW.md). Phone check: [IPHONE_CHECKLIST.md](IPHONE_CHECKLIST.md).
 - Review material: [REVIEW_SHEET.md](REVIEW_SHEET.md), [LICENSES.md](LICENSES.md), test evidence [gate.txt](gate.txt).

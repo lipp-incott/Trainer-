@@ -303,7 +303,7 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Alternating Lunge | `dumbbell-alternating-forward-lunge` | The name says neither forward nor backward, nor the load. Coach to choose. |
 | Long Jump | `broad-jump` | From a stand in the motion. The name does not rule out a run-up. Coach to confirm. |
 
-## Unmatched: no motion in the pinned snapshot (54)
+## Unmatched: no motion in the pinned snapshot (56)
 
 | Exercise / variation | Nearest motion | Why |
 |---|---|---|
@@ -361,3 +361,5 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Ab Roller |  | No motion with a wheel. |
 | Shoulder Stretch |  | One arm across the body in the library. No motion shows it. |
 | Kneeling Clean |  | No clean from the knees. |
+| Delt Fly wBand |  | Banded Delt Fly. No fly with a band: the band motions are a lateral raise and a face pull, the delt flies use dumbbells, cables or a machine. |
+| Kettlebell Box Squat |  | No box squat with a kettlebell: the box squats are without weight or with a barbell, the kettlebell squat has no box. |

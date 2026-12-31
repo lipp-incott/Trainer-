@@ -11,15 +11,16 @@ from playwright.sync_api import sync_playwright
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];DIR=ROOT/'media/thumbs';sys.path.insert(0,str(ROOT/'tools/demo3d'));import embed as E
 opt=lambda k:sys.argv[sys.argv.index(k)+1] if k in sys.argv else ''
 FREE=.06;S=512
-POSE={'deficit-deadlift':0,'ez-bar-curl':.25,'wall-ball':0,'kettlebell-halo':0} # motion -> place in the movement, 0 to 1, where the furthest pose says little
+POSE={'deficit-deadlift':0,'ez-bar-curl':.25,'wall-ball':0,'kettlebell-halo':0,'toes-to-bar':.3} # motion -> place in the movement, 0 to 1, where the furthest pose says little
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
-JS="""async([m,at])=>{const c=document.createElement('canvas');c.style.cssText='position:fixed;left:0;top:0;width:900px;height:900px';document.body.appendChild(c);
+TURN={'reverse-pec-deck':120,'wide-grip-seated-cable-row':60,'machine-seated-calf-raise':60,'cable-seated-single-arm-row':180,'machine-pulldown':60,'smith-machine-bent-over-row':120,'wall-ball':60,'scapular-pull-up':180,'weighted-pull-ups':180,'single-arm-lat-pulldown':180,'neutral-grip-pull-up':180,'single-arm-incline-lateral-raise':300,'machine-underhand-row':60,'inverted-row':60,'smith-machine-calf-raise':120,'cable-rope-pullover':60,'single-leg-standing-calf-raise':60,'barbell-shrug':180,'barbell-rear-delt-row':60,'spider-curl':180,'reverse-crunch':60,'neutral-grip-lat-pulldown':60} # motion -> degrees to walk around the figure, where the working muscles are on the other side
+JS="""async([m,at,turn])=>{const c=document.createElement('canvas');c.style.cssText='position:fixed;left:0;top:0;width:900px;height:900px';document.body.appendChild(c);
  const d=new TLDemo3D(c,{data:D3P.slice(0,-1),accent:D3AC}),i=d.inner;try{if(!await d.load(m.motion,D3B,m.muscles.map(x=>x[1])))throw Error('not loaded');d.pause();
  const s=i.loaded.skin,N=d.state.frames,P=f=>{s.pose(f,{good:1});return s.points.slice()},A=P(0);let k=0,far=-1;
  for(let j=0;j<N;j+=2){const p=P(j);let q=0;for(let n=0;n<p.length;n+=60)q+=Math.hypot(p[n]-A[n],p[n+1]-A[n+1],p[n+2]-A[n+2]);if(q>far+1e-6){far=q;k=j}}
  if(at!=null)k=Math.round(at*(N-1));i.renderer.setPixelRatio(1);i.renderer.setSize(1400,1400,false);i.camera.aspect=1;i.camera.updateProjectionMatrix();const h=s.clip.header.camera;
- i.look(i.view({...h,height:Math.max(h.height,h.width)*1.12,width:0}));i.clock=k;i.repaint();i.draw();i.renderer.render(i.scene,i.camera);return i.canvas.toDataURL('image/png')}finally{d.dispose();c.remove()}}"""
+ i.look(i.view({...h,height:Math.max(h.height,h.width)*1.12,width:0}));if(turn){const t=i.controls.target,o=i.camera.position,a=turn*Math.PI/180,x=o.x-t.x,z=o.z-t.z;o.x=t.x+x*Math.cos(a)+z*Math.sin(a);o.z=t.z-x*Math.sin(a)+z*Math.cos(a);i.camera.lookAt(t);i.camera.updateMatrixWorld()}i.clock=k;i.repaint();i.draw();i.renderer.render(i.scene,i.camera);return i.canvas.toDataURL('image/png')}finally{d.dispose();c.remove()}}"""
 def backdrop():
     y,x=np.mgrid[0:S,0:S]/(S-1);r=np.hypot(x-.5,(y-.42)*.9);g=74-17*np.clip(r/.62,0,1)**1.7;floor=np.clip((y-.8)/.2,0,1);return g+floor*(12-14*np.abs(x-.5))
 BACK=backdrop()
@@ -59,7 +60,7 @@ def main():
         for k,m in need.items():
             if only and k not in only:continue
             if not only and (DIR/f'm3d-{k}.webp').is_file():continue
-            style(base64.b64decode(pg.evaluate(JS,[{'motion':k,'muscles':m['muscles']},POSE.get(k)]).split(',')[1])).save(DIR/f'm3d-{k}.webp',quality=88,method=6)
+            style(base64.b64decode(pg.evaluate(JS,[{'motion':k,'muscles':m['muscles']},POSE.get(k),TURN.get(k,0)]).split(',')[1])).save(DIR/f'm3d-{k}.webp',quality=88,method=6)
         b.close()
     new={(n,v):a for n,v,a in rows};M['map']=[[n,v,new.pop((n,v),a)] for n,v,a in M['map']]+[[n,v,a] for (n,v),a in new.items()]
     M['motions']='m3d-*: made from the 3D demonstrations by from_motion.py'

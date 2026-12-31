@@ -3,8 +3,10 @@
   python3 tools/demo3d/embed.py --check    fail if index.html is not up to date
   python3 tools/demo3d/embed.py --hashes   the value a review of each candidate is pinned to
   python3 tools/demo3d/embed.py --review   print the table of ALL candidates, for a review copy (window.TL_D3_REVIEW). Never goes into index.html.
-An approval counts only with a coach, the owner's approval and one hash over everything that was reviewed: the files (motion, body, skin, equipment, player)
-and what the app says about them (exercise name, other names of the same library entry, permanent id, variation, motion, body, muscles and their strength). A change of any of it takes the approval away.
+An approval counts only with a coach, the owner's approval and two hashes. sha256 covers what was reviewed: the files (motion, body, skin, equipment, player) and what the app says about them
+(exercise name, other names of the same library entry, permanent id, variation, motion, body, muscles and their strength). identity covers who gets it: all other names that lead to the exercise,
+the permanent ids behind them, the variation's label and the old variation ids that mean it. A change of any of it takes the approval away.
+Names of the consolidation table that the owner has not confirmed (aliases.json) lead nowhere.
 Common mistakes need their own approval in the same row, each with its own hash over all of the above plus its id, words and marked body region:
   "mistakes":[{"id":"flare","words":"Elbows flare out","coach":"...","owner":"...","sha256":"..."}]. Without it only the correct form is shown."""
 import hashlib,json,re,struct,sys
@@ -12,6 +14,56 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];APP=ROOT/'index.html'
 C=json.loads((HERE/'candidates.json').read_text(encoding='utf-8'));DIR=ROOT/'media/demo3d'/C['snapshot'];SEX=C['body'];ON=1
 ids=set(json.loads((ROOT/'media/exercise-ids.json').read_text(encoding='utf-8'))['definitions'].values())|set(re.findall(r"'(tl:[a-z0-9-]+)'",re.search(r'^const EXOWN=.*$',APP.read_text(encoding='utf-8'),re.M)[0]))
+def exkey(n):
+    """The same as exKey in index.html. testkit/tests/bulk3d160_test.py compares both."""
+    n=re.sub(r'\s+',' ',re.sub(r'[-_/.,]+',' ',re.sub(r'[^\x20-\x7e]','',n or '').lower())).strip()
+    for a,b in((r'\bdb\b','dumbbell'),(r'\bkb\b','kettlebell'),(r'\bbb\b','barbell'),(r'\brdl\b','romanian deadlift'),(r'\b(pull|push|chin|sit)ups?\b',r'\1 up'),(r'^ssb$','ssb squat'),
+      (r'(squat|lunge|jump|curl|raise|row|fly|pull|up|hyper|dip|shell|extension|kickback|deadlift|hold|carry|walk|pushdown)s$',r'\1'),(r'(crunch|press)es$',r'\1')):n=re.sub(a,b,n)
+    return n
+def literal(name):
+    """A constant of index.html that is written as a plain JavaScript table."""
+    s=APP.read_text(encoding='utf-8');s=s[s.index('\nconst %s='%name)+len(name)+8:];out=[];d=0
+    for t in re.findall(r"/\*.*?\*/|'(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\"|[A-Za-z_$][\w$]*|[^\s]",s,re.S):
+        if t[:2]=='/*':continue
+        if t[0]=="'":t=json.dumps(re.sub(r'\\(.)',r'\1',t[1:-1]))
+        elif re.match(r'[A-Za-z_$]',t):t=json.dumps(t)
+        d+=(t in '[{')-(t in ']}');out.append(t)
+        if d==0:return json.loads(''.join(out))
+def xc():return literal('XC')
+ALIAS=json.loads((HERE/'aliases.json').read_text(encoding='utf-8'))
+FLAGS=json.loads((HERE/'flags.json').read_text(encoding='utf-8'))
+IDS=json.loads((ROOT/'media/exercise-ids.json').read_text(encoding='utf-8'))
+def reach():
+    """Names that lead to an exercise. [exercise key, variation id or '', name, confirmed by the owner]. '' = the same exercise, any variation of it."""
+    off={exkey(n) for n in ALIAS['open']};yes={(exkey(c['name']),exkey(c['to']),c.get('variation','')) for c in ALIAS['confirmed'] if c['owner'].strip()};L=[]
+    for g in xc():
+        k=exkey(g['to']);jv={a:b[0] for a,b in g.get('jv',{}).items()}
+        for v,N in [('',g.get('same',[])),*g.get('vr',{}).items()]:
+            v=jv.get(v,v)
+            for n in N:
+                if exkey(n)!=k:L.append((k,v,n,(exkey(n),k,v) in yes or bool(g.get('own') or g.get('ok')) and exkey(n) not in off))
+    lost=yes-{(exkey(n),k,v) for k,v,n,_ in L}
+    if lost:sys.exit('A confirmed name is no longer in the table XC, or means something else there: %s'%sorted(lost))
+    return L
+_LAB={}
+def label(n,v):
+    """What the app calls a variation."""
+    if not _LAB:
+        s=APP.read_text(encoding='utf-8');s=s[s.index('\nconst EXCAT=/*EXCAT*/')+22:];X=literal('XCV')
+        for g in json.JSONDecoder().raw_decode(s)[0]['variations']:
+            for k in g['keys']:_LAB.setdefault(exkey(k),{}).update(dict(g['opts']))
+        for g in xc():
+            for k in [g['to'],*g.get('same',[])]:_LAB.setdefault(exkey(k),{}).update({**{x:X[x] for x in g.get('vars',[]) if x not in _LAB.get(exkey(k),{})},**g.get('lb',{})})
+    return _LAB.get(exkey(n),{}).get(v,'') if v else ''
+def names(m,ok=True):
+    """(same exercise, this variation): names that lead to a candidate, confirmed or (ok=False) still open."""
+    k=exkey(m['name']);R=[x for x in reach() if x[0]==k and x[3]==ok];return sorted({n for _,v,n,_ in R if not v}),sorted({n for _,v,n,_ in R if v and v==m['variation']})
+def identity(m):
+    """The second half of an approval: who gets the motion. Every other name, the permanent ids behind all of them, and what the variation means."""
+    s,v=names(m);N=[m['name'],*m.get('also',[]),*s,*v];g=next((g for g in xc() if exkey(g['to'])==exkey(m['name'])),{})
+    d={'schema':'trainer-log-demo3d-identity/1','name':m['name'],'id':m['id'],'variation':m['variation'],'label':label(m['name'],m['variation']),'also':m.get('also',[]),'same':s,'means':v,
+       'ids':{n:[IDS['definitions'].get(n),IDS['names'].get(n.lower())] for n in N},'variations':{a:b[0] for a,b in g.get('jv',{}).items()}}
+    return hashlib.sha256(json.dumps(d,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 def files(motion):
     clip=DIR/'clips'/f'{motion}-{SEX}.bin';b=clip.read_bytes();h=json.loads(b[8:struct.unpack('<I',b[4:8])[0]])
     if hashlib.sha256((DIR/'rigs'/(h['rig']+'.bin')).read_bytes()).hexdigest()!=h['rigHash']:sys.exit('Body does not belong to the motion: '+motion)
@@ -40,12 +92,14 @@ def table(rows):
         for n in [m['name'],*m.get('also',[])]:
             x=T.setdefault(n,{'id':m['id'],'v':{}})
             if x['id']!=m['id'] or m['variation'] in x['v']:sys.exit('Listed twice: %s %s'%(n,m['variation']))
-            x['v'][m['variation']]={'m':m['motion'],'mu':m['muscles'],**({'mi':m['mistakes']} if m.get('mistakes') else {})}
+            s,w=names(m) if n==m['name'] else ([],[])
+            if s:x['al']=s
+            x['v'][m['variation']]={'m':m['motion'],'mu':m['muscles'],**({'mi':m['mistakes']} if m.get('mistakes') else {}),**({'al':w} if w else {})}
     return T
 def main(a):
     if '--hashes' in a:
         for m in C['motions']:
-            print(seal(m),m['motion'],'|',*key(m),sep=' ')
+            print(seal(m),identity(m),m['motion'],'|',*key(m),sep=' ')
             for x in m.get('mistakes',[]):print('  ',seal(m,x),x[0],'|',x[1],'|',x[2])
         return
     if '--review' in a:return print(json.dumps(table(C['motions']),ensure_ascii=False,separators=(',',':')))
@@ -56,6 +110,9 @@ def main(a):
         if not m:sys.exit('Approval without a candidate: %s'%r)
         if not signed(r):sys.exit('Approval without coach and owner: %s'%r)
         if r.get('sha256')!=seal(m):sys.exit('The files, name, id, variation or muscles changed after the review: '+m['motion'])
+        q=FLAGS['ask'].get('%s|%s'%key(m))
+        if q and r.get('answer')!=q['needs']:sys.exit('An open question has to be answered first: %s %s'%key(m))
+        if r.get('identity')!=identity(m):sys.exit('Another name, a permanent id or the meaning of a variation changed after the review: %s %s'%key(m))
         # Every mistake is approved on its own. None listed: the correct form only.
         have={x[0]:x for x in m.get('mistakes',[])};yes=set()
         for x in r.get('mistakes') or []:

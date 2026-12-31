@@ -1,5 +1,5 @@
 {
- "note": "One entry per approved motion. coach: who checked the movement and when. owner: the owner's approval and when. sha256: what tools/demo3d/embed.py --hashes prints; it covers the reviewed files, name, id, variation and muscles. mistakes: each one approved on its own with coach, owner and its own sha256.",
+ "note": "One entry per approved motion. coach: who checked the movement and when. owner: the owner's approval and when. sha256: what tools/demo3d/embed.py --hashes prints; it covers the reviewed files, name, id, variation and muscles. identity: the second value that --hashes prints; it covers every other name that leads to the exercise, the permanent ids behind them and the meaning of the variation. Both must fit. mistakes: each one approved on its own with coach, owner and its own sha256.",
  "approved": [
   {
    "name": "Deadlift",
@@ -10,6 +10,8 @@
    "owner": "2026-12-30 04:45 UTC: \"The owner has approved the corrected conventional deadlift.\"",
    "scope": "Correct form only. The four deadlift mistakes are not approved.",
    "sha256": "b48e977b6a4e15b6df60d15796fb817b8bb7f70202d2940e7b0bc6305ef215a1",
+   "identity": "8ea29d9aec09eaf8921b8c126015cef24348cd93f5f660eac7b0175c32235bc1",
+   "identityNote": "Added 2026-12-31. The content hash above is the one of the approval and has not changed; the names are the owner's own merge list of 2026-12-24 (D-037), which was in force when the Deadlift was approved.",
    "mistakes": []
   }
  ]

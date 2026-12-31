@@ -18,7 +18,7 @@ idx=(ROOT/'index.html').read_text(encoding='utf-8');cli=(ROOT/'client/app.html')
 chk('F1 index.html is up to date with tools/demo3d',not refused(lambda:E.main(['--check'])))
 OK=json.loads((TD/'approvals.json').read_text())['approved'];LIVE=[(r['name'],r['variation'],r['motion']) for r in OK]
 T3=lambda h:json.loads(h.split('D3T=')[1].split(';const D3P=')[0].split(';\n')[0])
-chk('F2 only the approved motions are in the apps: today the corrected Deadlift in correct form, no mistake',LIVE==[('Deadlift','','barbell-deadlift-tl1')] and all(T3(t)=={'Deadlift':{'id':'fedb:barbell-deadlift','v':{'':{'m':'barbell-deadlift-tl1','mu':next(m['muscles'] for m in C['motions'] if m['motion']=='barbell-deadlift-tl1')}}}} and 'D3N=1,' in t and 'window.TL_D3_REVIEW=' not in t for t in(idx,cli)))
+chk('F2 only the approved motions are in the apps: today the corrected Deadlift in correct form, no mistake',LIVE==[('Deadlift','','barbell-deadlift-tl1')] and all(T3(t)=={'Deadlift':{'id':'fedb:barbell-deadlift','al':['Barbell Deadlift','Conv Deadlift','Conventional Deadlift'],'v':{'':{'m':'barbell-deadlift-tl1','mu':next(m['muscles'] for m in C['motions'] if m['motion']=='barbell-deadlift-tl1')}}}} and 'D3N=1,' in t and 'window.TL_D3_REVIEW=' not in t for t in(idx,cli)))
 chk('F3 the client app reads the files one folder up',"'../media/demo3d/'" in cli)
 used={'player.js','LICENSES.txt'}|{f.relative_to(DIR).as_posix() for m in C['motions'] for f in E.files(m['motion'])[1]};have={f.relative_to(DIR).as_posix() for f in DIR.rglob('*') if f.is_file()}
 chk('F4 every file is used by a motion and every motion has its files',used==have,sorted(used^have))
@@ -26,10 +26,10 @@ lic=(DIR/'LICENSES.txt').read_text();chk('F5 the three licence texts are with th
 UP={'asset.ts':'','index.ts':'','paint.ts':'','skin.ts':''};SUM=json.loads((TD/'upstream/SHA256.json').read_text())
 chk('F6 the upstream player is the unmodified pinned copy',all(hashlib.sha256((TD/'upstream'/f).read_bytes()).hexdigest()==SUM[f] for f in UP))
 import copy
-m0=C['motions'][0];good={'name':m0['name'],'id':m0['id'],'variation':m0['variation'],'motion':m0['motion'],'coach':'Test coach','owner':'Test approval','sha256':E.seal(m0)}
+m0=C['motions'][0];good={'name':m0['name'],'id':m0['id'],'variation':m0['variation'],'motion':m0['motion'],'coach':'Test coach','owner':'Test approval','sha256':E.seal(m0),'identity':E.identity(m0)}
 tmp=Path(tempfile.mkdtemp());(tmp/'app.js').write_text((TD/'app.js').read_text());E.HERE,E.APP=tmp,tmp/'index.html';shutil.copy(ROOT/'index.html',tmp/'index.html')
 def appr(**k):(tmp/'approvals.json').write_text(json.dumps({'approved':[{**good,**k}]}));E.main([])
-bad={k:refused(lambda:appr(**v)) for k,v in {'no coach':{'coach':''},'no owner':{'owner':' '},'other files':{'sha256':'0'*64},'files only, the old kind of hash':{'sha256':E.digest(m0['motion'])},'other variation':{'variation':'paused'},'other motion':{'motion':'pendlay-row'},'other id':{'id':'fedb:pushups'}}.items()}
+bad={k:refused(lambda:appr(**v)) for k,v in {'no coach':{'coach':''},'no owner':{'owner':' '},'other files':{'sha256':'0'*64},'no identity':{'identity':''},'identity of another exercise':{'identity':E.identity(C['motions'][1])},'files only, the old kind of hash':{'sha256':E.digest(m0['motion'])},'other variation':{'variation':'paused'},'other motion':{'motion':'pendlay-row'},'other id':{'id':'fedb:pushups'}}.items()}
 chk('F7 an approval without coach, owner, exact files or exact exercise is refused',all(bad.values()),bad)
 x0=next(x for x in m0['mistakes'] if x[0]=='back');mk={'id':x0[0],'words':x0[1],'coach':'Test coach','owner':'Test approval','sha256':E.seal(m0,x0)}
 bm={k:refused(lambda:appr(mistakes=v)) for k,v in {'unknown':[{**mk,'id':'flare'}],'reworded':[{**mk,'words':'Back is round'}],'no coach':[{**mk,'coach':''}],'no owner':[{**mk,'owner':''}],'hash of the movement':[{**mk,'sha256':good['sha256']}],'twice':[mk,mk]}.items()}
@@ -39,8 +39,8 @@ appr();APPROVED=(tmp/'index.html').read_text(encoding='utf-8');chk('F8 a complet
 chk('F10 approving a movement does not approve its mistakes','mi' not in V0(APPROVED),V0(APPROVED))
 # the hash covers what is said about the files, not only the files
 was=copy.deepcopy(m0);mi=[mk]
-def moved(f):
-    f(m0);(tmp/'approvals.json').write_text(json.dumps({'approved':[{**good,**{k:m0[k] for k in('name','id','variation','motion')},'mistakes':mi}]}));r=refused(lambda:E.main([]));m0.clear();m0.update(copy.deepcopy(was));return r
+def moved(f,fit=1):
+    f(m0);(tmp/'approvals.json').write_text(json.dumps({'approved':[{**good,**{k:m0[k] for k in('name','id','variation','motion')},**({'identity':E.identity(m0)} if fit else {}),'mistakes':mi}]}));r=refused(lambda:E.main([]));m0.clear();m0.update(copy.deepcopy(was));return r
 bi=next(i for i,x in enumerate(m0['mistakes']) if x[0]=='back')
 mv={'muscle name':lambda m:m['muscles'][0].__setitem__(0,'Calves'),'muscle strength':lambda m:m['muscles'][0].__setitem__(1,.5),'exercise name':lambda m:m.update(name='Squat'),'exercise id':lambda m:m.update(id='fedb:barbell-deadlift'),'variation':lambda m:m.update(variation='paused'),'body region of a mistake':lambda m:m['mistakes'][bi].__setitem__(2,'knees'),'words of a mistake':lambda m:m['mistakes'][bi].__setitem__(1,'Rounded')}
 mr={k:moved(f) for k,f in mv.items()};snap0=C['snapshot'];h0=E.seal(m0);E.SEX='female'if E.SEX=='male'else'male'
@@ -48,6 +48,30 @@ try:sx=E.seal(m0)!=h0
 except(OSError,SystemExit):sx=True
 E.SEX=C['body'];C['snapshot']='other';sn=E.seal(m0)!=h0;C['snapshot']=snap0
 chk('F12 a change of name, id, variation, muscles, strength, body, folder, words or region takes the approval away',all(mr.values()) and sx and sn and E.seal(m0)==h0,[mr,sx,sn])
+# identity: who gets an approved motion. Every case changes the app's own tables or the list of confirmed names, not the approval
+DLM=next(m for m in C['motions'] if m['motion']=='barbell-deadlift-tl1');PDM=next(m for m in C['motions'] if (m['name'],m['variation'])==('Lat Pulldown','close'));DLA=next(r for r in OK if r['motion']=='barbell-deadlift-tl1')
+row=lambda m:{**{k:m[k] for k in('name','id','variation','motion')},'coach':'Test coach','owner':'Test approval','sha256':E.seal(m),'identity':E.identity(m)}
+chk('F13 the approval of the Deadlift has the content it was given for: same hash, same words, no mistake',DLA['sha256']=='b48e977b6a4e15b6df60d15796fb817b8bb7f70202d2940e7b0bc6305ef215a1'==E.seal(DLM) and DLA['owner'].startswith('2026-12-30 04:45 UTC') and DLA['identity']==E.identity(DLM) and DLA['mistakes']==[])
+AL0,ID0,HTML=copy.deepcopy(E.ALIAS),copy.deepcopy(E.IDS),(ROOT/'index.html').read_text(encoding='utf-8')
+def world(rows,html=(),alias=None,ids=None):
+    s=HTML
+    for a,b in html:assert s.count(a)>=1,a;s=s.replace(a,b,1)
+    (tmp/'index.html').write_text(s,encoding='utf-8');(tmp/'approvals.json').write_text(json.dumps({'approved':rows}));E.ALIAS.clear();E.ALIAS.update(copy.deepcopy(AL0));E._LAB.clear()
+    if alias:alias(E.ALIAS)
+    if ids:ids(E.IDS)
+    try:return refused(lambda:E.main([]))
+    finally:E.ALIAS.clear();E.ALIAS.update(copy.deepcopy(AL0));E.IDS.clear();E.IDS.update(copy.deepcopy(ID0));E._LAB.clear()
+R=[DLA,row(PDM)];chk('F14 nothing changed: both approvals hold',not world(R))
+ch={'a name added':dict(html=[("same:['Conv Deadlift'","same:['Trap Bar Deadlift','Conv Deadlift'")]),'a name removed':dict(html=[("'Conventional Deadlift',",'')]),'a variation name turned into the exercise':dict(html=[("same:['Conv Deadlift'","same:['Pause Deadlift','Conv Deadlift'"),("paused:['Pause Deadlift',","paused:[")]),
+ 'a confirmed name opened again':dict(alias=lambda a:a['open'].append('Conv Deadlift')),'permanent id of a name':dict(ids=lambda i:i['definitions'].update({'Conventional Deadlift':'fedb:trap-bar-deadlift'})),
+ 'a name moved into the variation':dict(html=[("close:['Lat Pulldown Close'","close:['V Bar Pulldown','Lat Pulldown Close'")]),'old id means another variation':dict(html=[("jv:{neutral:['close',","jv:{neutral:['wide',")]),'label of the variation':dict(html=[("lb:{close:'Close Grip'}","lb:{close:'Long bar'}")])}
+r={k:world(R,**v) for k,v in ch.items()};chk('F15 another name, a permanent id or a changed meaning of the variation takes the approval away',all(r.values()),r)
+r=[world([DLA],html=[("{to:'Squat',vars","{to:'Squat',vars:['tempo'],same:['Trap Bar Deadlift']},{to:'Squat',vars")]),world([DLA],alias=lambda a:a['confirmed'].append({'name':'Back Squat','to':'Squat','variation':'','owner':'Test'}))];chk('F16 a change that does not touch the exercise leaves its approval alone',r==[False,False],r)
+r=[world([DLA],alias=lambda a:a['confirmed'].append(x)) for x in({'name':'Trap Bar Deadlift','to':'Deadlift','variation':'','owner':'Test'},{'name':'Pause Squat','to':'Squat','variation':'','owner':'Test'})];chk('F17 a confirmed name that the table does not know, or knows with another meaning, is refused',r==[True,True],r)
+SQ=next(m for m in C['motions'] if (m['name'],m['variation'])==('Squat',''));world([row(SQ)]);a=T3((tmp/'index.html').read_text(encoding='utf-8'));E.ALIAS['confirmed'].append({'name':'Back Squat','to':'Squat','variation':'','owner':'Test'});o=row(SQ);E.ALIAS['confirmed'].pop()
+bk=lambda a:a['confirmed'].append({'name':'Back Squat','to':'Squat','variation':'','owner':'Test'});r=[a['Squat'].get('al'),world([row(SQ)],alias=bk),world([o],alias=bk),T3((tmp/'index.html').read_text(encoding='utf-8'))['Squat'].get('al')]
+chk('F18 names nobody confirmed get nothing; confirming one needs a new approval and then gives exactly that name',r==[None,True,False,['Back Squat']],r)
+E.HERE,E.APP=TD,ROOT/'index.html'
 shutil.rmtree(tmp)
 chk('F11 every candidate has two to four mistakes with words and a body region',all(2<=len(m['mistakes'])<=4 and len({x[0] for x in m['mistakes']})==len(m['mistakes']) for m in C['motions']))
 # ---- the corrected conventional deadlift, measured in the file from the side ----

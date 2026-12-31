@@ -1,8 +1,9 @@
 {
  "note": "passing checks expected per suite (written by run_all.py --write-expected)",
  "suites": {
-  "bulk3d160_test": 46,
-  "thumb3d160_test": 98,
+  "review3d160_test": 28,
+  "bulk3d160_test": 54,
+  "thumb3d160_test": 104,
   "thumbs146_test": 41,
   "consolidation144_test": 38,
   "onboarding150_test": 90,
@@ -74,8 +75,8 @@
   "workflow_test": 23,
   "nav141_test": 41,
   "libvar143_test": 58,
-  "demo3d160_test": 120,
+  "demo3d160_test": 126,
   "latgrip160_test": 30
  },
- "total": 3668
+ "total": 3716
 }

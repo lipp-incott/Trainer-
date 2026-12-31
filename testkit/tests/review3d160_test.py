@@ -1,0 +1,60 @@
+"""1.6.0 the owner's review page (tools/demo3d/review/): browse, watch, approve, reject, ask for a correction, resume; and apply.py, which takes the decisions over.
+Real figures (software WebGL), a pretend online store. Checks above all that nothing counts as approved that was not watched and approved."""
+import json,subprocess,sys,tempfile
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from p20_common import *
+import functools,http.server,threading
+chk=Checks();R=ROOT/'tools/demo3d/review';sys.path.insert(0,str(R));import apply as AP
+B=AP.B;E=AP.E;G=B.groups();read=lambda f:json.loads((E.HERE/f).read_text(encoding='utf-8'));A0,N0=read('approvals.json'),read('aliases.json')
+def doc(m,**k):
+    M=[x[0] for x in G[m][0]['mistakes']];return {'m':m,'h':B.stamp(G[m]),'at':1798693200000,'g':'ok','mi':{i:'ok' for i in M},'seen':{'g':1,'mi':{i:1 for i in M}},'names':[],'off':[],'ans':{},'th':{},'note':'',**k}
+def run(*d):
+    try:return AP.apply(list(d),A0,N0)
+    finally:E.ALIAS.clear();E.ALIAS.update(json.loads(json.dumps(N0)))
+key=lambda A:{(a['name'],a['variation']):a for a in A['approved']};K0=set(key(A0))
+A,N,o=run(doc('barbell-squat'));a=key(A)[('Squat','')];chk('A1 a watched and approved movement is taken over with its mistakes, pinned, the Deadlift untouched',set(key(A))==K0|{('Squat','')} and a['sha256']==E.seal(G['barbell-squat'][0]) and len(a['mistakes'])==len(G['barbell-squat'][0]['mistakes']) and key(A)[('Deadlift','')]==key(A0)[('Deadlift','')] and N==N0,o)
+bad={'nobody watched it':doc('barbell-squat',seen={}),'rejected':doc('barbell-squat',g='no'),'correction':doc('barbell-squat',g='fix'),'no decision':doc('barbell-squat',g=''),'an older state':doc('barbell-squat',h='0'*20),'taken out by the owner':doc('barbell-squat',off=['Squat|'])}
+r={k:set(key(run(d)[0]))==K0 for k,d in bad.items()};chk('A2 not watched, rejected, open, changed since or taken out: no approval',all(r.values()),r)
+M=G['barbell-squat'][0]['mistakes'];A,N,o=run(doc('barbell-squat',mi={M[0][0]:'ok',M[1][0]:'no',M[2][0]:'ok'},seen={'g':1,'mi':{M[0][0]:1,M[1][0]:1}}));chk('A3 correct and incorrect form are separate: only the watched and approved mistake',[x['id'] for x in key(A)[('Squat','')]['mistakes']]==[M[0][0]] and any('rejected' in x for x in o),o)
+r=[set(key(run(doc('machine-assisted-pull-up',ans=x))[0]))-K0 for x in({},{'Assisted Pull Up|':'Band'},{'Assisted Pull Up|':'Machine'})];chk('A4 Assisted Pull Up needs the answer "machine" first',r==[set(),set(),{('Assisted Pull Up','')}],r)
+nm=lambda n,t='Squat',v='':{'name':n,'to':t,'variation':v}
+A,N,o=run(doc('barbell-squat',names=[nm('Back Squat'),nm('Trap Bar Deadlift'),nm('Hb Squat')]),doc('pause-squat',names=[nm('Pause Squat','Squat','paused')]));c=[(x['name'],x['variation']) for x in N['confirmed']];chk('A5 confirmed names: only those the table proposes with this meaning',c==[('Back Squat',''),('Pause Squat','paused')],c)
+with tempfile.TemporaryDirectory() as t:
+    t=Path(t);W={f:(E.HERE/f).read_text(encoding='utf-8') for f in('approvals.json','aliases.json')}
+    H,AA=E.HERE,E.APP;(t/'approvals.json').write_text(AP.text(A));(t/'app.js').write_text((H/'app.js').read_text());(t/'index.html').write_text(AA.read_text(encoding='utf-8'),encoding='utf-8');E.HERE,E.APP=t,t/'index.html';E.ALIAS.clear();E.ALIAS.update(N)
+    try:E.main([]);e=''
+    except SystemExit as x:e=x.code
+    s=(t/'index.html').read_text(encoding='utf-8');T=json.loads(s.split('D3T=')[1].split(';\n')[0]);E.HERE,E.APP=H,AA;E.ALIAS.clear();E.ALIAS.update(json.loads(json.dumps(N0)))
+chk('A6 embed.py accepts the result, and the app gets exactly these',not e and T['Squat'].get('al')==['Back Squat'] and set(T['Squat']['v'])=={'','paused'} and set(T)=={'Deadlift','Squat'},[e,list(T)])
+A,N,o=run({**doc('barbell-deadlift-tl1',g='',names=[]),'mi':{'back':'ok'}});d=key(A)[('Deadlift','')];chk('A7 a mistake of the approved Deadlift can be added, its own approval stays word for word',[x['id'] for x in d['mistakes']]==['back'] and {**d,'mistakes':[]}==key(A0)[('Deadlift','')])
+chk('A8 trying it out wrote nothing',all((E.HERE/f).read_text(encoding='utf-8')==x for f,x in W.items()))
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*a):pass
+STORE="""(()=>{const K='cloud',g=()=>JSON.parse(localStorage.getItem(K)||'{}');window.claude={use:async n=>n!='db'||localStorage.nodb?null:{doc:p=>({set:async v=>{if(window.offline)throw{code:'unavailable'};const s=g();s[p]=JSON.parse(JSON.stringify(v));localStorage.setItem(K,JSON.stringify(s))}}),collection:c=>{const q={limit:()=>q,onSnapshot:f=>{setTimeout(()=>f({metadata:{fromCache:false},docs:Object.entries(g()).map(([k,v])=>({id:k.split('/')[1],data:()=>v}))}),50);return()=>{}}};return q}}}})()"""
+with tempfile.TemporaryDirectory() as t:
+    r=subprocess.run([sys.executable,str(R/'build.py'),t+'/o'],capture_output=True,text=True);D=json.loads(Path(t,'o/data.json').read_text());chk('B1 the page holds every movement, exercise and mistake',r.returncode==0 and len(D['list'])==210 and sum(len(x['rows']) for x in D['list'])==246 and sum(len(x['mi']) for x in D['list'])==609 and all(p.stat().st_size<8e6 for p in Path(t,'o/packs').iterdir()),r.stdout+r.stderr[-300:])
+    r=subprocess.run([sys.executable,str(R/'build.py'),str(ROOT/'x')],capture_output=True,text=True);chk('B2 it is never built into the repository',r.returncode!=0 and not (ROOT/'x').exists())
+    srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=t+'/o'));threading.Thread(target=srv.serve_forever,daemon=True).start();u='http://127.0.0.1:%d/'%srv.server_address[1]
+    with sync_playwright() as p:
+        b=p.chromium.launch(args=['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']);ctx=b.new_context(viewport={'width':390,'height':780},has_touch=True);ctx.add_init_script(STORE);pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));ev=pg.evaluate;w=pg.wait_for_timeout;L=pg.locator
+        on=lambda:pg.wait_for_function("()=>document.querySelector('#v canvas')&&!document.getElementById('ld').textContent",timeout=30000);cloud=lambda:json.loads(ev("()=>localStorage.getItem('cloud')||'{}'"));pt=lambda:L('#pt').inner_text()
+        pg.goto(u);on();m1=D['list'][0]['m'];n1=len(D['list'][0]['mi']);chk('C1 it starts with the first open movement, nothing decided',pt().startswith('0 of 210') and L('#fc [data-q=ok]').is_enabled() and cloud()=={},pt())
+        L('#sp').click();L('.tabs [data-f="1"]').click();chk('C2 a mistake cannot be judged before it was watched',L('#bd .row .q').count()==3*n1 and L('#bd .row .q:enabled').count()==0 and L('#fc [data-act=allmi]').is_disabled())
+        pg.wait_for_function("()=>!document.querySelector('#bd .row .q:disabled')",timeout=60000);chk('C3 incorrect form plays every mistake once by itself, then all can be approved together',L('#fc [data-act=allmi]').inner_text()=='Approve all %d mistakes'%n1);L('#fc [data-act=allmi]').click();w(200)
+        c=cloud()['reviews/'+m1];chk('C4 approving the mistakes does not approve the correct form',c['g']=='' and set(c['mi'].values())=={'ok'} and pt().startswith('0 of 210'),c)
+        L('.tabs [data-f="0"]').click();L('#fc [data-q=ok]').click();on();chk('C5 both done: counted, saved, next movement',pt().startswith('1 of 210') and cloud()['reviews/'+m1]['g']=='ok' and ' / 210' in L('#fc').inner_text() and L('#fc .nav span').inner_text()=='2 / 210',[pt()])
+        L('#fc [data-q=fix]').click();L('#nt').fill('Knees <b>out</b>');w(900);m2=D['list'][1]['m'];chk('C6 a correction with a note',cloud()['reviews/'+m2]['g']=='fix' and cloud()['reviews/'+m2]['note']=='Knees <b>out</b>');L('#fc [data-act=next]').click();on();L('#fc [data-q=no]').click();on();chk('C7 a rejection goes on to the next',cloud()['reviews/'+D['list'][2]['m']]['g']=='no' and pt().startswith('3 of 210'),pt())
+        pg.goto(u);on();chk('C8 opened again: it continues at the first open movement',L('#fc .nav span').inner_text()=='4 / 210' and pt().startswith('3 of 210'),L('#fc .nav span').inner_text())
+        pg.wait_for_function("()=>JSON.parse(localStorage.cloud)['reviews/%s']?.seen.g"%D['list'][3]['m'],timeout=60000);L('#t1').click();w(300);chk('C9 list: only the watched movement can be ticked',L('#ll input:enabled').count()==1 and L('#ll .li').count()==207,[L('#ll input:enabled').count(),L('#ll .li').count()])
+        L('#fc [data-act=tick]').click();L('#fc [data-act=batch]').click();w(200);c=cloud();chk('C10 batch approval takes the watched form only, no mistake nobody watched',c['reviews/'+D['list'][3]['m']]['g']=='ok' and not c['reviews/'+D['list'][3]['m']]['mi'] and sum(x['g']=='ok' for x in c.values())==2,c.keys())
+        L('#q').fill('deadlift');w(200);n=L('#ll .li').count();L('#q').fill('');L('[data-k=doubt]').click();w(200);chk('C11 search and the list of doubtful ones',4<=n<30 and L('#ll .li').count()==8,[n,L('#ll .li').count()])
+        L('#t2').click();w(600);n=L('#pg button').count();L('#pg button').nth(1).click();L('[data-act=okpics]').click();w(200);q=[x for d in cloud().values() for x in d['th'].values()];chk('C12 pictures: 12 on a page, the marked one is to be made again',n==12 and q.count('ok')==11 and q.count('fix')==1 and '72' in L('#pf').inner_text(),[n,q])
+        i=next(i for i,d in enumerate(D['list']) if d['m']=='machine-assisted-pull-up');ev("m=>localStorage.setItem('rv_at',JSON.stringify(m))",'machine-assisted-pull-up');pg.goto(u);on();x=L('#fc [data-q=ok]').is_disabled();L('[data-act=ans]').first.click();chk('C13 Assisted Pull Up asks machine or band before it can be approved',x and L('#fc [data-q=ok]').is_enabled())
+        ev("()=>{window.offline=1}");L('#fc [data-q=ok]').click();w(200);s=L('#sv').inner_text();ev("()=>{window.offline=0}");w(7500);chk('C14 no connection: the decision stays on the device and is sent later',s=='Saving…' and cloud()['reviews/machine-assisted-pull-up']['g']=='ok' and L('#sv').inner_text()=='Saved',s)
+        docs=list(cloud().values());A,N,o=run(*docs);chk('C15 what the page saved goes through apply.py: exactly the approved ones',{a['motion'] for a in A['approved']}=={m1,D['list'][3]['m'],'machine-assisted-pull-up','barbell-deadlift-tl1'},[{a['motion'] for a in A['approved']},o])
+        ev("()=>{const k='rv_'+%s,r=JSON.parse(localStorage[k]);r.h='old';r.at++;localStorage[k]=JSON.stringify(r);const s=JSON.parse(localStorage.cloud);s['reviews/'+r.m]=r;localStorage.cloud=JSON.stringify(s)}"%json.dumps(m1));pg.goto(u);on();chk('C16 a movement that changed after the decision is open again',pt().startswith('2 of 210'),pt())
+        g=[ev("()=>document.documentElement.scrollWidth-innerWidth")];pg.set_viewport_size({'width':320,'height':568});w(200);g.append(ev("()=>document.documentElement.scrollWidth-innerWidth"));chk('C17 nothing is cut off at 390 and 320 px',g==[0,0],g)
+        for _ in range(14):ev("()=>document.querySelector('[data-act=next]').click()");on()
+        chk('C18 many movements in a row: one figure, one canvas',L('#v canvas').count()==1 and not errs,errs);b.close()
+sys.exit(chk.done())

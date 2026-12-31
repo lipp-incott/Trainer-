@@ -15,7 +15,7 @@ for f in('index.html','client/app.html'):
     s=(ROOT/f).read_text(encoding='utf-8');fn=lambda n:next(l for l in s.split('\n') if l.startswith('function '+n+'('))
     pops=[l[:24] for l in s.split('\n') if re.search(r'\bSH\.(pop|shift|splice)\(|\bSH\.length=[^=]',l)]
     raw=re.findall(r"querySelector(?:All)?\('\.(?:bd|sh)'\)[^;]{0,60}\.remove\(\)|body\.(?:innerHTML|textContent)=|body\.replaceChildren",s)
-    chk('S1 %s: sheets are taken off the stack only in shClose and shDrop, both through shOff'%f,sorted(pops)==['function shClose(){const','function shDrop(){if(SH.'] and all('shOff(b)' in fn(n) for n in('shClose','shDrop')) and raw==[],[pops,raw])
+    chk('S1 %s: sheets are taken off the stack only in shClose, shDrop and the pagehide of the demonstration, all through shOff'%f,sorted(pops)==['function shClose(){const','function shDrop(){if(SH.','window.addEventListener('] and "SH.splice(i,1);shOff(b);d3Free();b.remove()" in s and all('shOff(b)' in fn(n) for n in('shClose','shDrop')) and raw==[],[pops,raw])
     chk('S2 %s: changing page and assigning a program use shDrop'%f,'shDrop()' in fn('go') and any('shDrop();R();toast(name' in l for l in s.split('\n')))
 class Touch:
     def __init__(s,b):s.b=b
@@ -104,10 +104,22 @@ def app(b,base,kind):
     HOLD="()=>{window._m=D3.demo;window._gl=_m.inner.renderer.getContext()}"
     GONE="async()=>{await new Promise(r=>setTimeout(r,350));const f=_m.inner.renderer.info.render.frame;await new Promise(r=>setTimeout(r,250));return[_gl.isContextLost(),_m.inner.renderer.info.memory.geometries,_m.inner.renderer.info.memory.textures,_m.inner.renderer.info.render.frame===f,D3===null,SH.length,document.querySelectorAll('.bd').length,document.body.classList.contains('shw'),document.body.classList.contains('lk')]}"
     OK=[True,0,0,True,True,0,0,False,False]
-    ways={'assigning a program (pgPut)':"()=>pgPut(OWN().id,'P',db.tpl[0].days,'tp1',null,1)",'assigning through the question':"()=>{pgPut(OWN().id,'Q',db.tpl[0].days,'tp1',null);[...document.querySelectorAll('.dlgb button')].at(-1).click()}",'another page (go)':"()=>go('prg')",'closing all sheets':"()=>{while(SH.length)shClose()}",'Escape':"()=>{while(SH.length)goBack()}",'leaving the app':"()=>{dispatchEvent(new Event('pagehide'));while(SH.length)shClose()}"}
+    ways={'assigning a program (pgPut)':"()=>pgPut(OWN().id,'P',db.tpl[0].days,'tp1',null,1)",'assigning through the question':"()=>{pgPut(OWN().id,'Q',db.tpl[0].days,'tp1',null);[...document.querySelectorAll('.dlgb button')].at(-1).click()}",'another page (go)':"()=>go('prg')",'closing all sheets':"()=>{while(SH.length)shClose()}",'Escape':"()=>{while(SH.length)goBack()}",'leaving the app':"()=>{dispatchEvent(new Event('pagehide'));if(D3||SH.length!=1)throw Error('left open');shClose()}"}
     for w,f in ways.items():
         ev("()=>{go('lib');libS('Deadlift');d3Open('Deadlift','')}");shown();ev(HOLD);ev(f);r=ev(GONE);chk(T('H1 '+w+': figure, graphics memory and drawing are gone, the page is usable'),r==OK,r)
     ev("()=>{delete OWN().prg;OWN().pgh=[]}")
+    # leaving the page with sheets above, below and on both sides of the figure; the figure running or still loading; coming back afterwards
+    ev("()=>{window._mm=window.matchMedia}");L=[]
+    for below in(0,1,2):
+        for above in(0,1,2):
+            ev("([a,b])=>{go('lib');for(let i=0;i<b;i++)sheet('Below '+i,()=>'<p>below</p>');d3Open('Deadlift','')}",[above,below]);shown();ev(HOLD)
+            ev("a=>{for(let i=0;i<a;i++){sheet('Above '+i,()=>'<p>above</p>');SH.at(-1).free=()=>{window._up=(window._up||0)+1}}window._up=0;dispatchEvent(new Event('pagehide'))}",above);r=ev(GONE)
+            if r[:5]!=[True,0,0,True,True] or r[5:]!=[above+below,above+below,above+below>0,above+below>0] or ev("()=>_up") or ev("()=>SH.map(b=>b.querySelector('.hd2 b').textContent)")!=[*['Below %d'%i for i in range(below)],*['Above %d'%i for i in range(above)]]:L.append([below,above,r])
+            ev("()=>dispatchEvent(new Event('pageshow'))");d=ev("()=>{d3Open('Deadlift','');return SH.length}");s=shown();ev("()=>{while(SH.length)shClose()}");wait(330)
+            if s!=DL or d!=above+below+1 or ev("()=>[SH.length,!!D3,document.querySelectorAll('.bd').length]")!=[0,False,0]:L.append(['return',below,above,s,d])
+    chk(T('H1b leaving the page with 0 to 2 sheets above and below: only the figure goes, its memory is free, the other sheets stay in order, and it opens again after the return'),not L,L)
+    r=ev("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));go('lib');d3Open('Deadlift','');const d=D3;sheet('Above',()=>'<p>x</p>');dispatchEvent(new Event('pagehide'));await W(2500);const o=[D3===null,d.demo===null,d.st!='on',SH.length];dispatchEvent(new Event('pagehide'));o.push(SH.length);shClose();return o}""");chk(T('H1c leaving while it still loads under another sheet: it never starts; a second pagehide changes nothing'),r==[True,True,True,1,1],r);wait(330)
+    r=ev("async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));go('lib');d3Open('Deadlift','');for(let j=0;j<600&&D3.st=='load';j++)await W(20);sheet('Above',()=>'');shDrop();const o=[D3===null,SH.length];libS('Deadlift');d3Open('Deadlift','');for(let j=0;j<600&&D3.st=='load';j++)await W(20);sheet('Above',()=>'');const u=D3;shClose();o.push(D3===u,SH.length);shClose();o.push(D3===null,SH.length);shClose();return o}");chk(T('H1d a sheet above the figure: closing it keeps the figure, closing all frees it'),r==[True,0,True,2,True,1],r);wait(330)
     r=ev("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));go('lib');d3Open('Deadlift','');const d=D3;pgPut(OWN().id,'P',[{id:'d',name:'Day 1',ex:[]}],'',null,1);await W(2500);const out=[D3===null,d.demo===null,d.st];delete OWN().prg;OWN().pgh=[];return out}""");chk(T('H2 assigning a program while the figure still loads: it never starts'),r[:2]==[True,True] and r[2]!='on',r)
     ev("()=>{go('lib');LQ='deadlift';R()}");wait(200);r=ev("()=>{const b=document.querySelector('#ll .d3i');b.click();b.click();return[SH.length,document.querySelectorAll('.d3').length]}");shown();chk(T('H3 a double tap opens one player'),r==[1,1],r);shut()
     r=ev("""()=>{const n=[];const a={free:()=>n.push('a')},x=document.createElement('div');sheet('A',()=>'');SH.at(-1).free=()=>n.push('A');sheet('B',()=>'');SH.at(-1).free=()=>{n.push('B');throw new Error('x')};shDrop();n.push(SH.length);sheet('C',()=>'');SH.at(-1).free=()=>n.push('C');shClose();shClose();n.push(SH.length);return n}""");chk(T('H4 cleanup runs once for each sheet, also when one fails'),r==['B','A',0,'C',0],r);wait(330)
@@ -129,5 +141,8 @@ def app(b,base,kind):
     chk(T('Z2 no page error'),errs==[],errs);ctx.close()
 srv,base=serve()
 with sync_playwright() as p:
-    b=p.chromium.launch(args=GL);app(b,base,'coach');app(b,base,'coached');b.close()
+    b=p.chromium.launch(args=GL);only=__import__('os').environ.get('TL_APP')
+    if only in(None,'coach'):app(b,base,'coach')
+    if only in(None,'client'):app(b,base,'coached')
+    b.close()
 sys.exit(chk.done())

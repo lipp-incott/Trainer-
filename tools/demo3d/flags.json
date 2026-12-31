@@ -1,0 +1,15 @@
+{
+ "note": "Shown to the owner in the review page. doubt: what Claude's own form check found (not a coach). ask: a question that has to be answered before the exercise can be approved; the answer goes into the approval. Neither approves or rejects anything.",
+ "doubt": {
+  "deficit-deadlift": "The knees come forward again on the way up and the bar goes around them, about 10 cm. The first conventional deadlift had the same fault.",
+  "sumo-deadlift": "The bar travels about 11 cm forward and back around the knees, and the forearms touch the thighs at the start.",
+  "reverse-crunch": "In the correct form the hips hardly leave the floor. The mistake looks more like the real exercise.",
+  "calf-press": "The knees bend about 50 degrees while the calves press.",
+  "machine-preacher-curl": "The figure hangs over the front edge of the seat and leans far forward.",
+  "wall-sit": "Only the upper back touches the wall. The hips and lower back stay away from it."
+ },
+ "doubtMistake": {"hollow-body-hold": {"tempo": "This is a hold, so there are no reps to rush."}},
+ "ask": {
+  "Assisted Pull Up|": {"question": "Is your Assisted Pull Up the machine with the knee pad, or a band?", "why": "Your picture shows the machine, and so does this animation. The library's how-to text describes a band. Band Assisted Pull-Up is a separate exercise with its own animation.", "answers": ["Machine", "Band"], "needs": "Machine"}
+ }
+}

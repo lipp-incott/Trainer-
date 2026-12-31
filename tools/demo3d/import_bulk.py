@@ -8,20 +8,12 @@ Each motion is checked: pinned commit, file, body, number of muscles, and every 
 import hashlib,json,re,struct,subprocess,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];sys.path.insert(0,str(HERE))
-from embed import ids
+from embed import exkey,ids,xc
 read=lambda p:json.loads(Path(p).read_text(encoding='utf-8'))
-def exkey(n):
-    """The same as exKey in index.html. tests/bulk3d160_test.py compares both."""
-    n=re.sub(r'\s+',' ',re.sub(r'[-_/.,]+',' ',re.sub(r'[^\x20-\x7e]','',n or '').lower())).strip()
-    for a,b in((r'\bdb\b','dumbbell'),(r'\bkb\b','kettlebell'),(r'\bbb\b','barbell'),(r'\brdl\b','romanian deadlift'),(r'\b(pull|push|chin|sit)ups?\b',r'\1 up'),(r'^ssb$','ssb squat'),
-      (r'(squat|lunge|jump|curl|raise|row|fly|pull|up|hyper|dip|shell|extension|kickback|deadlift|hold|carry|walk|pushdown)s$',r'\1'),(r'(crunch|press)es$',r'\1')):n=re.sub(a,b,n)
-    return n
 def same():
-    """Names the owner confirmed as the same exercise or as a variation of it (XC in index.html)."""
-    s=(ROOT/'index.html').read_text(encoding='utf-8');s=s[s.index('\nconst XC=[')+10:];s=re.sub(r'/\*.*?\*/','',s[:s.index('}];')+2],flags=re.S)
-    s=re.sub(r"'((?:[^'\\]|\\.)*)'",lambda m:json.dumps(m[1]),s) if '"' not in s else re.sub(r"\"[^\"]*\"|'[^']*'",lambda m:m[0] if m[0][0]=='"' else json.dumps(m[0][1:-1]),s)
-    s=re.sub(r'([{,]\s*)([A-Za-z]\w*):',r'\1"\2":',s);T={}
-    for r in json.loads(s):
+    """All names of the consolidation table (XC in index.html), confirmed or not: for finding a match, never for showing one. What shows is embed.reach()."""
+    T={}
+    for r in xc():
         for n in r.get('same',[]):T[exkey(n)]=(exkey(r['to']),'')
         for v,L in r.get('vr',{}).items():
             for n in L:T[exkey(n)]=(exkey(r['to']),v)
