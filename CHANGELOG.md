@@ -16,6 +16,7 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 - Corrected after the owner's review (D-053): knees and toes further out in 12 squats, a straight bar path in the Deficit and Sumo Deadlift, posture of the Machine Preacher Curl and the Wall Sit, a much clearer "Back rounds" in the Deadlift. Assisted Pull Up shows the band.
 - Reverse Crunch and Calf Press On The Leg Press Machine are no longer offered for new workouts (owner's request). Workouts that contain them keep them, with their history.
 - Includes the set-logging hotfix 1.5.1.
+- Safeguard (D-054, found by ChatGPT): an earlier approval can no longer cover a later, different change of the same movement.
 - 82 new thumbnails in Light Charcoal, made from the 3D models, for exercises that had none; 34 more library names show the approved picture of the same movement. Existing pictures stay.
 - Exercises, variations, history, thumbnails and the Recovery Heat Map are unchanged. No SQL.
 - Lat Pulldown: Neutral grip and Close grip are now one variation, Close Grip (D-046). Saved workouts are not rewritten; history, records and trends of both are shown together, so a few personal records can look different. Lat Pulldown Machine keeps both.

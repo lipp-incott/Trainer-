@@ -40,6 +40,49 @@ ck=read('review/checked.json');A,o=AP.checked(ck,A0);A,o3=AP.checked(ck['more'][
 m0,m1_=list(ck['movements'])[:2];A,o=AP.checked({**ck,'movements':{m0:'0'*20,m1_:ck['movements'][m1_],'no-such-movement':'x'}},A0);f0=E.FLAGS['doubt'];E.FLAGS['doubt']={m1_:'x'};B_,o2=AP.checked({**ck,'movements':{m1_:ck['movements'][m1_]}},A0);E.FLAGS['doubt']=f0;chk('A13 a movement that changed since, is unknown or doubtful is left out of it',{x['motion'] for x in A['approved']}=={m1_,'barbell-deadlift-tl1'} and len(o)==2 and set(key(B_))==K0 and 'doubtful' in o2[0],[o,o2])
 n1={'name|Curl':'Yes','name|Trap Bar Deadlift':'Yes'};mc=next(x for x in G if any(E.key(y)==('Bicep Curl','') for y in G[x]));A,N,o=run(doc(mc,g='',mi={},ans=n1));A,N2,o=run(doc(mc,g='',mi={},ans={'name|Curl':'No'}));chk('A14 "Yes" to a single name confirms that name only, "No" and names the table does not know nothing',[(x['name'],x['to']) for x in N['confirmed']]==[('Curl','Bicep Curl')] and N2['confirmed']==[] and set(key(A))==K0,[N['confirmed'],N2['confirmed']])
 L_=E.FLAGS['look'] or {'barbell-deadlift-tl1':'New.','barbell-squat':'New.','wall-sit':'New.'};chk('A11 the short list names known movements, each with a reason, a question or a doubt',all(m in G and (t or m in E.FLAGS['doubt']) for m,t in L_.items()) and all(i in {x[0] for x in G[m][0]['mistakes']} for m,d in E.FLAGS['doubtMistake'].items() for i in d))
+# A15: ChatGPT's finding of 2026-12-31. A decision on the state before a planned change must not cover a later, different change.
+import shutil,copy
+def was_carry(q): # the function as it was at c535a76
+    c=B.CARRY.get(q.get('m'))
+    if not c or q.get('h')!=c['from']:return q
+    q=json.loads(json.dumps(q));q['h']=B.stamp(B.groups()[q['m']])
+    for i in c['again']:(q.get('mi') or {}).pop(i,None);((q.get('seen') or {}).get('mi') or {}).pop(i,None)
+    return q
+m='cable-rope-face-pulls';row=G[m][0];ent=B.CARRY[m];one=doc(m,h=ent['from'],mi={x[0]:'ok' for x in row['mistakes']});D0=E.DIR;FF=('Face Pull','')
+def got():
+    out=[]
+    for f in(B.carry,was_carry):
+        b=B.carry;B.carry=f
+        try:out.append(FF in key(run(one)[0]))
+        finally:B.carry=b
+    return out # [now, before the fix]
+def flip(p,k=None): # one byte of a file, in the array k of a clip
+    d=bytearray(p.read_bytes());n=int.from_bytes(d[4:8],'little')
+    i=len(d)-1 if k is None else n+json.loads(bytes(d[8:n]))['layout'][k][0]+40
+    d[i]^=1;p.write_bytes(bytes(d))
+others=[x[0] for x in row['mistakes'] if x[0] not in ent['again']]
+def meta(k,v):
+    b=copy.deepcopy(row);row[k]=v
+    try:return got()
+    finally:row.clear();row.update(b)
+X=json.loads(json.dumps(row));low=next(i for i,x in enumerate(X['mistakes']) if x[0]==others[0]);W1=json.loads(json.dumps(X['mistakes']));W1[low][1]+=' again';W2=json.loads(json.dumps(X['mistakes']));W2[low][2]='head' if W2[low][2]!='head' else 'back'
+case={'muscle shares':meta('muscles',[[a,b*.5] for a,b in X['muscles']]),'words of a mistake':meta('mistakes',W1),'marked region of a mistake':meta('mistakes',W2),'a mistake taken out':meta('mistakes',[x for x in X['mistakes'] if x[0]!=others[0]]),'other names':meta('also',['Some Other Pull'])}
+lab=E.identity;E.identity=lambda x:'0'*64 if x is row else lab(x);case['meaning of the variation or a permanent id']=got();E.identity=lab
+clip='clips/%s-male.bin'%m
+with tempfile.TemporaryDirectory() as t:
+    for q in {f for z in(m,'barbell-deadlift-tl1') for f in E.files(z)[1]}|{f.with_suffix('.json') for f in E.files(m)[1] if f.parent.name=='rigs'}:o=Path(t,q.relative_to(D0));o.parent.mkdir(parents=True,exist_ok=True);shutil.copy(q,o)
+    eq=[f.relative_to(D0).as_posix() for f in E.files(m)[1] if f.parent.name=='equipment' and f.suffix=='.bin'][0];E.DIR=Path(t);same=got()
+    for w,p,k in(('correct form',clip,'good'),('another incorrect form',clip,others[0]),('the new incorrect form changed once more',clip,ent['again'][0]),('the equipment',eq,None)):
+        z=Path(t,p);b=z.read_bytes();flip(z,k);case[w]=got();z.write_bytes(b)
+    back=got();E.DIR=D0
+chk('A15 a decision on the earlier state counts for the recorded replacement',same==back==[True,True],[same,back])
+for w,x in case.items():chk('A16 changed afterwards: %s. The earlier decision approves nothing (before the fix it did)'%w,x==[False,True],x)
+sv=dict(ent);bad={}
+for w,z in(('no replacement recorded',{'to':None}),('no proof of the rest',{'kept':None}),('another replacement',{'to':'0'*20}),('the rest differs',{'kept':'0'*64}),('the new mistake left off the list',{'again':[others[0]]}),('nothing listed as new',{'again':[]}),('another earlier state',{'from':'0'*20})):
+    ent.update(z);bad[w]=got()[0];ent.clear();ent.update(sv)
+chk('A17 an incomplete or wrong entry carries nothing',not any(bad.values()) and got()[0],bad)
+chk('A18 all 32 entries hold: each movement is the recorded replacement and everything outside the new mistakes has the recorded hash',len(C)==32 and all(B.carried(q) for q in C) and all(set(c)=={'from','to','again','kept'} and c['from']!=c['to'] for c in C.values()),[q for q in C if not B.carried(q)])
+k=key(run(one)[0])[FF];chk('A19 what is carried is the correct form and the unchanged mistakes, pinned to the replacement; the new mistake stays open',{x['id'] for x in k['mistakes']}==set(others) and k['sha256']==E.seal(row))
 chk('A8 trying it out wrote nothing',all((E.HERE/f).read_text(encoding='utf-8')==x for f,x in W.items()))
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
@@ -76,7 +119,7 @@ with tempfile.TemporaryDirectory() as t:
         m='barbell-deadlift-tl1';F=json.loads(FULL);F['list'].sort(key=lambda x:x['m']!=m);[y.update(doneMi=[]) for x in F['list'] for y in x['rows']];Path(t,'o/data.json').write_text(json.dumps(F));ev("()=>{localStorage.clear()}");ev("d=>localStorage.setItem('cloud',JSON.stringify({['reviews/'+d.m]:d}))",doc(m,h=C[m]['from']));pg.goto(u);on();n=len(L_)
         chk('D1 the short list starts with the new mistake, only that one is open',pt().startswith('Short list: 0 of %d done'%n) and L('.tabs [data-f="1"]').get_attribute('aria-selected')=='true' and ev("()=>[...document.querySelectorAll('#bd .q.ok')].length")==len(G[m][0]['mistakes'])-1,pt())
         pg.wait_for_function("()=>!document.querySelector('#bd .row .q:disabled')",timeout=60000);L('#fc [data-act=allmi]').click();on();c=cloud()['reviews/'+m];chk('D2 decided: next on the short list, the earlier decisions are kept',pt().startswith('Short list: 1 of %d done'%n) and c['h']==B.stamp(G[m]) and c['g']=='ok' and set(c['mi'].values())=={'ok'} and len(c['mi'])==len(G[m][0]['mistakes']) and L('#nm').inner_text()=='Squat',[pt(),L('#nm').inner_text()])
-        L('#t1').click();w(300);chk('D3 the list opens with the short list',L('#ll .li').count()==n-1,L('#ll .li').count());ctx.close()
+        L('#t1').click();w(300);chk('D3 the list opens with the short list',L('#ll .li').count()==n-1,L('#ll .li').count());z=ev("m=>{const d=BY[m],r={h:d.was.from,mi:{}};return[old(r,d).h===d.h,old(r,{...d,h:'other'}).h===d.was.from]}",m);chk('D4 the page keeps an earlier decision only for the recorded replacement',z==[True,True],z);ctx.close()
         # the short page: only what is still open
         Path(t,'s.json').write_text(json.dumps({'title':'Still to check','movements':['wall-sit',m],'questions':{'machine-leg-press':{'k':'name|My Press','question':'Do you mean this movement?','why':'','answers':['Yes','No']}}}));r=subprocess.run([sys.executable,str(R/'build.py'),t+'/s','--small',t+'/s.json'],capture_output=True,text=True);S_=json.loads(Path(t,'s/data.json').read_text());[y.update(done=y['n']=='Deadlift',doneMi=[]) for x in S_['list'] for y in x['rows']];Path(t,'s/data.json').write_text(json.dumps(S_))
         chk('E1 the short page holds only what it was given, with the same stamps',r.returncode==0 and S_['small']==1 and [x['m'] for x in S_['list']]==['wall-sit',m,'machine-leg-press'] and all(x['h']==B.stamp(G[x['m']]) for x in S_['list']) and 'Still to check' in Path(t,'s/index.html').read_text(encoding='utf-8'),r.stderr[-300:])

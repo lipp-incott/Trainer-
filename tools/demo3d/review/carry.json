@@ -1,199 +1,263 @@
 {
- "note": "Movements whose file changed after the owner's review began. from: the state the decisions were made on. again: the mistakes that are new and have to be judged again. Everything else in the file is byte for byte the same (checked by motions/shoulders.py, motions/pulls.py and review3d160_test), so the other decisions keep their value.",
+ "note": "Movements whose file changed after the owner's review began. What the fields mean and how an entry is recorded: carry.py. Do not write to or kept by hand.",
  "movements": {
   "barbell-shrug": {
    "from": "83dad82f41cb617305e2",
    "again": [
     "half",
     "roll"
-   ]
+   ],
+   "to": "ca26d564adaeab3f859e",
+   "kept": "448c03a2bdc74be24ec060281954464c2c9d560bda2ca70b88bb9012d28a8c33"
   },
   "barbell-upright-row": {
    "from": "e13cb0cd5a8d73572cf2",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "9d9269a5f122250f8a1c",
+   "kept": "53296e16fa9346399c9a4185434456c2d469d37a94ec11dc00975ffc723cdcdc"
   },
   "battle-ropes": {
    "from": "fdec58a8162fbc8bcc56",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "e52a4f92fcb11f23b94d",
+   "kept": "1995a18c7694b2a72daa120348b0f610a1c5fe55b1108f64431e647fa8449332"
   },
   "cable-chest-press": {
    "from": "1fc8a06a645875c2fe90",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "7dfb35e98a6868fa6153",
+   "kept": "5947c274d44957ff8ab2364ac80317489ded4a8cf0b8583c04b2fd75e16c7ca7"
   },
   "cable-crossover-rear-delt-fly": {
    "from": "bf248a94e91457141a6b",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "74459159b7bd94242c03",
+   "kept": "c9e12cb186fe7c2236443979505e9da790e24091ad65dca0d13809d63425207a"
   },
   "cable-rope-face-pulls": {
    "from": "c921264d467e05fa59d9",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "ec4467468b51f6e37a4b",
+   "kept": "dc4dc8e448a17c0c6a575fc1ca96fd1145b7d3c402effa40b0709273647acc5f"
   },
   "cable-seated-single-arm-row": {
    "from": "13db35e4f1a5b06a50b4",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "7e5c6b2ee95fc239da83",
+   "kept": "58c4e4823c6f5186106eeffc0c90bc5bb2e20f244ff22a839ca9a789eef8f1f4"
   },
   "cable-upright-row": {
    "from": "b3d94ecfccee8d7126a6",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "672f4824285a6cb99242",
+   "kept": "fa2cf401cce4513991e7ffb3054c8619e88c9c58b5b1c9206cb63dd39be3bb04"
   },
   "captains-chair-knee-raise": {
    "from": "93a2f7bf34783c7c9d29",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "1abe4ccff4bc8cac2fd0",
+   "kept": "70495991661b617db266218cc02deee6d9c12a88e38fe93bb53d70d4148233c6"
   },
   "dumbbell-farmer-carry": {
    "from": "ea08bccf249bef41f481",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "271c130192f95be14501",
+   "kept": "6f51fd10dce7c486e9de57b17a8f7b789ba4d9d144a3a46995e1dc5751d4962c"
   },
   "dumbbell-incline-row-elbows-in": {
    "from": "e2cc04d32f0036179c72",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "9b39ba1c7892dcd927fc",
+   "kept": "b75bfb2298101fe7f81c592c63f37989c2e43b9cfe0356902223566c9707f3d3"
   },
   "dumbbell-laying-reverse-fly": {
    "from": "4fa64600af77070271e2",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "57dd2a722149f747b37e",
+   "kept": "fcd4396f65c0a76ef23e8cd743bc175d4f938e5ab502e8c05798d9bdd15c3a52"
   },
   "dumbbell-shrug": {
    "from": "81673588858023f346b8",
    "again": [
     "half",
     "roll"
-   ]
+   ],
+   "to": "9372d094dfe4cd946ea0",
+   "kept": "3d9fb47afe6a0caa93fd4dfb04a1c1b601eac8af5a0500360a18df305c82c5a1"
   },
   "dumbbell-suitcase-carry": {
    "from": "13a7dea6473403226281",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "c6647672c935523b534d",
+   "kept": "b89e3be38c9394494fca56476d9d5dc0be97e3f30c63db20cd02a375b734a3b3"
   },
   "elliptical": {
    "from": "35d1567c367264b76802",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "cb793e8124ced5584f98",
+   "kept": "28b924220479d01cb1de052b863026d073a23d150fb16af5b8f676e8c4bc59fe"
   },
   "hammer-strength-single-arm-iso-lateral-row": {
    "from": "d51c51b7f986163bdcfd",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "1a0a58e18eb441a93565",
+   "kept": "b6cb5043a427dd956ca6678ca378ce88d696babf41667efe8c3c4b7e7622a4cc"
   },
   "lat-pulldown": {
    "from": "e975dd5456b89ba7afc9",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "c0029a7fe55c51a3449a",
+   "kept": "3e74ffd68729138cdd90abc6df63d3fc701808183377f4e419d2c061bc3cea5b"
   },
   "machine-lateral-raise": {
    "from": "57a25ca1aa8463301c94",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "9565de9057cc6b302ae0",
+   "kept": "cac85493061fa7959f10ca2cdde2d2f604c477f047724af72e22fa5622bb6a5d"
   },
   "machine-neutral-row": {
    "from": "d6299612e272904862a1",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "5d9d6dd39a4bf6633dd6",
+   "kept": "18510970537bd9e83d2b1e6856d49d8bf33eab645d16fc81e6ab12ac900349e6"
   },
   "machine-pulldown": {
    "from": "b8a251bcf617b961f346",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "331ec22fa82d2e0188e9",
+   "kept": "32324a713ed684785db5cb7d11b08db940291fb09f54f08525cc564c671dec2e"
   },
   "machine-seated-cable-row": {
    "from": "745541f56edb56fbf18b",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "85a4fb448338862b7cb7",
+   "kept": "f77e9ce5eaa6b9d04f02a180e9790e8bf0c31708661bf3a2d8dc7c5fc1da14da"
   },
   "machine-underhand-row": {
    "from": "0ec93dbda55e0556a1cc",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "b77787ee099c5126c93e",
+   "kept": "f8f26daac328acc568f74bffda765a4c5be480cd27ecf411819d6c5215a6df50"
   },
   "neutral-grip-lat-pulldown": {
    "from": "20365991c20064bf62e8",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "11959d576aa306d10819",
+   "kept": "2007dded588d49c27cf436e64369a4f9e67b9a24f715ad05841038c141d47411"
   },
   "parallel-bar-dips": {
    "from": "a8b4f82f9bc6d1d377f6",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "bd75daa35483adc24d56",
+   "kept": "a9464d377ede6c5bd8cfd564d0e06e2377aff02a054a3398827ec7848099ffa4"
   },
   "plate-pinch": {
    "from": "f3ae450234c959f36345",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "0f35e6469aec3d369da3",
+   "kept": "3e43e49385eb01e0a2eaec631967f638785ab48ddc7a05c4ba5a9f5772f1beed"
   },
   "reverse-pec-deck": {
    "from": "b625ddd34fabc8b42c5c",
    "again": [
     "far"
-   ]
+   ],
+   "to": "0c40d54ded4de09b6dc3",
+   "kept": "befee3ea2e76d65fa26c67b374c1bbffe193faebf2602d686fe46218f3f64970"
   },
   "single-arm-incline-lateral-raise": {
    "from": "081e7283e9ca56a6a022",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "6073dcb391ea698671cc",
+   "kept": "8f4febad1dc2b5ed908de9bb6054d03f5552361a602f2502b3b94d4a74fd506e"
   },
   "suspension-row": {
    "from": "db5d5aacf3ebb41e1c79",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "f9f483c53cfc98c281cc",
+   "kept": "21c8da45229b601f63706f6004c9781c521c4267c0f9a41a089986611c84dce0"
   },
   "trap-bar-carry": {
    "from": "a537c62100851d59aeba",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "7429845bdeebd0c26b43",
+   "kept": "80b589c5bad2ad220dc5672d4d82d6a9ebe77fbc07aba60007ac0ade1cffdd68"
   },
   "wide-grip-lat-pulldown": {
    "from": "0d8cf296425944752ef8",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "895b1828ebe9c8f2c82a",
+   "kept": "a0b31e544822bebb32f61bb9a521822df80d742b9e7d420bc99a2917ae39a0b9"
   },
   "wide-grip-seated-cable-row": {
    "from": "770bbc8268c2faaf5034",
    "again": [
     "shrug"
-   ]
+   ],
+   "to": "5dd52b37726da1dd7a6e",
+   "kept": "50feadd9ae031540366521b43b3c04f716444304b872e3d62ab9fb55aa6abf56"
   },
   "barbell-deadlift-tl1": {
    "from": "6e0494fcce0b7d7d075c",
    "again": [
     "back"
-   ]
+   ],
+   "to": "b7d30930bee8e6b152ee",
+   "kept": "fb940ae06bea91c90e567ea0bb7556e85b26d463d55ca2b466b6cf2516461559"
   }
  }
 }

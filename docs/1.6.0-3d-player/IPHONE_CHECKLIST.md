@@ -5,7 +5,7 @@ In the review copy of the app (coach, then client), Safari, normal network. Writ
 1. **Open:** Workout in progress, tap the Deadlift picture with the cube. The figure appears within a few seconds.
 2. **Touch:** turn with one finger, zoom with two, Reset view. The page behind does not move.
 3. **Controls:** Pause, Play, 0.25× and 1.5×, one muscle, All.
-4. **Both forms:** switch "All candidates" on in the review list, open Bench Press, Incorrect Form, each mistake, back to Correct Form.
+4. **Both forms:** open Bench Press, Incorrect Form, each mistake, back to Correct Form.
 5. **Close:** X, swipe down, tap beside the sheet. The workout is as before: same scroll position, typed weights still there.
 6. **Leave and return:** open a figure, go to the Home Screen for 10 seconds, come back. Then lock and unlock the phone. The figure runs or offers Try again; nothing hangs.
 7. **Ten in a row:** open and close ten different movements. The phone stays quick, Safari does not reload the page.

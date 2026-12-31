@@ -49,7 +49,7 @@ const pic=(im,t)=>url('t/'+t,'image/webp').then(x=>im.src=x,()=>{});
 /* decisions: one document per movement. g correct form, mi mistakes, th picture: ok, fix or no. seen: what was really watched */
 const R={},PEND=new Set(LS('rv_pend')||[]);let db=null,ready=false,busy=new Set,cur=0,view='one',form=0,mis='',flt='look',pf='todo',demo=null,run=0,speed=1,play=true,SEL=new Set,answered=false;
 /* new mistakes in a movement that was decided already: the rest of the decisions stays */
-const old=(r,d)=>{const w=d.was;if(!r||!w||r.h!==w.from)return r;const n=structuredClone(r);n.h=d.h;n.seen=n.seen||{g:0,mi:{}};for(const i of w.again){delete n.mi[i];delete n.seen.mi[i]}return n};
+const old=(r,d)=>{const w=d.was;if(!r||!w||r.h!==w.from||w.to!==d.h)return r;const n=structuredClone(r);n.h=d.h;n.seen=n.seen||{g:0,mi:{}};for(const i of w.again){delete n.mi[i];delete n.seen.mi[i]}return n};
 const N=()=>({g:'',mi:{},th:{},off:[],names:[],ans:{},note:'',seen:{g:0,mi:{}}}),rec=m=>{const d=BY[m],r=old(R[m],d);return r&&r.h===d.h?{...N(),...r,seen:{g:0,mi:{},...(r.seen||{})}}:N()},stale=m=>R[m]&&old(R[m],BY[m]).h!==BY[m].h,isL=d=>d.look!==undefined;
 const pre=d=>d.rows.every(r=>r.done),good=d=>pre(d)?'ok':rec(d.m).g,mist=d=>d.mi.filter(x=>!rec(d.m).mi[x[0]]&&!d.rows[0].doneMi.includes(x[0]));
 const asks=d=>d.rows.filter(r=>r.ask&&!rec(d.m).ans[r.n+'|'+r.v]);

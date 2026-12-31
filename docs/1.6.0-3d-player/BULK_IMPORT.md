@@ -35,6 +35,19 @@ All 682 motions of the snapshot were gone through once more for the other 72 (28
 
 **Assisted Pull Up:** the library entry behind the name is Band Assisted Pull-Up (permanent id and how-to text), the approved picture shows the machine with the knee pad, and so does the chosen motion. The two do not fit together, so the owner was asked. Answer of 2026-12-31: the **band**. The exercise uses the motion of the Band Assisted Pull-Up. Its approved picture still shows the machine; a new picture is the owner's decision.
 
+## What 1.6.0 does not show, and why
+| | Reason |
+|---|---|
+| 576 of 601 incorrect-form demonstrations | not approved one by one; 18 of them are also marked as hard to tell from the correct form |
+| Reverse Crunch, Calf Press On The Leg Press Machine | taken out by the owner on 2026-12-31 (never used) |
+| Machine motion for Assisted Pull Up | the owner means the band |
+| Long-bar motion for Lat Pulldown, Close Grip | the owner means the V-handle |
+| 66 exercises and variations | questionable match, a coach decides (`review-queue.json`) |
+| 56 exercises and variations | no motion in the pinned snapshot |
+| 65 exercises and variations | verified match, not imported (outside the scope of 200 movements) |
+
+They keep their pictures and videos as before. The six movements that were on the exclusion list of the 190 (doubtful) and the 12 squats were corrected; the owner approved them at 19:03 UTC, 11 of the squats through the Squat (D-053).
+
 ## Pipeline
 1. `tools/demo3d/mapping.json`: the verified pairs. Each was compared with the instructions in the library, the approved thumbnail and pictures of the motion: same equipment, position, grip, side, direction.
 2. `tools/demo3d/review-queue.json`: everything else, with the reason and the nearest motion. Never imported, never shown.
