@@ -1,0 +1,1154 @@
+[
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "tl-paused-barbell-bench-press",
+  "h": "407564b49fbe23c92372",
+  "at": 1798758578875
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "tl-tempo-barbell-bench-press",
+  "h": "c900e4af7bfe9ea0abf3",
+  "at": 1798758581223
+ },
+ {
+  "g": "fix",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "Slightly to low ",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "tl-paused-dumbbell-bench-press",
+  "h": "d4ea5ab7057201fb5556",
+  "at": 1798758597280
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "tl-paused-deadlift",
+  "h": "48a63977216f0ebe603c",
+  "at": 1798758602025
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "tl-tempo-deadlift",
+  "h": "b80c0157ac601e13689e",
+  "at": 1798758605260
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "tl-tempo-squat",
+  "h": "3f888fd3f85c30fc85c6",
+  "at": 1798758618259
+ },
+ {
+  "g": "fix",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "This has no motion. Start with the beginning and have it old it for 5 secs as reference ",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "tl-hip-abduction-hold",
+  "h": "949836d8e5ed012f6d26",
+  "at": 1798758653039
+ },
+ {
+  "g": "fix",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "Same as I said before this ",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "tl-hip-adduction-hold",
+  "h": "9fcd5d27bb544e12b913",
+  "at": 1798759139569
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "smith-machine-decline-bench-press",
+  "h": "a32c3b85641c38714ace",
+  "at": 1798758673651
+ },
+ {
+  "g": "fix",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "Looks to ridged not life like ",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "mountain-climber",
+  "h": "48fa6467c30db279cd4e",
+  "at": 1798758690301
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "supermans",
+  "h": "20ebc56b769fab4bc65a",
+  "at": 1798758695105
+ },
+ {
+  "g": "fix",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "Make a universal change the for dumbbell pressing. Slightly too low ",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "dumbbell-decline-bench-press",
+  "h": "f6bbbe17441ea6375377",
+  "at": 1798758715184
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "dumbbell-chest-fly",
+  "h": "de067a8a24b7c0387b2c",
+  "at": 1798758718872
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "dumbbell-incline-chest-fly",
+  "h": "797fed4f6cdab22815e6",
+  "at": 1798758721522
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "dumbbell-decline-chest-fly",
+  "h": "9c79699c060781cb8554",
+  "at": 1798758723939
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "dumbbell-incline-curl",
+  "h": "fa3133e217ac533b3165",
+  "at": 1798758726840
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "dumbbell-incline-hammer-curl",
+  "h": "7db907524770caf67b94",
+  "at": 1798758729124
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "dumbbell-concentration-curl",
+  "h": "22a05dfe3af5a75ae0ab",
+  "at": 1798758731291
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "dumbbell-preacher-curl",
+  "h": "31c9a8fb42ba106f33a8",
+  "at": 1798758733707
+ },
+ {
+  "g": "fix",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "Elbow should be soft not locked but no moving when in motion ",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "plate-front-raise",
+  "h": "8ca08f19b158512e33fd",
+  "at": 1798758754862
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "lateral-raise-to-front-raise",
+  "h": "b2b97e48a4dba0bbd37f",
+  "at": 1798758761245
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "dumbbell-seated-lateral-raises",
+  "h": "e845918de969089e207b",
+  "at": 1798758763346
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "dumbbell-skullcrusher",
+  "h": "52fa3c3e2b121cc8c806",
+  "at": 1798758765764
+ },
+ {
+  "g": "fix",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "The movement isn’t wrong, but the anatomy looks wrong ",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "single-arm-dumbbell-overhead-press",
+  "h": "e980ca87516635d92c24",
+  "at": 1798758808703
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "dumbbell-single-arm-neutral-overhead-press",
+  "h": "81ddf9a1ae5e36928ad9",
+  "at": 1798758819865
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "standing-neutral-grip-dumbbell-overhead-press",
+  "h": "6c7df50900e2a730d894",
+  "at": 1798758823666
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "dumbbell-stiff-leg-deadlift",
+  "h": "0bc3a891bec4dd83aab9",
+  "at": 1798758829399
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "barbell-stiff-leg-deadlifts",
+  "h": "c0484961d3298ece30e6",
+  "at": 1798758832882
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "deficit-barbell-romanian-deadlift",
+  "h": "cd424cd51fd5573bd69e",
+  "at": 1798758836067
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "reverse-grip-barbell-curl",
+  "h": "3f2023bb0c8074df37f1",
+  "at": 1798758843069
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "barbell-drag-curl",
+  "h": "bfdcf59c252b0f568df5",
+  "at": 1798758847836
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "cable-bar-reverse-grip-curl",
+  "h": "97813048c05ee6f28297",
+  "at": 1798758852636
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "cable-rope-overhead-tricep-extension",
+  "h": "0850d50a8957b94ac0df",
+  "at": 1798758856120
+ },
+ {
+  "g": "fix",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "His body is going through the pad",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "machine-tricep-extension",
+  "h": "52ad9e17fcf13a49dab0",
+  "at": 1798758870096
+ },
+ {
+  "g": "fix",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "Make elbow tuck a bit more ",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "machine-dips",
+  "h": "4cd900fdf8d2f4a74c4f",
+  "at": 1798758884100
+ },
+ {
+  "g": "no",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "Delete this whole movement no need for it ",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "decline-machine-chest-press",
+  "h": "f0f534f3f86ad76290e4",
+  "at": 1798758900301
+ },
+ {
+  "g": "fix",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "Should be underhand” underhand Lat pulldown machine” ",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "hammer-strength-high-row",
+  "h": "be9a4f9f82b53cdd591f",
+  "at": 1798758920595
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "cable-pull-through",
+  "h": "9e064d3779b52a7ca440",
+  "at": 1798758925195
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "cable-external-rotation",
+  "h": "e164fcbf41cec7ab9b31",
+  "at": 1798758928263
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "band-external-rotation",
+  "h": "8fd547cf297a95732b10",
+  "at": 1798758930946
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "cable-low-to-high-fly",
+  "h": "221eeb49e9486c0f2157",
+  "at": 1798758935647
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "cable-bench-chest-fly",
+  "h": "7177bd01d1476ac00897",
+  "at": 1798758939531
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "cable-incline-bench-press",
+  "h": "8be4f4a6265c6e8a782b",
+  "at": 1798758941181
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "standing-high-to-low-cable-chop",
+  "h": "920135830c12dcf8cee1",
+  "at": 1798758943681
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "cable-standing-low-to-high-wood-chopper",
+  "h": "5b0038c3600c678c9840",
+  "at": 1798758946565
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "upright-stationary-bike",
+  "h": "2ef883e86576648b1334",
+  "at": 1798758948365
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "stair-climber",
+  "h": "de76ca6829cff0c059fe",
+  "at": 1798758950616
+ },
+ {
+  "g": "fix",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "Elbows should be in a front rack position. More pointing forward ",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "barbell-clean-and-jerk",
+  "h": "76ec83a1581657ead507",
+  "at": 1798758970867
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "barbell-power-snatch",
+  "h": "fbf2a421920530baa855",
+  "at": 1798758976716
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "step-up-with-knee-drive",
+  "h": "428f67dbb238377e4e75",
+  "at": 1798758981785
+ },
+ {
+  "g": "fix",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "Dumbbells should be by the chest more infront ",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "dumbbell-upright-row",
+  "h": "e94cb5eb0b3e542f28b1",
+  "at": 1798758998534
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "smith-machine-bulgarian-split-squat",
+  "h": "ade3e275075cb4f3af83",
+  "at": 1798759003509
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "chest-supported-t-bar-row",
+  "h": "0722f6b321fd25860f6c",
+  "at": 1798759006310
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "tuck-jump",
+  "h": "b17f276aa1f1920d2050",
+  "at": 1798759009709
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "broad-jump",
+  "h": "e7c296f6e8fc562d207e",
+  "at": 1798759012110
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "bicycle-crunches",
+  "h": "7caa32b3b8ef1c54d552",
+  "at": 1798759014128
+ },
+ {
+  "g": "fix",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "Same and my clean comment ",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "push-jerk",
+  "h": "dc60a342cd19cd25cc41",
+  "at": 1798759025343
+ },
+ {
+  "g": "fix",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "Same as my dumbbell pressing comment ",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "dumbbell-single-arm-chest-press",
+  "h": "f86abc323927c1d7bf1e",
+  "at": 1798759040507
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "kettlebell-row",
+  "h": "b102d9719f15d022c0ec",
+  "at": 1798759043843
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "Rename to TRX or apply animation to Trx ",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "suspension-inverted-row",
+  "h": "7680e92278576084e0b1",
+  "at": 1798759061091
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "suspension-knee-tuck",
+  "h": "84dc086216332482cdff",
+  "at": 1798759064787
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "band-overhead-press",
+  "h": "c61bde4778dded0759c7",
+  "at": 1798759066970
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "walking-lunge",
+  "h": "3d2215a6b3ea94bc35ae",
+  "at": 1798759069020
+ },
+ {
+  "g": "no",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "Delete this ",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "standing-calf-raise-machine-shrug",
+  "h": "b536f1989c2c52860b87",
+  "at": 1798759078251
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "dumbbell-seated-overhead-tricep-extension",
+  "h": "abfff292bc6931eb6d0d",
+  "at": 1798759080663
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "kettlebell-turkish-get-up",
+  "h": "f30b1e6e552876d58bc9",
+  "at": 1798759083165
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "cable-overhead-press",
+  "h": "90c5eff437278ba9af5b",
+  "at": 1798759085897
+ },
+ {
+  "g": "fix",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "Fix the movement: elbows should be more the front the shoulders and not behind the model ",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "machine-plate-loaded-front-military-press",
+  "h": "39921e4af41e30faee27",
+  "at": 1798759117122
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "barbell-wrist-curl",
+  "h": "c085a6a007309fe85e80",
+  "at": 1798759120021
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "dumbbell-wrist-curl",
+  "h": "4620c340e69ea01f339e",
+  "at": 1798759125004
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "dumbbell-wrist-extension",
+  "h": "1ea0897eff4abcad667a",
+  "at": 1798759127623
+ },
+ {
+  "g": "ok",
+  "mi": {},
+  "th": {},
+  "off": [],
+  "names": [],
+  "ans": {},
+  "note": "",
+  "seen": {
+   "g": 1,
+   "mi": {}
+  },
+  "m": "kettlebell-push-press",
+  "h": "40cbbfd2b7369333b17b",
+  "at": 1798759132873
+ }
+]

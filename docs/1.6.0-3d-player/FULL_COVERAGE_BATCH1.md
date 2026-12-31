@@ -32,3 +32,6 @@ Start with: Elevated Lunge (front or rear foot raised?); Static Lunge and Statio
 - Bulk mapping regression: 56/56, including both apps, every candidate resolves to its exact ID/variation and thumbnail, and only approvals appear in the normal app.
 - New timing variants: 36/36, including all eight loaded in both apps, exact correct form geometry and no inherited approval.
 - Full coverage and in-place 3D replacement remain blocking for release. Legacy demo media has not yet been removed. No live deployment, SQL, or workout data changes.
+
+## Owner review received December 31
+All 72 review stamps match the exact reviewed page. 55 approved motions (56 new exercise/variation mappings), 15 corrections, two requested retirements. 300 candidate mappings now approved, with the 31 previously approved mistakes unchanged. See `tools/demo3d/review/owner-batch1.json` for the owner’s original decisions and notes. Correct/refine the flagged movements, retire the two rejected entries from new selection (preserve historical references), reconcile TRX mapping, and re-review changed geometry. No new incorrect-form approvals. The full coverage report above is the pre-review snapshot; regenerate after integration.

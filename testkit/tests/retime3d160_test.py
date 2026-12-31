@@ -9,7 +9,7 @@ chk=Checks();T=E.table(E.C['motions']);A=json.loads((E.HERE/'approvals.json').re
 for name,var,base,review,profile in SPECS:
     m=next(x for x in E.C['motions'] if E.key(x)==(name,var));g=B.groups()
     chk(review+' shares original geometry, separate candidate/approval key',m['motion']==base and m['timing']==profile and E.review_key(m)==review and g[review]==[m] and all(not x.get('timing') for x in g[base]) and not (E.DIR/'clips'/f'{review}-{E.SEX}.bin').exists() and not m['mistakes'])
-    chk(review+' requires its own review',E.key(m) not in approved and T[name]['v'][var]['tp']==profile and not T[name]['v'][''].get('tp') and E.seal(m)!=E.seal({**m,'timing':{**profile,'seconds':9}}))
+    chk(review+' requires its own review',((E.key(m) in approved)==(review in {'tl-paused-barbell-bench-press','tl-tempo-barbell-bench-press','tl-paused-deadlift','tl-tempo-deadlift','tl-tempo-squat'})) and T[name]['v'][var]['tp']==profile and not T[name]['v'][''].get('tp') and E.seal(m)!=E.seal({**m,'timing':{**profile,'seconds':9}}))
 srv,baseurl=serve()
 with sync_playwright() as p:
     browser=p.chromium.launch(args=['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist'])
