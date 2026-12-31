@@ -1,3 +1,25 @@
+1.6.0 OWNER'S ANSWERS ON LUNGES AND ARNOLD PRESS (210 movements), 2026-12-31 UTC
+index.html 49064c5dc6eb3d1ee03da693aa38472299d971883c5f30efa52211ddd79c9091
+client/app.html 89f64477818cab7a7c82b2c63d9d0428dd1a93303914963a9b84f7fe0313665d
+player.js and approvals.json unchanged. Only the tables of exercises, motions and pictures changed in the app files, so the 13 suites that touch them ran: 0 failed. The last full regression is the 200 movements entry below.
+release_check: clean. embed.py --check: up to date. node --test on the 3 .test.mjs files: 0 failed. Not run: WebKitGTK again, real iPhone, iOS Safari, Android, VoiceOver, live Supabase, Windows.
+
+  bulk3d160_test             PASS     46 passed   0 failed  (expected 46)  19s
+  latgrip160_test            PASS     30 passed   0 failed  (expected 30)  6s
+  isolation_audit            PASS      7 passed   0 failed  (expected 7)  0s
+  guard_selftest             PASS      6 passed   0 failed  (expected 6)  2s
+  thumbs146_test             PASS     41 passed   0 failed  (expected 41)  21s
+  consolidation144_test      PASS     38 passed   0 failed  (expected 38)  12s
+  media_manifest_test        PASS     16 passed   0 failed  (expected 16)  0s
+  demo3d160_test             PASS    120 passed   0 failed  (expected 120)  258s
+  thumb3d160_test            PASS     98 passed   0 failed  (expected 98)  111s
+  holds147_test              PASS     24 passed   0 failed  (expected 24)  7s
+  search150_test             PASS    215 passed   0 failed  (expected 215)  51s
+  libvar143_test             PASS     58 passed   0 failed  (expected 58)  40s
+  lib128_media_test          PASS     45 passed   0 failed  (expected 45)  88s
+
+===== Earlier steps, for the record =====
+
 1.6.0 PRIORITY LIST RECONCILED (208 movements, D-050), 2026-12-31
 Linux container, Chromium with software WebGL, mocked Supabase, made-up accounts.
 index.html 493de0e2537c474f7582dd733d7fed95483fe66700838978ae90b449d4b664b2

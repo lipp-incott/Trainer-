@@ -325,5 +325,6 @@
 ["Hollow Body Hold", "", "m3d-hollow-body-hold"],
 ["Cable Row - Wide Grip", "", "m3d-wide-grip-seated-cable-row"],
 ["Underhand Machine Row", "", "m3d-machine-underhand-row"],
-["Banded Pallof Press", "", "m3d-pallof-press"]
+["Banded Pallof Press", "", "m3d-pallof-press"],
+["Dumbbell Lunges", "", "lunge"]
 ]}

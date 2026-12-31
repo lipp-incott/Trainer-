@@ -2,6 +2,11 @@
  "schema": "trainer-log-demo3d-mapping/1",
  "note": "Exercises of Trainer Log and the TalktoFit motion that shows exactly this exercise: same equipment, position, grip, side and direction, compared with the instructions in the library, the approved thumbnail and a picture of the motion. Read by import_bulk.py. A match is not an approval. The order says who is imported first, nothing else. id: permanent id, or name:<key> for a logged name without a library entry. also: other names of the same library entry.",
  "rows": [
+  {"name": "Lunge", "variation": "", "id": "fedb:dumbbell-lunges", "motion": "dumbbell-alternating-forward-lunge", "also": ["Dumbbell Lunges"]},
+  {"name": "Barbell Lunge", "variation": "", "id": "fedb:barbell-lunge", "motion": "barbell-reverse-lunge"},
+  {"name": "Walking Lunge", "variation": "", "id": "fedb:bodyweight-walking-lunge", "motion": "dumbbell-walking-lunges"},
+  {"name": "Arnold Press", "variation": "", "id": "fedb:arnold-dumbbell-press", "motion": "arnold-press", "also": ["Arnold Dumbbell Press"]},
+  {"name": "Arnold Press", "variation": "seated", "id": "fedb:arnold-dumbbell-press", "motion": "arnold-press"},
   {"name": "Preacher Curl", "variation": "", "id": "fedb:preacher-curl", "motion": "ez-bar-preacher-curl"},
   {"name": "Abductor Machine", "variation": "", "id": "fedb:thigh-abductor", "motion": "machine-hip-abduction"},
   {"name": "Adductor Machine", "variation": "", "id": "fedb:thigh-adductor", "motion": "machine-hip-adduction"},

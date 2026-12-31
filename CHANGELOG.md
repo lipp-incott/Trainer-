@@ -11,7 +11,7 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 - Thumbnails open the 3D demonstration directly wherever an approved one exists, with a small cube mark: Exercise Library (list and grid), workouts, the exercise picker and the Program Builder, both apps (D-049). The pictures stay static. Exercises in the Program Builder now have a thumbnail.
 - Closing a demonstration leaves the screen below untouched: progress, selection, scroll position and typed values.
 - Assigning a program could leave a figure running without a visible sheet; every way a sheet leaves the screen now goes through one cleanup.
-- 208 movements with 603 incorrect-form demonstrations are imported (D-050), in 241 exercises and variations. One is approved and on: Deadlift, correct form. All others stay off until they are approved one by one. 125 questionable or unmatched exercises are in a separate review queue. Decision D-045.
+- 210 movements with 609 incorrect-form demonstrations are imported (D-050), in 246 exercises and variations. One is approved and on: Deadlift, correct form. All others stay off until they are approved one by one. 120 questionable or unmatched exercises are in a separate review queue. Decision D-045.
 - 84 new thumbnails in Light Charcoal, made from the 3D models, for exercises that had none; 34 more library names show the approved picture of the same movement. Existing pictures stay.
 - Exercises, variations, history, thumbnails and the Recovery Heat Map are unchanged. No SQL.
 - Lat Pulldown: Neutral grip and Close grip are now one variation, Close Grip (D-046). Saved workouts are not rewritten; history, records and trends of both are shown together, so a few personal records can look different. Lat Pulldown Machine keeps both.

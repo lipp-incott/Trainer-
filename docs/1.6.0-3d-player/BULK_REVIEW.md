@@ -226,17 +226,19 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Cable Row - Wide Grip | `wide-grip-seated-cable-row` | Leaning far back; Upper back slouches; Shoulders creep up to the ears | `148547b1b886` | open |
 | Underhand Machine Row | `machine-underhand-row` | Elbows stop too early; Upper back slouches; Shoulders creep up to the ears | `fc36c6767bf1` | open |
 | Banded Pallof Press | `pallof-press` | Trunk gives way to the pull; Upper back slouches; Arms do not straighten | `7c8b8d3d513f` | open |
+| Lunge (also Dumbbell Lunges) | `dumbbell-alternating-forward-lunge` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `88fc100a41fb` | open |
+| Barbell Lunge | `barbell-reverse-lunge` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `3ba7f7f45dde` | open |
+| Walking Lunge | `dumbbell-walking-lunges` | Knees cave in; Torso tips over the front leg; Upper back slouches | `68dad3124c37` | open |
+| Arnold Press (also Arnold Dumbbell Press) | `arnold-press` | Lower back arches; Arms stop short; Weight drifts forward | `253ebb05dbe1` | open |
+| Arnold Press / **seated** | `arnold-press` | Lower back arches; Arms stop short; Weight drifts forward | `e5d2c31acb31` | open |
 
-## Questionable: a coach has to decide (71)
+## Questionable: a coach has to decide (66)
 
 | Exercise / variation | Nearest motion | Why |
 |---|---|---|
 | Ab Crunch Machine | `machine-crunch` | Approved picture: sitting upright. Motion: lying back on another machine. |
 | Machine Seated Crunch | `machine-crunch` | Sitting upright is part of the name. The motion lies back. |
-| Arnold Press | `arnold-press` | Approved picture: seated. The motion stands, so only the Standing variation has it. |
-| Arnold Press / **seated** | `arnold-press` | The motion stands. |
 | Ball Slams | `medicine-ball-throw` | Throwing forward is not slamming down. |
-| Barbell Lunge | `alternating-barbell-forward-lunges` | The name says neither forward nor stationary. Coach to choose. |
 | Bird Dog Hold | `bird-dog` | The motion moves, the hold does not. |
 | Cable Rotations | `standing-high-to-low-cable-chop` | Approved picture: level rotation. The motions chop down or up. |
 | Cable Row / **standing** | `cable-row-bar-standing-row` | The motion uses a straight bar, the handle is not named. |
@@ -258,7 +260,6 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Lateral Hop | `timed-side-hop-test` | The motion hops on one leg as a test. |
 | Lateral Step Down | `single-leg-step-down` | Direction of the step to be compared by a coach. |
 | Low Row Machine | `hammer-strength-iso-lateral-row` | No chest pad in the picture, a chest pad in the motion. |
-| Lunge | `dumbbell-alternating-forward-lunge` | Held in ChatGPT's review: the name says neither forward nor stationary. Coach to choose. |
 | Overhead Tricep Extension | `cable-rope-overhead-tricep-extension` | The equipment is not named. |
 | Pit Shark Squat | `belt-squat` | Belt squat without the lever machine of the picture. |
 | Plate-Loaded Lateral Raise | `machine-lateral-raise` | The motion uses a weight stack. |
@@ -270,7 +271,6 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Static Lunge | `split-squat-isometric-hold` | Coach to say if it is held or repeated. |
 | Stationary Lunge | `split-squat-isometric-hold` | Coach to say if it is held or repeated. |
 | Tricep Dip | `parallel-bar-dips` | Upright body and triceps in the library, chest first in the motion. |
-| Walking Lunge | `dumbbell-walking-lunges` | Bodyweight in the library, dumbbells in the approved picture. Coach to choose. |
 | Heel-Elevated Squat | `heel-elevated-dumbbell-front-squat` | Barbell in the library, dumbbells in the motion. |
 | Dumbbell Hip Thrust | `dumbbell-heels-elevated-hip-thrust` | Raised heels in the motion. |
 | Clamshells | `banded-clamshell` | Without a band in the library. Clam Shells has it. |
