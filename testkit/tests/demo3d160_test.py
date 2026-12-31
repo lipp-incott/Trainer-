@@ -22,7 +22,7 @@ AP3={};IDS={}
 for r in OK:
     m=next(m for m in C['motions'] if (m['name'],m['variation'])==(r['name'],r['variation']));
     for n in(m['name'],*m.get('also',[])):AP3.setdefault(n,{})[r['variation']]=(m['motion'],sorted(x['id'] for x in r['mistakes']));IDS[n]=m['id']
-chk('F2 exactly the approved motions and mistakes are in the apps, with their ids; every imported movement is approved',len(LIVE)==len(set(LIVE))==244 and set(LIVE)=={(m['name'],m['variation'],m['motion']) for m in C['motions']} and all({n:{v:(a['m'],sorted(x[0] for x in a.get('mi',[]))) for v,a in x['v'].items()} for n,x in T3(t).items()}==AP3 and {n:x['id'] for n,x in T3(t).items()}==IDS and 'D3N=244,' in t and 'window.TL_D3_REVIEW=' not in t for t in(idx,cli)))
+chk('F2 exactly the approved motions and mistakes are in the apps, with their ids; unapproved candidates stay off',len(LIVE)==len(set(LIVE))==244 and set(LIVE)<={ (m['name'],m['variation'],m['motion']) for m in C['motions']} and all({n:{v:(a['m'],sorted(x[0] for x in a.get('mi',[]))) for v,a in x['v'].items()} for n,x in T3(t).items()}==AP3 and {n:x['id'] for n,x in T3(t).items()}==IDS and 'D3N=244,' in t and 'window.TL_D3_REVIEW=' not in t for t in(idx,cli)))
 chk('F2b every approval names who checked it and quotes the owner; a movement the owner did not watch says so, and has only mistakes the owner did watch',all(r['coach'].strip() and re.match(r'20\d\d-\d\d-\d\d \d\d:\d\d UTC: ',r['owner']) for r in OK) and all(all('approved in the review page' in x['owner'] for x in r['mistakes']) and 'Claude is not a coach' in r['coach'] and 'has not watched' in r['scope'] for r in OK if 'approved in the review page' not in r['owner'] and r['motion']!='barbell-deadlift-tl1') and sum('Yes, approve on your check' in r['owner'] for r in OK)>150)
 chk('F3 the client app reads the files one folder up',"'../media/demo3d/'" in cli)
 used={'player.js','LICENSES.txt'}|{f.relative_to(DIR).as_posix() for m in C['motions'] for f in E.files(m['motion'])[1]};have={f.relative_to(DIR).as_posix() for f in DIR.rglob('*') if f.is_file()}
@@ -81,7 +81,7 @@ bk=lambda a:a['confirmed'].append({'name':'Back Squat','to':'Squat','variation':
 chk('F18 names nobody confirmed get nothing; confirming one needs a new approval and then gives exactly that name',r==[None,True,False,['Back Squat']],r)
 E.HERE,E.APP=TD,ROOT/'index.html'
 shutil.rmtree(tmp)
-chk('F11 every candidate has two to four mistakes with words and a body region',all(2<=len(m['mistakes'])<=4 and len({x[0] for x in m['mistakes']})==len(m['mistakes']) for m in C['motions']))
+chk('F11 source candidates have two to four mistakes; new timing-only motions have none',all((2<=len(m['mistakes'])<=4 or (m['motion'].startswith('tl-') and m['motion'] in C['own'] and not m['mistakes'])) and len({x[0] for x in m['mistakes']})==len(m['mistakes']) for m in C['motions']))
 # ---- the corrected conventional deadlift, measured in the file from the side ----
 import struct,math
 def clip(p):

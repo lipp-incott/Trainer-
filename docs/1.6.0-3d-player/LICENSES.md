@@ -30,3 +30,5 @@ The product owner has the written confirmation of the TalktoFit owner (stated by
 If the permission ever ends, `ON=0` in embed.py removes all 3D and the app keeps working with its thumbnails; the files under media/demo3d/ then have to be removed as well.
 
 This is a record of what was found, not legal advice.
+
+Full-coverage batch 1: 64 additional pinned upstream movements copied without modification; 8 original Trainer Log timing variations derived from previously approved motion paths (retime.py), with distinct files and no inherited approvals. All keep the same MIT provenance.

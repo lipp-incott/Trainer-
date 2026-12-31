@@ -1,5 +1,7 @@
 # 1.6.0: 200 movements (D-050)
 
+**Superseded for the full-coverage expansion:** see [FULL_COVERAGE_BATCH1.md](FULL_COVERAGE_BATCH1.md). The historical counts below describe the initial release candidate only.
+
 Asked for by the owner on 2026-12-30. Coverage only: the player and the app's look did not change. Not merged, not deployed.
 
 ## Where it stands

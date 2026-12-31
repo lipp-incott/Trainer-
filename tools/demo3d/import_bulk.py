@@ -1,8 +1,8 @@
 """Bulk import of 3D demonstrations: writes candidates.json from mapping.json and the pinned TalktoFit snapshot, then assets.py brings the files in.
-  python3 -I tools/demo3d/import_bulk.py /path/to/talktofit-3d-exercises [--target 200] [--priority /private/list.json] [--dry]
+  python3 -I tools/demo3d/import_bulk.py /path/to/talktofit-3d-exercises [--target N] [--priority /private/list.json] [--dry]
   python3 -I tools/demo3d/import_bulk.py --report
 mapping.json holds the verified pairs, review-queue.json what a coach has to decide or what has no motion. Rows that are already in candidates.json stay as they are, so approvals keep their value.
---target: how many different movements (motions) at most. --priority: a private ranking of exercises. It must lie outside the repository; only its order is used here, and nothing of it is
+--target: optional development cap; default imports every verified motion. --priority: a private ranking of exercises. It must lie outside the repository; only its order is used here, and nothing of it is
 written, not even the order. Every name of the ranking that is neither matched nor in the queue is printed, so that nobody is left out silently.
 Each motion is checked: pinned commit, file, body, number of muscles, and every mistake must exist in the motion. Nothing is approved here: that is approvals.json, one by one."""
 import hashlib,json,re,struct,subprocess,sys
@@ -44,7 +44,7 @@ def main(a):
         for k,v in report().items():print('%-36s %s'%(k,v))
         return
     opt=lambda k,d:a[a.index(k)+1] if k in a else d
-    U=Path(a[0]).resolve();target=int(opt('--target','200'));C=read(HERE/'candidates.json');M=read(HERE/'mapping.json')['rows'];Q=read(HERE/'review-queue.json')['rows'];S=same()
+    U=Path(a[0]).resolve();target=int(opt('--target','1000000'));C=read(HERE/'candidates.json');M=read(HERE/'mapping.json')['rows'];Q=read(HERE/'review-queue.json')['rows'];S=same()
     if subprocess.run(['git','-C',str(U),'rev-parse','HEAD'],capture_output=True,text=True).stdout.strip()!=C['upstream']['commit']:sys.exit('Not the pinned upstream commit')
     cat={x['id']:x for x in read(U/'data/catalog.json')};no={(r['name'],r['variation'],r['motion']) for r in C.get('rejected',[])}
     old=C['motions'];seen={(m['name'],m['variation']) for m in old};new=[]
