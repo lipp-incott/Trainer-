@@ -35,13 +35,17 @@ if __name__=='__main__':
         b=p.chromium.launch();pg=b.new_page();pg.route('https://**',lambda r:r.abort());pg.goto('http://127.0.0.1:%d/index.html'%srv.server_address[1]);pg.wait_for_timeout(1200)
         pics=pg.evaluate("L=>L.map(([n,v])=>xtFile(n,v))",[E.key(m) for m in E.C['motions']]);b.close()
     PIC={E.key(m):p for m,p in zip(E.C['motions'],pics)};order=list(G)
-    if '--order' in sys.argv:
+    S=None
+    if '--small' in sys.argv: # a short page with only what is still open: {"title":…,"movements":[…],"questions":{motion:{k,question,why,answers}}}
+        S=json.loads(Path(sys.argv[sys.argv.index('--small')+1]).read_text(encoding='utf-8'));order=S['movements']+list(S['questions'])
+    elif '--order' in sys.argv:
         f=Path(sys.argv[sys.argv.index('--order')+1]).resolve()
         if E.ROOT in f.parents:sys.exit('The priority list is private: keep it outside the repository')
         rank={}
         for i,x in enumerate(json.loads(f.read_text())['rows']):rank.setdefault((E.exkey(x['target_name']),x['variation']),i)
         order.sort(key=lambda k:(min(rank.get((E.exkey(m['name']),m['variation']),9999) for m in G[k]),list(G).index(k)))
-    look=list(E.FLAGS['look']);order.sort(key=lambda k:look.index(k) if k in look else len(look)) # the short list first
+    look=list(E.FLAGS['look'])
+    if not S:order.sort(key=lambda k:look.index(k) if k in look else len(look)) # the short list first
     shutil.rmtree(OUT,ignore_errors=True);(OUT/'packs').mkdir(parents=True);IX={};pack=[];n=0;size=0
     def flush(): # as text: not every host hands out binary files
         global pack,n,size
@@ -67,7 +71,7 @@ if __name__=='__main__':
         for m in G[k]:
             o,w=E.names(m,False);s,v=E.names(m);a=A.get(E.key(m))
             rows.append({'n':m['name'],'v':m['variation'],'l':E.label(m['name'],m['variation']),'also':m.get('also',[]),'names':s+v,'open':[[x,''] for x in o if not m['variation']]+[[x,m['variation']] for x in w],'t':PIC[E.key(m)],'ask':E.FLAGS['ask'].get('%s|%s'%E.key(m)),'done':bool(a),'doneMi':[x['id'] for x in (a or {}).get('mistakes',[])]})
-        D.append({'m':k,'h':stamp(G[k]),'mu':m0['muscles'],'mi':m0['mistakes'],'doubt':E.FLAGS['doubt'].get(k),'dm':E.FLAGS['doubtMistake'].get(k,{}),'rows':rows,**({'look':E.FLAGS['look'][k]} if k in E.FLAGS['look'] else {}),**({'was':CARRY[k]} if k in CARRY else {})})
-    flush();(OUT/'data.json').write_text(json.dumps({'ix':IX,'thumbPacks':P,'body':E.SEX,'list':D},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
-    shutil.copy(E.DIR/'player.js',OUT/'player.js');shutil.copy(E.DIR/'LICENSES.txt',OUT/'LICENSES.txt');shutil.copy(HERE/'index.html',OUT/'index.html')
+        D.append({'m':k,'h':stamp(G[k]),'mu':m0['muscles'],'mi':m0['mistakes'],'doubt':E.FLAGS['doubt'].get(k),'dm':E.FLAGS['doubtMistake'].get(k,{}),'rows':rows,**({'q':S['questions'][k]} if S and k in S['questions'] else {}),**({'look':E.FLAGS['look'].get(k,'')} if S or k in E.FLAGS['look'] else {}),**({'was':CARRY[k]} if k in CARRY else {})})
+    flush();(OUT/'data.json').write_text(json.dumps({'ix':IX,'thumbPacks':P,'body':E.SEX,'list':D,**({'small':1} if S else {})},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    shutil.copy(E.DIR/'player.js',OUT/'player.js');shutil.copy(E.DIR/'LICENSES.txt',OUT/'LICENSES.txt');t=(HERE/'index.html').read_text(encoding='utf-8');(OUT/'index.html').write_text(t.replace('Exercise animation review',S['title']).replace('<h1>Review</h1>','<h1>'+S['title']+'</h1>') if S else t,encoding='utf-8')
     print(len(D),'movements,',sum(len(d['rows']) for d in D),'exercises,',sum(len(d['mi']) for d in D),'mistakes,',n,'packs,',sum(f.stat().st_size for f in OUT.rglob('*') if f.is_file())//1000000,'MB')

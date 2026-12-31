@@ -1,6 +1,7 @@
 {
  "note": "passing checks expected per suite (written by run_all.py --write-expected)",
  "suites": {
+  "setrow151_test": 24,
   "review3d160_test": 35,
   "bulk3d160_test": 54,
   "thumb3d160_test": 104,
