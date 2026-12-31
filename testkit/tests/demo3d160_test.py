@@ -25,7 +25,7 @@ for r in OK:
 chk('F2 exactly the approved motions and mistakes are in the apps, with their ids; unapproved candidates stay off',len(LIVE)==len(set(LIVE))==244 and set(LIVE)<={ (m['name'],m['variation'],m['motion']) for m in C['motions']} and all({n:{v:(a['m'],sorted(x[0] for x in a.get('mi',[]))) for v,a in x['v'].items()} for n,x in T3(t).items()}==AP3 and {n:x['id'] for n,x in T3(t).items()}==IDS and 'D3N=244,' in t and 'window.TL_D3_REVIEW=' not in t for t in(idx,cli)))
 chk('F2b every approval names who checked it and quotes the owner; a movement the owner did not watch says so, and has only mistakes the owner did watch',all(r['coach'].strip() and re.match(r'20\d\d-\d\d-\d\d \d\d:\d\d UTC: ',r['owner']) for r in OK) and all(all('approved in the review page' in x['owner'] for x in r['mistakes']) and 'Claude is not a coach' in r['coach'] and 'has not watched' in r['scope'] for r in OK if 'approved in the review page' not in r['owner'] and r['motion']!='barbell-deadlift-tl1') and sum('Yes, approve on your check' in r['owner'] for r in OK)>150)
 chk('F3 the client app reads the files one folder up',"'../media/demo3d/'" in cli)
-used={'player.js','LICENSES.txt'}|{f.relative_to(DIR).as_posix() for m in C['motions'] for f in E.files(m['motion'])[1]};have={f.relative_to(DIR).as_posix() for f in DIR.rglob('*') if f.is_file()}
+used={'player.js','LICENSES.txt','timing.js'}|{f.relative_to(DIR).as_posix() for m in C['motions'] for f in E.files(m['motion'])[1]};have={f.relative_to(DIR).as_posix() for f in DIR.rglob('*') if f.is_file()}
 chk('F4 every file is used by a motion and every motion has its files',used==have,sorted(used^have))
 lic=(DIR/'LICENSES.txt').read_text();chk('F5 the three licence texts are with the files','Mustafa Cihat' in lic and 'devteamdrew' in lic and 'three.js authors' in lic and C['upstream']['commit'] in lic and lic.count('Permission is hereby granted')==3)
 UP={'asset.ts':'','index.ts':'','paint.ts':'','skin.ts':''};SUM=json.loads((TD/'upstream/SHA256.json').read_text())
@@ -81,7 +81,7 @@ bk=lambda a:a['confirmed'].append({'name':'Back Squat','to':'Squat','variation':
 chk('F18 names nobody confirmed get nothing; confirming one needs a new approval and then gives exactly that name',r==[None,True,False,['Back Squat']],r)
 E.HERE,E.APP=TD,ROOT/'index.html'
 shutil.rmtree(tmp)
-chk('F11 source candidates have two to four mistakes; new timing-only motions have none',all((2<=len(m['mistakes'])<=4 or (m['motion'].startswith('tl-') and m['motion'] in C['own'] and not m['mistakes'])) and len({x[0] for x in m['mistakes']})==len(m['mistakes']) for m in C['motions']))
+chk('F11 source candidates have two to four mistakes; new timing-only motions have none',all((2<=len(m['mistakes'])<=4 or (m.get('timing') and not m['mistakes'])) and len({x[0] for x in m['mistakes']})==len(m['mistakes']) for m in C['motions']))
 # ---- the corrected conventional deadlift, measured in the file from the side ----
 import struct,math
 def clip(p):
@@ -104,7 +104,7 @@ chk('D3 floor to knees: the knees open while the trunk keeps its lean; knees to 
 d0,d1=down[0],at(down,KN);chk('D4 on the way down the hip hinge comes first, most of the knee bend after the bar has passed the knees',d0[4]-d1[4]<-45 and d0[3]-d1[3]<48 and d1[3]-down[-1][3]>45 and at(down,.75)[4]-d0[4]>2*(d0[3]-at(down,.75)[3])*.8,[d0,at(down,.75),d1])
 chk('D5 the arms stay straight and the feet stay still',min(x[5] for x in S)>.985 and max(math.dist(x[6],S[0][6]) for x in S)<.003,[min(x[5] for x in S)])
 W=side(DL,'knees');chk('D6 the earlier movement is kept as the mistake "knees", number for number',hashlib.sha256(clip(DL)[2]('knees')+clip(DL)[2]('kneesBar')).hexdigest()=='29229c5b9aa6620bfbf1ea08ef9102bd0000783651540368a4dc7a64050b1e6a' and max(x[1] for x in W)-min(x[1] for x in W)>.1)
-DD=next(m for m in C['motions'] if m['motion']=='barbell-deadlift-tl1');chk('D7 only the conventional barbell deadlift uses the new file; the owner approved the stronger "Back rounds" on its own','2026-12-31 19:03 UTC: approved in the review page' in [x['owner'] for x in next(r for r in OK if r['motion']=='barbell-deadlift-tl1')['mistakes']] and [m['motion'] for m in C['motions'] if C['own'].get(m['motion'],'').startswith('motions/deadlift.py')]==['barbell-deadlift-tl1'] and DD['variation']=='' and ['knees','Knees too far forward, bar goes around them','knees'] in DD['mistakes'])
+DD=next(m for m in C['motions'] if m['motion']=='barbell-deadlift-tl1');chk('D7 only the conventional barbell deadlift uses the new file; the owner approved the stronger "Back rounds" on its own','2026-12-31 19:03 UTC: approved in the review page' in [x['owner'] for x in next(r for r in OK if r['motion']=='barbell-deadlift-tl1')['mistakes']] and [m['motion'] for m in C['motions'] if not m.get('timing') and C['own'].get(m['motion'],'').startswith('motions/deadlift.py')]==['barbell-deadlift-tl1'] and DD['variation']=='' and ['knees','Knees too far forward, bar goes around them','knees'] in DD['mistakes'])
 # ---- the apps ----
 class Touch:
     def __init__(s,b):s.b=b

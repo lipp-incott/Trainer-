@@ -3911,7 +3911,9 @@ function d3Th(t,n,v){return d3Find(n,v)?`<div class="d3t${t.startsWith('<div cla
 /* the row under it has its own tap (open, select, expand) and long press (move, group) */
 function d3Tap(e,b){e.stopPropagation();if(LPf){LPf=0;return}d3Open(b.dataset.n,b.dataset.v,b)}
 function d3Pic(n,v){return xtFile(n,v)?`<div class="d3p">${xtImg(n,v,'')}</div>`:`<div class="d3p">${pkTh(n)}</div>`}
-let D3SC=null;
+let D3SC=null,D3TC=null;
+/* Timing is a separate, approval-bound adapter; the base player is unchanged. */
+function d3TimingScript(){if(window.TLDemoTiming)return Promise.resolve();if(D3TC)return D3TC;const s=document.createElement('script');s.src=D3P+'timing.js';s.async=true;D3TC=new Promise((ok,no)=>{s.onload=()=>window.TLDemoTiming?ok():no(Error('timing missing'));s.onerror=()=>no(Error('timing did not load'));document.head.appendChild(s)});D3TC.catch(()=>{s.remove();D3TC=null});return D3TC}
 /* one download of the player for everybody who waits for it; after an error or a time-out the next try starts a new one */
 function d3Script(src){if(window.TLDemo3D)return Promise.resolve();if(D3SC)return D3SC.p;const s=document.createElement('script'),x=D3SC={s};
  x.p=new Promise((ok,no)=>{s.src=src;s.async=true;s.onload=()=>window.TLDemo3D?ok():no(new Error('player missing'));s.onerror=()=>no(new Error('player did not load'));document.head.appendChild(s)});x.p.catch(()=>d3ScX(x));return x.p}
@@ -3949,6 +3951,7 @@ async function d3Load(){const d=D3;if(!d||d.st=='load')return;if(d.st){/* a canv
  try{await d3Script(D3P+'player.js');if(!live())return;
   m=d.demo=new TLDemo3D(d.el.querySelector('canvas'),{data:D3P.slice(0,-1),accent:D3AC,onMuscle:i=>{if(live())d3Mus(i&&i==D3.mu?0:i)},onLost:()=>fail(new Error('graphics memory lost'))});
   const ok=await m.load(d.a.m,D3B,d.a.mu.map(x=>x[1]));if(!live())return m.dispose();if(!ok)return fail(new Error('cancelled'));
+  if(d.a.tp){await d3TimingScript();if(!live())return m.dispose();window.TLDemoTiming.apply(m,d.a.tp)}
   clearTimeout(d.tm);d.st='on';m.speed(d.speed);m.muscle(d.mu);d.a={...d.a,mi:d3Mi(d.a).filter(x=>m.forms.includes(x[0]))};d3Show();if(d.play&&!document.hidden)m.play();d3Ui()}catch(e){if(live())fail(e);else if(m)m.dispose()}}
 function d3Stop(d){d.run=null;clearTimeout(d.tm);const m=d.demo;d.demo=null;if(m)m.dispose()}
 function d3Play(){if(!D3||!D3.demo)return;D3.play=!D3.play;D3.play?D3.demo.play():D3.demo.pause();d3Ui()}

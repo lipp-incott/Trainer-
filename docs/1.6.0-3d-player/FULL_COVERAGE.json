@@ -481,7 +481,7 @@
         "variation": "c-isometric-hold",
         "label": "Isometric Hold",
         "approved": null,
-        "candidate": "tl-hip-adduction-hold"
+        "candidate": "machine-hip-adduction"
       },
       {
         "name": "Adductor/Groin",
@@ -737,7 +737,7 @@
         "variation": "paused",
         "label": "Paused",
         "approved": null,
-        "candidate": "tl-paused-barbell-bench-press"
+        "candidate": "barbell-bench-press"
       },
       {
         "name": "Barbell Bench Press - Medium Grip",
@@ -761,7 +761,7 @@
         "variation": "tempo",
         "label": "Tempo",
         "approved": null,
-        "candidate": "tl-tempo-barbell-bench-press"
+        "candidate": "barbell-bench-press"
       },
       {
         "name": "Barbell Bench Press - Medium Grip",
@@ -809,7 +809,7 @@
         "variation": "paused",
         "label": "Paused",
         "approved": null,
-        "candidate": "tl-paused-deadlift"
+        "candidate": "barbell-deadlift-tl1"
       },
       {
         "name": "Barbell Deadlift",
@@ -817,7 +817,7 @@
         "variation": "tempo",
         "label": "Tempo",
         "approved": null,
-        "candidate": "tl-tempo-deadlift"
+        "candidate": "barbell-deadlift-tl1"
       },
       {
         "name": "Barbell Glute Bridge",
@@ -1769,7 +1769,7 @@
         "variation": "paused",
         "label": "Paused",
         "approved": null,
-        "candidate": "tl-paused-dumbbell-bench-press"
+        "candidate": "dumbbell-bench-press"
       },
       {
         "name": "Dumbbell Bench Press with Neutral Grip",
@@ -5401,7 +5401,7 @@
         "variation": "c-isometric-hold",
         "label": "Isometric Hold",
         "approved": null,
-        "candidate": "tl-hip-abduction-hold"
+        "candidate": "machine-hip-abduction"
       },
       {
         "name": "Thigh Adductor",
@@ -5417,7 +5417,7 @@
         "variation": "c-isometric-hold",
         "label": "Isometric Hold",
         "approved": null,
-        "candidate": "tl-hip-adduction-hold"
+        "candidate": "machine-hip-adduction"
       },
       {
         "name": "Tire Flip",
@@ -5817,7 +5817,7 @@
         "variation": "paused",
         "label": "Paused",
         "approved": null,
-        "candidate": "tl-paused-barbell-bench-press"
+        "candidate": "barbell-bench-press"
       },
       {
         "name": "Bench Press",
@@ -5841,7 +5841,7 @@
         "variation": "tempo",
         "label": "Tempo",
         "approved": null,
-        "candidate": "tl-tempo-barbell-bench-press"
+        "candidate": "barbell-bench-press"
       },
       {
         "name": "Bench Press",
@@ -5945,7 +5945,7 @@
         "variation": "paused",
         "label": "Paused",
         "approved": null,
-        "candidate": "tl-paused-deadlift"
+        "candidate": "barbell-deadlift-tl1"
       },
       {
         "name": "Deadlift",
@@ -5953,7 +5953,7 @@
         "variation": "tempo",
         "label": "Tempo",
         "approved": null,
-        "candidate": "tl-tempo-deadlift"
+        "candidate": "barbell-deadlift-tl1"
       },
       {
         "name": "Reverse Fly",
@@ -6057,7 +6057,7 @@
         "variation": "c-isometric-hold",
         "label": "Isometric Hold",
         "approved": null,
-        "candidate": "tl-hip-adduction-hold"
+        "candidate": "machine-hip-adduction"
       },
       {
         "name": "Abductor Machine",
@@ -6073,7 +6073,7 @@
         "variation": "c-isometric-hold",
         "label": "Isometric Hold",
         "approved": null,
-        "candidate": "tl-hip-abduction-hold"
+        "candidate": "machine-hip-abduction"
       },
       {
         "name": "Glute Bridge",
@@ -6123,7 +6123,7 @@
         "variation": "c-isometric-hold",
         "label": "Isometric Hold",
         "approved": null,
-        "candidate": "tl-hip-adduction-hold"
+        "candidate": "machine-hip-adduction"
       },
       {
         "name": "Adductor/Groin",
@@ -6379,7 +6379,7 @@
         "variation": "paused",
         "label": "Paused",
         "approved": null,
-        "candidate": "tl-paused-barbell-bench-press"
+        "candidate": "barbell-bench-press"
       },
       {
         "name": "Barbell Bench Press - Medium Grip",
@@ -6403,7 +6403,7 @@
         "variation": "tempo",
         "label": "Tempo",
         "approved": null,
-        "candidate": "tl-tempo-barbell-bench-press"
+        "candidate": "barbell-bench-press"
       },
       {
         "name": "Barbell Bench Press - Medium Grip",
@@ -6451,7 +6451,7 @@
         "variation": "paused",
         "label": "Paused",
         "approved": null,
-        "candidate": "tl-paused-deadlift"
+        "candidate": "barbell-deadlift-tl1"
       },
       {
         "name": "Barbell Deadlift",
@@ -6459,7 +6459,7 @@
         "variation": "tempo",
         "label": "Tempo",
         "approved": null,
-        "candidate": "tl-tempo-deadlift"
+        "candidate": "barbell-deadlift-tl1"
       },
       {
         "name": "Barbell Glute Bridge",
@@ -7411,7 +7411,7 @@
         "variation": "paused",
         "label": "Paused",
         "approved": null,
-        "candidate": "tl-paused-dumbbell-bench-press"
+        "candidate": "dumbbell-bench-press"
       },
       {
         "name": "Dumbbell Bench Press with Neutral Grip",
@@ -11043,7 +11043,7 @@
         "variation": "c-isometric-hold",
         "label": "Isometric Hold",
         "approved": null,
-        "candidate": "tl-hip-abduction-hold"
+        "candidate": "machine-hip-abduction"
       },
       {
         "name": "Thigh Adductor",
@@ -11059,7 +11059,7 @@
         "variation": "c-isometric-hold",
         "label": "Isometric Hold",
         "approved": null,
-        "candidate": "tl-hip-adduction-hold"
+        "candidate": "machine-hip-adduction"
       },
       {
         "name": "Tire Flip",
@@ -11899,7 +11899,7 @@
         "variation": "paused",
         "label": "Paused",
         "approved": null,
-        "candidate": "tl-paused-barbell-bench-press"
+        "candidate": "barbell-bench-press"
       },
       {
         "name": "Bench Press",
@@ -11923,7 +11923,7 @@
         "variation": "tempo",
         "label": "Tempo",
         "approved": null,
-        "candidate": "tl-tempo-barbell-bench-press"
+        "candidate": "barbell-bench-press"
       },
       {
         "name": "Bench Press",
@@ -12027,7 +12027,7 @@
         "variation": "paused",
         "label": "Paused",
         "approved": null,
-        "candidate": "tl-paused-deadlift"
+        "candidate": "barbell-deadlift-tl1"
       },
       {
         "name": "Deadlift",
@@ -12035,7 +12035,7 @@
         "variation": "tempo",
         "label": "Tempo",
         "approved": null,
-        "candidate": "tl-tempo-deadlift"
+        "candidate": "barbell-deadlift-tl1"
       },
       {
         "name": "Reverse Fly",
@@ -12139,7 +12139,7 @@
         "variation": "c-isometric-hold",
         "label": "Isometric Hold",
         "approved": null,
-        "candidate": "tl-hip-adduction-hold"
+        "candidate": "machine-hip-adduction"
       },
       {
         "name": "Abductor Machine",
@@ -12155,7 +12155,7 @@
         "variation": "c-isometric-hold",
         "label": "Isometric Hold",
         "approved": null,
-        "candidate": "tl-hip-abduction-hold"
+        "candidate": "machine-hip-abduction"
       },
       {
         "name": "Glute Bridge",

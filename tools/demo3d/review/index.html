@@ -35,7 +35,7 @@ footer{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1p
 <main id="list" hidden><input type="search" id="q" placeholder="Search movements" aria-label="Search movements"><div class="chips" id="fl"></div><div id="ll"></div></main>
 <main id="pics" hidden><p>These pictures were made from the animations. Tap one that is wrong, then approve the others on this page.</p><div class="chips" id="pf"></div><div class="gr" id="pg"></div></main>
 <footer id="ft" hidden><div id="fc"></div></footer>
-<script src="player.js"></script>
+<script src="player.js"></script><script src="timing.js"></script>
 <script>{
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 /* files: slices of the packs, handed to the player as if they were single files */
@@ -64,8 +64,8 @@ function head(){const n=DATA.filter(done).length;$('pb').style.width=100*n/DATA.
 /* the figure */
 const drop=()=>{run++;if(demo){try{demo.dispose()}catch(e){}demo=null}};
 async function load(){drop();const id=run,d=DATA[cur],v=$('v');v.querySelectorAll('canvas').forEach(c=>c.remove());const c=document.createElement('canvas');c.setAttribute('role','img');c.setAttribute('aria-label','3D demonstration, drag to turn');v.prepend(c);$('ld').textContent='Loading…';let x=null;
- try{x=demo=new TLDemo3D(c,{data:'d3',accent:'#f2503a',onLost:()=>{if(id===run){$('ld').innerHTML='<button data-act="again">Load again</button>';demo=null}}});const ok=await x.load(d.m,BODY,d.mu.map(z=>z[1]));if(id!==run)return x.dispose();if(!ok)throw Error('not loaded');$('ld').textContent='';x.speed(speed);show();if(play)x.play();foot();
-  /* the next one in the background */const nx=DATA[cur+1];if(nx)for(const k of[`clips/${nx.m}-${BODY}.bin`])if(IX[k])pack(IX[k][0]).catch(()=>{})}
+ try{x=demo=new TLDemo3D(c,{data:'d3',accent:'#f2503a',onLost:()=>{if(id===run){$('ld').innerHTML='<button data-act="again">Load again</button>';demo=null}}});const ok=await x.load(d.clip||d.m,BODY,d.mu.map(z=>z[1]));if(id!==run)return x.dispose();if(!ok)throw Error('not loaded');if(d.tp)window.TLDemoTiming.apply(x,d.tp);$('ld').textContent='';x.speed(speed);show();if(play)x.play();foot();
+  /* the next one in the background */const nx=DATA[cur+1];if(nx)for(const k of[`clips/${nx.clip||nx.m}-${BODY}.bin`])if(IX[k])pack(IX[k][0]).catch(()=>{})}
  catch(e){console.warn(e);if(id===run)$('ld').innerHTML='<span>The animation could not be loaded.<br><button data-act="again">Try again</button></span>'}}
 let W={t:0,f:0,k:''};
 function show(){if(!demo)return;const x=form&&DATA[cur].mi.find(y=>y[0]===mis);demo.form(x?{id:x[0],region:x[2]}:null,!!x);W={t:0,f:-1,k:x?x[0]:'g'}}

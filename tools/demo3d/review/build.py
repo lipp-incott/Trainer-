@@ -29,7 +29,7 @@ def carry(r):
     return r
 def groups():
     G={}
-    for m in E.C['motions']:G.setdefault(m['motion'],[]).append(m)
+    for m in E.C['motions']:G.setdefault(E.review_key(m),[]).append(m)
     return G
 if __name__=='__main__':
     OUT=Path(sys.argv[1]).resolve();G=groups();A={(a['name'],a['variation']):a for a in json.loads((E.HERE/'approvals.json').read_text(encoding='utf-8'))['approved']}
@@ -73,14 +73,14 @@ if __name__=='__main__':
     flush();P=n
     for k in order:
         m0=G[k][0]
-        for f in E.files(k)[1]:
+        for f in E.files(m0['motion'])[1]:
             r=f.relative_to(E.DIR).as_posix()
             if r!='player.js':put(r,f.read_bytes())
         rows=[]
         for m in G[k]:
             o,w=E.names(m,False);s,v=E.names(m);a=A.get(E.key(m))
             rows.append({'n':m['name'],'v':m['variation'],'l':E.label(m['name'],m['variation']),'also':m.get('also',[]),'names':s+v,'open':[[x,''] for x in o if not m['variation']]+[[x,m['variation']] for x in w],'t':PIC[E.key(m)],'ask':E.FLAGS['ask'].get('%s|%s'%E.key(m)),'done':bool(a),'doneMi':[x['id'] for x in (a or {}).get('mistakes',[])]})
-        D.append({'m':k,'h':stamp(G[k]),'mu':m0['muscles'],'mi':m0['mistakes'],'doubt':E.FLAGS['doubt'].get(k),'dm':E.FLAGS['doubtMistake'].get(k,{}),'rows':rows,**({'q':S['questions'][k]} if S and k in S['questions'] else {}),**({'look':E.FLAGS['look'].get(k,'')} if S or k in E.FLAGS['look'] else {}),**({'was':{x:CARRY[k][x] for x in('from','to','again')}} if carried(k) else {})})
+        D.append({'m':k,**({'clip':m0['motion'],'tp':m0['timing']} if m0.get('timing') else {}),'h':stamp(G[k]),'mu':m0['muscles'],'mi':m0['mistakes'],'doubt':E.FLAGS['doubt'].get(k),'dm':E.FLAGS['doubtMistake'].get(k,{}),'rows':rows,**({'q':S['questions'][k]} if S and k in S['questions'] else {}),**({'look':E.FLAGS['look'].get(k,'')} if S or k in E.FLAGS['look'] else {}),**({'was':{x:CARRY[k][x] for x in('from','to','again')}} if carried(k) else {})})
     flush();(OUT/'data.json').write_text(json.dumps({'ix':IX,'thumbPacks':P,'body':E.SEX,'list':D,**({'small':1} if S else {})},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
-    shutil.copy(E.DIR/'player.js',OUT/'player.js');shutil.copy(E.DIR/'LICENSES.txt',OUT/'LICENSES.txt');t=(HERE/'index.html').read_text(encoding='utf-8');(OUT/'index.html').write_text(t.replace('Exercise animation review',S['title']).replace('<h1>Review</h1>','<h1>'+S['title']+'</h1>') if S else t,encoding='utf-8')
+    shutil.copy(E.DIR/'player.js',OUT/'player.js');shutil.copy(E.DIR/'timing.js',OUT/'timing.js');shutil.copy(E.DIR/'LICENSES.txt',OUT/'LICENSES.txt');t=(HERE/'index.html').read_text(encoding='utf-8');(OUT/'index.html').write_text(t.replace('Exercise animation review',S['title']).replace('<h1>Review</h1>','<h1>'+S['title']+'</h1>') if S else t,encoding='utf-8')
     print(len(D),'movements,',sum(len(d['rows']) for d in D),'exercises,',sum(len(d['mi']) for d in D),'mistakes,',n,'packs,',sum(f.stat().st_size for f in OUT.rglob('*') if f.is_file())//1000000,'MB')

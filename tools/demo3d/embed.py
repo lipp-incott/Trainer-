@@ -73,9 +73,11 @@ def digest(motion):
     d=hashlib.sha256()
     for f in files(motion)[1]:d.update(f.relative_to(DIR).as_posix().encode()+hashlib.sha256(f.read_bytes()).digest())
     return d.hexdigest()
+def review_key(m):return m.get('review',m['motion'])
 def seal(m,mistake=None):
     """What an approval is pinned to: the files and the words, numbers and identity shown with them."""
     d={'schema':'trainer-log-demo3d-approval/2','snapshot':C['snapshot'],'body':SEX,**{k:m[k] for k in('name','id','variation','motion','muscles','also') if k in m},'files':digest(m['motion'])}
+    if m.get('timing') is not None:d['timing']=m['timing'];d['timingScript']=hashlib.sha256((DIR/'timing.js').read_bytes()).hexdigest()
     if mistake is not None:d['mistake']=mistake
     return hashlib.sha256(json.dumps(d,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 def key(m):return m['name'],m['variation']
@@ -94,7 +96,7 @@ def table(rows):
             if x['id']!=m['id'] or m['variation'] in x['v']:sys.exit('Listed twice: %s %s'%(n,m['variation']))
             s,w=names(m) if n==m['name'] else ([],[])
             if s:x['al']=s
-            x['v'][m['variation']]={'m':m['motion'],'mu':m['muscles'],**({'mi':m['mistakes']} if m.get('mistakes') else {}),**({'al':w} if w else {})}
+            x['v'][m['variation']]={'m':m['motion'],'mu':m['muscles'],**({'mi':m['mistakes']} if m.get('mistakes') else {}),**({'tp':m['timing']} if m.get('timing') else {}),**({'al':w} if w else {})}
     return T
 def main(a):
     if '--hashes' in a:

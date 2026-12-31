@@ -31,4 +31,4 @@ If the permission ever ends, `ON=0` in embed.py removes all 3D and the app keeps
 
 This is a record of what was found, not legal advice.
 
-Full-coverage batch 1: 64 additional pinned upstream movements copied without modification; 8 original Trainer Log timing variations derived from previously approved motion paths (retime.py), with distinct files and no inherited approvals. All keep the same MIT provenance.
+Full-coverage batch 1: 64 additional pinned upstream movements copied without modification; 8 original Trainer Log timing variations derived from previously approved motion paths (retime.py), using shared binaries with independent runtime timing profiles (timing.js) and no inherited approvals. All keep the same MIT provenance.
