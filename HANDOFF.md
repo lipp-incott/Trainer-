@@ -49,7 +49,7 @@ Copy this block for every milestone or transfer:
 
 ### 2026-12-29, 1.6.0 3D exercise demonstrations, release candidate (D-045 to D-048)
 
-- **200 movements (D-050, 2026-12-30):** read docs/1.6.0-3d-player/BULK_IMPORT.md. Never edit candidates.json by hand any more: change mapping.json or review-queue.json, run import_bulk.py, then embed.py, build_client_app.py and review_doc.py. The owner's priority list is private: no counts, dates or ranks in this public repository. Next: run the import with that list when it arrives, then the approvals.
+- **200 movements (D-050, 2026-12-30):** read docs/1.6.0-3d-player/BULK_IMPORT.md. Never edit candidates.json by hand any more: change mapping.json or review-queue.json, run import_bulk.py, then embed.py, build_client_app.py and review_doc.py. The owner's priority list is private: no counts, dates or ranks in this public repository. It was reconciled on 2026-12-31 (208 movements). Next: the approvals.
 - Base main d7b92e0 (1.5.0). Read docs/1.6.0-3d-player/README.md first. The app code is tools/demo3d/app.js; index.html gets it from tools/demo3d/embed.py. Never edit that block in index.html.
 - Approved: Deadlift (`barbell-deadlift-tl1`), correct form only (owner, 2026-12-30). A motion appears only through tools/demo3d/approvals.json (coach, owner, hash over files and metadata, D-048). Do not add approvals without both; general praise is not an approval.
 - Mistakes: `mi` rows in candidates.json (from upstream data/catalog.json), `d3Miss` / `d3Form` in app.js, `form()` in entry.ts. Production needs an entry with id, words, coach, owner and its own hash in `mistakes` of the approval row.

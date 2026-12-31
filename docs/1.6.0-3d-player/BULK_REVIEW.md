@@ -1,6 +1,6 @@
 # 1.6.0: 200 movements, review list
 
-Written by tools/demo3d/review_doc.py. The first 23 are in [REVIEW_SHEET.md](REVIEW_SHEET.md). Pictures: bulk-1.jpg to bulk-5.jpg in this folder (furthest pose and a pose between). Judge the movement itself in the review copy.
+Written by tools/demo3d/review_doc.py. The first 23 are in [REVIEW_SHEET.md](REVIEW_SHEET.md). Pictures: bulk-1.jpg to bulk-6.jpg in this folder (furthest pose and a pose between). Judge the movement itself in the review copy.
 
 A match says that equipment, position, grip and direction fit the exercise. It is **not** an approval: nothing below shows in the released app until a row in approvals.json says so.
 
@@ -67,7 +67,6 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Lat Pullover | `straight-arm-lat-pulldown` | Elbows bend, it becomes a pushdown; Upper back slouches; Body swings to help | `fd2850280b06` | open |
 | Lateral Kick | `cable-hip-abduction` | Body leans away; Upper back slouches; Rushing the reps | `82fca386fbcc` | open |
 | Lateral Raise (also Side Lateral Raise) | `dumbbell-lateral-raise` | Body swings to help; Arms go too high; Elbows bend too much | `7952c50e08f6` | open |
-| Deltoid Raise | `dumbbell-lateral-raise` | Body swings to help; Arms go too high; Elbows bend too much | `b0873498f93f` | open |
 | Lateral Raise Machine | `machine-lateral-raise` | Shoulders creep up to the ears; Arms go too high; Elbows bend too much | `7565b11819cb` | open |
 | Leg Extension | `machine-leg-extension` | Knees do not straighten; Back leaves the pad; Rushing the reps | `7fc20fafa108` | open |
 | Leg Press | `machine-leg-press` | Knees cave in; Only half of the way down | `1d8253812190` | open |
@@ -218,8 +217,17 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Dips - Chest Version | `parallel-bar-dips` | Only half of the way down; Shoulders creep up to the ears; Elbows flare out | `4e31ef9d5199` | open |
 | Rope Crunch | `kneeling-cable-crunch` | Hips sit back to pull; Back stays flat | `eef14525ef3e` | open |
 | Machine Bicep Curl | `machine-preacher-curl` | Only half of the way; Shoulders creep up to the ears; Rushing the reps | `3b9fe250492b` | open |
+| Preacher Curl | `ez-bar-preacher-curl` | Only half of the way; Wrists bend back; Rushing the reps | `7cea2e4ffd6d` | open |
+| Cable Hammer Curls - Rope Attachment (also Cable Hammer Curl) | `cable-rope-hammer-curl` | Body swings to help; Elbows drift forward; Wrists bend back | `579392a90b9d` | open |
+| Snatch | `barbell-snatch` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `70fc169ecab2` | open |
+| Barbell Snatch | `barbell-snatch` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `7273e458bd18` | open |
+| Burpee | `burpee` | Back rounds; Head drops forward; Rushing the reps | `9be2dd2c4300` | open |
+| Hollow Body Hold | `hollow-body-hold` | Lower back lifts off the floor; Chin is pulled to the chest; Rushing the reps | `76d56194ac7c` | open |
+| Cable Row - Wide Grip | `wide-grip-seated-cable-row` | Leaning far back; Upper back slouches; Shoulders creep up to the ears | `148547b1b886` | open |
+| Underhand Machine Row | `machine-underhand-row` | Elbows stop too early; Upper back slouches; Shoulders creep up to the ears | `fc36c6767bf1` | open |
+| Banded Pallof Press | `pallof-press` | Trunk gives way to the pull; Upper back slouches; Arms do not straighten | `7c8b8d3d513f` | open |
 
-## Questionable: a coach has to decide (69)
+## Questionable: a coach has to decide (71)
 
 | Exercise / variation | Nearest motion | Why |
 |---|---|---|
@@ -233,7 +241,7 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Cable Rotations | `standing-high-to-low-cable-chop` | Approved picture: level rotation. The motions chop down or up. |
 | Cable Row / **standing** | `cable-row-bar-standing-row` | The motion uses a straight bar, the handle is not named. |
 | Standing Cable Row | `cable-row-bar-standing-row` | Approved picture: V-handle, staggered feet. The motion uses a straight bar. |
-| Clean | `hang-clean` | A full clean starts on the floor. The motion starts from the hang. |
+| Clean | `hang-clean` | Nothing fits both ends: the power clean starts on the floor but is caught standing, the hang clean is caught in a squat but starts from the hang. |
 | Crab Walks | `banded-monster-walk` | Sideways in the picture, forward in the motion. |
 | Lateral Walks | `banded-monster-walk` | Sideways in the picture, forward in the motion. |
 | Banded Lateral Walk | `banded-monster-walk` | Sideways by its instructions, forward in the motion. |
@@ -254,7 +262,6 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Overhead Tricep Extension | `cable-rope-overhead-tricep-extension` | The equipment is not named. |
 | Pit Shark Squat | `belt-squat` | Belt squat without the lever machine of the picture. |
 | Plate-Loaded Lateral Raise | `machine-lateral-raise` | The motion uses a weight stack. |
-| Preacher Curl | `ez-bar-preacher-curl` | Straight bar in the library, EZ bar in the motion. |
 | Renegade Row | `kettlebell-renegade-rows` | Kettlebells in the library, dumbbells in the approved picture. Coach to choose. |
 | Rotational Medicine Ball Throw | `medicine-ball-throw` | No turn in the motion. |
 | Sissy Squat | `machine-goblet-sissy-squat` | With a weight in the motion, without in the picture. The free version has no bench. |
@@ -292,8 +299,11 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Suspended Push-Up | `suspension-chest-press` | Angle of the body differs. |
 | Suspended Fallout | `suspension-kneeling-rollout` | Standing in the library, kneeling in the motion. |
 | Front Squat (Clean Grip) | `front-squat` | Grip of the motion to be compared by a coach. |
+| Deltoid Raise | `dumbbell-lateral-raise` | The name does not say in which direction. The approved picture shows a raise to the side. Coach to confirm. |
+| Alternating Lunge | `dumbbell-alternating-forward-lunge` | The name says neither forward nor backward, nor the load. Coach to choose. |
+| Long Jump | `broad-jump` | From a stand in the motion. The name does not rule out a run-up. Coach to confirm. |
 
-## Unmatched: no motion in the pinned snapshot (52)
+## Unmatched: no motion in the pinned snapshot (54)
 
 | Exercise / variation | Nearest motion | Why |
 |---|---|---|
@@ -349,3 +359,5 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Vertical Leg Press |  | Owner, 2026-12-24: not the same as Leg Press. |
 | Assisted Dip |  | No motion on this machine. |
 | Ab Roller |  | No motion with a wheel. |
+| Shoulder Stretch |  | One arm across the body in the library. No motion shows it. |
+| Kneeling Clean |  | No clean from the knees. |

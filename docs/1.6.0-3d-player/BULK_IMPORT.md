@@ -3,26 +3,30 @@
 Asked for by the owner on 2026-12-30. Coverage only: the player and the app's look did not change. Not merged, not deployed.
 
 ## Where it stands
-`python3 tools/demo3d/import_bulk.py --report` prints the current numbers. On 2026-12-30:
+`python3 tools/demo3d/import_bulk.py --report` prints the current numbers. After the reconciliation of 2026-12-31:
 
 | | |
 |---|---|
-| Imported movements | 200 (233 exercises and variations) |
-| Incorrect-form demonstrations that came with them | 579 |
-| Matched exactly | 300 exercises and variations, 67 of them verified but not imported |
-| Questionable, a coach decides | 69 |
-| Unmatched, no motion in the pinned snapshot | 52 |
-| Imported with a thumbnail | 233 of 233: 77 new pictures from the motions, the others are approved pictures |
+| Imported movements | 208 (241 exercises and variations) |
+| Incorrect-form demonstrations that came with them | 603 |
+| Matched exactly | 306 exercises and variations, 65 of them verified but not imported |
+| Questionable, a coach decides | 71 |
+| Unmatched, no motion in the pinned snapshot | 54 |
+| Imported with a thumbnail | 241 of 241: 84 new pictures from the motions, the others are approved pictures |
 | Approved | 1 (conventional Deadlift, correct form), 0 mistakes |
 
 List with pictures for the individual approvals: [BULK_REVIEW.md](BULK_REVIEW.md).
 
-**The private priority list of the owner had not arrived when this was built.** The 200 were chosen in this order: exercises with one of the owner's thumbnails, ChatGPT's queue (PR 48), the rest of the library. When the list is here, run the import again with `--priority`; matched exercises from it go first.
+**Reconciled with the owner's private priority list (ChatGPT's mapping audit) on 2026-12-31.** The list stays outside this repository; nothing of its counts, dates or order is written here.
+- Every exercise of it with a verified motion is imported.
+- Added: Preacher Curl (library text and approved picture both show the EZ bar), Barbell Snatch, Burpee, Hollow Body Hold, Cable Row - Wide Grip, Underhand Machine Row, Banded Pallof Press, Cable Hammer Curl. That makes 208 movements; none of the first 200 was taken out.
+- Moved to the review queue: Deltoid Raise, because the name does not say the direction.
+- Kept although the audit names other motions: Reverse Fly (approved picture: chest on an incline bench) and Barbell Shoulder Press (library: seated).
 
 ## Pipeline
 1. `tools/demo3d/mapping.json`: the verified pairs. Each was compared with the instructions in the library, the approved thumbnail and pictures of the motion: same equipment, position, grip, side, direction.
 2. `tools/demo3d/review-queue.json`: everything else, with the reason and the nearest motion. Never imported, never shown.
-3. `import_bulk.py UPSTREAM [--target 200] [--priority FILE]`: checks commit, file, body, muscles and mistakes of every pair, writes candidates.json, then runs assets.py. The first 23 rows and their hashes stay as they are, so the Deadlift approval keeps its value. The priority file must lie outside the repository; nothing of it is written.
+3. `import_bulk.py UPSTREAM [--target N] [--priority FILE]`: checks commit, file, body, muscles and mistakes of every pair, writes candidates.json, then runs assets.py. The first 23 rows and their hashes stay as they are, so the Deadlift approval keeps its value. The priority file must lie outside the repository; nothing of it is written.
 4. `tools/thumbnails/from_motion.py`: pictures for imported exercises without one. Never replaces a picture. Then `tools/thumbnails/embed.py`.
 5. `tools/demo3d/embed.py`, `testkit/tests/build_client_app.py`, `tools/demo3d/review_doc.py`.
 
@@ -32,7 +36,7 @@ List with pictures for the individual approvals: [BULK_REVIEW.md](BULK_REVIEW.md
 - Names that were logged but have no library entry (28, for example Kettlebell Swings) are matched by their exact name; id `name:<key>`.
 
 ## Size
-media/demo3d is 60 MB for 200 movements (12 MB for 23). The apps do not get bigger: nothing is loaded before a tap, then 0.2 to 3.5 MB for that one movement. The 77 new thumbnails are 1 MB together and load like the others, only when they come into view.
+media/demo3d is 63 MB for 208 movements (12 MB for 23). The apps do not get bigger: nothing is loaded before a tap, then 0.2 to 3.5 MB for that one movement. The 84 new thumbnails are 1 MB together and load like the others, only when they come into view.
 
 ## Limits
 - Pictures made from motions show the 3D figure, not the person of the approved pictures. Same backdrop, greys and red.

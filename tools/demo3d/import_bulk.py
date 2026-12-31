@@ -75,7 +75,7 @@ def main(a):
         L=read(f);L=L if isinstance(L,list) else next(v for k,v in L.items() if isinstance(v,list) and v and isinstance(v[0],(dict,str)));n=lambda x,*K:next((x[k] for k in K if isinstance(x.get(k),str)),'')
         got=[0,0,[]]
         for x in L:
-            x={'name':x} if isinstance(x,str) else x;t=who(n(x,'name','movement','exercise','trainerName','canonicalName'),n(x,'variation','variationId','variant'),S);r=byk.get(t)
+            x={'name':x} if isinstance(x,str) else x;t=who(n(x,'name','target_name','movement','exercise','trainerName','canonicalName'),n(x,'variation','variationId','variant'),S);r=byk.get(t)
             if r:order.append(r);got[0]+=1
             elif t in queue:got[1]+=1
             else:got[2].append('%s / %s'%t)

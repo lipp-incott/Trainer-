@@ -316,5 +316,14 @@
 ["Dips - Chest Version", "", "m3d-parallel-bar-dips"],
 ["Rope Crunch", "", "cable-crunch"],
 ["Machine Bicep Curl", "", "bicep-machine"],
-["Landmine Press", "standing", "m3d-landmine-press"]
+["Landmine Press", "standing", "m3d-landmine-press"],
+["Cable Hammer Curls - Rope Attachment", "", "m3d-cable-rope-hammer-curl"],
+["Cable Hammer Curl", "", "m3d-cable-rope-hammer-curl"],
+["Snatch", "", "m3d-barbell-snatch"],
+["Barbell Snatch", "", "m3d-barbell-snatch"],
+["Burpee", "", "m3d-burpee"],
+["Hollow Body Hold", "", "m3d-hollow-body-hold"],
+["Cable Row - Wide Grip", "", "m3d-wide-grip-seated-cable-row"],
+["Underhand Machine Row", "", "m3d-machine-underhand-row"],
+["Banded Pallof Press", "", "m3d-pallof-press"]
 ]}

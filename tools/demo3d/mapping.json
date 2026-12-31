@@ -2,6 +2,7 @@
  "schema": "trainer-log-demo3d-mapping/1",
  "note": "Exercises of Trainer Log and the TalktoFit motion that shows exactly this exercise: same equipment, position, grip, side and direction, compared with the instructions in the library, the approved thumbnail and a picture of the motion. Read by import_bulk.py. A match is not an approval. The order says who is imported first, nothing else. id: permanent id, or name:<key> for a logged name without a library entry. also: other names of the same library entry.",
  "rows": [
+  {"name": "Preacher Curl", "variation": "", "id": "fedb:preacher-curl", "motion": "ez-bar-preacher-curl"},
   {"name": "Abductor Machine", "variation": "", "id": "fedb:thigh-abductor", "motion": "machine-hip-abduction"},
   {"name": "Adductor Machine", "variation": "", "id": "fedb:thigh-adductor", "motion": "machine-hip-adduction"},
   {"name": "Assisted Pull Up", "variation": "", "id": "fedb:band-assisted-pull-up", "motion": "machine-assisted-pull-up"},
@@ -61,7 +62,6 @@
   {"name": "Lat Pullover", "variation": "", "id": "tl:cable-lat-pullover", "motion": "straight-arm-lat-pulldown"},
   {"name": "Lateral Kick", "variation": "", "id": "name:lateral kick", "motion": "cable-hip-abduction"},
   {"name": "Lateral Raise", "variation": "", "id": "fedb:side-lateral-raise", "motion": "dumbbell-lateral-raise", "also": ["Side Lateral Raise"]},
-  {"name": "Deltoid Raise", "variation": "", "id": "name:deltoid raise", "motion": "dumbbell-lateral-raise"},
   {"name": "Lateral Raise Machine", "variation": "", "id": "tl:plate-loaded-lateral-raise", "motion": "machine-lateral-raise"},
   {"name": "Leg Extension", "variation": "", "id": "fedb:leg-extensions", "motion": "machine-leg-extension"},
   {"name": "Leg Press", "variation": "", "id": "fedb:leg-press", "motion": "machine-leg-press"},
@@ -225,7 +225,7 @@
   {"name": "Reverse Barbell Curl", "variation": "", "id": "fedb:reverse-barbell-curl", "motion": "reverse-grip-barbell-curl"},
   {"name": "Drag Curl", "variation": "", "id": "fedb:drag-curl", "motion": "barbell-drag-curl"},
   {"name": "Reverse Cable Curl", "variation": "", "id": "fedb:reverse-cable-curl", "motion": "cable-bar-reverse-grip-curl"},
-  {"name": "Cable Hammer Curls - Rope Attachment", "variation": "", "id": "fedb:cable-hammer-curls-rope-attachment", "motion": "cable-rope-hammer-curl"},
+  {"name": "Cable Hammer Curls - Rope Attachment", "variation": "", "id": "fedb:cable-hammer-curls-rope-attachment", "motion": "cable-rope-hammer-curl", "also": ["Cable Hammer Curl"]},
   {"name": "Cable Rope Overhead Triceps Extension", "variation": "", "id": "fedb:cable-rope-overhead-triceps-extension", "motion": "cable-rope-overhead-tricep-extension"},
   {"name": "Triceps Overhead Extension with Rope", "variation": "", "id": "fedb:triceps-overhead-extension-with-rope", "motion": "cable-rope-overhead-tricep-extension"},
   {"name": "Machine Triceps Extension", "variation": "", "id": "fedb:machine-triceps-extension", "motion": "machine-tricep-extension"},
@@ -278,6 +278,12 @@
   {"name": "Seated Palm-Up Barbell Wrist Curl", "variation": "", "id": "fedb:seated-palm-up-barbell-wrist-curl", "motion": "barbell-wrist-curl"},
   {"name": "Seated Dumbbell Palms-Up Wrist Curl", "variation": "", "id": "fedb:seated-dumbbell-palms-up-wrist-curl", "motion": "dumbbell-wrist-curl"},
   {"name": "Seated Dumbbell Palms-Down Wrist Curl", "variation": "", "id": "fedb:seated-dumbbell-palms-down-wrist-curl", "motion": "dumbbell-wrist-extension"},
-  {"name": "Double Kettlebell Push Press", "variation": "", "id": "fedb:double-kettlebell-push-press", "motion": "kettlebell-push-press"}
+  {"name": "Double Kettlebell Push Press", "variation": "", "id": "fedb:double-kettlebell-push-press", "motion": "kettlebell-push-press"},
+  {"name": "Barbell Snatch", "variation": "", "id": "name:barbell snatch", "motion": "barbell-snatch"},
+  {"name": "Burpee", "variation": "", "id": "name:burpee", "motion": "burpee"},
+  {"name": "Hollow Body Hold", "variation": "", "id": "name:hollow body hold", "motion": "hollow-body-hold"},
+  {"name": "Cable Row - Wide Grip", "variation": "", "id": "name:cable row wide grip", "motion": "wide-grip-seated-cable-row"},
+  {"name": "Underhand Machine Row", "variation": "", "id": "name:underhand machine row", "motion": "machine-underhand-row"},
+  {"name": "Banded Pallof Press", "variation": "", "id": "name:banded pallof press", "motion": "pallof-press"}
  ]
 }

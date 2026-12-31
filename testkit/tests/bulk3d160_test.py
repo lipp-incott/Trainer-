@@ -10,7 +10,7 @@ D=ROOT/'tools/demo3d';sys.path.insert(0,str(D));import embed as E,import_bulk as
 read=lambda p:json.loads(Path(p).read_text(encoding='utf-8'))
 C=read(D/'candidates.json')['motions'];M=read(D/'mapping.json')['rows'];Q=read(D/'review-queue.json')['rows'];A=read(D/'approvals.json')['approved'];TH=read(ROOT/'tools/thumbnails/mapping.json')['map']
 key=lambda m:(m['name'],m['variation']);names=lambda m:[m['name'],*m.get('also',[])];al={key(m):m for m in C[:23]+M}
-chk('B1 200 different movements are imported',len({m['motion'] for m in C})==200,len({m['motion'] for m in C}))
+chk('B1 208 different movements are imported',len({m['motion'] for m in C})==208,len({m['motion'] for m in C}))
 chk('B2 each exercise and variation is listed once, in the candidates and in the mapping',len({key(m) for m in C})==len(C) and len({key(m) for m in M})==len(M))
 chk('B3 nothing is both matched and in the review queue',not {key(m) for m in C+M}&{key(q) for q in Q},{key(m) for m in C+M}&{key(q) for q in Q})
 chk('B4 every row in the queue has a reason, and a similar motion where it is only questionable',all(q['reason'].strip() and q['status'] in('questionable','unmatched') and (q['nearest'] or q['status']=='unmatched') for q in Q))
@@ -22,7 +22,7 @@ used={p.name[:-len('-male.bin')] for p in (E.DIR/'clips').glob('*.bin')};chk('B9
 allowed={'name','variation','id','motion','also'};chk('B10 mapping and queue hold names, ids and reasons only: no counts, no dates, no rank',all(set(r)<=allowed for r in M) and all(set(r)=={'name','variation','nearest','status','reason'} for r in Q))
 with tempfile.TemporaryDirectory() as t:
     run=lambda *a:subprocess.run([sys.executable,'-I',str(D/'import_bulk.py'),*a],capture_output=True,text=True)
-    r=run('--report');chk('B11 the progress report runs',r.returncode==0 and 'imported movements' in r.stdout and '200' in r.stdout,r.stderr)
+    r=run('--report');chk('B11 the progress report runs',r.returncode==0 and 'imported movements' in r.stdout and '208' in r.stdout,r.stderr)
     r=run(t);chk('B12 another checkout than the pinned commit is refused',r.returncode!=0 and 'pinned' in r.stderr,r.stderr)
 r=(D/'import_bulk.py').read_text();chk('B13 a priority list inside the repository is refused','if ROOT in f.parents:sys.exit' in r)
 def rgb(f):

@@ -29,7 +29,7 @@
   {"name": "Captain's Chair Leg Raise", "variation": "", "nearest": "", "status": "unmatched", "reason": "No motion with straight legs in the chair. Bent knees has one."},
   {"name": "Captain's Chair Leg Raise", "variation": "straight-legs", "nearest": "", "status": "unmatched", "reason": "No motion with straight legs in the chair."},
   {"name": "Chest Supported Lateral Raise", "variation": "", "nearest": "", "status": "unmatched", "reason": "No motion on a bench."},
-  {"name": "Clean", "variation": "", "nearest": "hang-clean", "status": "questionable", "reason": "A full clean starts on the floor. The motion starts from the hang."},
+  {"name": "Clean", "variation": "", "nearest": "hang-clean", "status": "questionable", "reason": "Nothing fits both ends: the power clean starts on the floor but is caught standing, the hang clean is caught in a squat but starts from the hang."},
   {"name": "Crab Walks", "variation": "", "nearest": "banded-monster-walk", "status": "questionable", "reason": "Sideways in the picture, forward in the motion."},
   {"name": "Lateral Walks", "variation": "", "nearest": "banded-monster-walk", "status": "questionable", "reason": "Sideways in the picture, forward in the motion."},
   {"name": "Banded Lateral Walk", "variation": "", "nearest": "banded-monster-walk", "status": "questionable", "reason": "Sideways by its instructions, forward in the motion."},
@@ -69,7 +69,6 @@
   {"name": "Pin Squat", "variation": "", "nearest": "", "status": "unmatched", "reason": "No motion from pins."},
   {"name": "Pit Shark Squat", "variation": "", "nearest": "belt-squat", "status": "questionable", "reason": "Belt squat without the lever machine of the picture."},
   {"name": "Plate-Loaded Lateral Raise", "variation": "", "nearest": "machine-lateral-raise", "status": "questionable", "reason": "The motion uses a weight stack."},
-  {"name": "Preacher Curl", "variation": "", "nearest": "ez-bar-preacher-curl", "status": "questionable", "reason": "Straight bar in the library, EZ bar in the motion."},
   {"name": "Push Press", "variation": "", "nearest": "", "status": "unmatched", "reason": "No push press with a barbell. A push jerk is another lift."},
   {"name": "Renegade Row", "variation": "", "nearest": "kettlebell-renegade-rows", "status": "questionable", "reason": "Kettlebells in the library, dumbbells in the approved picture. Coach to choose."},
   {"name": "Romanian Deadlift Pitshark", "variation": "", "nearest": "", "status": "unmatched", "reason": "No motion on this machine."},
@@ -122,6 +121,11 @@
   {"name": "Cable Shrugs", "variation": "", "nearest": "cable-30-degree-shrug", "status": "questionable", "reason": "One low pulley in the library, two in the motion."},
   {"name": "Suspended Push-Up", "variation": "", "nearest": "suspension-chest-press", "status": "questionable", "reason": "Angle of the body differs."},
   {"name": "Suspended Fallout", "variation": "", "nearest": "suspension-kneeling-rollout", "status": "questionable", "reason": "Standing in the library, kneeling in the motion."},
-  {"name": "Front Squat (Clean Grip)", "variation": "", "nearest": "front-squat", "status": "questionable", "reason": "Grip of the motion to be compared by a coach."}
+  {"name": "Front Squat (Clean Grip)", "variation": "", "nearest": "front-squat", "status": "questionable", "reason": "Grip of the motion to be compared by a coach."},
+  {"name": "Deltoid Raise", "variation": "", "nearest": "dumbbell-lateral-raise", "status": "questionable", "reason": "The name does not say in which direction. The approved picture shows a raise to the side. Coach to confirm."},
+  {"name": "Alternating Lunge", "variation": "", "nearest": "dumbbell-alternating-forward-lunge", "status": "questionable", "reason": "The name says neither forward nor backward, nor the load. Coach to choose."},
+  {"name": "Long Jump", "variation": "", "nearest": "broad-jump", "status": "questionable", "reason": "From a stand in the motion. The name does not rule out a run-up. Coach to confirm."},
+  {"name": "Shoulder Stretch", "variation": "", "nearest": "", "status": "unmatched", "reason": "One arm across the body in the library. No motion shows it."},
+  {"name": "Kneeling Clean", "variation": "", "nearest": "", "status": "unmatched", "reason": "No clean from the knees."}
  ]
 }
