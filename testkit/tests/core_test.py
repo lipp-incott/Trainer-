@@ -129,8 +129,10 @@ with sync_playwright() as p:
     chk('W6b edit is in local storage',json.loads(ev(pg,"localStorage.getItem('trainerlog1')"))['clients'][-1]['sessions'][-1]['ex'][0]['sl'][0]['w']=='140')
     # ---- calendar navigation and history
     ev(pg,"go('cal')");pg.wait_for_timeout(500)
-    t0=txt();ev(pg,"kNav(-1)");pg.wait_for_timeout(300);t1=txt();ev(pg,"kNav(1)");pg.wait_for_timeout(300);t2=txt()
-    chk('W7 calendar moves back a month and returns',t0!=t1 and ev(pg,'view.cr')==ev(pg,'td()') or (t0!=t1 and t0[:300]==t2[:300]),(t0[:80],t1[:80],t2[:80]))
+    t0=txt();d0=ev(pg,"view.cr||td()");ev(pg,"kNav(-1)");pg.wait_for_timeout(300);t1=txt();d1=ev(pg,"view.cr");ev(pg,"kNav(1)");pg.wait_for_timeout(300);d2=ev(pg,"view.cr")
+    # the day may shorten on the way (31 December, 30 November, 30 December), the month may not
+    y,m,d=map(int,d0.split('-'));y1,m1=(y,m-1) if m>1 else (y-1,12);dd=min(d,__import__('calendar').monthrange(y1,m1)[1])
+    chk('W7 calendar moves back a month and returns',t0!=t1 and d1=='%04d-%02d-%02d'%(y1,m1,dd) and d2=='%04d-%02d-%02d'%(y,m,dd),(d0,d1,d2))
     ev(pg,"kView('week')");pg.wait_for_timeout(300);w1=ev(pg,"view.cr");ev(pg,"kNav(1)");pg.wait_for_timeout(300);w2=ev(pg,"view.cr")
     chk('W7b week view steps by 7 days',(__import__('datetime').date.fromisoformat(w2)-__import__('datetime').date.fromisoformat(w1)).days==7,(w1,w2))
     ev(pg,"kView('day','2026-11-20')");pg.wait_for_timeout(400)

@@ -1,3 +1,95 @@
+1.6.0 FINAL RELEASE CORRECTIONS (D-051), 2026-12-31 UTC
+Linux container, Chromium with software WebGL, mocked Supabase, made-up accounts.
+Tested commit d3a9350. After it only a test (core_test W7), the expected totals and documents changed, no app, media or tool file.
+index.html 736a40a67366f6692b63c349670013000809a20eabaa3efed1d22fecee43c2d4
+client/app.html 60ae7293e118f12a3ef1d88c34e376b37eedee0a0d607778942c3473bcfc0ca1
+player.js 51374b97e03bf6f51c0585441b03a92d02c2b842f2e43bd0c331282a7a3c95ea (unchanged; so are the Deadlift files)
+Full regression: 74 suites, 3,760 checks, 3,759 passed, 1 failed; that check passes after its correction.
+The failure: core_test W7, "calendar moves back a month and returns". It expected the same day back, which is impossible on the 31st: 31 December, 30 November, 30 December. The app does this on purpose and its code is the one that is live in 1.5.0. The check now compares months and the shortened day; run again: 20 passed, 0 failed.
+An earlier run on 91dd092 was stopped at 55 suites after one real finding: the app's picture table still had the revision of the old pictures (thumbs146_test E1). Fixed in d3a9350, then the whole run was started again.
+Client app rebuilds identically: yes. release_check: clean. embed.py --check: up to date. node --test on the 3 .test.mjs files: 8 passed, 0 failed.
+WebKitGTK 2.52.6 (the iPhone's engine family, NOT iOS Safari), review copies of both apps: the Deadlift loads, plays, turns, highlights, plays a mistake and closes; no shapes or pictures left in memory.
+App previews at raw.githack.com, Chromium at phone size, both apps: Library, workout and Program Builder, as released and with all candidates; closing leaves nothing running; no errors.
+Owner review page: 28 checks with a pretend store, and once in the claude.ai viewer emulator: decisions are saved online and are there after a reload with an emptied device.
+Not run: real iPhone, iOS Safari, Android, VoiceOver, live Supabase, Windows.
+
+  review3d160_test           PASS     28 passed   0 failed  (expected 28)  80s
+  thumb3d160_test            PASS    104 passed   0 failed  (expected 104)  160s
+  guard_selftest             PASS      6 passed   0 failed  (expected 6)  2s
+  thumbs146_test             PASS     41 passed   0 failed  (expected 41)  21s
+  data_safety_test           PASS    142 passed   0 failed  (expected 142)  334s
+  axis140_test               PASS     83 passed   0 failed  (expected 83)  60s
+  axis140_fixes_test         PASS    110 passed   0 failed  (expected 110)  77s
+  start_week_test            PASS     42 passed   0 failed  (expected 42)  46s
+  backup_quota_test          PASS     36 passed   0 failed  (expected 36)  14s
+  lib128_test                PASS     10 passed   0 failed  (expected 10)  2s
+  media_manifest_test        PASS     16 passed   0 failed  (expected 16)  0s
+  lib121_roundtrip_test      PASS     45 passed   0 failed  (expected 45)  33s
+  lib12_diff_test            PASS     19 passed   0 failed  (expected 19)  9s
+  lib11_screens              PASS     24 passed   0 failed  (expected 24)  36s
+  phase21_test               PASS     97 passed   0 failed  (expected 97)  17s
+  phase20_1_test             PASS     70 passed   0 failed  (expected 70)  29s
+  navv2_test                 PASS     17 passed   0 failed  (expected 17)  11s
+  pers_test                  PASS      9 passed   0 failed  (expected 9)  8s
+  followup2_test             PASS     17 passed   0 failed  (expected 17)  70s
+  isolation_audit            PASS      7 passed   0 failed  (expected 7)  0s
+  search149_test             PASS     76 passed   0 failed  (expected 76)  50s
+  libvar143_test             PASS     58 passed   0 failed  (expected 58)  40s
+  hotfix142_test             PASS     66 passed   0 failed  (expected 66)  79s
+  gestures129_test           PASS     67 passed   0 failed  (expected 67)  278s
+  lib129_fixes_test          PASS     10 passed   0 failed  (expected 10)  7s
+  phase22_test               PASS    108 passed   0 failed  (expected 108)  119s
+  lib122_test                PASS     76 passed   0 failed  (expected 76)  11s
+  lib122_sync_test           PASS     26 passed   0 failed  (expected 26)  65s
+  lib121_test                PASS     51 passed   0 failed  (expected 51)  9s
+  lib12_test                 PASS     73 passed   0 failed  (expected 73)  15s
+  lib11_test                 PASS    183 passed   0 failed  (expected 183)  33s
+  lib11_regress_test         PASS     18 passed   0 failed  (expected 18)  5s
+  phase21_1_test             PASS     93 passed   0 failed  (expected 93)  18s
+  p20_regress_test           PASS     10 passed   0 failed  (expected 10)  10s
+  p20_ux_test                PASS     68 passed   0 failed  (expected 68)  34s
+  pers2_test                 PASS     22 passed   0 failed  (expected 22)  23s
+  followup_test              PASS     27 passed   0 failed  (expected 27)  74s
+  latgrip160_test            PASS     30 passed   0 failed  (expected 30)  7s
+  demo3d160_test             PASS    126 passed   0 failed  (expected 126)  308s
+  onboarding150_test         PASS     90 passed   0 failed  (expected 90)  170s
+  holds147_test              PASS     24 passed   0 failed  (expected 24)  7s
+  nav141_test                PASS     41 passed   0 failed  (expected 41)  79s
+  program_import_test        PASS    136 passed   0 failed  (expected 136)  120s
+  catalog_display_test       PASS    126 passed   0 failed  (expected 126)  61s
+  lib129_recovery_test       PASS     18 passed   0 failed  (expected 18)  5s
+  lib128_integration_test    PASS     17 passed   0 failed  (expected 17)  34s
+  heatmap129_test            PASS     35 passed   0 failed  (expected 35)  13s
+  hm3d129_test               PASS     34 passed   0 failed  (expected 34)  29s
+  lib128_mus_test            PASS      7 passed   0 failed  (expected 7)  2s
+  lib125_test                PASS     24 passed   0 failed  (expected 24)  72s
+  lib123_test                PASS     28 passed   0 failed  (expected 28)  51s
+  lib122_isolation_test      PASS     17 passed   0 failed  (expected 17)  11s
+  p21_ux_test                PASS     26 passed   0 failed  (expected 26)  22s
+  core_test                  FAIL     19 passed   1 failed  (expected 20)  18s
+  p5auto_test                PASS     25 passed   0 failed  (expected 25)  44s
+  bulk3d160_test             PASS     54 passed   0 failed  (expected 54)  27s
+  consolidation144_test      PASS     38 passed   0 failed  (expected 38)  13s
+  search150_test             PASS    215 passed   0 failed  (expected 215)  52s
+  exercise_merge_ui_test     PASS     80 passed   0 failed  (expected 80)  76s
+  dash129_test               PASS    124 passed   0 failed  (expected 124)  54s
+  lib128_media_test          PASS     45 passed   0 failed  (expected 45)  91s
+  lib127_test                PASS     51 passed   0 failed  (expected 51)  136s
+  lib126_test                PASS     37 passed   0 failed  (expected 37)  46s
+  lib124_test                PASS     63 passed   0 failed  (expected 63)  124s
+  p21_regress_test           PASS     16 passed   0 failed  (expected 16)  5s
+  scenario_check             PASS     50 passed   0 failed  (expected 50)  37s
+  phase20_test               PASS     68 passed   0 failed  (expected 68)  22s
+  workflow_test              PASS     23 passed   0 failed  (expected 23)  22s
+  progdash_test              PASS     11 passed   0 failed  (expected 11)  11s
+  edit_test                  PASS     11 passed   0 failed  (expected 11)  12s
+  coachnav_test              PASS     17 passed   0 failed  (expected 17)  8s
+  reliab_test                PASS      9 passed   0 failed  (expected 9)  7s
+  p2pub_test                 PASS     31 passed   0 failed  (expected 31)  32s
+  acct_test                  PASS     38 passed   0 failed  (expected 38)  131s
+
+===== Earlier steps, for the record =====
+
 1.6.0 OWNER'S ANSWERS ON LUNGES AND ARNOLD PRESS (210 movements), 2026-12-31 UTC
 index.html 49064c5dc6eb3d1ee03da693aa38472299d971883c5f30efa52211ddd79c9091
 client/app.html 89f64477818cab7a7c82b2c63d9d0428dd1a93303914963a9b84f7fe0313665d
