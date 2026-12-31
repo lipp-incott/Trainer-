@@ -1,5 +1,5 @@
 {
- "note": "Shown to the owner in the review page. doubt: what Claude's own form check found (not a coach). ask: a question that has to be answered before the exercise can be approved; the answer goes into the approval. Neither approves or rejects anything.",
+ "note": "Shown to the owner in the review page. doubt: what Claude's own form check found (not a coach). ask: a question that has to be answered before the exercise can be approved; the answer goes into the approval. Neither approves or rejects anything. look: the short list, movements that need the owner's eye, in this order, each with the reason. doubtMistake: the same for single mistakes; most of them are hard to tell from the correct form.",
  "doubt": {
   "deficit-deadlift": "The knees come forward again on the way up and the bar goes around them, about 10 cm. The first conventional deadlift had the same fault.",
   "sumo-deadlift": "The bar travels about 11 cm forward and back around the knees, and the forearms touch the thighs at the start.",
@@ -8,8 +8,87 @@
   "machine-preacher-curl": "The figure hangs over the front edge of the seat and leans far forward.",
   "wall-sit": "Only the upper back touches the wall. The hips and lower back stay away from it."
  },
- "doubtMistake": {"hollow-body-hold": {"tempo": "This is a hold, so there are no reps to rush."}},
+ "doubtMistake": {
+  "hollow-body-hold": {
+   "tempo": "This is a hold, so there are no reps to rush."
+  },
+  "incline-machine-chest-press": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "machine-chest-press": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "machine-assisted-pull-up": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "weighted-pull-ups": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "pull-ups": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "band-assisted-pull-up": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "neutral-grip-pull-up": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "chin-ups": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "dead-hang": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "scapular-pull-up": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "burpee": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "inverted-row": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "machine-45-degree-single-leg-press": {
+   "knees": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "machine-leg-press": {
+   "knees": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "elliptical": {
+   "knees": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "wall-sit": {
+   "knees": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "wrist-roller": {
+   "half": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "cable-wrist-curl": {
+   "half": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  }
+ },
  "ask": {
-  "Assisted Pull Up|": {"question": "Is your Assisted Pull Up the machine with the knee pad, or a band?", "why": "Your picture shows the machine, and so does this animation. The library's how-to text describes a band. Band Assisted Pull-Up is a separate exercise with its own animation.", "answers": ["Machine", "Band"], "needs": "Machine"}
+  "Assisted Pull Up|": {
+   "question": "Is your Assisted Pull Up the machine with the knee pad, or a band?",
+   "why": "Your picture shows the machine, and so does this animation. The library's how-to text describes a band. Band Assisted Pull-Up is a separate exercise with its own animation.",
+   "answers": [
+    "Machine",
+    "Band"
+   ],
+   "needs": "Machine"
+  }
+ },
+ "look": {
+  "cable-rope-face-pulls": "New: the shoulders now rise clearly and you see them from behind. If this one looks right to you, the other 28 \"shoulders creep up\" mistakes do too.",
+  "lat-pulldown": "New: the shoulders creep up clearly now, as you asked. Your other decisions here are kept.",
+  "machine-seated-cable-row": "New: the shoulders creep up clearly now, as you asked. Your other decisions here are kept.",
+  "barbell-shrug": "New: \"Shoulders roll forward\" and \"Shoulders rise only a little\" are stronger now.",
+  "machine-assisted-pull-up": "One question: machine or band?",
+  "deficit-deadlift": "",
+  "sumo-deadlift": "",
+  "reverse-crunch": "",
+  "calf-press": "",
+  "machine-preacher-curl": "",
+  "wall-sit": ""
  }
 }

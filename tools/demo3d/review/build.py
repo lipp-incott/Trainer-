@@ -10,6 +10,14 @@ def stamp(rows):
     was=E.ALIAS['confirmed'];E.ALIAS['confirmed']=[] # a name confirmed later belongs to its own decision and must not undo this one
     try:return hashlib.sha256(json.dumps([[E.seal(m),E.identity(m),*[E.seal(m,x) for x in m.get('mistakes',[])]] for m in rows]).encode()).hexdigest()[:20]
     finally:E.ALIAS['confirmed']=was
+CARRY=json.loads((HERE/'carry.json').read_text(encoding='utf-8'))['movements']
+def carry(r):
+    """A decision made just before a movement got new mistakes: everything but those mistakes still counts, because nothing else in the file changed."""
+    c=CARRY.get(r.get('m'));G=groups()
+    if not c or r.get('h')!=c['from']:return r
+    r=json.loads(json.dumps(r));r['h']=stamp(G[r['m']])
+    for i in c['again']:(r.get('mi') or {}).pop(i,None);((r.get('seen') or {}).get('mi') or {}).pop(i,None)
+    return r
 def groups():
     G={}
     for m in E.C['motions']:G.setdefault(m['motion'],[]).append(m)
@@ -33,6 +41,7 @@ if __name__=='__main__':
         rank={}
         for i,x in enumerate(json.loads(f.read_text())['rows']):rank.setdefault((E.exkey(x['target_name']),x['variation']),i)
         order.sort(key=lambda k:(min(rank.get((E.exkey(m['name']),m['variation']),9999) for m in G[k]),list(G).index(k)))
+    look=list(E.FLAGS['look']);order.sort(key=lambda k:look.index(k) if k in look else len(look)) # the short list first
     shutil.rmtree(OUT,ignore_errors=True);(OUT/'packs').mkdir(parents=True);IX={};pack=[];n=0;size=0
     def flush(): # as text: not every host hands out binary files
         global pack,n,size
@@ -58,7 +67,7 @@ if __name__=='__main__':
         for m in G[k]:
             o,w=E.names(m,False);s,v=E.names(m);a=A.get(E.key(m))
             rows.append({'n':m['name'],'v':m['variation'],'l':E.label(m['name'],m['variation']),'also':m.get('also',[]),'names':s+v,'open':[[x,''] for x in o if not m['variation']]+[[x,m['variation']] for x in w],'t':PIC[E.key(m)],'ask':E.FLAGS['ask'].get('%s|%s'%E.key(m)),'done':bool(a),'doneMi':[x['id'] for x in (a or {}).get('mistakes',[])]})
-        D.append({'m':k,'h':stamp(G[k]),'mu':m0['muscles'],'mi':m0['mistakes'],'doubt':E.FLAGS['doubt'].get(k),'dm':E.FLAGS['doubtMistake'].get(k,{}),'rows':rows})
+        D.append({'m':k,'h':stamp(G[k]),'mu':m0['muscles'],'mi':m0['mistakes'],'doubt':E.FLAGS['doubt'].get(k),'dm':E.FLAGS['doubtMistake'].get(k,{}),'rows':rows,**({'look':E.FLAGS['look'][k]} if k in E.FLAGS['look'] else {}),**({'was':CARRY[k]} if k in CARRY else {})})
     flush();(OUT/'data.json').write_text(json.dumps({'ix':IX,'thumbPacks':P,'body':E.SEX,'list':D},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     shutil.copy(E.DIR/'player.js',OUT/'player.js');shutil.copy(E.DIR/'LICENSES.txt',OUT/'LICENSES.txt');shutil.copy(HERE/'index.html',OUT/'index.html')
     print(len(D),'movements,',sum(len(d['rows']) for d in D),'exercises,',sum(len(d['mi']) for d in D),'mistakes,',n,'packs,',sum(f.stat().st_size for f in OUT.rglob('*') if f.is_file())//1000000,'MB')

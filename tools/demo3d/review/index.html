@@ -47,15 +47,19 @@ window.fetch=async(u,o)=>{const k=String(u&&u.url||u).split('d3/')[1];if(!k||!IX
 const url=(k,t)=>BL[k]||(BL[k]=slice(k).then(b=>URL.createObjectURL(new Blob([b],{type:t}))));
 const pic=(im,t)=>url('t/'+t,'image/webp').then(x=>im.src=x,()=>{});
 /* decisions: one document per movement. g correct form, mi mistakes, th picture: ok, fix or no. seen: what was really watched */
-const R={},PEND=new Set(LS('rv_pend')||[]);let db=null,ready=false,busy=new Set,cur=0,view='one',form=0,mis='',flt='todo',pf='todo',demo=null,run=0,speed=1,play=true,SEL=new Set,answered=false;
-const N=()=>({g:'',mi:{},th:{},off:[],names:[],ans:{},note:'',seen:{g:0,mi:{}}}),rec=m=>{const d=BY[m],r=R[m];return r&&r.h===d.h?{...N(),...r,seen:{g:0,mi:{},...(r.seen||{})}}:N()},stale=m=>R[m]&&R[m].h!==BY[m].h;
+const R={},PEND=new Set(LS('rv_pend')||[]);let db=null,ready=false,busy=new Set,cur=0,view='one',form=0,mis='',flt='look',pf='todo',demo=null,run=0,speed=1,play=true,SEL=new Set,answered=false;
+/* new mistakes in a movement that was decided already: the rest of the decisions stays */
+const old=(r,d)=>{const w=d.was;if(!r||!w||r.h!==w.from)return r;const n=structuredClone(r);n.h=d.h;n.seen=n.seen||{g:0,mi:{}};for(const i of w.again){delete n.mi[i];delete n.seen.mi[i]}return n};
+const N=()=>({g:'',mi:{},th:{},off:[],names:[],ans:{},note:'',seen:{g:0,mi:{}}}),rec=m=>{const d=BY[m],r=old(R[m],d);return r&&r.h===d.h?{...N(),...r,seen:{g:0,mi:{},...(r.seen||{})}}:N()},stale=m=>R[m]&&old(R[m],BY[m]).h!==BY[m].h,isL=d=>d.look!==undefined;
 const pre=d=>d.rows.every(r=>r.done),good=d=>pre(d)?'ok':rec(d.m).g,mist=d=>d.mi.filter(x=>!rec(d.m).mi[x[0]]&&!d.rows[0].doneMi.includes(x[0]));
 const asks=d=>d.rows.filter(r=>r.ask&&!rec(d.m).ans[r.n+'|'+r.v]);
 const done=d=>{const g=good(d);return g==='ok'?!mist(d).length:!!g},some=d=>{const r=rec(d.m);return!!(r.g||Object.keys(r.mi).length)};
+/* on the short list and still open: the new mistakes, the question or the correct form. A correction or a rejection is an answer */
+const hot=d=>isL(d)&&(d.was?d.was.again.some(i=>!rec(d.m).mi[i]):!good(d)&&!Object.keys(rec(d.m).ans).length);
 function put(m,f){const r=structuredClone(rec(m));f(r);r.m=m;r.h=BY[m].h;r.at=Date.now();R[m]=r;LS('rv_'+m,r);PEND.add(m);LS('rv_pend',[...PEND]);send(m);head()}
 async function send(m){if(!db||!answered||busy.has(m)||!PEND.has(m))return say();busy.add(m);say();const r=R[m];try{await db.doc('reviews/'+m).set(r);if(R[m]===r){PEND.delete(m);LS('rv_pend',[...PEND])}}catch(e){setTimeout(()=>send(m),4000+Math.random()*3000)}busy.delete(m);if(PEND.has(m)&&R[m]!==r)send(m);say()}
 function say(){$('sv').textContent=!answered&&!db&&!ready?'Connecting…':!db?'Only on this device':PEND.size?'Saving…':'Saved'}
-function head(){const n=DATA.filter(done).length;$('pb').style.width=100*n/DATA.length+'%';const c=DATA.reduce((a,d)=>a+Object.keys(rec(d.m).mi).length,0);$('pt').textContent=`${n} of ${DATA.length} reviewed, ${DATA.length-n} to go, ${c} mistakes decided`;for(const[i,k]of['one','list','pics'].entries())$('t'+i).classList.toggle('on',view===k);say()}
+function head(){const n=DATA.filter(done).length;$('pb').style.width=100*n/DATA.length+'%';const c=DATA.reduce((a,d)=>a+Object.keys(rec(d.m).mi).length,0);const L=DATA.filter(isL),l=L.filter(x=>!hot(x)).length;$('pt').textContent=l<L.length?`Short list: ${l} of ${L.length} done. All movements: ${n} of ${DATA.length} reviewed`:`${L.length?'Short list done. ':''}${n} of ${DATA.length} reviewed, ${DATA.length-n} to go, ${c} mistakes decided`;for(const[i,k]of['one','list','pics'].entries())$('t'+i).classList.toggle('on',view===k);say()}
 /* the figure */
 const drop=()=>{run++;if(demo){try{demo.dispose()}catch(e){}demo=null}};
 async function load(){drop();const id=run,d=DATA[cur],v=$('v');v.querySelectorAll('canvas').forEach(c=>c.remove());const c=document.createElement('canvas');c.setAttribute('role','img');c.setAttribute('aria-label','3D demonstration, drag to turn');v.prepend(c);$('ld').textContent='Loading…';let x=null;
@@ -69,9 +73,9 @@ setInterval(()=>{if(view!=='one'||!demo||document.hidden||$('ld').textContent)re
  if(form&&auto){const u=d.mi.find(x=>!rec(d.m).seen.mi[x[0]]);if(u){mis=u[0];show();body()}else auto=false}}},120);
 let auto=false;
 const label=r=>r.n+(r.v?', '+r.l:'');
-function one(){const d=DATA[cur];LS('rv_at',d.m);form=pre(d)&&mist(d).length?1:0;mis=form?(mist(d)[0]||d.mi[0])[0]:'';auto=!!form;$('nm').textContent=label(d.rows[0]);$('th').removeAttribute('src');pic($('th'),d.rows[0].t);body();foot();head();load();scrollTo(0,0)}
+function one(){const d=DATA[cur];LS('rv_at',d.m);const nw=d.was&&isL(d)&&d.was.again.find(i=>!rec(d.m).mi[i]);form=nw||pre(d)&&mist(d).length?1:0;mis=form?nw||(mist(d)[0]||d.mi[0])[0]:'';auto=!!form;$('nm').textContent=label(d.rows[0]);$('th').removeAttribute('src');pic($('th'),d.rows[0].t);body();foot();head();load();scrollTo(0,0)}
 function body(){const d=DATA[cur],r=rec(d.m);$('fo').textContent='Muscles: '+d.mu.slice(0,4).map(x=>x[0]).join(', ');
- let w=stale(d.m)?'<div class="warn">This movement changed after your last decision. Please look at it again.</div>':'';if(d.doubt)w+=`<div class="warn"><b>I am not sure about this one.</b> ${E(d.doubt)}</div>`;
+ let w=stale(d.m)?'<div class="warn">This movement changed after your last decision. Please look at it again.</div>':'';if(d.look)w+=`<div class="warn">${E(d.look)}</div>`;if(d.doubt)w+=`<div class="warn"><b>I am not sure about this one.</b> ${E(d.doubt)}</div>`;
  for(const x of d.rows)if(x.ask){const k=x.n+'|'+x.v,a=r.ans[k];w+=`<div class="warn"><b>${E(x.ask.question)}</b> ${E(x.ask.why)}<br>${x.ask.answers.map(z=>`<button class="${a===z?'ok':''}" data-act="ans" data-k="${E(k)}" data-v="${E(z)}">${E(z)}</button>`).join('')}</div>`}
  $('wa').innerHTML=w;document.querySelectorAll('.tabs button').forEach(b=>{const o=+b.dataset.f===form;b.classList.toggle('on',o);b.setAttribute('aria-selected',o)});let h='';
  if(!form){h+=pre(d)?'<p>You approved this movement already. Only its mistakes are open.</p>':'';
@@ -88,10 +92,10 @@ function foot(){$('ft').hidden=view==='pics'&&!PGN;const c=$('fc');if(view==='on
  else if(view==='list'){const L=[...SEL];c.innerHTML=`<button data-act="batch" class="${L.length?'ok':''}" style="min-height:50px;font-weight:700" ${L.length?'':'disabled'}>${L.length?`Approve ${L.length} watched movement${L.length>1?'s':''}`:'Tick movements you have watched'}</button><div class="nav"><button data-act="tick">Tick all watched</button><span></span><button data-act="copy">Copy decisions</button></div>`}
  else c.innerHTML=`<button data-act="okpics" class="ok" style="min-height:50px;font-weight:700">Approve the other pictures on this page</button>`}
 /* open movements after this one, then from the start */
-function next(){for(let i=1;i<=DATA.length;i++){const j=(cur+i)%DATA.length;if(!done(DATA[j])){cur=j;return one()}}head();body();foot()}
+function next(){const h=DATA.findIndex((d,i)=>i>cur&&hot(d)),k=h>=0?h:DATA.findIndex((d,i)=>i!==cur&&hot(d));if(k>=0){cur=k;return one()}for(let i=1;i<=DATA.length;i++){const j=(cur+i)%DATA.length;if(!done(DATA[j])){cur=j;return one()}}head();body();foot()}
 /* list: only what was watched can be ticked. A movement: correct form watched. Its mistakes are included if they were watched too */
 const can=d=>rec(d.m).seen.g&&!rec(d.m).g&&!pre(d)&&!d.doubt&&!asks(d).length;
-const FL=[['todo','To review',d=>!done(d)],['seen','Watched, not decided',d=>!done(d)&&rec(d.m).seen.g],['done','Reviewed',done],['fix','Corrections',d=>good(d)==='fix'||Object.values(rec(d.m).mi).includes('fix')],['no','Rejected',d=>good(d)==='no'||Object.values(rec(d.m).mi).includes('no')],['doubt','Doubtful',d=>d.doubt||Object.keys(d.dm).length||d.rows.some(r=>r.ask)],['all','All',()=>true]];
+const FL=[['look','Short list',hot],['todo','To review',d=>!done(d)],['seen','Watched, not decided',d=>!done(d)&&rec(d.m).seen.g],['done','Reviewed',done],['fix','Corrections',d=>good(d)==='fix'||Object.values(rec(d.m).mi).includes('fix')],['no','Rejected',d=>good(d)==='no'||Object.values(rec(d.m).mi).includes('no')],['doubt','Doubtful',d=>d.doubt||Object.keys(d.dm).length||d.rows.some(r=>r.ask)],['all','All',()=>true]];
 function list(){$('fl').innerHTML=FL.map(([k,l,f])=>`<button class="${flt===k?'on':''}" data-act="flt" data-k="${k}">${l} ${DATA.filter(f).length}</button>`).join('');const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),f=FL.find(x=>x[0]===flt)[2],T={ok:'Approved',fix:'Correction',no:'Rejected'};
  const L=DATA.filter(d=>f(d)&&q.every(w=>(d.m+' '+d.rows.map(r=>label(r)+' '+r.names.join(' ')+' '+r.also.join(' ')).join(' ')).toLowerCase().includes(w)));
  $('ll').innerHTML=L.map(d=>{const g=good(d),u=mist(d).length;return`<div class="li"><input type="checkbox" data-m="${d.m}" aria-label="Tick ${E(label(d.rows[0]))}" ${SEL.has(d.m)?'checked':''} ${can(d)?'':'disabled'}><button data-act="open" data-m="${d.m}" aria-hidden="true" tabindex="-1"><img alt="" data-t="${E(d.rows[0].t)}"></button><button data-act="open" data-m="${d.m}"><b>${E(label(d.rows[0]))}${d.rows.length>1?` and ${d.rows.length-1} more`:''}</b><small>${g?T[g]:rec(d.m).seen.g?'Watched':'Not watched'}${g==='ok'||!g?u?`, ${u} of ${d.mi.length} mistakes open`:', mistakes decided':''}${d.doubt?', doubtful':''}</small></button></div>`}).join('')||'<p class="m">Nothing here.</p>';lazy($('ll'))}
@@ -103,8 +107,8 @@ function pics(){const G=GEN(),L=G.filter(x=>pf==='todo'?!x.s:x.s===pf);$('pf').i
 function go(v){view=v;for(const k of['one','list','pics'])$(k).hidden=k!==v;if(v!=='one')drop();SEL.clear();head();v==='one'?one():v==='list'?list():pics();foot()}
 const ACT={again:load,prev(){if(cur){cur--;one()}},next,open(b){cur=DATA.findIndex(d=>d.m===b.dataset.m);go('one')},flt(b){flt=b.dataset.k;SEL.clear();list();foot()},pf(b){pf=b.dataset.k;BAD.clear();pics()},
  g(b){const d=DATA[cur],q=b.dataset.q;put(d.m,r=>{r.g=r.g===q?'':q;if(q==='ok')r.seen.g=1});const g=good(d);if(g==='ok'&&mist(d).length){form=1;mis=mist(d)[0][0];auto=true;show();body();foot()}else if(g==='ok'||g==='no')next();else{body();foot();if(g==='fix')$('nt').focus()}},
- play(b){mis=b.dataset.k;auto=false;show();if(!play)ACT.pp();body()},mi(b){const d=DATA[cur],k=b.dataset.k,q=b.dataset.q;put(d.m,r=>{r.mi[k]===q?delete r.mi[k]:r.mi[k]=q});if(done(d)&&!Object.values(rec(d.m).mi).includes('fix'))return next();const u=mist(d)[0];if(u&&rec(d.m).mi[k]){mis=u[0];show()}body();foot()},
- allmi(){const d=DATA[cur];put(d.m,r=>{for(const x of mist(d))if(r.seen.mi[x[0]])r.mi[x[0]]='ok'});if(done(d))next();else{body();foot()}},
+ play(b){mis=b.dataset.k;auto=false;show();if(!play)ACT.pp();body()},mi(b){const d=DATA[cur],k=b.dataset.k,q=b.dataset.q,h=hot(d);put(d.m,r=>{r.mi[k]===q?delete r.mi[k]:r.mi[k]=q});if((done(d)||h&&!hot(d))&&!Object.values(rec(d.m).mi).includes('fix'))return next();const u=mist(d)[0];if(u&&rec(d.m).mi[k]){mis=u[0];show()}body();foot()},
+ allmi(){const d=DATA[cur];put(d.m,r=>{for(const x of mist(d))if(r.seen.mi[x[0]])r.mi[x[0]]='ok'});if(done(d)||isL(d)&&!hot(d))next();else{body();foot()}},
  off(b){put(DATA[cur].m,r=>{const k=b.dataset.k,i=r.off.indexOf(k);i<0?r.off.push(k):r.off.splice(i,1)});body()},name(b){put(DATA[cur].m,r=>{const x={name:b.dataset.n,to:b.dataset.t,variation:b.dataset.v},i=r.names.findIndex(y=>y.name===x.name&&y.to===x.to&&y.variation===x.variation);i<0?r.names.push(x):r.names.splice(i,1)});body()},
  ans(b){put(DATA[cur].m,r=>{r.ans[b.dataset.k]=b.dataset.v});body();foot()},
  tick(){for(const d of DATA)if(can(d))SEL.add(d.m);list();foot()},batch(){for(const m of SEL){const d=BY[m];if(can(d))put(m,r=>{r.g='ok';for(const x of d.mi)if(r.seen.mi[x[0]]&&!r.mi[x[0]]&&!d.dm[x[0]])r.mi[x[0]]='ok'})}SEL.clear();list();foot()},
@@ -120,8 +124,8 @@ document.addEventListener('visibilitychange',()=>{if(demo&&play)document.hidden?
 addEventListener('pagehide',drop);addEventListener('pageshow',e=>{if(e.persisted&&view==='one')load()});
 /* start: this device first, then what is saved online. The newer decision counts */
 (async()=>{const d=await(await F('data.json')).json();IX=d.ix;BODY=d.body;DATA=d.list;for(const x of DATA){BY[x.m]=x;const r=LS('rv_'+x.m);if(r&&r.at)R[x.m]=r}
- const n=LS('rv_note'),at=LS('rv_at');let i=DATA.findIndex(x=>x.m===at);cur=i<0?0:i;head();
- const begin=()=>{if(ready)return;ready=true;if(done(DATA[cur])){const j=DATA.findIndex(x=>!done(x));if(j>=0)cur=j}go('one')};
+ const n=LS('rv_note'),at=LS('rv_at');let i=DATA.findIndex(x=>x.m===at);cur=i<0?0:i;if(!DATA.some(isL))flt='todo';head();
+ const begin=()=>{if(ready)return;ready=true;{let j=DATA.findIndex(hot);if(j<0&&done(DATA[cur]))j=DATA.findIndex(x=>!done(x));if(j>=0)cur=j}go('one')};
  if(!self.claude||!claude.use){answered=true;return begin()}
  const late=setTimeout(begin,6000);db=await claude.use('db');if(!db){clearTimeout(late);answered=true;begin();return say()}
  db.collection('reviews').limit(1000).onSnapshot(s=>{let ch=false;for(const c of s.docs){const v=c.data();if(!BY[c.id]||!v)continue;const o=R[c.id];if(!o||(!PEND.has(c.id)&&v.at!==o.at)||v.at>o.at){R[c.id]=v;LS('rv_'+c.id,v);if(v.at>=(o&&o.at||0))PEND.delete(c.id);ch=true}}

@@ -18,7 +18,7 @@ def apply(docs,approvals,aliases):
         if a['identity']!=E.identity(byk[k]) or a['sha256']!=E.seal(byk[k]):sys.exit('An existing approval does not hold, run embed.py first: %s %s'%k)
     take=[]
     for r in docs:
-        m=r.get('m')
+        r=B.carry(r);m=r.get('m')
         if m not in G:out.append('unknown movement: %s'%m);continue
         if r.get('h')!=B.stamp(G[m]):out.append('%s: changed since the decision, review again'%m);continue
         for t,q in (r.get('th') or {}).items():

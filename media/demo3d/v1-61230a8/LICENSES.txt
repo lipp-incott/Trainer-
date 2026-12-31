@@ -2,7 +2,7 @@
 
 == TalktoFit 3D Exercises: player, motions, body model ==
 https://github.com/cihataykas/talktofit-3d-exercises, commit 61230a8e997d0199d31db7978fc77ba22f13c1dd
-Changed: skin picture reduced to 1024 px; player bundled with Trainer Log's own entry file; clips/barbell-deadlift-tl1-male.bin is a corrected movement made by Trainer Log with the motion tools of that repository.
+Changed: skin picture reduced to 1024 px; player bundled with Trainer Log's own entry file; clips/barbell-deadlift-tl1-male.bin is a corrected movement made by Trainer Log with the motion tools of that repository; in 32 clips the incorrect-form demonstrations of the shoulders were made stronger with the same tools.
 
 MIT License
 

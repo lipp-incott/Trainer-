@@ -1,0 +1,199 @@
+{
+ "note": "Movements whose file changed after the owner's review began. from: the state the decisions were made on. again: the mistakes that are new and have to be judged again. Everything else in the file is byte for byte the same (checked by motions/shoulders.py and review3d160_test), so the other decisions keep their value.",
+ "movements": {
+  "barbell-shrug": {
+   "from": "83dad82f41cb617305e2",
+   "again": [
+    "half",
+    "roll"
+   ]
+  },
+  "barbell-upright-row": {
+   "from": "e13cb0cd5a8d73572cf2",
+   "again": [
+    "shrug"
+   ]
+  },
+  "battle-ropes": {
+   "from": "fdec58a8162fbc8bcc56",
+   "again": [
+    "shrug"
+   ]
+  },
+  "cable-chest-press": {
+   "from": "1fc8a06a645875c2fe90",
+   "again": [
+    "shrug"
+   ]
+  },
+  "cable-crossover-rear-delt-fly": {
+   "from": "bf248a94e91457141a6b",
+   "again": [
+    "shrug"
+   ]
+  },
+  "cable-rope-face-pulls": {
+   "from": "c921264d467e05fa59d9",
+   "again": [
+    "shrug"
+   ]
+  },
+  "cable-seated-single-arm-row": {
+   "from": "13db35e4f1a5b06a50b4",
+   "again": [
+    "shrug"
+   ]
+  },
+  "cable-upright-row": {
+   "from": "b3d94ecfccee8d7126a6",
+   "again": [
+    "shrug"
+   ]
+  },
+  "captains-chair-knee-raise": {
+   "from": "93a2f7bf34783c7c9d29",
+   "again": [
+    "shrug"
+   ]
+  },
+  "dumbbell-farmer-carry": {
+   "from": "ea08bccf249bef41f481",
+   "again": [
+    "shrug"
+   ]
+  },
+  "dumbbell-incline-row-elbows-in": {
+   "from": "e2cc04d32f0036179c72",
+   "again": [
+    "shrug"
+   ]
+  },
+  "dumbbell-laying-reverse-fly": {
+   "from": "4fa64600af77070271e2",
+   "again": [
+    "shrug"
+   ]
+  },
+  "dumbbell-shrug": {
+   "from": "81673588858023f346b8",
+   "again": [
+    "half",
+    "roll"
+   ]
+  },
+  "dumbbell-suitcase-carry": {
+   "from": "13a7dea6473403226281",
+   "again": [
+    "shrug"
+   ]
+  },
+  "elliptical": {
+   "from": "35d1567c367264b76802",
+   "again": [
+    "shrug"
+   ]
+  },
+  "hammer-strength-single-arm-iso-lateral-row": {
+   "from": "d51c51b7f986163bdcfd",
+   "again": [
+    "shrug"
+   ]
+  },
+  "lat-pulldown": {
+   "from": "e975dd5456b89ba7afc9",
+   "again": [
+    "shrug"
+   ]
+  },
+  "machine-lateral-raise": {
+   "from": "57a25ca1aa8463301c94",
+   "again": [
+    "shrug"
+   ]
+  },
+  "machine-neutral-row": {
+   "from": "d6299612e272904862a1",
+   "again": [
+    "shrug"
+   ]
+  },
+  "machine-preacher-curl": {
+   "from": "2e8858b574728a3853db",
+   "again": [
+    "shrug"
+   ]
+  },
+  "machine-pulldown": {
+   "from": "b8a251bcf617b961f346",
+   "again": [
+    "shrug"
+   ]
+  },
+  "machine-seated-cable-row": {
+   "from": "745541f56edb56fbf18b",
+   "again": [
+    "shrug"
+   ]
+  },
+  "machine-underhand-row": {
+   "from": "0ec93dbda55e0556a1cc",
+   "again": [
+    "shrug"
+   ]
+  },
+  "neutral-grip-lat-pulldown": {
+   "from": "20365991c20064bf62e8",
+   "again": [
+    "shrug"
+   ]
+  },
+  "parallel-bar-dips": {
+   "from": "a8b4f82f9bc6d1d377f6",
+   "again": [
+    "shrug"
+   ]
+  },
+  "plate-pinch": {
+   "from": "f3ae450234c959f36345",
+   "again": [
+    "shrug"
+   ]
+  },
+  "reverse-pec-deck": {
+   "from": "b625ddd34fabc8b42c5c",
+   "again": [
+    "far"
+   ]
+  },
+  "single-arm-incline-lateral-raise": {
+   "from": "081e7283e9ca56a6a022",
+   "again": [
+    "shrug"
+   ]
+  },
+  "suspension-row": {
+   "from": "db5d5aacf3ebb41e1c79",
+   "again": [
+    "shrug"
+   ]
+  },
+  "trap-bar-carry": {
+   "from": "a537c62100851d59aeba",
+   "again": [
+    "shrug"
+   ]
+  },
+  "wide-grip-lat-pulldown": {
+   "from": "0d8cf296425944752ef8",
+   "again": [
+    "shrug"
+   ]
+  },
+  "wide-grip-seated-cable-row": {
+   "from": "770bbc8268c2faaf5034",
+   "again": [
+    "shrug"
+   ]
+  }
+ }
+}

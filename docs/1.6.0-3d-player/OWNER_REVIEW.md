@@ -4,6 +4,7 @@ A page of its own, private to the owner. It is not part of the app and does not 
 
 - **Movement:** the figure, the thumbnail, Correct form and Incorrect form. Approve, Correct it (with a note) or Reject. Correct form and every mistake are decided separately. Incorrect form plays all mistakes once by itself; a mistake can only be judged after it was watched for one whole repetition.
 - **List:** all 210 movements with search and filters (to review, watched, reviewed, corrections, rejected, doubtful). Batch approval takes only movements whose correct form was watched, and only their mistakes that were watched. Doubtful movements and open questions are never in a batch.
+- **Short list:** 11 movements come first, with the reason: 4 with new shoulder mistakes, 1 question, 6 doubtful ones. Claude looked at all 210 movements in three poses, ran TalktoFit's geometry checks (body in equipment, floor, feet) and measured the knees; the others are not on the list. 18 mistakes are marked as hard to tell from the correct form and are never in a batch. Not a coach's judgment, and nothing is approved by it.
 - **Pictures:** the 84 new thumbnails, 12 on a page. Tap the wrong ones, approve the others.
 - **Other names:** where a name of the merge table was never confirmed (for example Back Squat for Squat), the page asks. Not tapped means no 3D for that name.
 - Decisions are saved online for the owner only, and on the device until they have arrived. Opened again, the page continues at the first open movement.

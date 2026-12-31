@@ -1,3 +1,10 @@
+1.6.0 STRONGER SHOULDER MISTAKES AND THE SHORT LIST (D-052), 2026-12-31
+index.html and client/app.html are the same files as in the full regression below; only 32 motion files, the review page, tools, tests and documents changed, so the 4 suites that use them ran:
+review3d160_test 35 passed, bulk3d160_test 54, thumb3d160_test 104, 0 failed. demo3d160_test: 125 passed, 1 failed (D7 expected the Deadlift to be the only clip made by Trainer Log); corrected and run again for the trainer app and the file checks: 72 passed, 0 failed.
+The unchanged parts of the 32 files were compared byte for byte with the files before. The full regression was not repeated. WebKitGTK not repeated.
+
+===== Earlier steps, for the record =====
+
 1.6.0 FINAL RELEASE CORRECTIONS (D-051), 2026-12-31 UTC
 Linux container, Chromium with software WebGL, mocked Supabase, made-up accounts.
 Tested commit d3a9350. After it only a test (core_test W7), the expected totals and documents changed, no app, media or tool file.
