@@ -1,4 +1,4 @@
-# 1.6.0 3D demonstrations: review sheet for the first 23 (1 approved)
+# 1.6.0 3D demonstrations: review sheet for the first 23 (all approved)
 
 The 177 movements added on 2026-12-30 are in [BULK_REVIEW.md](BULK_REVIEW.md).
 
@@ -9,29 +9,29 @@ Check for each: right exercise, right grip and equipment, correct execution thro
 
 | Exercise / variation | Permanent id | Motion | Muscles coloured in 3D (strongest first) | Muscles in Trainer Log | First opening | Start of sha256 | Approval |
 |---|---|---|---|---|---|---|---|
-| Cossack Squat | `tl:cossack-squat` | `cossack-squat` | Adductors, Quads, Glutes, Hamstrings | Quads, Glutes, Hamstrings | 2.3 MB | `02f8fe6e5c01` | open |
-| Copenhagen Plank | `tl:copenhagen-plank` | `copenhagen-plank` | Adductors, Obliques, Core, Glutes | Glutes, Abs | 2.2 MB | `08842d26a419` | open |
-| Pendlay Row | `tl:pendlay-row` | `pendlay-row` | Upper Back, Lats, Rear Delts, Biceps, Traps, Lower Back | Traps / upper back, Lats, Biceps, Lower back, Forearms | 2.4 MB | `a55c668ec97c` | open |
-| Bench Press | `fedb:barbell-bench-press-medium-grip` | `barbell-bench-press` | Chest, Front Delts, Triceps | Chest, Shoulders, Triceps | 2.9 MB | `75917133d53d` | open |
-| Lat Pulldown | `fedb:wide-grip-lat-pulldown` | `lat-pulldown` | Lats, Upper Back, Biceps, Rear Delts, Forearms, Traps | Lats, Biceps, Shoulders, Traps / upper back | 3.0 MB | `dd559eefaa9e` | open |
-| Deadlift (**corrected 2026-12-29**) | `fedb:barbell-deadlift` | `barbell-deadlift-tl1` | Glutes, Hamstrings, Lower Back, Quads, Upper Back, Traps, Forearms | Lower back, Glutes, Hamstrings, Lats, Quads, Calves, Forearms, Traps / upper back | 2.6 MB | `b48e977b6a4e` | **approved 2026-12-30** (correct form) |
-| Dumbbell Bench Press | `fedb:dumbbell-bench-press` | `dumbbell-bench-press` | Chest, Front Delts, Triceps | Chest, Shoulders, Triceps | 2.5 MB | `9591e44a99d4` | open |
-| Seated Leg Curl | `fedb:seated-leg-curl` | `seated-leg-curl` | Hamstrings, Calves | Hamstrings | 3.1 MB | `5a76e4517e69` | open |
-| Bench Press / **close-grip** | `fedb:barbell-bench-press-medium-grip` | `barbell-close-grip-bench-press` | Triceps, Chest, Front Delts | Chest, Shoulders, Triceps | 2.9 MB | `32420dd44fe7` | open |
-| Bench Press / **wide-grip** | `fedb:barbell-bench-press-medium-grip` | `wide-grip-barbell-bench-press` | Chest, Front Delts, Triceps | Chest, Shoulders, Triceps | 2.9 MB | `d7fe9ba37ded` | open |
-| Deadlift / **deficit** | `fedb:barbell-deadlift` | `deficit-deadlift` | Glutes, Hamstrings, Lower Back, Quads, Upper Back, Traps, Forearms | Lower back, Glutes, Hamstrings, Lats, Quads, Calves, Forearms, Traps / upper back | 2.6 MB | `9e9792c5bfcd` | open |
-| Dumbbell Bench Press / **neutral** | `fedb:dumbbell-bench-press` | `neutral-grip-dumbbell-bench-press` | Chest, Triceps, Front Delts | Chest, Shoulders, Triceps | 2.5 MB | `aa78b39a299f` | open |
-| Lat Pulldown / **wide** | `fedb:wide-grip-lat-pulldown` | `wide-grip-lat-pulldown` | Lats, Upper Back, Rear Delts, Biceps, Traps | Lats, Biceps, Shoulders, Traps / upper back | 3.0 MB | `9a1cfecf5be0` | open |
-| Lat Pulldown / **close** (Close Grip, before also Neutral grip) | `fedb:wide-grip-lat-pulldown` | `neutral-grip-lat-pulldown` | Lats, Biceps, Upper Back, Forearms | Lats, Biceps, Shoulders, Traps / upper back | 3.0 MB | `548a57db2061` | open |
-| Barbell Curl | `fedb:barbell-curl` | `barbell-curl` | Biceps, Forearms | Biceps, Forearms | 2.4 MB | `30a11d5f7698` | open |
-| Bodyweight Squat | `fedb:bodyweight-squat` | `bodyweight-squat` | Quads, Glutes, Adductors, Hamstrings | Quads, Glutes, Hamstrings | 2.2 MB | `6ec9913ec7b7` | open |
-| EZ-Bar Curl | `fedb:ez-bar-curl` | `ez-bar-curl` | Biceps, Forearms | Biceps | 2.4 MB | `1b599c862093` | open |
-| Inverted Row | `fedb:inverted-row` | `inverted-row` | Upper Back, Lats, Rear Delts, Biceps, Core | Traps / upper back, Lats | 2.2 MB | `ad2042eb2b7f` | open |
-| Seated Dumbbell Curl | `fedb:seated-dumbbell-curl` | `seated-dumbbell-curl` | Biceps, Forearms | Biceps | 2.5 MB | `4b37c3d20c15` | open |
-| Smith Machine Bench Press | `fedb:smith-machine-bench-press` | `smith-machine-bench-press` | Chest, Front Delts, Triceps | Chest, Shoulders, Triceps | 3.5 MB | `cce9007f6b71` | open |
-| Spider Curl | `fedb:spider-curl` | `spider-curl` | Biceps, Forearms | Biceps | 2.4 MB | `89bb3394dfa3` | open |
-| Trap Bar Deadlift | `fedb:trap-bar-deadlift` | `trap-bar-deadlift` | Quads, Glutes, Hamstrings, Traps, Lower Back, Forearms | Quads, Glutes, Hamstrings | 2.4 MB | `ad5f31492be1` | open |
-| Squat | `fedb:barbell-squat` | `barbell-squat` | Quads, Glutes, Adductors, Lower Back, Hamstrings | Quads, Glutes, Hamstrings, Calves, Lower back | 2.6 MB | `cf130d96e7a2` | open |
+| Cossack Squat | `tl:cossack-squat` | `cossack-squat` | Adductors, Quads, Glutes, Hamstrings | Quads, Glutes, Hamstrings | 2.3 MB | `02f8fe6e5c01` | **approved 2026-12-31** without watching, on Claude's check |
+| Copenhagen Plank | `tl:copenhagen-plank` | `copenhagen-plank` | Adductors, Obliques, Core, Glutes | Glutes, Abs | 2.2 MB | `08842d26a419` | **approved 2026-12-31** without watching, on Claude's check |
+| Pendlay Row | `tl:pendlay-row` | `pendlay-row` | Upper Back, Lats, Rear Delts, Biceps, Traps, Lower Back | Traps / upper back, Lats, Biceps, Lower back, Forearms | 2.4 MB | `a55c668ec97c` | **approved 2026-12-31** without watching, on Claude's check |
+| Bench Press | `fedb:barbell-bench-press-medium-grip` | `barbell-bench-press` | Chest, Front Delts, Triceps | Chest, Shoulders, Triceps | 2.9 MB | `75917133d53d` | **approved 2026-12-31**, 3 mistakes |
+| Lat Pulldown | `fedb:wide-grip-lat-pulldown` | `lat-pulldown` | Lats, Upper Back, Biceps, Rear Delts, Forearms, Traps | Lats, Biceps, Shoulders, Traps / upper back | 3.0 MB | `f34c4f06e38e` | **approved 2026-12-31**, 3 mistakes |
+| Deadlift (**corrected 2026-12-29**) | `fedb:barbell-deadlift` | `barbell-deadlift-tl1` | Glutes, Hamstrings, Lower Back, Quads, Upper Back, Traps, Forearms | Lower back, Glutes, Hamstrings, Lats, Quads, Calves, Forearms, Traps / upper back | 2.6 MB | `63d5d4610090` | **approved 2026-12-30** (correct form), 4 mistakes |
+| Dumbbell Bench Press | `fedb:dumbbell-bench-press` | `dumbbell-bench-press` | Chest, Front Delts, Triceps | Chest, Shoulders, Triceps | 2.5 MB | `9591e44a99d4` | **approved 2026-12-31** without watching, on Claude's check |
+| Seated Leg Curl | `fedb:seated-leg-curl` | `seated-leg-curl` | Hamstrings, Calves | Hamstrings | 3.1 MB | `5a76e4517e69` | **approved 2026-12-31** without watching, on Claude's check |
+| Bench Press / **close-grip** | `fedb:barbell-bench-press-medium-grip` | `barbell-close-grip-bench-press` | Triceps, Chest, Front Delts | Chest, Shoulders, Triceps | 2.9 MB | `32420dd44fe7` | **approved 2026-12-31** without watching, on Claude's check |
+| Bench Press / **wide-grip** | `fedb:barbell-bench-press-medium-grip` | `wide-grip-barbell-bench-press` | Chest, Front Delts, Triceps | Chest, Shoulders, Triceps | 2.9 MB | `d7fe9ba37ded` | **approved 2026-12-31** without watching, on Claude's check |
+| Deadlift / **deficit** | `fedb:barbell-deadlift` | `deficit-deadlift` | Glutes, Hamstrings, Lower Back, Quads, Upper Back, Traps, Forearms | Lower back, Glutes, Hamstrings, Lats, Quads, Calves, Forearms, Traps / upper back | 2.6 MB | `aef289552c96` | **approved 2026-12-31**, corrected |
+| Dumbbell Bench Press / **neutral** | `fedb:dumbbell-bench-press` | `neutral-grip-dumbbell-bench-press` | Chest, Triceps, Front Delts | Chest, Shoulders, Triceps | 2.5 MB | `aa78b39a299f` | **approved 2026-12-31** without watching, on Claude's check |
+| Lat Pulldown / **wide** | `fedb:wide-grip-lat-pulldown` | `wide-grip-lat-pulldown` | Lats, Upper Back, Rear Delts, Biceps, Traps | Lats, Biceps, Shoulders, Traps / upper back | 3.0 MB | `7bb3a4668337` | **approved 2026-12-31** without watching, on Claude's check |
+| Lat Pulldown / **close** (Close Grip, before also Neutral grip) | `fedb:wide-grip-lat-pulldown` | `neutral-grip-lat-pulldown` | Lats, Biceps, Upper Back, Forearms | Lats, Biceps, Shoulders, Traps / upper back | 3.0 MB | `e4129860ac03` | **approved 2026-12-31** without watching, on Claude's check |
+| Barbell Curl | `fedb:barbell-curl` | `barbell-curl` | Biceps, Forearms | Biceps, Forearms | 2.4 MB | `30a11d5f7698` | **approved 2026-12-31** without watching, on Claude's check |
+| Bodyweight Squat | `fedb:bodyweight-squat` | `bodyweight-squat` | Quads, Glutes, Adductors, Hamstrings | Quads, Glutes, Hamstrings | 2.2 MB | `7d35536808a8` | **approved 2026-12-31** with the Squat, on Claude's check |
+| EZ-Bar Curl | `fedb:ez-bar-curl` | `ez-bar-curl` | Biceps, Forearms | Biceps | 2.4 MB | `1b599c862093` | **approved 2026-12-31** without watching, on Claude's check |
+| Inverted Row | `fedb:inverted-row` | `inverted-row` | Upper Back, Lats, Rear Delts, Biceps, Core | Traps / upper back, Lats | 2.2 MB | `ad2042eb2b7f` | **approved 2026-12-31** without watching, on Claude's check |
+| Seated Dumbbell Curl | `fedb:seated-dumbbell-curl` | `seated-dumbbell-curl` | Biceps, Forearms | Biceps | 2.5 MB | `4b37c3d20c15` | **approved 2026-12-31** without watching, on Claude's check |
+| Smith Machine Bench Press | `fedb:smith-machine-bench-press` | `smith-machine-bench-press` | Chest, Front Delts, Triceps | Chest, Shoulders, Triceps | 3.5 MB | `cce9007f6b71` | **approved 2026-12-31** without watching, on Claude's check |
+| Spider Curl | `fedb:spider-curl` | `spider-curl` | Biceps, Forearms | Biceps | 2.4 MB | `89bb3394dfa3` | **approved 2026-12-31** without watching, on Claude's check |
+| Trap Bar Deadlift | `fedb:trap-bar-deadlift` | `trap-bar-deadlift` | Quads, Glutes, Hamstrings, Traps, Lower Back, Forearms | Quads, Glutes, Hamstrings | 2.4 MB | `ad5f31492be1` | **approved 2026-12-31** without watching, on Claude's check |
+| Squat | `fedb:barbell-squat` | `barbell-squat` | Quads, Glutes, Adductors, Lower Back, Hamstrings | Quads, Glutes, Hamstrings, Calves, Lower back | 2.6 MB | `a84a9075d384` | **approved 2026-12-31**, corrected |
 
 "First opening" is what a phone downloads with nothing in its cache. Player, body and skin (about 2.1 MB) are shared, so later movements cost about 0.2 to 1.5 MB, plus 1.2 MB once for the second body (open hands).
 

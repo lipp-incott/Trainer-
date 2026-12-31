@@ -9,7 +9,7 @@ from p20_common import *
 chk=Checks();SHOTS=os.environ.get('TL_SHOTS')
 GL=['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']
 spec=importlib.util.spec_from_file_location('embed',ROOT/'tools/demo3d/embed.py');E=importlib.util.module_from_spec(spec);spec.loader.exec_module(E)
-REV=json.dumps(E.table(E.C['motions']),ensure_ascii=False)
+REV=json.dumps(E.table(E.C['motions']),ensure_ascii=False);OKS=json.loads((ROOT/'tools/demo3d/approvals.json').read_text(encoding='utf-8'))['approved']
 # ---- no other way out for a sheet ----
 for f in('index.html','client/app.html'):
     s=(ROOT/f).read_text(encoding='utf-8');fn=lambda n:next(l for l in s.split('\n') if l.startswith('function '+n+'('))
@@ -32,6 +32,9 @@ def app(b,base,kind):
     ctx,pg,errs=open_app(Touch(b),base,kind);cdp=ctx.new_cdp_session(pg);reqs=[];pg.on('request',lambda r:reqs.append(r.url) if 'demo3d' in r.url else None)
     ev=pg.evaluate;wait=pg.wait_for_timeout;shot=lambda n:SHOTS and pg.screenshot(path=f'{SHOTS}/{kind}-{n}.png')
     ev(SEED);ev(SETUP);wait(300);store=ev(STORE)
+    # what is approved today is marked everywhere, and nothing else
+    al={(r['name'],r['variation']) for r in OKS};a=set(map(tuple,ev("()=>[...document.querySelectorAll('#app .d3i')].map(b=>[b.dataset.n,b.dataset.v])")));w=[x for x in[('Bench Press',''),('Squat',''),('Deadlift',''),('Deadlift','paused'),('SSB Squat',''),('Leg Press',''),('Barbell Curl','')] if x in al]
+    chk(T('A0 released: the workout marks exactly the approved movements of today, not the SSB Squat and not the paused Deadlift'),a==set(w) and len(w)==5 and not {('SSB Squat',''),('Deadlift','paused')}&a,[a,w]);ev(D3ONE);ev("()=>R()");wait(200)
     top=lambda s:pg.locator('.bd').last.locator(s)
     def tap(l):l.scroll_into_view_if_needed();l.tap()
     def shut():ev("()=>{while(SH.length)shClose()}");wait(330)
@@ -47,7 +50,7 @@ def app(b,base,kind):
     for k,i,nm in(('p',0,'program'),('t',1,'template')):ev("([k,i])=>pgOpen(k,i)",[k,i]);wait(300);pages.append([nm,ev(WHO,'.bd')]);pos.append(ev(POS,'.bd'));nt=[pg.locator('.pgxh').count(),pg.locator('.pgxh .xth').count()];shot('3-'+nm);shut()
     ev("()=>{go('lib');LQ='deadlift';LP=0;R()}");wait(300);pages.append(['library',ev(WHO,'#app')]);pos.append(ev(POS,'#app'));shot('4-library')
     ev("()=>{pref.lv='grid';R()}");wait(200);pages.append(['library grid',ev(WHO,'#app')]);pos.append(ev(POS,'#app'));shot('5-grid');ev("()=>{delete pref.lv;R()}")
-    chk(T('A1 the released app marks only the approved Deadlift, in the workout, its sheet, the picker, Replace, programs, templates and the Library (list and grid)'),all(x[1]==['Deadlift|'] for x in pages),pages)
+    chk(T('A1 with only the Deadlift approved only that is marked, in the workout, its sheet, the picker, Replace, programs, templates and the Library (list and grid)'),all(x[1]==['Deadlift|'] for x in pages),pages)
     chk(T('A1b a marked thumbnail has the same place, size and distance to the name as the others on every screen'),len(pos)==6 and all(x[0] and x[1] and all(max(c)-min(c)<=(1 if i==4 else 0) for i,c in enumerate(zip(*x[2]))) for x in pos),pos)
     chk(T('A2 no 3D file was asked for by any of these screens; the marked thumbnail is the same static picture'),not reqs and ev("()=>{const i=document.querySelector('#app .d3t img');return!!i&&/media\\/thumbs\\/deadlift\\.webp/.test(i.src)&&!document.querySelector('#app .d3t canvas')}"),reqs)
     chk(T('A3 every exercise in the Program Builder has a thumbnail'),nt==[8,8],nt)

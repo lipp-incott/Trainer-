@@ -18,7 +18,12 @@ idx=(ROOT/'index.html').read_text(encoding='utf-8');cli=(ROOT/'client/app.html')
 chk('F1 index.html is up to date with tools/demo3d',not refused(lambda:E.main(['--check'])))
 OK=json.loads((TD/'approvals.json').read_text())['approved'];LIVE=[(r['name'],r['variation'],r['motion']) for r in OK]
 T3=lambda h:json.loads(h.split('D3T=')[1].split(';const D3P=')[0].split(';\n')[0])
-chk('F2 only the approved motions are in the apps: today the corrected Deadlift in correct form, no mistake',LIVE==[('Deadlift','','barbell-deadlift-tl1')] and all(T3(t)=={'Deadlift':{'id':'fedb:barbell-deadlift','al':['Barbell Deadlift','Conv Deadlift','Conventional Deadlift'],'v':{'':{'m':'barbell-deadlift-tl1','mu':next(m['muscles'] for m in C['motions'] if m['motion']=='barbell-deadlift-tl1')}}}} and 'D3N=1,' in t and 'window.TL_D3_REVIEW=' not in t for t in(idx,cli)))
+AP3={};IDS={}
+for r in OK:
+    m=next(m for m in C['motions'] if (m['name'],m['variation'])==(r['name'],r['variation']));
+    for n in(m['name'],*m.get('also',[])):AP3.setdefault(n,{})[r['variation']]=(m['motion'],sorted(x['id'] for x in r['mistakes']));IDS[n]=m['id']
+chk('F2 exactly the approved motions and mistakes are in the apps, with their ids; every imported movement is approved',len(LIVE)==len(set(LIVE))==244 and set(LIVE)=={(m['name'],m['variation'],m['motion']) for m in C['motions']} and all({n:{v:(a['m'],sorted(x[0] for x in a.get('mi',[]))) for v,a in x['v'].items()} for n,x in T3(t).items()}==AP3 and {n:x['id'] for n,x in T3(t).items()}==IDS and 'D3N=244,' in t and 'window.TL_D3_REVIEW=' not in t for t in(idx,cli)))
+chk('F2b every approval names who checked it and quotes the owner; a movement the owner did not watch says so, and has only mistakes the owner did watch',all(r['coach'].strip() and re.match(r'20\d\d-\d\d-\d\d \d\d:\d\d UTC: ',r['owner']) for r in OK) and all(all('approved in the review page' in x['owner'] for x in r['mistakes']) and 'Claude is not a coach' in r['coach'] and 'has not watched' in r['scope'] for r in OK if 'approved in the review page' not in r['owner'] and r['motion']!='barbell-deadlift-tl1') and sum('Yes, approve on your check' in r['owner'] for r in OK)>150)
 chk('F3 the client app reads the files one folder up',"'../media/demo3d/'" in cli)
 used={'player.js','LICENSES.txt'}|{f.relative_to(DIR).as_posix() for m in C['motions'] for f in E.files(m['motion'])[1]};have={f.relative_to(DIR).as_posix() for f in DIR.rglob('*') if f.is_file()}
 chk('F4 every file is used by a motion and every motion has its files',used==have,sorted(used^have))
@@ -51,7 +56,10 @@ chk('F12 a change of name, id, variation, muscles, strength, body, folder, words
 # identity: who gets an approved motion. Every case changes the app's own tables or the list of confirmed names, not the approval
 DLM=next(m for m in C['motions'] if m['motion']=='barbell-deadlift-tl1');PDM=next(m for m in C['motions'] if (m['name'],m['variation'])==('Lat Pulldown','close'));DLA=next(r for r in OK if r['motion']=='barbell-deadlift-tl1')
 row=lambda m:{**{k:m[k] for k in('name','id','variation','motion')},'coach':'Test coach','owner':'Test approval','sha256':E.seal(m),'identity':E.identity(m)}
-chk('F13 the approval of the Deadlift has the content it was given for: same hash, same words, no mistake',DLA['sha256']=='b48e977b6a4e15b6df60d15796fb817b8bb7f70202d2940e7b0bc6305ef215a1'==E.seal(DLM) and DLA['owner'].startswith('2026-12-30 04:45 UTC') and DLA['identity']==E.identity(DLM) and DLA['mistakes']==[])
+def parts(f):
+    d=f.read_bytes();n=int.from_bytes(d[4:8],'little');return{k:hashlib.sha256(d[n+a:n+a+z]).hexdigest() for k,(a,z) in json.loads(d[8:n])['layout'].items()}
+Q=[[k,v] for k,v in sorted(parts(DIR/'clips/barbell-deadlift-tl1-male.bin').items()) if k not in('back','backBar')]
+chk('F13 the approval of the Deadlift has the content it was given for: correct form, bar and every mistake but "Back rounds" byte for byte those of the approved file b48e977b',hashlib.sha256(json.dumps(Q).encode()).hexdigest()=='5f624d7e7067e266ab231a703fa4047f0fbcffec347004e9f39292827d901506' and DLA['sha256']==E.seal(DLM)=='63d5d4610090660a3f7c88b8b8609fe784a184fcb28549385494c01bffe48a26' and 'b48e977b6a4e15b6df60d15796fb817b8bb7f70202d2940e7b0bc6305ef215a1' in DLA['shaNote'] and DLA['owner'].startswith('2026-12-30 04:45 UTC') and DLA['identity']==E.identity(DLM) and [x['id'] for x in DLA['mistakes']]==['knees','squat','over','back'])
 AL0,ID0,HTML=copy.deepcopy(E.ALIAS),copy.deepcopy(E.IDS),(ROOT/'index.html').read_text(encoding='utf-8')
 def world(rows,html=(),alias=None,ids=None):
     s=HTML
@@ -96,7 +104,7 @@ chk('D3 floor to knees: the knees open while the trunk keeps its lean; knees to 
 d0,d1=down[0],at(down,KN);chk('D4 on the way down the hip hinge comes first, most of the knee bend after the bar has passed the knees',d0[4]-d1[4]<-45 and d0[3]-d1[3]<48 and d1[3]-down[-1][3]>45 and at(down,.75)[4]-d0[4]>2*(d0[3]-at(down,.75)[3])*.8,[d0,at(down,.75),d1])
 chk('D5 the arms stay straight and the feet stay still',min(x[5] for x in S)>.985 and max(math.dist(x[6],S[0][6]) for x in S)<.003,[min(x[5] for x in S)])
 W=side(DL,'knees');chk('D6 the earlier movement is kept as the mistake "knees", number for number',hashlib.sha256(clip(DL)[2]('knees')+clip(DL)[2]('kneesBar')).hexdigest()=='29229c5b9aa6620bfbf1ea08ef9102bd0000783651540368a4dc7a64050b1e6a' and max(x[1] for x in W)-min(x[1] for x in W)>.1)
-DD=next(m for m in C['motions'] if m['motion']=='barbell-deadlift-tl1');chk('D7 only the conventional barbell deadlift uses the new file, and it is approved without mistakes',next(r for r in OK if r['motion']=='barbell-deadlift-tl1')['mistakes']==[] and [m['motion'] for m in C['motions'] if C['own'].get(m['motion'],'').startswith('motions/deadlift.py')]==['barbell-deadlift-tl1'] and DD['variation']=='' and ['knees','Knees too far forward, bar goes around them','knees'] in DD['mistakes'])
+DD=next(m for m in C['motions'] if m['motion']=='barbell-deadlift-tl1');chk('D7 only the conventional barbell deadlift uses the new file; the owner approved the stronger "Back rounds" on its own','2026-12-31 19:03 UTC: approved in the review page' in [x['owner'] for x in next(r for r in OK if r['motion']=='barbell-deadlift-tl1')['mistakes']] and [m['motion'] for m in C['motions'] if C['own'].get(m['motion'],'').startswith('motions/deadlift.py')]==['barbell-deadlift-tl1'] and DD['variation']=='' and ['knees','Knees too far forward, bar goes around them','knees'] in DD['mistakes'])
 # ---- the apps ----
 class Touch:
     def __init__(s,b):s.b=b
@@ -116,9 +124,10 @@ def app(b,base,kind):
     def go(n,v=''):ev("([n,v])=>d3Open(n,v)",[n,v]);pg.wait_for_function(ON,timeout=60000);return ev("()=>D3.st")
     def touch(k,pts):cdp.send('Input.dispatchTouchEvent',{'type':k,'touchPoints':[{'x':x,'y':y,'id':i} for i,(x,y) in enumerate(pts)]})
     # normal app
+    n=ev("L=>L.filter(([n,v])=>d3Find(n,v)).length",[[m['name'],m['variation']] for m in C['motions']]);chk(T('0 the normal app offers 3D for the approved motions only and loads no 3D file before a tap'),n==len(LIVE) and not reqs,[n,reqs]);ev(D3ONE)
     n=ev("L=>L.filter(([n,v])=>d3Find(n,v)).length",[[m['name'],m['variation']] for m in C['motions']])
     ev("()=>libS('Bench Press')");wait(400);lib=pg.locator('.d3b,.d3v3').count();shut();how=ev("()=>exHowP('Bench Press','')")
-    chk(T('1 the normal app offers 3D for the approved motions only and loads no 3D file before a tap'),n==len(LIVE) and lib==0 and 'd3b' not in how and not reqs,[n,lib,reqs])
+    chk(T('1 with only the Deadlift approved nothing else offers 3D'),n==1 and lib==0 and 'd3b' not in how and not reqs,[n,lib,reqs])
     ev("()=>libS('Deadlift')");wait(400);r=[pg.locator('.d3b').count(),pg.locator('.d3v3').count(),len(reqs)];tap('.d3b');pg.wait_for_function(ON,timeout=60000);wait(300);shot('0-released')
     r+=[ev("()=>D3.st") if {u.split(C['snapshot']+'/')[1] for u in reqs}=={f.relative_to(DIR).as_posix() for f in E.files('barbell-deadlift-tl1')[1]} else reqs[:],pg.locator('.d3r').count(),pg.locator('.d3f').count(),ev("()=>D3.a.m"),st()['frames'],pg.locator('.d3g .chip').all_inner_texts()]
     chk(T('1b released: Deadlift opens the corrected movement, correct form only, no review note, no 3D on its variations'),r==[1,0,0,'on',0,0,'barbell-deadlift-tl1',126,['All','Glutes','Hamstrings','Lower Back','Quads','Upper Back','Traps','Forearms']],r)

@@ -32,6 +32,8 @@ class Checks:
     def done(s):
         print('%d checks, %d failed'%(len(s.res),sum(r.startswith('FAIL') for r in s.res)));print('ALL PASS' if s.ok else 'SOME FAILED');return 0 if s.ok else 1
 OWN_JS="window.OWN=()=>typeof ensureOwn=='function'?ensureOwn():ownC();"
+# 1.6.0: in a page, leaves only the Deadlift in correct form in the table of approved 3D demonstrations: the checks of what an unapproved movement shows need one, whatever is approved today
+D3ONE="()=>{for(const n of Object.keys(D3T))if(n!='Deadlift')delete D3T[n];const d=D3T.Deadlift,a=d.v[''];d.v={'':{m:a.m,mu:a.mu}};D3I.delete(D3T);D3L.delete(D3T)}"
 def open_app(browser,base,kind,w=390,h=844):
     """kind 'coach' = trainer app, 'client' = solo personal app, 'coached' = client app linked to a coach (both signed in through a mocked Supabase)."""
     ctx=browser.new_context(viewport={'width':w,'height':h},device_scale_factor=1)

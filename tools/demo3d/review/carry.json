@@ -1,5 +1,5 @@
 {
- "note": "Movements whose file changed after the owner's review began. from: the state the decisions were made on. again: the mistakes that are new and have to be judged again. Everything else in the file is byte for byte the same (checked by motions/shoulders.py and review3d160_test), so the other decisions keep their value.",
+ "note": "Movements whose file changed after the owner's review began. from: the state the decisions were made on. again: the mistakes that are new and have to be judged again. Everything else in the file is byte for byte the same (checked by motions/shoulders.py, motions/pulls.py and review3d160_test), so the other decisions keep their value.",
  "movements": {
   "barbell-shrug": {
    "from": "83dad82f41cb617305e2",
@@ -117,12 +117,6 @@
     "shrug"
    ]
   },
-  "machine-preacher-curl": {
-   "from": "2e8858b574728a3853db",
-   "again": [
-    "shrug"
-   ]
-  },
   "machine-pulldown": {
    "from": "b8a251bcf617b961f346",
    "again": [
@@ -193,6 +187,12 @@
    "from": "770bbc8268c2faaf5034",
    "again": [
     "shrug"
+   ]
+  },
+  "barbell-deadlift-tl1": {
+   "from": "6e0494fcce0b7d7d075c",
+   "again": [
+    "back"
    ]
   }
  }

@@ -1,12 +1,15 @@
 """Takes the owner's decisions from the review page into approvals.json and aliases.json: python3 tools/demo3d/review/apply.py decisions.json [--dry]
 decisions.json: the documents of the page's collection "reviews" (a list, or one per line). Then run embed.py, build_client_app.py and the tests.
 Only what the owner watched and approved is taken over. Left out, each with its reason: decisions on an older state, a form nobody watched, exercises the owner took out, open questions.
-Rejections, corrections and pictures to make again are printed; nothing is deleted."""
+Rejections, corrections and pictures to make again are printed; nothing is deleted.
+checked.json is the other way in: movements the owner approved in one go without watching them, on the strength of Claude's check, each with the state it was in. It gives the correct form only, never a mistake:
+  python3 tools/demo3d/review/apply.py --checked"""
 import json,sys,datetime
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import build as B
-E=B.E;COACH='The product owner, a personal trainer, watched it in the review page'
+E=B.E;UNSEEN='Correct form only. The owner has not watched it.'
+COACH='The product owner, a personal trainer, watched it in the review page'
 def read(f):
     t=Path(f).read_text(encoding='utf-8').strip();L=json.loads(t) if t[0]=='[' else [json.loads(x) for x in t.splitlines() if x.strip()]
     return [x.get('data',x) for x in L]
@@ -27,6 +30,12 @@ def apply(docs,approvals,aliases):
         for x in G[m][0].get('mistakes',[]):
             if mi.get(x[0]) in('fix','no'):out.append('%s, mistake "%s": %s'%(m,x[1],{'fix':'correct it','no':'rejected'}[mi[x[0]]])+(' ('+note+')' if note else ''))
         if r.get('g') in('fix','no'):out.append('%s: %s'%(m,{'fix':'correct it','no':'rejected'}[r['g']])+(' ('+note+')' if note else ''))
+        for q,z in (r.get('ans') or {}).items(): # the short page asks about a single name
+            for c in G[m]:
+                n=q[5:]
+                if q.startswith('name|') and z=='Yes' and not c['variation'] and any(ok is False and nm==n and not v and t==E.exkey(c['name']) for t,v,nm,ok in E.reach()):
+                    n={'name':n,'to':c['name'],'variation':'','owner':day+': "Yes" to "When you log this name, do you mean this movement?"'}
+                    if not any((y['name'],y['to'],y['variation'])==(n['name'],n['to'],'') for y in N['confirmed']):N['confirmed'].append(n)
         for c in G[m]:
             k=E.key(c);id_='%s|%s'%k;a=old.get(k)
             if not a:
@@ -45,11 +54,27 @@ def apply(docs,approvals,aliases):
     E.ALIAS.clear();E.ALIAS.update(json.loads(json.dumps(N)))
     for c,a,ms,day in take:
         have={x['id'] for x in a['mistakes']};a['mistakes']+=[{'id':x[0],'words':x[1],'coach':COACH,'owner':day+': approved in the review page','sha256':E.seal(c,x)} for x in ms if x[0] not in have];a['sha256']=E.seal(c);old[E.key(c)]=a
+        if a['mistakes'] and a.get('scope')==UNSEEN:a['scope']='The owner has not watched the correct form. The mistakes below were watched and approved one by one.'
     for k,a in old.items():a['identity']=E.identity(byk[k]) # names the owner confirmed just now belong to the exercise in every variation
     A['approved']=[old[E.key(m)] for m in E.C['motions'] if E.key(m) in old];return A,N,out
+def checked(c,approvals):
+    """The owner's approval of a list of movements they did not watch. Only on the state of the list; what is approved already stays as it is."""
+    G=B.groups();A=json.loads(json.dumps(approvals));old={(a['name'],a['variation']):a for a in A['approved']};out=[]
+    for m,h in c['movements'].items():
+        if m not in G or B.stamp(G[m])!=h:out.append('%s: changed since the approval, left out'%m);continue
+        if m in E.FLAGS['doubt']:out.append('%s: doubtful, left out'%m);continue
+        for x in G[m]:
+            if '%s|%s'%E.key(x) in E.FLAGS['ask']:out.append('%s|%s: open question, left out'%E.key(x));continue
+            old.setdefault(E.key(x),{**{f:x[f] for f in('name','id','variation','motion')},'coach':c['coach'],'owner':c['owner'],'scope':UNSEEN,'mistakes':[],'sha256':E.seal(x),'identity':E.identity(x)})
+    A['approved']=[old[E.key(m)] for m in E.C['motions'] if E.key(m) in old];return A,out
 def text(a):
     s=json.dumps(a,ensure_ascii=False,indent=1);return s+'\n'
 if __name__=='__main__':
-    fa,fn=E.HERE/'approvals.json',E.HERE/'aliases.json';A,N,out=apply(read(sys.argv[1]),json.loads(fa.read_text(encoding='utf-8')),json.loads(fn.read_text(encoding='utf-8')))
+    fa,fn=E.HERE/'approvals.json',E.HERE/'aliases.json'
+    if '--checked' in sys.argv:
+        c=json.loads((B.HERE/'checked.json').read_text(encoding='utf-8'));A=json.loads(fa.read_text(encoding='utf-8'));out=[]
+        for x in [c,*c.get('more',[])]:A,o=checked(x,A);out+=o # each list with the owner's own words
+        N=json.loads(fn.read_text(encoding='utf-8'))
+    else:A,N,out=apply(read(sys.argv[1]),json.loads(fa.read_text(encoding='utf-8')),json.loads(fn.read_text(encoding='utf-8')))
     print(*out,sep='\n');print(len(A['approved']),'exercises and variations approved,',sum(len(a['mistakes']) for a in A['approved']),'mistakes,',len(N['confirmed']),'other names confirmed')
     if '--dry' not in sys.argv:fa.write_text(text(A),encoding='utf-8');fn.write_text(text(N),encoding='utf-8')

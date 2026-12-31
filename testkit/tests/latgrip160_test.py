@@ -51,7 +51,7 @@ def app(b,base,kind):
         chk('S5 a backup contains the original ids',b0>=10,b0)
         f=ev("()=>['neutral grip lat pulldown','ng lat pulldown','close grip lat pulldown'].map(q=>{LQ=q;const r=libF()[0];LQ='';return r&&(r.n||r[0])})")
         chk('S6 a search for the old label finds Lat Pulldown first',f==['Lat Pulldown']*3,f)
-    ev("()=>shClose()");o=ev("()=>{LN='Lat Pulldown';return libVarH('Lat Pulldown')}");chk(P+'E2 the exercise page lists Close Grip once and no Neutral',o.count('Close Grip')==1 and 'eutral' not in o,o[:300])
+    ev("()=>shClose()");o=ev("()=>{LN='Lat Pulldown';return libVarH('Lat Pulldown')}");import re;o=re.sub(r'aria-label="[^"]*"','',o);chk(P+'E2 the exercise page lists Close Grip once and no Neutral',o.count('Close Grip')==1 and 'eutral' not in o,o[:300])
     d=ev("()=>{return vOpts('Lat Pulldown').flatMap(o=>vWas('Lat Pulldown',o[0]))}");chk(P+'E3 Neutral grip cannot come back as a second label',d==['Neutral grip'],d)
     chk(P+'Z no script errors',not errs,errs[:3]);ctx.close()
 srv,base=serve()

@@ -5,7 +5,7 @@ Status: release candidate for final review by ChatGPT and the owner. Not merged,
 ## What the person sees
 **Update 2026-12-30: 200 movements are imported, see [BULK_IMPORT.md](BULK_IMPORT.md).** The text below was written for the first 23; numbers there count those.
 
-**Deadlift** (the conventional barbell deadlift, no variation) has a 3D demonstration in correct form. Nothing else has: the other 22 motions and all 70 mistakes wait for their own approval, so the Correct Form / Incorrect Form tabs do not show yet. With an approved motion:
+244 exercises and variations have a 3D demonstration in correct form (D-053, list: [BULK_REVIEW.md](BULK_REVIEW.md)). 25 mistakes on 10 of them are approved; only there the Correct Form / Incorrect Form tabs show. With an approved motion:
 - "View in 3D" on the exercise page in the Library and in How-To during a workout. A variation with its own motion shows "· 3D" in the variation list.
 - **Thumbnails** with a small cube mark open the same demonstration directly: Exercise Library (list and grid), workout in progress and workout sheet, Add and Replace exercise, Program Builder (programs, templates, a program in use), in both apps. The picture stays the static one. The rest of the row works as before, and holding the picture still moves or groups the exercise. In the library's selection mode a tap on the picture selects.
 - It opens a sheet: drag to turn (all the way round), pinch to zoom, Reset view, Play / Pause, 0.25× 0.5× 1× 1.5×, and a button per muscle (tapping a muscle on the figure does the same).
@@ -27,7 +27,7 @@ Status: release candidate for final review by ChatGPT and the owner. Not merged,
 | File | Purpose |
 |---|---|
 | tools/demo3d/app.js | the app side, written into index.html by embed.py |
-| tools/demo3d/candidates.json, approvals.json | the 23 candidates and the motions the owner rejected; approvals (Deadlift) |
+| tools/demo3d/candidates.json, approvals.json | the imported motions and those the owner rejected; approvals |
 | tools/demo3d/upstream/ | unmodified copy of the TalktoFit web player, commit 61230a8 |
 | tools/demo3d/entry.ts, build.mjs | our wrapper; bundles player and three.js 0.188.0 (598 KB, 152 KB gzipped) |
 | tools/demo3d/assets.py | copies the files of the chosen motions from an upstream checkout |
@@ -42,6 +42,6 @@ Rebuild: `cd tools/demo3d && npm ci && node build.mjs`, then embed.py, then test
 - Male body only. The female body is available upstream: about 1.5 MB to load instead of the male files, plus one more file per motion in the repository.
 - All 145 candidate rows of the queue would be roughly 40 to 60 MB in the repository (estimate from these 23); adding them is data work, no code.
 - Both apps say version 1.6.0 (`AXV`).
-- The files of all 23 motions are in the repository and are published with the app, also those not approved; the app never asks for them.
+- The files of all imported motions are in the repository and are published with the app, also those not approved; the app never asks for them.
 - Approvals: `approvals.json` with two hashes, `sha256` (what was reviewed) and `identity` (who gets it: other names, permanent ids, meaning of the variation); `aliases.json` holds which other names count (D-051). The owner decides in the page described in [OWNER_REVIEW.md](OWNER_REVIEW.md). Phone check: [IPHONE_CHECKLIST.md](IPHONE_CHECKLIST.md).
 - Review material: [REVIEW_SHEET.md](REVIEW_SHEET.md), [LICENSES.md](LICENSES.md), test evidence [gate.txt](gate.txt).

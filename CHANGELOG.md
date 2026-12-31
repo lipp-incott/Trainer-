@@ -5,19 +5,22 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 ## 1.6.0 interactive 3D exercise demonstrations (release candidate, NOT released, 2026-12-30)
 
 - 3D player in the coach and client apps: turn, pinch to zoom, play, pause, speed, highlighted muscles. Loaded only after a tap; the thumbnail stays as the fallback.
-- Tabs Correct Form and Incorrect Form directly below the figure: common mistakes to choose from, played on the figure, with the body region marked. 70 mistakes, each with its own approval, 0 approved, so the tabs show only in the review copy.
+- Tabs Correct Form and Incorrect Form directly below the figure: common mistakes to choose from, played on the figure, with the body region marked. 70 mistakes, each with its own approval. 25 are approved, on 10 exercises and variations; everywhere else only the correct form shows.
 - Conventional barbell deadlift corrected after the owner's review (D-047): vertical bar path over the middle of the foot, knees move back, hips lead the way down. The earlier movement is a separate mistake to review. Approved by the owner on 2026-12-30, correct form; no other motion changed.
 - Technical corrections: late answers of a closed or replaced load change nothing, closing gives back all graphics memory (also when going to another page), approvals are bound to name, id, variation, muscles and words as well as to the files (D-048). Both apps say 1.6.0.
 - Thumbnails open the 3D demonstration directly wherever an approved one exists, with a small cube mark: Exercise Library (list and grid), workouts, the exercise picker and the Program Builder, both apps (D-049). The pictures stay static. Exercises in the Program Builder now have a thumbnail.
-- Shoulder mistakes ("shoulders creep up", "roll forward", "arms go too far back", half shrugs) are much easier to see: 34 mistakes in 32 movements, after the owner's review (D-052). Correct forms unchanged, none of them approved yet.
+- Shoulder mistakes ("shoulders creep up", "roll forward", "arms go too far back", half shrugs) are much easier to see: 34 mistakes in 32 movements, after the owner's review (D-052). Correct forms unchanged.
 - Closing a demonstration leaves the screen below untouched: progress, selection, scroll position and typed values.
 - Assigning a program could leave a figure running without a visible sheet; every way a sheet leaves the screen now goes through one cleanup.
-- 210 movements with 609 incorrect-form demonstrations are imported (D-050), in 246 exercises and variations. One is approved and on: Deadlift, correct form. All others stay off until they are approved one by one. 122 questionable or unmatched exercises are in a separate review queue. Decision D-045.
-- 84 new thumbnails in Light Charcoal, made from the 3D models, for exercises that had none; 34 more library names show the approved picture of the same movement. Existing pictures stay.
+- 207 movements with 601 incorrect-form demonstrations are imported (D-050), in 244 exercises and variations. **All 244 are approved and on in correct form** (D-053): some watched by the owner, most approved by the owner on Claude's check without watching them. 122 questionable or unmatched exercises are in a separate review queue. Decision D-045.
+- Corrected after the owner's review (D-053): knees and toes further out in 12 squats, a straight bar path in the Deficit and Sumo Deadlift, posture of the Machine Preacher Curl and the Wall Sit, a much clearer "Back rounds" in the Deadlift. Assisted Pull Up shows the band.
+- Reverse Crunch and Calf Press On The Leg Press Machine are no longer offered for new workouts (owner's request). Workouts that contain them keep them, with their history.
+- Includes the set-logging hotfix 1.5.1.
+- 82 new thumbnails in Light Charcoal, made from the 3D models, for exercises that had none; 34 more library names show the approved picture of the same movement. Existing pictures stay.
 - Exercises, variations, history, thumbnails and the Recovery Heat Map are unchanged. No SQL.
 - Lat Pulldown: Neutral grip and Close grip are now one variation, Close Grip (D-046). Saved workouts are not rewritten; history, records and trends of both are shown together, so a few personal records can look different. Lat Pulldown Machine keeps both.
 
-- After ChatGPT's review of a53d2be (D-051): an approval now also covers every other name that leads to the exercise, the permanent ids behind them and the meaning of the variation; names nobody confirmed show no 3D. Leaving the app with another sheet above the demonstration now closes the demonstration and not the other sheet, and frees its graphics memory. 23 of the 84 new thumbnails were taken again from the side where the working muscle can be seen. A private review page lets the owner approve, reject or correct each movement.
+- After ChatGPT's review of a53d2be (D-051): an approval now also covers every other name that leads to the exercise, the permanent ids behind them and the meaning of the variation; names nobody confirmed show no 3D. Leaving the app with another sheet above the demonstration now closes the demonstration and not the other sheet, and frees its graphics memory. 23 of the new thumbnails were taken again from the side where the working muscle can be seen. A private review page lets the owner approve, reject or correct each movement.
 
 ## 1.5.1 set-logging touch hotfix (2026-12-31)
 
