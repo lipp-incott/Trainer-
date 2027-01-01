@@ -4,7 +4,7 @@ Last updated: 2026-12-18 (1.2.7 released; 1.2.8 combined release planned)
 
 ## 1.6.0, interactive 3D exercise demonstrations (release candidate in final review, 2026-12-30)
 
-333 movements in 385 exercises and variations; 297 are approved in correct form, 88 corrected or new ones wait for the owner (D-055, D-056). Next: the owner's priority list, step by step. Order: release review (ChatGPT, owner), release. Then the review queue (36 to decide, 6 without a motion). Details: docs/1.6.0-3d-player/README.md.
+369 movements in 423 exercises and variations; 297 are approved in correct form, 126 corrected or new ones wait for the owner (D-055, D-056). Next: the owner's priority list, step by step. Order: release review (ChatGPT, owner), release. Then the review queue (2 to decide, 2 without a motion). Details: docs/1.6.0-3d-player/README.md.
 
 ## 1.4.1, next update after 1.4.0: larger on-device storage (asked for by the owner 2026-12-22, design not approved yet)
 

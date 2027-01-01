@@ -1,0 +1,14 @@
+{
+ "note": "Exercises and variations that use an existing TalktoFit motion after a comparison by eye (D-056). [name, variation, motion]. Not an approval.",
+ "rows": [
+  ["Lat Pulldown", "underhand", "narrow-pulldown"],
+  ["Elevated Lunge", "", "front-foot-elevated-split-squat"],
+  ["Squat To Press", "", "dumbbell-thruster"],
+  ["Deltoid Raise", "", "dumbbell-lateral-raise"],
+  ["Lateral Hop", "", "skater-bound"],
+  ["Long Jump", "", "broad-jump"],
+  ["Plate-Loaded Glute Drive", "", "machine-hip-thrust"],
+  ["Plyo Push-up", "", "plyometric-push-up-test"],
+  ["Preacher Hammer Dumbbell Curl", "", "dumbbell-hammer-preacher-curl"]
+ ]
+}

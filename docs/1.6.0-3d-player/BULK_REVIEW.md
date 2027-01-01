@@ -370,55 +370,55 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Deltoid Raise | `dumbbell-lateral-raise` | Body swings to help; Arms go too high; Elbows bend too much | `b0873498f93f` | open |
 | Lateral Hop | `skater-bound` | Knees cave in; Landing on stiff legs; Chest falls forward | `c0f1217f5d39` | open |
 | Long Jump | `broad-jump` | Knees cave in; Landing on stiff legs; Chest falls forward | `dba95310fd6e` | open |
+| Machine Seated Crunch | `machine-seated-ab-crunch-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `8410cb83ee02` | open |
+| Bench Press / **band-resisted** | `barbell-banded-bench-press-tl1` | Elbows flare out; Only half of the way down; Hips come off the bench | `83f8555bb192` | open |
+| Banded Lateral Walk | `banded-lateral-walk-tl1` | Only half of the way; Rushing the reps | `c5fa49462df9` | open |
+| Monster Walk | `double-band-monster-walk-tl1` | Body leans away; Upper back slouches; Rushing the reps | `835961a8f089` | open |
+| Farmer's Walk | `farmers-walk-handles-tl1` | Body tips to one side; Upper back slouches; Shoulders creep up to the ears | `fdf743d33f88` | open |
+| Landmine Press / **half-kneeling** | `landmine-half-kneeling-press-tl1` | Lower back arches; Arm stops short; Rushing the reps | `a0b296026de1` | open |
+| Pallof Press / **half-kneeling** | `cable-half-kneeling-pallof-press-tl1` | Trunk gives way to the pull; Upper back slouches; Arms do not straighten | `98cdc9d148b3` | open |
+| Plate-Loaded Lateral Raise | `machine-plate-loaded-lateral-raise-tl1` | Shoulders creep up to the ears; Arms go too high; Elbows bend too much | `fefe7c467797` | open |
+| Weighted Sissy Squat | `plate-sissy-squat-tl1` | Knees cave in; Not deep enough; Rushing the reps | `80c39ba37165` | open |
+| Heel-Elevated Squat | `heel-elevated-barbell-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `1b2f7407771a` | open |
+| Dumbbell Hip Thrust | `dumbbell-hip-thrust-tl1` | Hips stop too low; Lower back arches; Rushing the reps | `ed277ec72975` | open |
+| Clamshells | `bodyweight-clamshell-tl1` | Legs open only halfway; Hips roll back; Rushing the reps | `8f1933ed2c2e` | open |
+| Plate-Loaded Glute Drive | `machine-hip-thrust` | Hips stop too low; Lower back arches; Rushing the reps | `e5c3cab2860a` | open |
+| Ring Row | `ring-row-tl1` | Hips sag; Elbows stop too early; Shoulders creep up to the ears | `5505ed3d0fbe` | open |
+| Assisted Dip | `machine-assisted-dip-tl1` | Only half of the way down; Shoulders creep up to the ears; Elbows flare out | `c4ba1c93308c` | open |
+| Calf Press | `machine-seated-calf-press-tl1` | Only half of the way; Rushing the reps | `5949ba97f2f6` | open |
+| Cuban Press | `dumbbell-cuban-press-tl1` | Lower back arches; Head drops forward; Rushing the reps | `616765fc6c09` | open |
+| Muscle Up | `ring-muscle-up-tl1` | Legs kick to help; Chin reaches for the bar; Rushing the reps | `3fb6ae8f6dd7` | open |
+| Muscle Snatch | `barbell-hang-muscle-snatch-tl1` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `687902aa0ee5` | open |
+| Single-Arm Cable Crossover | `cable-single-arm-crossover-tl1` | Lower back arches; Arms stop short; Rushing the reps | `da48e4561913` | open |
+| Front Dumbbell Raise | `dumbbell-alternating-front-raise-tl1` | Body swings to help; Arms go too high; Elbows bend too much | `556a94f136a9` | open |
+| Front Cable Raise | `cable-single-arm-front-raise-tl1` | Body swings to help; Arms go too high; Elbows bend too much | `b3b2a3298105` | open |
+| Preacher Hammer Dumbbell Curl | `dumbbell-hammer-preacher-curl` | Only half of the way; Wrists bend back; Rushing the reps | `79d8a8af33dd` | open |
+| Dumbbell Alternate Bicep Curl | `dumbbell-alternating-curl-tl1` | Body swings to help; Elbows drift forward; Wrists bend back | `ed175801568a` | open |
+| Kettlebell Seated Press | `kettlebell-floor-seated-press-tl1` | Lower back arches; Arms stop short; Rushing the reps | `580c48eda34d` | open |
+| Lying Rear Delt Raise | `dumbbell-prone-rear-delt-raise-tl1` | Elbows bend into a row; Head is thrown back; Shoulders creep up to the ears | `082f780ae248` | open |
+| Lying One-Arm Lateral Raise | `dumbbell-prone-single-arm-lateral-raise-tl1` | Elbows bend into a row; Head is thrown back; Shoulders creep up to the ears | `009c0c8a9fac` | open |
+| Push-Ups - Close Triceps Position | `close-grip-push-up-tl1` | Hips sag; Hips are too high; Only half of the way down | `633f87ef14fb` | open |
+| Plyo Push-up | `plyometric-push-up-test` | Hips sag; Hips are too high; Head drops forward | `345ed80d891e` | open |
+| Donkey Calf Raises | `machine-donkey-calf-raise-tl1` | Heels rise only half of the way; Body rocks forward; Rushing the reps | `7bf68a24cfd9` | open |
+| Walking, Treadmill | `treadmill-walk-tl1` | Foot lands too far in front; Upper back slouches | `25f598a7181a` | open |
+| One-Arm Kettlebell Row | `kettlebell-standing-single-arm-row-tl1` | Back rounds; Body jerks up; Elbows stop too early | `bd104dcc60bc` | open |
+| Barbell Step Ups | `barbell-step-up-tl1` | Knees cave in; Leaning over to push off; Upper back slouches | `50f732159e43` | open |
+| Straight-Arm Dumbbell Pullover | `dumbbell-cross-bench-pullover-tl1` | Ribs lift and the back arches; Only half of the way; Rushing the reps | `ba45ff036fc5` | open |
+| Cable Shrugs | `cable-bar-shrug-tl1` | Shoulders roll forward; Shoulders rise only a little; Head pushes forward | `af3ae26a396f` | open |
+| Suspended Push-Up | `suspension-push-up-tl1` | Hips sag; Only half of the way; Head drops forward | `840f99150692` | open |
+| Suspended Fallout | `suspension-standing-fallout-tl1` | Hips sag; Only half of the way; Head drops forward | `f4a382994966` | open |
+| Front Squat (Clean Grip) | `front-squat-clean-grip-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `0db9061bc56b` | open |
 
-## Questionable: a coach has to decide (36)
+## Questionable: a coach has to decide (2)
 
 | Exercise / variation | Nearest motion | Why |
 |---|---|---|
-| Machine Seated Crunch | `machine-crunch` | Sitting upright is part of the name. The motion lies back. |
-| Banded Lateral Walk | `banded-monster-walk` | Sideways by its instructions, forward in the motion. |
-| Monster Walk | `banded-monster-walk` | Place of the band and direction to be compared by a coach. |
-| Farmer's Walk | `dumbbell-farmer-carry` | Farmer handles in the library, dumbbells in the motion. Farmer Carry has it. |
 | Overhead Tricep Extension | `cable-rope-overhead-tricep-extension` | The equipment is not named. |
-| Plate-Loaded Lateral Raise | `machine-lateral-raise` | The motion uses a weight stack. |
-| Weighted Sissy Squat | `machine-goblet-sissy-squat` | Plate on the chest in the library, dumbbell and bench in the motion. |
-| Heel-Elevated Squat | `heel-elevated-dumbbell-front-squat` | Barbell in the library, dumbbells in the motion. |
-| Dumbbell Hip Thrust | `dumbbell-heels-elevated-hip-thrust` | Raised heels in the motion. |
-| Clamshells | `banded-clamshell` | Without a band in the library. Clam Shells has it. |
-| Plate-Loaded Glute Drive | `machine-hip-thrust` | Machine to be compared by a coach. |
-| Ring Row | `suspension-row` | Rings and straps are not the same handles. |
-| Calf Press | `calf-press` | A machine of its own in the library, the leg press in the motion. |
-| Cuban Press | `cuban-press` | Dumbbells in the library, a barbell in the motion. |
-| Muscle Up | `muscle-up` | Rings in the library, a bar in the motion. |
-| Muscle Snatch | `barbell-muscle-snatch` | From the thigh in the library, from the floor in the motion. |
-| Single-Arm Cable Crossover | `single-arm-cable-fly` | High pulleys in the library, a level cable in the motion. |
-| Front Dumbbell Raise | `dumbbell-front-raise` | One arm after the other in the library, both together in the motion. |
-| Front Cable Raise | `cable-front-raise` | One arm in the library, both in the motion. |
-| Preacher Hammer Dumbbell Curl | `dumbbell-hammer-preacher-curl` | Two arms in the library, one in the motion. |
-| Dumbbell Alternate Bicep Curl | `dumbbell-curl` | One arm after the other in the library, both together in the motion. |
-| Kettlebell Seated Press | `kettlebell-seated-overhead-press` | On the floor in the library, on a bench in the motion. |
-| Lying Rear Delt Raise | `dumbbell-laying-reverse-fly` | Flat bench in the library, incline in the motion. |
-| Lying One-Arm Lateral Raise | `dumbbell-lying-single-arm-rear-lateral-raise` | Position on the bench to be compared by a coach. |
-| Push-Ups - Close Triceps Position | `diamond-push-ups` | Hands close in the library, touching in the motion. |
-| Plyo Push-up | `plyometric-push-up-test` | The motion is a jump test. |
-| Donkey Calf Raises | `bodyweight-donkey-calf-raise` | Machine or partner in the library. |
-| Walking, Treadmill | `incline-treadmill-walk` | The motion walks uphill. |
-| One-Arm Kettlebell Row | `kettlebell-single-arm-row` | Standing in the library, on a bench in the motion. |
-| Barbell Step Ups | `barbell-step-up-knee-drive` | The motion adds a knee drive. |
-| Straight-Arm Dumbbell Pullover | `dumbbell-pullover` | Across the bench in the library, along it in the motion. |
-| Cable Shrugs | `cable-30-degree-shrug` | One low pulley in the library, two in the motion. |
-| Suspended Push-Up | `suspension-chest-press` | Angle of the body differs. |
-| Suspended Fallout | `suspension-kneeling-rollout` | Standing in the library, kneeling in the motion. |
-| Front Squat (Clean Grip) | `front-squat` | Grip of the motion to be compared by a coach. |
 | Alternating Lunge | `dumbbell-alternating-forward-lunge` | The name says neither forward nor backward, nor the load. Coach to choose. |
 
-## Unmatched: no motion in the pinned snapshot (6)
+## Unmatched: no motion in the pinned snapshot (2)
 
 | Exercise / variation | Nearest motion | Why |
 |---|---|---|
 | Alternating Lunge Kettlebell Swing |  | No motion of this combination. |
-| Bench Press / **band-resisted** |  | No motion with bands. |
-| Landmine Press / **half-kneeling** |  | No motion on one knee. |
-| Pallof Press / **half-kneeling** |  | No motion on one knee. |
 | Scap Retraction |  | Not clear which exercise is meant. |
-| Assisted Dip |  | No motion on this machine. |

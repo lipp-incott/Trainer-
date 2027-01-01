@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];DIR=ROOT/'media/thumbs';sys.path.insert(0,str(ROOT/'tools/demo3d'));import embed as E
 opt=lambda k:sys.argv[sys.argv.index(k)+1] if k in sys.argv else ''
 FREE=.06;S=512
-POSE={'deficit-deadlift':0,'ez-bar-curl':.25,'wall-ball':0,'kettlebell-halo':0,'toes-to-bar':.3} # motion -> place in the movement, 0 to 1, where the furthest pose says little
+POSE={'deficit-deadlift':0,'ez-bar-curl':.25,'wall-ball':0,'kettlebell-halo':0,'toes-to-bar':.3,'plyometric-push-up-test':.67} # motion -> place in the movement, 0 to 1, where the furthest pose says little
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 TURN={'cable-high-row-tl1':70,'machine-underhand-pulldown-tl1':60,'reverse-pec-deck':120,'wide-grip-seated-cable-row':60,'machine-seated-calf-raise':60,'cable-seated-single-arm-row':180,'machine-pulldown':60,'smith-machine-bent-over-row':120,'wall-ball':60,'scapular-pull-up':180,'weighted-pull-ups':180,'single-arm-lat-pulldown':180,'neutral-grip-pull-up':180,'single-arm-incline-lateral-raise':300,'machine-underhand-row':60,'inverted-row':60,'smith-machine-calf-raise':120,'cable-rope-pullover':60,'single-leg-standing-calf-raise':60,'barbell-shrug':180,'barbell-rear-delt-row':60,'spider-curl':180,'reverse-crunch':60,'neutral-grip-lat-pulldown':60} # motion -> degrees to walk around the figure, where the working muscles are on the other side
