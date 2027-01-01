@@ -527,7 +527,7 @@
     "kettlebell-single-arm-jerk-tl1": "c2b79d28c61662ac0954",
     "smith-machine-upright-row-tl1": "2890eaa64a2aa48a262a",
     "smith-machine-single-arm-upright-row-tl1": "b78cad375ed55abb1b82",
-    "scissors-jump-tl1": "1b62521336708640ae92",
+    "scissors-jump-tl1": "c2808fac9d2e28818fef",
     "cone-fast-feet-tl1": "f87553c8966ecfee3b8c",
     "carioca-tl1": "0fe3e5f127dbdf9a61e7",
     "heel-touch-crunch-tl1": "7592b685205bbc0c347a",
@@ -655,7 +655,7 @@
     "tl-hip-adduction-hold": "e389af6e570b1201dffa",
     "tl-tempo-barbell-squat": "d02bd0ddf5ab742c7ee5"
    },
-   "note": "Recorded again on 2027-01-01, the approved exercises unchanged: barbell-board-press-tl1 (Bench Block left it) and landmine-half-kneeling-press-tl1 (T Bar Shoulder Press joined it)."
+   "note": "Recorded again on 2027-01-01, the approved exercises unchanged: barbell-board-press-tl1 (Bench Block left it) and landmine-half-kneeling-press-tl1 (T Bar Shoulder Press joined it). scissors-jump-tl1 recorded again: Split Squats left it."
   },
   {
    "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
@@ -663,13 +663,12 @@
    "without": [
     "Ab Crunch Machine|",
     "Machine Seated Crunch|",
-    "Split Squats|",
     "T Bar Shoulder Press|"
    ],
    "movements": {
     "wagon-trap-bar-deadlift-tl1": "a3edd4434149d9f1e0a3",
     "cable-alternating-row-tl1": "f9725e605636f7fd5902",
-    "scissors-jump-tl1": "1b62521336708640ae92",
+    "scissors-jump-tl1": "c2808fac9d2e28818fef",
     "machine-single-leg-lying-curl-tl1": "445ceaa3f2aee5aa3b59",
     "landmine-half-kneeling-press-tl1": "9f9407b2b12d94ede9d5",
     "rotating-plank-tl1": "b43db8c7306781d493f8",
@@ -691,6 +690,17 @@
     "seated-barbell-military-press": "4c3ca1e4642fdb891e7a",
     "bosu-ball-crunch-tl1": "7a66698e29007260f889",
     "dumbbell-clean-tl1": "f2b0310ddde9daca7072"
+   },
+   "note": "scissors-jump-tl1 recorded again: Split Squats left it."
+  },
+  {
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 19:15 UTC: \"Yes, all three\", answer to \"Approve the three corrected exercises shown in the picture below?\" (two still pictures of each)",
+   "without": [],
+   "movements": {
+    "bench-block-press-tl1": "5f103204fc151d381552",
+    "single-leg-step-down": "6956635b47053ae04def",
+    "landmine-half-kneeling-press-tl1": "9f9407b2b12d94ede9d5"
    }
   }
  ]

@@ -9582,6 +9582,42 @@
    "mistakes": [],
    "sha256": "d1f87059ccba747659c8e57b53d3ac7c6d9a2461daf19af6575627bb58ba8992",
    "identity": "917584e263067afb4582fc4c04b1b3cf34ad94190509129af81dc4a2dcaccbad"
+  },
+  {
+   "name": "Bench Block",
+   "id": "tl:bench-block",
+   "variation": "",
+   "motion": "bench-block-press-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 19:15 UTC: \"Yes, all three\", answer to \"Approve the three corrected exercises shown in the picture below?\" (two still pictures of each)",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "f66496d6c0cff51c506679055f3e376762e3adf6e248f2924a4112873f5ed7f3",
+   "identity": "6fb3a76d54ad27f451252f7016a05f6b01b8a711d6d97a9fe4145a67e4637d4f"
+  },
+  {
+   "name": "Single Leg Elevated Squat",
+   "id": "tl:single-leg-elevated-squat",
+   "variation": "",
+   "motion": "single-leg-step-down",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 19:15 UTC: \"Yes, all three\", answer to \"Approve the three corrected exercises shown in the picture below?\" (two still pictures of each)",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "4b822b02703f0e60d327a13bd547ef7ab5a8813ed3cafbf6372e7874291efea9",
+   "identity": "0d37d5d280faa688a7b53eced321e0db06b88e2524f7bb6099d59b77d37f8529"
+  },
+  {
+   "name": "T Bar Shoulder Press",
+   "id": "tl:t-bar-shoulder-press",
+   "variation": "",
+   "motion": "landmine-half-kneeling-press-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 19:15 UTC: \"Yes, all three\", answer to \"Approve the three corrected exercises shown in the picture below?\" (two still pictures of each)",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "77ea637a59d8ca37b89989787d5363b3161bef2ba9b0b8e1a5180bc085d412d6",
+   "identity": "2c68059b25fae5a91a01d5fbee0405f625e8c3767c2f0cae773931ae1ad37b9c"
   }
  ]
 }

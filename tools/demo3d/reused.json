@@ -64,6 +64,7 @@
   ["Inclined Lateral Raise", "", "single-arm-incline-lateral-raise"],
   ["Tricep Curl", "", "dumbbell-seated-overhead-tricep-extension"],
   ["Single Leg Hops", "", "single-leg-hop"],
-  ["Seated Ohp", "", "seated-barbell-military-press"]
+  ["Seated Ohp", "", "seated-barbell-military-press"],
+  ["Split Squats", "", "bulgarian-split-squat"]
  ]
 }

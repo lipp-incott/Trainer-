@@ -58,15 +58,6 @@
   }
  },
  "ask": {
-  "Split Squats|": {
-   "question": "Is Split Squats the jump where you change legs in the air?",
-   "why": "The library's how-to text describes the jump, but the picture shows a split squat with the back foot on a bench.",
-   "answers": [
-    "Yes, the jump",
-    "No, without a jump"
-   ],
-   "needs": "Yes, the jump"
-  },
   "Half Squat Step Down|": {
    "question": "Is this stepping down from a box on one leg?",
    "why": "I show one foot on the box, the other heel touches the floor.",

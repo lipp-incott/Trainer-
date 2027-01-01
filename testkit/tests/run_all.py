@@ -38,6 +38,8 @@ SUITES=[('setrow151_test','1.5.1 set rows with real touch: tap, hold, scroll, ty
 GROUPS={'phase21_1_test':[('Recommendations (H)',r'^H'),('Tested maximum (M)',r'^M'),('Inactivity and insights (A, G, D)',r'^[AGD]')]}
 EXP_FILE=HERE/'expected_counts.json'
 args=sys.argv[1:];opt={'out':None,'count':True,'write':False,'timeout':900,'list':False};want=[]
+# demo3d160_test plays every approved movement: about 14 minutes alone
+LONG={'demo3d160_test':1800}
 i=0
 while i<len(args):
     a=args[i]
@@ -99,7 +101,7 @@ if not want:
     add('release_check','Release / security scan of the 3 app files',rc,o,s,['ok'] if ok else [],[] if ok else ['release scan not clean'],ok)
 for n,title in SUITES:
     if want and n not in want:continue
-    rc,o,s=run([n+'.py'],n,opt['timeout'])
+    rc,o,s=run([n+'.py'],n,LONG.get(n,opt['timeout']))
     pl=[l for l in o.split('\n') if l.startswith('PASS')];fl=[l.strip() for l in o.split('\n') if l.startswith('FAIL')]
     add(n,title,rc,o,s,pl,fl,rc==0 and not fl and 'ALL PASS' in o)
     for g,rx in GROUPS.get(n,[]):

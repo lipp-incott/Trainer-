@@ -781,7 +781,7 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Calf Stretch Hands Against Wall | `wall-calf-stretch-tl1` | Heel comes off the floor; Knee caves in | `1f55e5bca710` | approved |
 | Calf Stretch Elbows Against Wall | `forearm-wall-calf-stretch-tl1` | Heel comes off the floor; Knee caves in | `ba6625e4f8d3` | approved |
 | Cross-Body Crunch | `cross-body-crunch-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `e509ad2b5e96` | approved |
-| Split Squats | `scissors-jump-tl1` | Knees cave in; Catching with stiff legs | `323fe6bd02c7` | open |
+| Split Squats | `bulgarian-split-squat` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `f6a82ffe3538` | open |
 | Smith Machine Leg Press | `smith-machine-leg-press-tl1` | Only half of the way down; Rushing the reps | `36e55fd61496` | approved |
 | One Handed Hang | `single-arm-assisted-hang-tl1` | Head pokes forward; Lower back arches | `bb40c6b2bca2` | approved |
 | Half Squat Step Down | `single-leg-step-down` | Knee caves in; Back rounds; Not deep enough | `b1ee3dab8c03` | approved |
@@ -813,9 +813,9 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Seated Ohp | `seated-barbell-military-press` | Lower back arches; Arms stop short; Weight drifts forward | `77396db9168b` | approved |
 | Bosu Crunch | `bosu-ball-crunch-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `7fc70ca70af6` | approved |
 | Dumbbell Cleans | `dumbbell-clean-tl1` | Back rounds in the pull; Knees cave in; Rushing the reps | `d1f87059ccba` | approved |
-| Bench Block | `bench-block-press-tl1` | Elbows flare out; Only half of the way down | `f66496d6c0cf` | open |
-| Single Leg Elevated Squat | `single-leg-step-down` | Knee caves in; Back rounds; Not deep enough | `4b822b02703f` | open |
-| T Bar Shoulder Press | `landmine-half-kneeling-press-tl1` | Lower back arches; Arm stops short; Rushing the reps | `77ea637a59d8` | open |
+| Bench Block | `bench-block-press-tl1` | Elbows flare out; Only half of the way down | `f66496d6c0cf` | approved |
+| Single Leg Elevated Squat | `single-leg-step-down` | Knee caves in; Back rounds; Not deep enough | `4b822b02703f` | approved |
+| T Bar Shoulder Press | `landmine-half-kneeling-press-tl1` | Lower back arches; Arm stops short; Rushing the reps | `77ea637a59d8` | approved |
 
 ## Questionable: a coach has to decide (2)
 
