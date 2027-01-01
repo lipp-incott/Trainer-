@@ -2,7 +2,7 @@
 
 == TalktoFit 3D Exercises: player, motions, body model ==
 https://github.com/cihataykas/talktofit-3d-exercises, commit 61230a8e997d0199d31db7978fc77ba22f13c1dd
-Changed: skin picture reduced to 1024 px; player bundled with Trainer Log's own entry file; clips/barbell-deadlift-tl1-male.bin is a corrected movement made by Trainer Log with the motion tools of that repository; in 32 clips the incorrect-form demonstrations of the shoulders were made stronger, in 12 squats the knees point further out, and the Deficit and Sumo Deadlift, the Wall Sit and the Machine Preacher Curl are corrected movements, all with the same tools. Eight Trainer Log timing variants preserve the correct-form poses and equipment and modify only runtime playback timing using shared source clips (profiles: tools/demo3d/motions/retime.py; player adapter: timing.js).
+Changed: skin picture reduced to 1024 px; player bundled with Trainer Log's own entry file; clips/barbell-deadlift-tl1-male.bin is a corrected movement made by Trainer Log with the motion tools of that repository; in 32 clips the incorrect-form demonstrations of the shoulders were made stronger, in 12 squats the knees point further out, and the Deficit and Sumo Deadlift, the Wall Sit and the Machine Preacher Curl are corrected movements, all with the same tools; the movements listed in tools/demo3d/motions/moves.py are corrected or made by Trainer Log after the owner's notes, with the same tools. Eight Trainer Log timing variants preserve the correct-form poses and equipment and modify only runtime playback timing using shared source clips (profiles: tools/demo3d/motions/retime.py; player adapter: timing.js).
 
 MIT License
 

@@ -496,7 +496,7 @@
         "id": "fedb:air-bike",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "bicycle-crunches",
         "candidate": "bicycle-crunches"
       },
       {
@@ -736,7 +736,7 @@
         "id": "fedb:barbell-bench-press-medium-grip",
         "variation": "paused",
         "label": "Paused",
-        "approved": null,
+        "approved": "barbell-bench-press",
         "candidate": "barbell-bench-press"
       },
       {
@@ -760,7 +760,7 @@
         "id": "fedb:barbell-bench-press-medium-grip",
         "variation": "tempo",
         "label": "Tempo",
-        "approved": null,
+        "approved": "barbell-bench-press",
         "candidate": "barbell-bench-press"
       },
       {
@@ -808,7 +808,7 @@
         "id": "fedb:barbell-deadlift",
         "variation": "paused",
         "label": "Paused",
-        "approved": null,
+        "approved": "barbell-deadlift-tl1",
         "candidate": "barbell-deadlift-tl1"
       },
       {
@@ -816,7 +816,7 @@
         "id": "fedb:barbell-deadlift",
         "variation": "tempo",
         "label": "Tempo",
-        "approved": null,
+        "approved": "barbell-deadlift-tl1",
         "candidate": "barbell-deadlift-tl1"
       },
       {
@@ -1016,7 +1016,7 @@
         "id": "fedb:bicycling-stationary",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "upright-stationary-bike",
         "candidate": "upright-stationary-bike"
       },
       {
@@ -1048,7 +1048,7 @@
         "id": "fedb:bodyweight-walking-lunge",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "walking-lunge",
         "candidate": "walking-lunge"
       },
       {
@@ -1232,7 +1232,7 @@
         "id": "fedb:cable-rope-overhead-triceps-extension",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-rope-overhead-tricep-extension",
         "candidate": "cable-rope-overhead-tricep-extension"
       },
       {
@@ -1272,7 +1272,7 @@
         "id": "fedb:cable-shoulder-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-overhead-press",
         "candidate": "cable-overhead-press"
       },
       {
@@ -1322,14 +1322,6 @@
         "label": "Base",
         "approved": null,
         "candidate": null
-      },
-      {
-        "name": "Calf-Machine Shoulder Shrug",
-        "id": "fedb:calf-machine-shoulder-shrug",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "standing-calf-raise-machine-shrug"
       },
       {
         "name": "Calves-SMR",
@@ -1520,7 +1512,7 @@
         "id": "fedb:concentration-curls",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-concentration-curl",
         "candidate": "dumbbell-concentration-curl"
       },
       {
@@ -1608,7 +1600,7 @@
         "id": "fedb:decline-dumbbell-flyes",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-decline-chest-fly",
         "candidate": "dumbbell-decline-chest-fly"
       },
       {
@@ -1640,7 +1632,7 @@
         "id": "fedb:decline-smith-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "smith-machine-decline-bench-press",
         "candidate": "smith-machine-decline-bench-press"
       },
       {
@@ -1704,7 +1696,7 @@
         "id": "fedb:double-kettlebell-push-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "kettlebell-push-press",
         "candidate": "kettlebell-push-press"
       },
       {
@@ -1736,7 +1728,7 @@
         "id": "fedb:drag-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "barbell-drag-curl",
         "candidate": "barbell-drag-curl"
       },
       {
@@ -1752,7 +1744,7 @@
         "id": "fedb:dumbbell-bench-press",
         "variation": "",
         "label": "Base",
-        "approved": "dumbbell-bench-press",
+        "approved": null,
         "candidate": "dumbbell-bench-press"
       },
       {
@@ -1760,7 +1752,7 @@
         "id": "fedb:dumbbell-bench-press",
         "variation": "neutral",
         "label": "Neutral grip",
-        "approved": "neutral-grip-dumbbell-bench-press",
+        "approved": null,
         "candidate": "neutral-grip-dumbbell-bench-press"
       },
       {
@@ -1776,7 +1768,7 @@
         "id": "fedb:dumbbell-bench-press-with-neutral-grip",
         "variation": "",
         "label": "Base",
-        "approved": "neutral-grip-dumbbell-bench-press",
+        "approved": null,
         "candidate": "neutral-grip-dumbbell-bench-press"
       },
       {
@@ -1808,7 +1800,7 @@
         "id": "fedb:dumbbell-flyes",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-chest-fly",
         "candidate": "dumbbell-chest-fly"
       },
       {
@@ -2040,7 +2032,7 @@
         "id": "fedb:external-rotation-with-band",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "band-external-rotation",
         "candidate": "band-external-rotation"
       },
       {
@@ -2048,7 +2040,7 @@
         "id": "fedb:external-rotation-with-cable",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-external-rotation",
         "candidate": "cable-external-rotation"
       },
       {
@@ -2104,7 +2096,7 @@
         "id": "fedb:flat-bench-cable-flyes",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-bench-chest-fly",
         "candidate": "cable-bench-chest-fly"
       },
       {
@@ -2496,7 +2488,7 @@
         "id": "fedb:incline-cable-chest-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-incline-bench-press",
         "candidate": "cable-incline-bench-press"
       },
       {
@@ -2520,7 +2512,7 @@
         "id": "fedb:incline-dumbbell-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-incline-curl",
         "candidate": "dumbbell-incline-curl"
       },
       {
@@ -2528,7 +2520,7 @@
         "id": "fedb:incline-dumbbell-flyes",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-incline-chest-fly",
         "candidate": "dumbbell-incline-chest-fly"
       },
       {
@@ -2536,7 +2528,7 @@
         "id": "fedb:incline-dumbbell-press",
         "variation": "",
         "label": "Base",
-        "approved": "dumbbell-incline-bench-press",
+        "approved": null,
         "candidate": "dumbbell-incline-bench-press"
       },
       {
@@ -2544,7 +2536,7 @@
         "id": "fedb:incline-hammer-curls",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-incline-hammer-curl",
         "candidate": "dumbbell-incline-hammer-curl"
       },
       {
@@ -2592,7 +2584,7 @@
         "id": "fedb:inverted-row-with-straps",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "suspension-inverted-row",
         "candidate": "suspension-inverted-row"
       },
       {
@@ -2752,7 +2744,7 @@
         "id": "fedb:kettlebell-turkish-get-up-lunge-style",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "kettlebell-turkish-get-up",
         "candidate": "kettlebell-turkish-get-up"
       },
       {
@@ -2792,7 +2784,7 @@
         "id": "fedb:knee-tuck-jump",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "tuck-jump",
         "candidate": "tuck-jump"
       },
       {
@@ -2972,14 +2964,6 @@
         "candidate": null
       },
       {
-        "name": "Leverage Decline Chest Press",
-        "id": "fedb:leverage-decline-chest-press",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "decline-machine-chest-press"
-      },
-      {
         "name": "Leverage High Row",
         "id": "fedb:leverage-high-row",
         "variation": "",
@@ -3056,7 +3040,7 @@
         "id": "fedb:low-cable-crossover",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-low-to-high-fly",
         "candidate": "cable-low-to-high-fly"
       },
       {
@@ -3128,7 +3112,7 @@
         "id": "fedb:lying-dumbbell-tricep-extension",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-skullcrusher",
         "candidate": "dumbbell-skullcrusher"
       },
       {
@@ -3192,7 +3176,7 @@
         "id": "fedb:lying-t-bar-row",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "chest-supported-t-bar-row",
         "candidate": "chest-supported-t-bar-row"
       },
       {
@@ -3368,7 +3352,7 @@
         "id": "fedb:one-arm-dumbbell-preacher-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-preacher-curl",
         "candidate": "dumbbell-preacher-curl"
       },
       {
@@ -3792,7 +3776,7 @@
         "id": "fedb:power-snatch",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "barbell-power-snatch",
         "candidate": "barbell-power-snatch"
       },
       {
@@ -3840,7 +3824,7 @@
         "id": "fedb:pull-through",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-pull-through",
         "candidate": "cable-pull-through"
       },
       {
@@ -3944,7 +3928,7 @@
         "id": "fedb:reverse-barbell-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "reverse-grip-barbell-curl",
         "candidate": "reverse-grip-barbell-curl"
       },
       {
@@ -3960,7 +3944,7 @@
         "id": "fedb:reverse-cable-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-bar-reverse-grip-curl",
         "candidate": "cable-bar-reverse-grip-curl"
       },
       {
@@ -4064,7 +4048,7 @@
         "id": "fedb:romanian-deadlift-from-deficit",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "deficit-barbell-romanian-deadlift",
         "candidate": "deficit-barbell-romanian-deadlift"
       },
       {
@@ -4272,7 +4256,7 @@
         "id": "fedb:seated-dumbbell-palms-down-wrist-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-wrist-extension",
         "candidate": "dumbbell-wrist-extension"
       },
       {
@@ -4280,7 +4264,7 @@
         "id": "fedb:seated-dumbbell-palms-up-wrist-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-wrist-curl",
         "candidate": "dumbbell-wrist-curl"
       },
       {
@@ -4376,7 +4360,7 @@
         "id": "fedb:seated-palm-up-barbell-wrist-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "barbell-wrist-curl",
         "candidate": "barbell-wrist-curl"
       },
       {
@@ -4392,7 +4376,7 @@
         "id": "fedb:seated-side-lateral-raise",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-seated-lateral-raises",
         "candidate": "dumbbell-seated-lateral-raises"
       },
       {
@@ -4400,7 +4384,7 @@
         "id": "fedb:seated-triceps-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-seated-overhead-tricep-extension",
         "candidate": "dumbbell-seated-overhead-tricep-extension"
       },
       {
@@ -4416,7 +4400,7 @@
         "id": "fedb:shoulder-press-with-bands",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "band-overhead-press",
         "candidate": "band-overhead-press"
       },
       {
@@ -4464,7 +4448,7 @@
         "id": "fedb:side-laterals-to-front-raise",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "lateral-raise-to-front-raise",
         "candidate": "lateral-raise-to-front-raise"
       },
       {
@@ -4768,7 +4752,7 @@
         "id": "fedb:smith-single-leg-split-squat",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "smith-machine-bulgarian-split-squat",
         "candidate": "smith-machine-bulgarian-split-squat"
       },
       {
@@ -4928,7 +4912,7 @@
         "id": "fedb:stairmaster",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "stair-climber",
         "candidate": "stair-climber"
       },
       {
@@ -4984,7 +4968,7 @@
         "id": "fedb:standing-cable-lift",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-standing-low-to-high-wood-chopper",
         "candidate": "cable-standing-low-to-high-wood-chopper"
       },
       {
@@ -4992,7 +4976,7 @@
         "id": "fedb:standing-cable-wood-chop",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "standing-high-to-low-cable-chop",
         "candidate": "standing-high-to-low-cable-chop"
       },
       {
@@ -5128,7 +5112,7 @@
         "id": "fedb:standing-long-jump",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "broad-jump",
         "candidate": "broad-jump"
       },
       {
@@ -5184,7 +5168,7 @@
         "id": "fedb:standing-palm-in-one-arm-dumbbell-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-single-arm-neutral-overhead-press",
         "candidate": "dumbbell-single-arm-neutral-overhead-press"
       },
       {
@@ -5192,7 +5176,7 @@
         "id": "fedb:standing-palms-in-dumbbell-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "standing-neutral-grip-dumbbell-overhead-press",
         "candidate": "standing-neutral-grip-dumbbell-overhead-press"
       },
       {
@@ -5248,7 +5232,7 @@
         "id": "fedb:step-up-with-knee-raise",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "step-up-with-knee-drive",
         "candidate": "step-up-with-knee-drive"
       },
       {
@@ -5264,7 +5248,7 @@
         "id": "fedb:stiff-legged-barbell-deadlift",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "barbell-stiff-leg-deadlifts",
         "candidate": "barbell-stiff-leg-deadlifts"
       },
       {
@@ -5272,7 +5256,7 @@
         "id": "fedb:stiff-legged-dumbbell-deadlift",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-stiff-leg-deadlift",
         "candidate": "dumbbell-stiff-leg-deadlift"
       },
       {
@@ -5312,7 +5296,7 @@
         "id": "fedb:superman",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "supermans",
         "candidate": "supermans"
       },
       {
@@ -5336,7 +5320,7 @@
         "id": "fedb:suspended-reverse-crunch",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "suspension-knee-tuck",
         "candidate": "suspension-knee-tuck"
       },
       {
@@ -5480,7 +5464,7 @@
         "id": "fedb:triceps-overhead-extension-with-rope",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-rope-overhead-tricep-extension",
         "candidate": "cable-rope-overhead-tricep-extension"
       },
       {
@@ -5584,7 +5568,7 @@
         "id": "fedb:two-arm-kettlebell-row",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "kettlebell-row",
         "candidate": "kettlebell-row"
       },
       {
@@ -5816,7 +5800,7 @@
         "id": "fedb:barbell-bench-press-medium-grip",
         "variation": "paused",
         "label": "Paused",
-        "approved": null,
+        "approved": "barbell-bench-press",
         "candidate": "barbell-bench-press"
       },
       {
@@ -5840,7 +5824,7 @@
         "id": "fedb:barbell-bench-press-medium-grip",
         "variation": "tempo",
         "label": "Tempo",
-        "approved": null,
+        "approved": "barbell-bench-press",
         "candidate": "barbell-bench-press"
       },
       {
@@ -5944,7 +5928,7 @@
         "id": "fedb:barbell-deadlift",
         "variation": "paused",
         "label": "Paused",
-        "approved": null,
+        "approved": "barbell-deadlift-tl1",
         "candidate": "barbell-deadlift-tl1"
       },
       {
@@ -5952,7 +5936,7 @@
         "id": "fedb:barbell-deadlift",
         "variation": "tempo",
         "label": "Tempo",
-        "approved": null,
+        "approved": "barbell-deadlift-tl1",
         "candidate": "barbell-deadlift-tl1"
       },
       {
@@ -6138,7 +6122,7 @@
         "id": "fedb:air-bike",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "bicycle-crunches",
         "candidate": "bicycle-crunches"
       },
       {
@@ -6378,7 +6362,7 @@
         "id": "fedb:barbell-bench-press-medium-grip",
         "variation": "paused",
         "label": "Paused",
-        "approved": null,
+        "approved": "barbell-bench-press",
         "candidate": "barbell-bench-press"
       },
       {
@@ -6402,7 +6386,7 @@
         "id": "fedb:barbell-bench-press-medium-grip",
         "variation": "tempo",
         "label": "Tempo",
-        "approved": null,
+        "approved": "barbell-bench-press",
         "candidate": "barbell-bench-press"
       },
       {
@@ -6450,7 +6434,7 @@
         "id": "fedb:barbell-deadlift",
         "variation": "paused",
         "label": "Paused",
-        "approved": null,
+        "approved": "barbell-deadlift-tl1",
         "candidate": "barbell-deadlift-tl1"
       },
       {
@@ -6458,7 +6442,7 @@
         "id": "fedb:barbell-deadlift",
         "variation": "tempo",
         "label": "Tempo",
-        "approved": null,
+        "approved": "barbell-deadlift-tl1",
         "candidate": "barbell-deadlift-tl1"
       },
       {
@@ -6658,7 +6642,7 @@
         "id": "fedb:bicycling-stationary",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "upright-stationary-bike",
         "candidate": "upright-stationary-bike"
       },
       {
@@ -6690,7 +6674,7 @@
         "id": "fedb:bodyweight-walking-lunge",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "walking-lunge",
         "candidate": "walking-lunge"
       },
       {
@@ -6874,7 +6858,7 @@
         "id": "fedb:cable-rope-overhead-triceps-extension",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-rope-overhead-tricep-extension",
         "candidate": "cable-rope-overhead-tricep-extension"
       },
       {
@@ -6914,7 +6898,7 @@
         "id": "fedb:cable-shoulder-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-overhead-press",
         "candidate": "cable-overhead-press"
       },
       {
@@ -6964,14 +6948,6 @@
         "label": "Base",
         "approved": null,
         "candidate": null
-      },
-      {
-        "name": "Calf-Machine Shoulder Shrug",
-        "id": "fedb:calf-machine-shoulder-shrug",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "standing-calf-raise-machine-shrug"
       },
       {
         "name": "Calves-SMR",
@@ -7162,7 +7138,7 @@
         "id": "fedb:concentration-curls",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-concentration-curl",
         "candidate": "dumbbell-concentration-curl"
       },
       {
@@ -7250,7 +7226,7 @@
         "id": "fedb:decline-dumbbell-flyes",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-decline-chest-fly",
         "candidate": "dumbbell-decline-chest-fly"
       },
       {
@@ -7282,7 +7258,7 @@
         "id": "fedb:decline-smith-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "smith-machine-decline-bench-press",
         "candidate": "smith-machine-decline-bench-press"
       },
       {
@@ -7346,7 +7322,7 @@
         "id": "fedb:double-kettlebell-push-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "kettlebell-push-press",
         "candidate": "kettlebell-push-press"
       },
       {
@@ -7378,7 +7354,7 @@
         "id": "fedb:drag-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "barbell-drag-curl",
         "candidate": "barbell-drag-curl"
       },
       {
@@ -7394,7 +7370,7 @@
         "id": "fedb:dumbbell-bench-press",
         "variation": "",
         "label": "Base",
-        "approved": "dumbbell-bench-press",
+        "approved": null,
         "candidate": "dumbbell-bench-press"
       },
       {
@@ -7402,7 +7378,7 @@
         "id": "fedb:dumbbell-bench-press",
         "variation": "neutral",
         "label": "Neutral grip",
-        "approved": "neutral-grip-dumbbell-bench-press",
+        "approved": null,
         "candidate": "neutral-grip-dumbbell-bench-press"
       },
       {
@@ -7418,7 +7394,7 @@
         "id": "fedb:dumbbell-bench-press-with-neutral-grip",
         "variation": "",
         "label": "Base",
-        "approved": "neutral-grip-dumbbell-bench-press",
+        "approved": null,
         "candidate": "neutral-grip-dumbbell-bench-press"
       },
       {
@@ -7450,7 +7426,7 @@
         "id": "fedb:dumbbell-flyes",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-chest-fly",
         "candidate": "dumbbell-chest-fly"
       },
       {
@@ -7682,7 +7658,7 @@
         "id": "fedb:external-rotation-with-band",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "band-external-rotation",
         "candidate": "band-external-rotation"
       },
       {
@@ -7690,7 +7666,7 @@
         "id": "fedb:external-rotation-with-cable",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-external-rotation",
         "candidate": "cable-external-rotation"
       },
       {
@@ -7746,7 +7722,7 @@
         "id": "fedb:flat-bench-cable-flyes",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-bench-chest-fly",
         "candidate": "cable-bench-chest-fly"
       },
       {
@@ -8138,7 +8114,7 @@
         "id": "fedb:incline-cable-chest-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-incline-bench-press",
         "candidate": "cable-incline-bench-press"
       },
       {
@@ -8162,7 +8138,7 @@
         "id": "fedb:incline-dumbbell-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-incline-curl",
         "candidate": "dumbbell-incline-curl"
       },
       {
@@ -8170,7 +8146,7 @@
         "id": "fedb:incline-dumbbell-flyes",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-incline-chest-fly",
         "candidate": "dumbbell-incline-chest-fly"
       },
       {
@@ -8178,7 +8154,7 @@
         "id": "fedb:incline-dumbbell-press",
         "variation": "",
         "label": "Base",
-        "approved": "dumbbell-incline-bench-press",
+        "approved": null,
         "candidate": "dumbbell-incline-bench-press"
       },
       {
@@ -8186,7 +8162,7 @@
         "id": "fedb:incline-hammer-curls",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-incline-hammer-curl",
         "candidate": "dumbbell-incline-hammer-curl"
       },
       {
@@ -8234,7 +8210,7 @@
         "id": "fedb:inverted-row-with-straps",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "suspension-inverted-row",
         "candidate": "suspension-inverted-row"
       },
       {
@@ -8394,7 +8370,7 @@
         "id": "fedb:kettlebell-turkish-get-up-lunge-style",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "kettlebell-turkish-get-up",
         "candidate": "kettlebell-turkish-get-up"
       },
       {
@@ -8434,7 +8410,7 @@
         "id": "fedb:knee-tuck-jump",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "tuck-jump",
         "candidate": "tuck-jump"
       },
       {
@@ -8614,14 +8590,6 @@
         "candidate": null
       },
       {
-        "name": "Leverage Decline Chest Press",
-        "id": "fedb:leverage-decline-chest-press",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "decline-machine-chest-press"
-      },
-      {
         "name": "Leverage High Row",
         "id": "fedb:leverage-high-row",
         "variation": "",
@@ -8698,7 +8666,7 @@
         "id": "fedb:low-cable-crossover",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-low-to-high-fly",
         "candidate": "cable-low-to-high-fly"
       },
       {
@@ -8770,7 +8738,7 @@
         "id": "fedb:lying-dumbbell-tricep-extension",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-skullcrusher",
         "candidate": "dumbbell-skullcrusher"
       },
       {
@@ -8834,7 +8802,7 @@
         "id": "fedb:lying-t-bar-row",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "chest-supported-t-bar-row",
         "candidate": "chest-supported-t-bar-row"
       },
       {
@@ -9010,7 +8978,7 @@
         "id": "fedb:one-arm-dumbbell-preacher-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-preacher-curl",
         "candidate": "dumbbell-preacher-curl"
       },
       {
@@ -9434,7 +9402,7 @@
         "id": "fedb:power-snatch",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "barbell-power-snatch",
         "candidate": "barbell-power-snatch"
       },
       {
@@ -9482,7 +9450,7 @@
         "id": "fedb:pull-through",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-pull-through",
         "candidate": "cable-pull-through"
       },
       {
@@ -9586,7 +9554,7 @@
         "id": "fedb:reverse-barbell-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "reverse-grip-barbell-curl",
         "candidate": "reverse-grip-barbell-curl"
       },
       {
@@ -9602,7 +9570,7 @@
         "id": "fedb:reverse-cable-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-bar-reverse-grip-curl",
         "candidate": "cable-bar-reverse-grip-curl"
       },
       {
@@ -9706,7 +9674,7 @@
         "id": "fedb:romanian-deadlift-from-deficit",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "deficit-barbell-romanian-deadlift",
         "candidate": "deficit-barbell-romanian-deadlift"
       },
       {
@@ -9914,7 +9882,7 @@
         "id": "fedb:seated-dumbbell-palms-down-wrist-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-wrist-extension",
         "candidate": "dumbbell-wrist-extension"
       },
       {
@@ -9922,7 +9890,7 @@
         "id": "fedb:seated-dumbbell-palms-up-wrist-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-wrist-curl",
         "candidate": "dumbbell-wrist-curl"
       },
       {
@@ -10018,7 +9986,7 @@
         "id": "fedb:seated-palm-up-barbell-wrist-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "barbell-wrist-curl",
         "candidate": "barbell-wrist-curl"
       },
       {
@@ -10034,7 +10002,7 @@
         "id": "fedb:seated-side-lateral-raise",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-seated-lateral-raises",
         "candidate": "dumbbell-seated-lateral-raises"
       },
       {
@@ -10042,7 +10010,7 @@
         "id": "fedb:seated-triceps-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-seated-overhead-tricep-extension",
         "candidate": "dumbbell-seated-overhead-tricep-extension"
       },
       {
@@ -10058,7 +10026,7 @@
         "id": "fedb:shoulder-press-with-bands",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "band-overhead-press",
         "candidate": "band-overhead-press"
       },
       {
@@ -10106,7 +10074,7 @@
         "id": "fedb:side-laterals-to-front-raise",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "lateral-raise-to-front-raise",
         "candidate": "lateral-raise-to-front-raise"
       },
       {
@@ -10410,7 +10378,7 @@
         "id": "fedb:smith-single-leg-split-squat",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "smith-machine-bulgarian-split-squat",
         "candidate": "smith-machine-bulgarian-split-squat"
       },
       {
@@ -10570,7 +10538,7 @@
         "id": "fedb:stairmaster",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "stair-climber",
         "candidate": "stair-climber"
       },
       {
@@ -10626,7 +10594,7 @@
         "id": "fedb:standing-cable-lift",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-standing-low-to-high-wood-chopper",
         "candidate": "cable-standing-low-to-high-wood-chopper"
       },
       {
@@ -10634,7 +10602,7 @@
         "id": "fedb:standing-cable-wood-chop",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "standing-high-to-low-cable-chop",
         "candidate": "standing-high-to-low-cable-chop"
       },
       {
@@ -10770,7 +10738,7 @@
         "id": "fedb:standing-long-jump",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "broad-jump",
         "candidate": "broad-jump"
       },
       {
@@ -10826,7 +10794,7 @@
         "id": "fedb:standing-palm-in-one-arm-dumbbell-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-single-arm-neutral-overhead-press",
         "candidate": "dumbbell-single-arm-neutral-overhead-press"
       },
       {
@@ -10834,7 +10802,7 @@
         "id": "fedb:standing-palms-in-dumbbell-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "standing-neutral-grip-dumbbell-overhead-press",
         "candidate": "standing-neutral-grip-dumbbell-overhead-press"
       },
       {
@@ -10890,7 +10858,7 @@
         "id": "fedb:step-up-with-knee-raise",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "step-up-with-knee-drive",
         "candidate": "step-up-with-knee-drive"
       },
       {
@@ -10906,7 +10874,7 @@
         "id": "fedb:stiff-legged-barbell-deadlift",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "barbell-stiff-leg-deadlifts",
         "candidate": "barbell-stiff-leg-deadlifts"
       },
       {
@@ -10914,7 +10882,7 @@
         "id": "fedb:stiff-legged-dumbbell-deadlift",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-stiff-leg-deadlift",
         "candidate": "dumbbell-stiff-leg-deadlift"
       },
       {
@@ -10954,7 +10922,7 @@
         "id": "fedb:superman",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "supermans",
         "candidate": "supermans"
       },
       {
@@ -10978,7 +10946,7 @@
         "id": "fedb:suspended-reverse-crunch",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "suspension-knee-tuck",
         "candidate": "suspension-knee-tuck"
       },
       {
@@ -11122,7 +11090,7 @@
         "id": "fedb:triceps-overhead-extension-with-rope",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-rope-overhead-tricep-extension",
         "candidate": "cable-rope-overhead-tricep-extension"
       },
       {
@@ -11226,7 +11194,7 @@
         "id": "fedb:two-arm-kettlebell-row",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "kettlebell-row",
         "candidate": "kettlebell-row"
       },
       {
@@ -11898,7 +11866,7 @@
         "id": "fedb:barbell-bench-press-medium-grip",
         "variation": "paused",
         "label": "Paused",
-        "approved": null,
+        "approved": "barbell-bench-press",
         "candidate": "barbell-bench-press"
       },
       {
@@ -11922,7 +11890,7 @@
         "id": "fedb:barbell-bench-press-medium-grip",
         "variation": "tempo",
         "label": "Tempo",
-        "approved": null,
+        "approved": "barbell-bench-press",
         "candidate": "barbell-bench-press"
       },
       {
@@ -12026,7 +11994,7 @@
         "id": "fedb:barbell-deadlift",
         "variation": "paused",
         "label": "Paused",
-        "approved": null,
+        "approved": "barbell-deadlift-tl1",
         "candidate": "barbell-deadlift-tl1"
       },
       {
@@ -12034,7 +12002,7 @@
         "id": "fedb:barbell-deadlift",
         "variation": "tempo",
         "label": "Tempo",
-        "approved": null,
+        "approved": "barbell-deadlift-tl1",
         "candidate": "barbell-deadlift-tl1"
       },
       {

@@ -18,7 +18,7 @@ Owner requested complete replacement of legacy demonstrations, followed by impor
 - Tempo barbell bench and squat: three-second lowering phase and one-second lifting phase, without intentional pauses.
 - Paused deadlift: two-second pause on ascent around mid-shin/below the knee; confirm owner preference.
 - Tempo deadlift: one-second ascent and three-second controlled descent, without intentional pauses.
-- Hip abduction/adduction machine: held at contracted end range for three seconds.
+- Hip abduction/adduction machine: start position, contraction, held for five seconds, back (owner, 2026-12-31).
 
 These runtime-only timing profiles reuse the approved base motion binaries, without creating any duplicate clip. At normal playback speed, tempo cycles are approximately four seconds (three-second eccentric, one-second concentric). They preserve the same joint matrices, equipment paths, camera, and muscle data. Correct-form-only, independent approval required. New geometry/equipment needed for 48 remaining known unmatched entries; many other catalog entries also need reconciliation.
 

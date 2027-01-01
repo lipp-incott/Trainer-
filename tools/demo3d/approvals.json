@@ -147,18 +147,6 @@
    "shaNote": "Renewed 2026-12-31: at the owner's request (\"should be more noticeable\") the mistake \"Back rounds\" in the same file was made stronger. The correct form, bar and every other mistake are byte for byte the ones approved under b48e977b6a4e15b6df60d15796fb817b8bb7f70202d2940e7b0bc6305ef215a1; demo3d160_test F13 compares them."
   },
   {
-   "name": "Dumbbell Bench Press",
-   "id": "fedb:dumbbell-bench-press",
-   "variation": "",
-   "motion": "dumbbell-bench-press",
-   "coach": "Claude looked at it in three poses, ran the geometry checks and measured it. Claude is not a coach. The product owner, a personal trainer, approved on that check",
-   "owner": "2026-12-31 18:37 UTC: \"Yes, approve on your check\", answer to \"Approve the 190 movements I checked and found right, without you watching them?\"",
-   "scope": "Correct form only. The owner has not watched it.",
-   "mistakes": [],
-   "sha256": "9591e44a99d4989d2592603f48988846e371c67a8d1ee9d8a6d5dcd5a4b0805b",
-   "identity": "42ce60cef0c601a2fcc12480d8cbed055c520ccb24addfd0576620af7a8858aa"
-  },
-  {
    "name": "Seated Leg Curl",
    "id": "fedb:seated-leg-curl",
    "variation": "",
@@ -204,18 +192,6 @@
    "mistakes": [],
    "sha256": "aef289552c966470ae0c8eae8819969093f45e7c6fa1c2592e6e39a4f407be7e",
    "identity": "86b8dd9105ed6449aabb87d57bc82e98e9b80b07e743e5c740daad38b3748c6c"
-  },
-  {
-   "name": "Dumbbell Bench Press",
-   "id": "fedb:dumbbell-bench-press",
-   "variation": "neutral",
-   "motion": "neutral-grip-dumbbell-bench-press",
-   "coach": "Claude looked at it in three poses, ran the geometry checks and measured it. Claude is not a coach. The product owner, a personal trainer, approved on that check",
-   "owner": "2026-12-31 18:37 UTC: \"Yes, approve on your check\", answer to \"Approve the 190 movements I checked and found right, without you watching them?\"",
-   "scope": "Correct form only. The owner has not watched it.",
-   "mistakes": [],
-   "sha256": "aa78b39a299fd782b8251366f526e5c8f57f9b43a9533a753cbaa51e9171600f",
-   "identity": "cd37a3307e5f2c9ad36c9cb5de708b1a38bfcfe5493fc6884745b754e5be7d3e"
   },
   {
    "name": "Lat Pulldown",
@@ -1009,18 +985,6 @@
    "mistakes": [],
    "sha256": "d1b526f64e8c45f2f74ac33b921e727f2e5700791258917d1a93ca34dfb3a561",
    "identity": "9ce87ca22fd7aca4f0faf40f66110c1300c0c22a3f4c3e5faeb6646777703a8c"
-  },
-  {
-   "name": "Incline Dumbbell Press",
-   "id": "fedb:incline-dumbbell-press",
-   "variation": "",
-   "motion": "dumbbell-incline-bench-press",
-   "coach": "Claude looked at it in three poses, ran the geometry checks and measured it. Claude is not a coach. The product owner, a personal trainer, approved on that check",
-   "owner": "2026-12-31 18:37 UTC: \"Yes, approve on your check\", answer to \"Approve the 190 movements I checked and found right, without you watching them?\"",
-   "scope": "Correct form only. The owner has not watched it.",
-   "mistakes": [],
-   "sha256": "ff9bd1eccee4c1faec787bb0a3c7dd763c4658480438daefa0f61f763598fd13",
-   "identity": "cf2dccbc5fd77e443ab1d9ec306d7647fdbde900bf70c470088915beb13a7295"
   },
   {
    "name": "Incline Machine Press",

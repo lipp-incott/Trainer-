@@ -14,7 +14,8 @@ def tempo(down_first, a,b,c,d):
     first,second=(90,30) if down_first else (30,90)
     return {'kind':'tempo','eccentricFirst':down_first,'segments':[[a,1],[b,first-2],[.5,1],[c,1],[d,second-2],[1,1]]}
 def pause(at):return {'kind':'pause','at':at,'seconds':2}
-def hold(at):return {'kind':'hold','at':at,'seconds':3}
+# owner, 2026-12-31: from the start position into the contraction, hold exactly five seconds, and back
+def hold(at):return {'kind':'pause','at':at,'seconds':5}
 SPECS=[
  ('Bench Press','paused','barbell-bench-press','tl-paused-barbell-bench-press',pause(.5)),
  ('Bench Press','tempo','barbell-bench-press','tl-tempo-barbell-bench-press',tempo(True,9/54,23/54,32/54,44/54)),
@@ -29,7 +30,7 @@ def main():
     approved=json.loads((HERE/'approvals.json').read_text())['approved']
     for name,var,base,old,profile in SPECS:
         row=next(x for x in C['motions'] if (x['name'],x['variation'])==(name,var));assert row['motion'] in (base,old)
-        assert not any((x['name'],x['variation'])==(name,var) for x in approved),'Review changed timing before approving'
+        if any((x['name'],x['variation'])==(name,var) for x in approved):assert row.get('timing')==profile,'Review changed timing before approving';continue
         row.update(motion=base,review=old,timing=profile,mistakes=[])
         assert any(x['motion']==base and not x['variation'] and x['name']==name for x in C['motions'])
         C['own'].pop(old,None);(MEDIA/'clips'/f'{old}-{C["body"]}.bin').unlink(missing_ok=True)
