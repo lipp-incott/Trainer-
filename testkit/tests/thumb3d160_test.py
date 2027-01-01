@@ -34,7 +34,7 @@ def app(b,base,kind):
     ev(SEED);ev(SETUP);wait(300);store=ev(STORE)
     # what is approved today is marked everywhere, and nothing else
     al={(r['name'],r['variation']) for r in OKS};a=set(map(tuple,ev("()=>[...document.querySelectorAll('#app .d3i')].map(b=>[b.dataset.n,b.dataset.v])")));w=[x for x in[('Bench Press',''),('Squat',''),('Deadlift',''),('Deadlift','paused'),('SSB Squat',''),('Leg Press',''),('Barbell Curl','')] if x in al]
-    chk(T('A0 released: the workout marks exactly the approved movements of today and not the SSB Squat'),a==set(w) and len(w)==6 and ('SSB Squat','') not in a,[a,w]);ev(D3ONE);ev("()=>R()");wait(200)
+    chk(T('A0 released: the workout marks exactly the approved movements of today (the SSB Squat too, since the owner watched it on 2027-01-01)'),a==set(w) and len(w)==7,[a,w]);ev(D3ONE);ev("()=>R()");wait(200)
     top=lambda s:pg.locator('.bd').last.locator(s)
     def tap(l):l.scroll_into_view_if_needed();l.tap()
     def shut():ev("()=>{while(SH.length)shClose()}");wait(330)

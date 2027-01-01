@@ -4689,6 +4689,18 @@
    "identity": "1049f0aa0fad5eb4922fe035a6ddead8dc19ae5cbdae7fedd737e6bbcdbfbab6"
   },
   {
+   "name": "Machine Seated Crunch",
+   "id": "tl:machine-seated-crunch",
+   "variation": "",
+   "motion": "machine-seated-ab-crunch-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 21:46 UTC: \"Yes, all four\", answer to \"Use movements you just approved for four more exercise names?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "8410cb83ee028af052b5e120041309dd3a89b1ea844025db42cb142cc8f58f6d",
+   "identity": "f45669847a331de9c81767913ea4f49f75aed8e934facb263f26adb4551a2ff9"
+  },
+  {
    "name": "Bench Press",
    "id": "fedb:barbell-bench-press-medium-grip",
    "variation": "band-resisted",
@@ -5325,6 +5337,18 @@
    "identity": "d1f4e5054d2ceeed8049ca0b6b5fa725bfcf737cad3e780aed9f23b173d4c342"
   },
   {
+   "name": "Glute Ham Raise",
+   "id": "fedb:glute-ham-raise",
+   "variation": "",
+   "motion": "glute-ham-raise-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 21:46 UTC: \"Yes, all four\", answer to \"Use movements you just approved for four more exercise names?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "e4375cc4e6c17d1e441c915752a5df7bb7f4bf2dddcfa8cb8113dd0e79396152",
+   "identity": "3baa452d01c2686c08490ab666a884a7bef9ec2a850b62e1a1ced4f85e893bc0"
+  },
+  {
    "name": "Hammer Grip Incline DB Bench Press",
    "id": "fedb:hammer-grip-incline-db-bench-press",
    "variation": "",
@@ -5359,6 +5383,18 @@
    "mistakes": [],
    "sha256": "bcc78f9313122cfeb60c443c6984191cafe693a467f606e4c791262fbf415892",
    "identity": "93270044351e01189e8c4caf013ef770feffb435e351d8075fdc4e1943712fc7"
+  },
+  {
+   "name": "Lateral Bound",
+   "id": "fedb:lateral-bound",
+   "variation": "",
+   "motion": "skater-bound",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 21:46 UTC: \"Yes, all four\", answer to \"Use movements you just approved for four more exercise names?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "3e92f22067824b7675946f100487eff0033ebcc557f20497c50f356b021dc4da",
+   "identity": "71a75c558bccd623e06554f73aa2b5d28407df9376242f49bd377cc92266eb64"
   },
   {
    "name": "Reverse Barbell Preacher Curls",
@@ -6943,6 +6979,18 @@
    "mistakes": [],
    "sha256": "26b32877191b817244a1c558ced21e61445336bfef8b7caff42d0aa6d3ca0edb",
    "identity": "a81caefc5b1a130cfb34e0846a684dbc2fa59319358136f9e0cc368a1787227f"
+  },
+  {
+   "name": "Power Partials",
+   "id": "fedb:power-partials",
+   "variation": "",
+   "motion": "dumbbell-lateral-raise",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 21:46 UTC: \"Yes, all four\", answer to \"Use movements you just approved for four more exercise names?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "f91b8fd265ba535753fdc9ad5db232970a5d722c270d96749e207e7d9e2c277f",
+   "identity": "f00451980d814a515d9ccf8511b2f4dc947f7a3a9b21599908aaac826f704a1c"
   },
   {
    "name": "Standing Low-Pulley One-Arm Triceps Extension",
@@ -9982,6 +10030,42 @@
    "mistakes": [],
    "sha256": "77ea637a59d8ca37b89989787d5363b3161bef2ba9b0b8e1a5180bc085d412d6",
    "identity": "2c68059b25fae5a91a01d5fbee0405f625e8c3767c2f0cae773931ae1ad37b9c"
+  },
+  {
+   "name": "Cable Step Down",
+   "id": "name:cable step down",
+   "variation": "",
+   "motion": "cable-glute-step-down-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 21:46 UTC: \"Yes, all three\", answer to \"Approve the three corrected exercises shown in the picture below?\" (two still pictures of each)",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "3be28a854c96bfaf101505ed3423d76943138b40effb50b9d8d57605d80d68f6",
+   "identity": "bfcfd008910e7156dd3c066666ecb96ff184983ce2cc1374eb5a61c45c707263"
+  },
+  {
+   "name": "Leverage Shoulder Press",
+   "id": "fedb:leverage-shoulder-press",
+   "variation": "",
+   "motion": "machine-plate-loaded-front-military-press",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 21:46 UTC: \"Yes, all three\", answer to \"Approve the three corrected exercises shown in the picture below?\" (two still pictures of each)",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "95d4b8775cfccfefc78cf755938c1b0d0df2bb2d7a73dffd9f0c1fe1546f8aaa",
+   "identity": "4b9a6b6d52995bf9fda78a8bfbae6cc06600bbd2924b8198409fcd43bd7b474b"
+  },
+  {
+   "name": "SSB Front Squat",
+   "id": "fedb:front-barbell-squat",
+   "variation": "",
+   "motion": "safety-bar-front-squat-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 21:46 UTC: \"Yes, all three\", answer to \"Approve the three corrected exercises shown in the picture below?\" (two still pictures of each)",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "d70cbed0f03123276b3c786d5d541e65e5918a0e35782a7e3095e472f11e0fb5",
+   "identity": "def4211a714535d6667ebe2a5f1d287104dc17f0b382e1158ee1cd537ffa1b80"
   }
  ]
 }

@@ -6,8 +6,8 @@ sys.path.insert(0,str(ROOT/'tools/demo3d'));import embed as E
 from motions.retime import SPECS
 sys.path.insert(0,str(E.HERE/'review'));import build as B
 chk=Checks();T=E.table(E.C['motions']);A=json.loads((E.HERE/'approvals.json').read_text())['approved'];approved={(a['name'],a['variation']) for a in A}
-# approved one by one: five watched by the owner, three on the owner's answer of 2027-01-01 (D-057)
-D057={'tl-tempo-barbell-squat','tl-hip-abduction-hold','tl-hip-adduction-hold'}
+# approved one by one: six watched by the owner, three on the owner's answer of 2027-01-01 (D-057)
+D057={'tl-paused-dumbbell-bench-press','tl-tempo-barbell-squat','tl-hip-abduction-hold','tl-hip-adduction-hold'}
 for name,var,base,review,profile in SPECS:
     m=next(x for x in E.C['motions'] if E.key(x)==(name,var));g=B.groups()
     chk(review+' shares original geometry, separate candidate/approval key',m['motion']==base and m['timing']==profile and E.review_key(m)==review and g[review]==[m] and all(not x.get('timing') for x in g[base]) and not (E.DIR/'clips'/f'{review}-{E.SEX}.bin').exists() and not m['mistakes'])

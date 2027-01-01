@@ -216,7 +216,7 @@
         "id": "tl:machine-seated-crunch",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "machine-seated-ab-crunch-tl1",
         "candidate": "machine-seated-ab-crunch-tl1"
       },
       {
@@ -2432,7 +2432,7 @@
         "id": "fedb:glute-ham-raise",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "glute-ham-raise-tl1",
         "candidate": "glute-ham-raise-tl1"
       },
       {
@@ -3024,7 +3024,7 @@
         "id": "fedb:lateral-bound",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "skater-bound",
         "candidate": "skater-bound"
       },
       {
@@ -3160,7 +3160,7 @@
         "id": "fedb:leverage-shoulder-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "machine-plate-loaded-front-military-press",
         "candidate": "machine-plate-loaded-front-military-press"
       },
       {
@@ -3928,7 +3928,7 @@
         "id": "fedb:power-partials",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-lateral-raise",
         "candidate": "dumbbell-lateral-raise"
       },
       {
@@ -7954,7 +7954,7 @@
         "id": "fedb:glute-ham-raise",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "glute-ham-raise-tl1",
         "candidate": "glute-ham-raise-tl1"
       },
       {
@@ -8546,7 +8546,7 @@
         "id": "fedb:lateral-bound",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "skater-bound",
         "candidate": "skater-bound"
       },
       {
@@ -8682,7 +8682,7 @@
         "id": "fedb:leverage-shoulder-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "machine-plate-loaded-front-military-press",
         "candidate": "machine-plate-loaded-front-military-press"
       },
       {
@@ -9450,7 +9450,7 @@
         "id": "fedb:power-partials",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-lateral-raise",
         "candidate": "dumbbell-lateral-raise"
       },
       {
@@ -11658,7 +11658,7 @@
         "id": "tl:machine-seated-crunch",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "machine-seated-ab-crunch-tl1",
         "candidate": "machine-seated-ab-crunch-tl1"
       },
       {

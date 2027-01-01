@@ -710,6 +710,27 @@
    "movements": {
     "dumbbell-bulgarian-split-squat": "77aaf9cb4fdacf5302d7"
    }
+  },
+  {
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 21:46 UTC: \"Yes, all three\", answer to \"Approve the three corrected exercises shown in the picture below?\" (two still pictures of each)",
+   "without": [],
+   "movements": {
+    "cable-glute-step-down-tl1": "32162d2f0d50fd599536",
+    "machine-plate-loaded-front-military-press": "7375dc0f4e998c60e7ab",
+    "safety-bar-front-squat-tl1": "0325b2d5258b5129503e"
+   }
+  },
+  {
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 21:46 UTC: \"Yes, all four\", answer to \"Use movements you just approved for four more exercise names?\"",
+   "without": [],
+   "movements": {
+    "machine-seated-ab-crunch-tl1": "81252d89f17b328ca2d7",
+    "glute-ham-raise-tl1": "671c71a516af8a485c80",
+    "skater-bound": "156194b528b3b3a8d2a2",
+    "dumbbell-lateral-raise": "fae602e4c9f29d2f6938"
+   }
   }
  ]
 }
