@@ -1,3 +1,15 @@
+PRODUCTION QUEUE FINISHED (D-055, D-056), 2027-01-01 UTC
+Linux container, Chromium with software WebGL, mocked Supabase, made-up accounts. Rollback main 2e77d7d.
+index.html 75b932e8a25f5e3f2566d6f62de2021eadfc285d335dd871b382287e895b0019
+client/app.html 8a3e7f00f1a7b507469ed9a99eeea1766f78813a47e10251fb8986232d003f94
+Full regression: 76 suites, 3,860 checks. First run: 3,857 passed, 3 failed, all about the new movements: five had fewer than two mistakes, or one that did not differ from the correct form (Skating). Corrected: that mistake was taken out, four movements got another one.
+Then run again on the files above: demo3d160, bulk3d160, retime3d160, thumb3d160, thumbs146, review3d160: 428 checks, 0 failed. The other 70 suites ran before the correction, which changed only the tables and clips of five unapproved movements, and were not repeated.
+demo3d160 A1 plays every movement and every mistake in the browser. 297 approvals unchanged (approvals.json is the same file).
+node --test on the .test.mjs files: 14 passed, 0 failed. Client app rebuilds identically. release_check: clean. embed.py --check (3D and thumbnails): up to date.
+Movements were judged by Claude from pictures at two to three moments and from measured contact with floor and equipment, not by a coach.
+Not run: WebKitGTK, real iPhone, iOS Safari, Android, VoiceOver, live Supabase, Windows.
+
+
 1.6.0 FINAL RELEASE CANDIDATE (D-054), 2026-12-31 UTC
 Linux container, Chromium with software WebGL, mocked Supabase, made-up accounts. Contains main d9c4df0 (1.5.1), which is also the rollback.
 Tested commit 3d58fc56. After it only one check of review3d160_test and this file changed: no app, media, approval or tool file.
