@@ -56,6 +56,15 @@
   ["Arm Circles", "", "arm-circles-front-back"],
   ["Shoulder Circles", "", "seated-shoulder-rolls-scapular-retraction"],
   ["Round The World Shoulder Stretch", "", "broomstick-pass-throughs"],
-  ["Kneeling Hip Flexor", "", "half-kneeling-hip-flexor-rock"]
+  ["Kneeling Hip Flexor", "", "half-kneeling-hip-flexor-rock"],
+  ["Half Squat Step Down", "", "single-leg-step-down"],
+  ["Single Leg Elevated Squat", "", "bulgarian-split-squat"],
+  ["Reverse Deficit Lunge", "", "bodyweight-deficit-reverse-lunge"],
+  ["Clapping Push ups", "", "plyometric-push-up-test"],
+  ["Inclined Lateral Raise", "", "single-arm-incline-lateral-raise"],
+  ["Tricep Curl", "", "dumbbell-seated-overhead-tricep-extension"],
+  ["T Bar Shoulder Press", "", "landmine-press"],
+  ["Single Leg Hops", "", "single-leg-hop"],
+  ["Seated Ohp", "", "seated-barbell-military-press"]
  ]
 }

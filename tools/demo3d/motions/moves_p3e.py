@@ -115,7 +115,7 @@ def add(O):
     aR=dict(uR=(.3,-.6,.9),uL=(.3,-.9,-.6));aL=dict(uL=(.3,-.6,.9),uR=(.3,-.9,-.6));OPN=dict(fwL=.135,fwR=.135,drop=.045,lean=8,u=(.7,-.5,.3))
     jump('Carioca Quick Step',[(0,OPN),(.13,dict(fwL=.09,fwR=-.02,fzR=-.10,fyR=.16,fpR=26,drop=.02,lean=6,pturn=22,twist=-24,**aR)),(.25,dict(fwL=.07,fwR=-.15,fzR=-.15,fpR=14,drop=.05,lean=10,pturn=26,twist=-28,**aR)),(.38,dict(fwL=.16,fyL=.10,fpL=16,fwR=.0,fzR=-.06,drop=.02,lean=6,pturn=8,twist=-8,u=(.6,-.6,.2))),(.5,OPN),(.63,dict(fwL=.09,fwR=-.02,fzR=.16,fyR=.40,fpR=6,knR=(-.3,.5,1),drop=.01,lean=4,pturn=-22,twist=26,**aL)),(.75,dict(fwL=.07,fwR=-.15,fzR=.15,fpR=0,drop=.05,lean=10,pturn=-26,twist=28,**aL)),(.88,dict(fwL=.16,fyL=.10,fpL=16,fwR=.0,fzR=.06,drop=.02,lean=6,pturn=-8,twist=8,u=(.6,-.6,.2)))],1.5,'ab ad.8 ca.8 g.6 hf.6 ob.6',base=dict(eb=60),root='high',camera=(.3,.18,1));J('carioca-tl1','Carioca','skater-bound')
     # leaning on a wall, knees driven one after the other
-    def wallg(g):z=max(g.grip(k,0)[2] for k in 'LR')+.055;g.box([0,1.0,z+.03],[1.5,2.0,.06],0xDDE3E6,.01)
+    def wallg(g):z=max(max(g.grip(k,i)[2] for k in 'LR') for i in range(0,g.n,2))+.115;g.box([0,1.0,z+.03],[1.5,2.0,.06],0xDDE3E6,.01)
     w0=dict(fzL=-.58,fpL=26,fzR=-.24,fyR=.44,fpR=-2,knR=(.05,.5,1));w1=dict(fzL=-.58,fpL=26,fzR=-.58,fpR=26)
     ex('Linear Acceleration Wall Drill','hf q.8 g.8 ca.8 co.6',[w1,w0,w0,w1,mirror(w0),mirror(w0)],2.4,[0,.10,.32,.5,.60,.82],{'fw':.045,'fo':3,'kn':(.06,0,1),'drop':.045,'lean':34,'hip':(0,0,-.24),'h':(.20,1.28,.52),'el':(.6,-1,-.1),'hy':0},arm='ik',hand='w',flow=True,root='high',rig='palm',gear=wallg,camera=(1,.18,.45));J('acceleration-wall-drill-tl1','Acceleration Wall Drill','high-knees-running')
     # three-point start: one hand on the line, then the first steps

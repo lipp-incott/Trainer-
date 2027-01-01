@@ -23,6 +23,9 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 - Seventh batch (D-056): 61 more exercises and variations, 55 of them with newly made movements (jumps, sprints, throws, sleds, hanging, bodyweight drills), with pictures. Off until approved.
 - Eighth batch (D-056): 132 more exercises and variations, 126 of them with newly made movements (core, exercise ball, bands, neck, stretches, self massage), with pictures. Off until approved. 13 exercises stay without a 3D movement: assisted stretches that need a second person, and movements the figure cannot show (fingers, drawing in the belly).
 - Incorrect Form: a mistake that cannot be seen in a movement (the figure would move as in the correct form) is no longer offered for it; 20 such clips were taken out before anyone saw them.
+- Approved by the owner on Claude's check (D-057): 452 more exercises and variations show their 3D movement in correct form. 21 movements with a doubt and the questions about names stay off.
+- 33 exercise names the owner made up are in the library (30 new entries, 3 lead to an existing exercise), each with how-to steps, muscles, a picture and a 3D movement that waits for approval. Logged workouts are unchanged. 13 of these names now count for the muscles they train; before, the app guessed from the name, and some counted for nothing.
+- Corrected before approval: the hands no longer go through the wall in the Linear Acceleration Wall Drill, straight supporting arm in Push Up to Side Plank, the hips rest on the bench in the Bench Hollow Hold.
 - Includes the set-logging hotfix 1.5.1.
 - Safeguard (D-054, found by ChatGPT): an earlier approval can no longer cover a later, different change of the same movement.
 - 82 new thumbnails in Light Charcoal, made from the 3D models, for exercises that had none; 34 more library names show the approved picture of the same movement. Existing pictures stay.

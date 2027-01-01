@@ -64,6 +64,7 @@ def checked(c,approvals):
         if m not in G or B.stamp(G[m])!=h:out.append('%s: changed since the approval, left out'%m);continue
         if m in E.FLAGS['doubt']:out.append('%s: doubtful, left out'%m);continue
         for x in G[m]:
+            if '%s|%s'%E.key(x) in c.get('without',[]):continue # was not on the list the owner approved
             if '%s|%s'%E.key(x) in E.FLAGS['ask']:out.append('%s|%s: open question, left out'%E.key(x));continue
             old.setdefault(E.key(x),{**{f:x[f] for f in('name','id','variation','motion')},'coach':c['coach'],'owner':c['owner'],'scope':UNSEEN,'mistakes':[],'sha256':E.seal(x),'identity':E.identity(x)})
     A['approved']=[old[E.key(m)] for m in E.C['motions'] if E.key(m) in old];return A,out

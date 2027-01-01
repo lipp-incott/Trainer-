@@ -1,62 +1,80 @@
 {
  "note": "Shown to the owner in the review page. doubt: what Claude's own form check found (not a coach). ask: a question that has to be answered before the exercise can be approved; the answer goes into the approval. Neither approves or rejects anything. look: the short list, movements that need the owner's eye, in this order, each with the reason. doubtMistake: the same for single mistakes; most of them are hard to tell from the correct form.",
- "doubt": {},
- "doubtMistake": {
-  "hollow-body-hold": {
-   "tempo": "This is a hold, so there are no reps to rush."
-  },
-  "incline-machine-chest-press": {
-   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
-  },
-  "machine-chest-press": {
-   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
-  },
-  "weighted-pull-ups": {
-   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
-  },
-  "pull-ups": {
-   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
-  },
-  "band-assisted-pull-up": {
-   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
-  },
-  "neutral-grip-pull-up": {
-   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
-  },
-  "chin-ups": {
-   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
-  },
-  "dead-hang": {
-   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
-  },
-  "scapular-pull-up": {
-   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
-  },
-  "burpee": {
-   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
-  },
-  "inverted-row": {
-   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
-  },
-  "machine-45-degree-single-leg-press": {
-   "knees": "Hard to tell from the correct form. I would leave it off until it is stronger."
-  },
-  "machine-leg-press": {
-   "knees": "Hard to tell from the correct form. I would leave it off until it is stronger."
-  },
-  "elliptical": {
-   "knees": "Hard to tell from the correct form. I would leave it off until it is stronger."
-  },
-  "wall-sit": {
-   "knees": "Hard to tell from the correct form. I would leave it off until it is stronger."
-  },
-  "wrist-roller": {
-   "half": "Hard to tell from the correct form. I would leave it off until it is stronger."
-  },
-  "cable-wrist-curl": {
-   "half": "Hard to tell from the correct form. I would leave it off until it is stronger."
-  }
+ "doubt": {
+  "quadruped-quad-stretch-tl1": "The pose on all fours with one foot held behind is approximate. Does it look like the stretch you teach?",
+  "lat-foam-roll-tl1": "The roller sinks into the side of the chest and the arm pose is approximate.",
+  "upper-arm-foam-roll-tl1": "The roller sits at the side of the chest more than under the upper arm.",
+  "conans-wheel-tl1": "Strongman event. The bar lies close to the forearms, and the walk around the post is shown on the spot.",
+  "towel-assisted-single-arm-chin-up-tl1": "Shown with one hand on the bar and the other on a towel, as in the library's how-to. Do you do it that way?",
+  "sled-harness-drag-tl1": "The belt cuts into the hips a little, and the walk is shown on the spot.",
+  "kipping-ring-muscle-up-tl1": "Fast swing with many parts. I can measure it, but I cannot judge the kip.",
+  "rope-climb-tl1": "How the feet hold the rope is simplified.",
+  "kettlebell-figure-8-tl1": "The kettlebell passes close to the shins, and changing hands is simplified.",
+  "tire-flip-tl1": "Several steps in one movement: lift, knee, turn the hands, push.",
+  "inline-skating-tl1": "This is a sport. The stride is shown on the spot.",
+  "balance-board-tl1": "The board tips only a little. Is that what you expect?",
+  "single-leg-high-box-squat-tl1": "Shown on a low box with one hand on a strap for balance. Check the height and the strap.",
+  "weighted-stability-ball-back-extension-tl1": "The plate is held behind the head. Do you want that shown, or the plate at the chest?",
+  "weighted-ball-side-bend-tl1": "The plate touches the head and the body sinks into the ball a little.",
+  "neck-isometric-front-tl1": "The exercise is called Front And Back. Only the front is shown, and the hands are not exactly on the forehead.",
+  "barbell-kneeling-jump-squat-tl1": "Explosive jump from the knees to the feet with a bar on the back. Do you want to show this at all?",
+  "three-point-start-tl1": "Sprint start. The first steps are shown on the spot and the hand position is approximate.",
+  "smith-machine-leg-press-tl1": "Lying under the Smith machine with the feet on the bar. Check that you want this one shown.",
+  "atlas-stone-lift-tl1": "The stone is small, and it goes to a box with a short pause at the thighs.",
+  "sledgehammer-swing-tl1": "The path of the hammer and the sliding hand are simplified."
  },
- "ask": {},
- "look": {}
+ "doubtMistake": {
+  "hollow-body-hold": {"tempo": "This is a hold, so there are no reps to rush."},
+  "incline-machine-chest-press": {"neck": "Hard to tell from the correct form. I would leave it off until it is stronger."},
+  "machine-chest-press": {"neck": "Hard to tell from the correct form. I would leave it off until it is stronger."},
+  "weighted-pull-ups": {"neck": "Hard to tell from the correct form. I would leave it off until it is stronger."},
+  "pull-ups": {"neck": "Hard to tell from the correct form. I would leave it off until it is stronger."},
+  "band-assisted-pull-up": {"neck": "Hard to tell from the correct form. I would leave it off until it is stronger."},
+  "neutral-grip-pull-up": {"neck": "Hard to tell from the correct form. I would leave it off until it is stronger."},
+  "chin-ups": {"neck": "Hard to tell from the correct form. I would leave it off until it is stronger."},
+  "dead-hang": {"neck": "Hard to tell from the correct form. I would leave it off until it is stronger."},
+  "scapular-pull-up": {"neck": "Hard to tell from the correct form. I would leave it off until it is stronger."},
+  "burpee": {"neck": "Hard to tell from the correct form. I would leave it off until it is stronger."},
+  "inverted-row": {"neck": "Hard to tell from the correct form. I would leave it off until it is stronger."},
+  "machine-45-degree-single-leg-press": {"knees": "Hard to tell from the correct form. I would leave it off until it is stronger."},
+  "machine-leg-press": {"knees": "Hard to tell from the correct form. I would leave it off until it is stronger."},
+  "elliptical": {"knees": "Hard to tell from the correct form. I would leave it off until it is stronger."},
+  "wall-sit": {"knees": "Hard to tell from the correct form. I would leave it off until it is stronger."},
+  "wrist-roller": {"half": "Hard to tell from the correct form. I would leave it off until it is stronger."},
+  "cable-wrist-curl": {"half": "Hard to tell from the correct form. I would leave it off until it is stronger."}
+ },
+ "ask": {
+  "Split Squats|": {"question": "Is Split Squats the jump where you change legs in the air?", "why": "The library's how-to text describes the jump, but the picture shows a split squat with the back foot on a bench.", "answers": ["Yes, the jump", "No, without a jump"], "needs": "Yes, the jump"},
+  "Half Squat Step Down|": {"question": "Is this stepping down from a box on one leg?", "why": "I show one foot on the box, the other heel touches the floor.", "answers": ["Yes", "No, something else"], "needs": "Yes"},
+  "Knee Pump ( Stretch )|": {"question": "Is this the ankle stretch on one knee, where the front knee moves over the toes?", "why": "The name does not say what moves.", "answers": ["Yes", "No, something else"], "needs": "Yes"},
+  "Single Leg Elevated Squat|": {"question": "Is the back foot on a bench?", "why": "It could also be a squat on one leg, standing on a box.", "answers": ["Yes, back foot on a bench", "No, standing on a box"], "needs": "Yes, back foot on a bench"},
+  "Elevated Kettlebell Squat|": {"question": "Are both feet on steps with the kettlebell hanging between them?", "why": "It could also be a squat with only the heels up and the kettlebell at the chest.", "answers": ["Yes, feet on steps", "No, only the heels up"], "needs": "Yes, feet on steps"},
+  "Bench Block|": {"question": "Is this the bench press down to a block on the chest?", "why": "The name could also mean pressing with the bar on blocks.", "answers": ["Yes, block on the chest", "No, something else"], "needs": "Yes, block on the chest"},
+  "Inclined Lateral Raise|": {"question": "Do you lie on your side on the incline bench, one arm at a time?", "why": "It could also be sitting or lying with both arms.", "answers": ["Yes, on the side", "No, both arms"], "needs": "Yes, on the side"},
+  "Tricep Curl|": {"question": "Is this one dumbbell behind the head with both hands, sitting?", "why": "The name does not say the equipment.", "answers": ["Yes", "No, something else"], "needs": "Yes"},
+  "T Bar Shoulder Press|": {"question": "Is this pressing the end of a bar that sits in a landmine, standing?", "why": "Shown with one hand. It could also be a machine.", "answers": ["Yes", "No, something else"], "needs": "Yes"}
+ },
+ "look": {
+  "quadruped-quad-stretch-tl1": "",
+  "lat-foam-roll-tl1": "",
+  "upper-arm-foam-roll-tl1": "",
+  "conans-wheel-tl1": "",
+  "towel-assisted-single-arm-chin-up-tl1": "",
+  "sled-harness-drag-tl1": "",
+  "kipping-ring-muscle-up-tl1": "",
+  "rope-climb-tl1": "",
+  "kettlebell-figure-8-tl1": "",
+  "tire-flip-tl1": "",
+  "inline-skating-tl1": "",
+  "balance-board-tl1": "",
+  "single-leg-high-box-squat-tl1": "",
+  "weighted-stability-ball-back-extension-tl1": "",
+  "weighted-ball-side-bend-tl1": "",
+  "neck-isometric-front-tl1": "",
+  "barbell-kneeling-jump-squat-tl1": "",
+  "three-point-start-tl1": "",
+  "smith-machine-leg-press-tl1": "",
+  "atlas-stone-lift-tl1": "",
+  "sledgehammer-swing-tl1": ""
+ }
 }

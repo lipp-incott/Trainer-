@@ -29,7 +29,14 @@ def literal(name):
         elif re.match(r'[A-Za-z_$]',t):t=json.dumps(t)
         d+=(t in '[{')-(t in ']}');out.append(t)
         if d==0:return json.loads(''.join(out))
-def xc():return literal('XC')
+_SUM={}
+def once(f,what,make):
+    """The result for a file, worked out again only when the file has changed."""
+    q=f.stat();k=(str(f),what);t=(q.st_mtime_ns,q.st_size)
+    if _SUM.get(k,(0,))[0]!=t:_SUM[k]=(t,make())
+    return _SUM[k][1]
+def sha(f):return once(f,'sha',lambda:hashlib.sha256(f.read_bytes()).digest())
+def xc():return once(APP,'XC',lambda:literal('XC'))
 ALIAS=json.loads((HERE/'aliases.json').read_text(encoding='utf-8'))
 FLAGS=json.loads((HERE/'flags.json').read_text(encoding='utf-8'))
 IDS=json.loads((ROOT/'media/exercise-ids.json').read_text(encoding='utf-8'))
@@ -66,12 +73,12 @@ def identity(m):
     return hashlib.sha256(json.dumps(d,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 def files(motion):
     clip=DIR/'clips'/f'{motion}-{SEX}.bin';b=clip.read_bytes();h=json.loads(b[8:struct.unpack('<I',b[4:8])[0]])
-    if hashlib.sha256((DIR/'rigs'/(h['rig']+'.bin')).read_bytes()).hexdigest()!=h['rigHash']:sys.exit('Body does not belong to the motion: '+motion)
+    if sha(DIR/'rigs'/(h['rig']+'.bin')).hex()!=h['rigHash']:sys.exit('Body does not belong to the motion: '+motion)
     eq=sorted({x for x in [h.get('prop'),h.get('stationary'),*[p[0] for p in h.get('pieces',[])],*h.get('rigid',[])] if x})
     return h,[clip,DIR/'skins'/f'{SEX}.jpg',DIR/'player.js']+[DIR/d/(n+x) for d,L in(('rigs',[h['rig']]),('equipment',eq)) for n in L for x in('.bin','.json')]
 def digest(motion):
     d=hashlib.sha256()
-    for f in files(motion)[1]:d.update(f.relative_to(DIR).as_posix().encode()+hashlib.sha256(f.read_bytes()).digest())
+    for f in files(motion)[1]:d.update(f.relative_to(DIR).as_posix().encode()+sha(f))
     return d.hexdigest()
 def review_key(m):return m.get('review',m['motion'])
 def seal(m,mistake=None):

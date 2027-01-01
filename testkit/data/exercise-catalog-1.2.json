@@ -1419,6 +1419,822 @@
     "Stand tall, brace, and press them overhead until your arms are straight.",
     "Lower to the shoulders, then to the start with a flat back."
    ]
+  },
+  {
+   "id": "tl:half-squat-step-down",
+   "name": "Half Squat Step Down",
+   "aliases": [],
+   "equipment": "box",
+   "eq": "body only",
+   "pattern": "Single-leg squat",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Stand on one foot near the front edge of a low box, hands on your hips.",
+    "Sit back and bend the standing knee to about half of a squat.",
+    "Touch the floor lightly with the heel of the free foot. Do not put weight on it.",
+    "Keep the knee over the middle of the foot and the hips level.",
+    "Push through the whole foot to stand tall again. Finish the set, then change legs."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:wagon-trap-bar",
+   "name": "Wagon Trap Bar",
+   "aliases": [],
+   "equipment": "trap bar, wagon wheel plates",
+   "eq": "other",
+   "pattern": "Hip hinge",
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "quadriceps",
+    "lower back",
+    "traps",
+    "forearms"
+   ],
+   "force": "pull",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Load the trap bar with wagon wheel plates, so the handles start higher than usual.",
+    "Stand in the middle with your feet hip-width apart and hold the handles at your sides.",
+    "Push your hips back, bend the knees and keep your back flat and your arms long.",
+    "Push the floor away and stand tall. Do not lean back at the top.",
+    "Lower the bar the same way until the wheels are on the floor."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:alternating-cable-row",
+   "name": "Alternating Cable Row",
+   "aliases": [],
+   "equipment": "cable, two single handles",
+   "eq": "cable",
+   "pattern": "Horizontal pull",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "middle back"
+   ],
+   "force": "pull",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Sit at the cable row with your feet on the plates, knees soft, a handle in each hand.",
+    "Sit tall with both arms long.",
+    "Pull one handle to the side of your ribs. The elbow stays close to the body.",
+    "Let that arm go long again, then pull with the other arm.",
+    "Keep your trunk quiet. The shoulders may turn a little, the hips do not."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:knee-pump-stretch",
+   "name": "Knee Pump ( Stretch )",
+   "aliases": [],
+   "equipment": "mat",
+   "eq": "body only",
+   "pattern": "Ankle mobility",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "quadriceps"
+   ],
+   "force": "static",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "category": "stretching",
+   "track": "w",
+   "steps": [
+    "Kneel on one knee with the other foot flat on the floor in front of you.",
+    "Keep your chest up and your hands relaxed or on the front thigh.",
+    "Move the front knee forward over the toes as far as the heel stays on the floor.",
+    "Come back and repeat in a slow, even rhythm.",
+    "Change sides after the set."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:single-leg-elevated-squat",
+   "name": "Single Leg Elevated Squat",
+   "aliases": [],
+   "equipment": "bench",
+   "eq": "body only",
+   "pattern": "Split squat",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Stand a long step in front of a bench and rest the top of your back foot on it.",
+    "Put your hands on your hips and keep most of your weight on the front foot.",
+    "Lower straight down until the front thigh is about level with the floor.",
+    "Keep the front heel down and the knee over the middle of the foot.",
+    "Push through the front foot to stand up. Finish the set, then change legs."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:elevated-kettlebell-squat",
+   "name": "Elevated Kettlebell Squat",
+   "aliases": [],
+   "equipment": "kettlebell, two steps",
+   "eq": "kettlebells",
+   "pattern": "Squat",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Stand with each foot on a step or plate stack, wider than your hips, toes turned out a little.",
+    "Hold a kettlebell with both hands so it hangs between your legs.",
+    "Sit down between your knees with your chest up. The kettlebell may sink below the level of your feet.",
+    "Keep your heels down and your knees in line with your toes.",
+    "Push through the whole foot and stand tall."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:bench-block",
+   "name": "Bench Block",
+   "aliases": [],
+   "equipment": "barbell, board or bench block",
+   "eq": "barbell",
+   "pattern": "Horizontal push",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "shoulders"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "powerlifting",
+   "track": "w",
+   "steps": [
+    "Lie on the bench with a board or bench block on your chest. A partner or a band holds it.",
+    "Grip the bar a little wider than your shoulders and unrack it.",
+    "Lower the bar under control until it rests on the block for a moment.",
+    "Keep your shoulder blades back and your feet on the floor.",
+    "Press the bar up until your arms are straight."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:jumping-lunge",
+   "name": "Jumping Lunge",
+   "aliases": [],
+   "equipment": "bodyweight",
+   "eq": "body only",
+   "pattern": "Jump, split stance",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "plyometrics",
+   "track": "w",
+   "steps": [
+    "Start in a lunge with one foot in front and the back heel up.",
+    "Jump straight up and change your legs in the air.",
+    "Land softly with the other foot in front and sink into the next lunge.",
+    "Keep your chest up and your front knee over the foot.",
+    "Use your arms for balance and keep going from side to side."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:single-leg-lying-curl",
+   "name": "Single Leg Lying Curl",
+   "aliases": [],
+   "equipment": "lying leg curl machine",
+   "eq": "machine",
+   "pattern": "Knee flexion",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [],
+   "force": "pull",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Lie on your stomach on the leg curl machine with your knees just past the edge of the pad.",
+    "Put the roller above your heel and hold the handles.",
+    "Curl one leg towards your glutes. The other leg stays long and relaxed.",
+    "Keep your hips down on the pad.",
+    "Lower slowly until the leg is nearly straight. Finish the set, then change legs."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:half-kneeling-landmine-shoulder-press",
+   "name": "Half Kneeling Landmine Shoulder Press",
+   "aliases": [],
+   "equipment": "barbell in a landmine",
+   "eq": "barbell",
+   "pattern": "Vertical push, angled",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Kneel on one knee in front of the landmine and hold the end of the bar at the shoulder of the kneeling side.",
+    "Squeeze the glute of the kneeling leg and keep your ribs down.",
+    "Press the bar up and forward until your arm is straight.",
+    "Lower it slowly back to the front of the shoulder.",
+    "Finish the set, then change the knee and the arm."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:rotating-plank",
+   "name": "Rotating Plank",
+   "aliases": [],
+   "equipment": "mat",
+   "eq": "body only",
+   "pattern": "Anti-rotation",
+   "primary": [
+    "abdominals"
+   ],
+   "secondary": [],
+   "force": "static",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "tm",
+   "steps": [
+    "Start in a high plank with your hands under your shoulders and your body in one line.",
+    "Turn your whole body to one side and reach that arm to the ceiling.",
+    "Your shoulders and hips turn together. Do not let the hips drop.",
+    "Come back to the plank and turn to the other side.",
+    "Breathe and move slowly."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:reverse-deficit-lunge",
+   "name": "Reverse Deficit Lunge",
+   "aliases": [],
+   "equipment": "step or plate",
+   "eq": "body only",
+   "pattern": "Lunge, backwards",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Stand with both feet on a low step or plate.",
+    "Step back with one foot to the floor and lower the knee towards the floor.",
+    "The front foot stays flat on the step and carries most of the weight.",
+    "Keep your chest up and the front knee over the foot.",
+    "Push through the front foot and bring the back foot up onto the step again."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:clapping-push-ups",
+   "name": "Clapping Push ups",
+   "aliases": [],
+   "equipment": "bodyweight",
+   "eq": "body only",
+   "pattern": "Horizontal push, explosive",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "shoulders"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "plyometrics",
+   "track": "bw",
+   "steps": [
+    "Start in a push-up with your hands a little wider than your shoulders.",
+    "Lower your chest close to the floor with your body in one line.",
+    "Push up so hard that your hands leave the floor and clap once.",
+    "Land on soft elbows with your hands back in place.",
+    "Go straight into the next one. Stop when your hips start to sag."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:machine-crunch",
+   "name": "Machine Crunch",
+   "aliases": [],
+   "equipment": "crunch machine",
+   "eq": "machine",
+   "pattern": "Trunk flexion",
+   "primary": [
+    "abdominals"
+   ],
+   "secondary": [],
+   "force": "pull",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "category": "strength",
+   "track": "bw",
+   "steps": [
+    "Sit in the machine with your back on the pad and hold the handles beside your head.",
+    "Set the seat so the pivot is level with your lower ribs.",
+    "Bring your ribs towards your hips. Pull with your abs, not with your arms.",
+    "Hold for a moment.",
+    "Go back slowly and keep tension in your abs."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:bosu-ball-lunge",
+   "name": "Bosu Ball Lunge",
+   "aliases": [],
+   "equipment": "BOSU ball",
+   "eq": "body only",
+   "pattern": "Lunge, unstable",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Put the middle of one foot on the dome and step the other foot back.",
+    "Find your balance with your chest up and your hands on your hips.",
+    "Lower the back knee towards the floor.",
+    "Keep the front knee over the middle of the foot.",
+    "Push through the front foot to come up. Finish the set, then change legs."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:kettlebell-jump",
+   "name": "Kettlebell Jump",
+   "aliases": [],
+   "equipment": "kettlebell",
+   "eq": "kettlebells",
+   "pattern": "Jump",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes",
+    "calves"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "plyometrics",
+   "track": "w",
+   "steps": [
+    "Stand with your feet wider than your hips and hold a light kettlebell with both hands in front of you.",
+    "Sit into a squat with your back flat and your arms long.",
+    "Jump straight up. The kettlebell stays close to the body.",
+    "Land softly on the whole foot with your knees in line with your toes.",
+    "Settle, then jump again."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:side-crunches",
+   "name": "Side Crunches",
+   "aliases": [],
+   "equipment": "mat",
+   "eq": "body only",
+   "pattern": "Trunk rotation",
+   "primary": [
+    "abdominals"
+   ],
+   "secondary": [],
+   "force": "pull",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "category": "strength",
+   "track": "bw",
+   "steps": [
+    "Lie on your back with your knees bent and your hands beside your head.",
+    "Lift one shoulder and bring it towards the opposite knee.",
+    "Turn your ribs, not just your elbow, and do not pull on your neck.",
+    "Lower slowly.",
+    "Finish one side or go from side to side."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:floor-seated-dumbbell-shoulder-press",
+   "name": "Floor Seated Dumbbell Shoulder Press",
+   "aliases": [],
+   "equipment": "dumbbells",
+   "eq": "dumbbell",
+   "pattern": "Vertical push",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Sit on the floor with your legs straight and apart and your back tall.",
+    "Hold a dumbbell beside each shoulder with your elbows under your wrists.",
+    "Press both dumbbells up until your arms are straight.",
+    "Keep your ribs down and do not lean back.",
+    "Lower slowly to your shoulders."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:inclined-lateral-raise",
+   "name": "Inclined Lateral Raise",
+   "aliases": [],
+   "equipment": "dumbbell, incline bench",
+   "eq": "dumbbell",
+   "pattern": "Shoulder abduction",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [],
+   "force": "pull",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Set a bench to about 45 degrees and lie on it on one side.",
+    "Hold a light dumbbell in the upper hand in front of your hip, elbow a little bent.",
+    "Raise the arm until it is about level with your shoulder.",
+    "Keep your shoulder down and your body still.",
+    "Lower slowly. Finish the set, then change sides."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:tricep-curl",
+   "name": "Tricep Curl",
+   "aliases": [],
+   "equipment": "dumbbell",
+   "eq": "dumbbell",
+   "pattern": "Elbow extension",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [],
+   "force": "push",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Sit tall and hold one dumbbell with both hands above your head.",
+    "Bend your elbows and lower the dumbbell behind your head.",
+    "Keep your upper arms still and your elbows close to your head.",
+    "Straighten your arms until the dumbbell is above your head again.",
+    "Keep your ribs down and do not arch your back."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:t-bar-shoulder-press",
+   "name": "T Bar Shoulder Press",
+   "aliases": [],
+   "equipment": "barbell in a landmine or T-bar",
+   "eq": "barbell",
+   "pattern": "Vertical push, angled",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Stand in front of the T-bar or landmine and hold the end of the bar at the front of your shoulder.",
+    "Lean in a little and keep your body tight.",
+    "Press the bar up and forward until your arm is straight.",
+    "Lower it slowly back to the shoulder.",
+    "Keep your ribs down. Do both sides when you press with one arm."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:seated-dumbbell-jump",
+   "name": "Seated Dumbbell Jump",
+   "aliases": [],
+   "equipment": "dumbbells, bench",
+   "eq": "dumbbell",
+   "pattern": "Jump from a seat",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes",
+    "calves"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "plyometrics",
+   "track": "w",
+   "steps": [
+    "Sit on a bench with your feet under your knees and a light dumbbell in each hand.",
+    "Lean forward a little with a flat back.",
+    "Push through the floor and jump straight up from the seat. The arms stay long at your sides.",
+    "Land softly with bent knees.",
+    "Sit down under control and start again from a full stop."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:lateral-step-up",
+   "name": "Lateral Step Up",
+   "aliases": [],
+   "equipment": "box",
+   "eq": "body only",
+   "pattern": "Step-up, sideways",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Stand beside a low box and put the near foot flat on it.",
+    "Shift your weight over that foot.",
+    "Push through the whole foot until the leg is straight and the other foot is off the floor.",
+    "Do not push off with the lower foot.",
+    "Lower slowly until the free foot touches the floor. Finish the set, then change sides."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:bent-over-cable-row",
+   "name": "Bent Over Cable Row",
+   "aliases": [],
+   "equipment": "cable, straight bar",
+   "eq": "cable",
+   "pattern": "Horizontal pull, bent over",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "middle back"
+   ],
+   "force": "pull",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Set the pulley low and hold the bar with both hands.",
+    "Step back, soften your knees and push your hips back until your trunk leans well forward.",
+    "Keep your back flat and let your arms go long.",
+    "Pull the bar to your lower ribs and squeeze your shoulder blades.",
+    "Let it go back slowly without moving your trunk."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:rear-foot-elevated-split-squat-jump",
+   "name": "Rear-Foot-Elevated Split Squat Jump",
+   "aliases": [],
+   "equipment": "bench",
+   "eq": "body only",
+   "pattern": "Jump, split stance",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "plyometrics",
+   "track": "w",
+   "steps": [
+    "Stand in front of a bench with the top of your back foot on it.",
+    "Lower until the front thigh is about level with the floor.",
+    "Push hard through the front foot so it leaves the floor.",
+    "Land softly on the whole foot and sink into the next one.",
+    "Keep the back leg for balance only. Finish the set, then change legs."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:single-leg-hops",
+   "name": "Single Leg Hops",
+   "aliases": [],
+   "equipment": "bodyweight",
+   "eq": "body only",
+   "pattern": "Hop, one leg",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "quadriceps",
+    "glutes"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "plyometrics",
+   "track": "w",
+   "steps": [
+    "Stand on one leg with the knee soft.",
+    "Hop up off that foot and swing your arms with it.",
+    "Land on the same foot, quietly and with a bent knee.",
+    "Keep the knee over the foot and the hips level.",
+    "Finish the set, then change legs."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:medicine-ball-toss-up",
+   "name": "Medicine Ball Toss-Up",
+   "aliases": [],
+   "equipment": "medicine ball",
+   "eq": "medicine ball",
+   "pattern": "Throw, straight up",
+   "primary": [
+    "quadriceps",
+    "glutes"
+   ],
+   "secondary": [
+    "shoulders",
+    "triceps",
+    "abdominals"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "plyometrics",
+   "track": "w",
+   "steps": [
+    "Hold the ball at your chest with your feet a little wider than your hips.",
+    "Sit into a squat with your chest up.",
+    "Stand up fast and throw the ball straight up.",
+    "Watch the ball with your hands ready.",
+    "Catch it with soft arms and sink into the next squat. Leave room above you."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:kneeling-lunge-clean",
+   "name": "Kneeling Lunge Clean",
+   "aliases": [],
+   "equipment": "dumbbells",
+   "eq": "dumbbell",
+   "pattern": "Clean, half kneeling",
+   "primary": [
+    "shoulders",
+    "traps"
+   ],
+   "secondary": [
+    "quadriceps",
+    "glutes",
+    "hamstrings",
+    "biceps"
+   ],
+   "force": "pull",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Kneel on one knee with a dumbbell in each hand beside your hips.",
+    "Lean forward a little with a flat back.",
+    "Straighten up fast, shrug and pull the dumbbells up close to your body.",
+    "Turn your elbows under and catch the dumbbells at your shoulders.",
+    "Lower them under control. Change the front leg after the set."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:split-squat-box-jump",
+   "name": "Split Squat Box Jump",
+   "aliases": [],
+   "equipment": "box",
+   "eq": "body only",
+   "pattern": "Jump onto a box, split stance",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "category": "plyometrics",
+   "track": "w",
+   "steps": [
+    "Stand in a split stance in front of a box, one foot in front of the other.",
+    "Sink into the split squat and swing your arms back.",
+    "Jump off both feet and bring your knees up.",
+    "Land softly with both whole feet on the box and stand up.",
+    "Step back down one foot at a time. Change the front foot after the set."
+   ],
+   "since": "1.6.0"
+  },
+  {
+   "id": "tl:seated-ohp",
+   "name": "Seated Ohp",
+   "aliases": [],
+   "equipment": "barbell, bench with a back",
+   "eq": "barbell",
+   "pattern": "Vertical push",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "force": "push",
+   "mechanic": "compound",
+   "level": "beginner",
+   "category": "strength",
+   "track": "w",
+   "steps": [
+    "Sit on a bench with an upright back and your feet flat on the floor.",
+    "Hold the bar at your upper chest a little wider than your shoulders.",
+    "Press the bar up until your arms are straight and it is over your head.",
+    "Keep your back on the pad and your ribs down.",
+    "Lower slowly to your upper chest."
+   ],
+   "since": "1.6.0"
   }
  ],
  "aliases": [

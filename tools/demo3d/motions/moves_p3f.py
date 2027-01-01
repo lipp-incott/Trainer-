@@ -39,7 +39,7 @@ def add(O):
     def towel(g):g.mat(-1.2,.05);g.box([0,.004,.62],[.9,.008,1.10],0xB08A5C,.003);g.move(1,.18,.22,0xE6E2D6,lambda i:g.at('ankleR',i)*V(1,0,1)+V(0,.007,-.03),lambda i:g.at('ankleR',i)*V(1,0,1)+V(0,.018,-.03))
     derive('knee-flexion-extension-range-of-motion','hamstring-slide-tl1','Hamstring Slide',lambda s,e:(s['keys'][0].update(hfR=93,kbR=5,apR=-6),s['keys'][1].update(hfR=140,kbR=100,apR=-4)),'h ca.4 g.3',gear=towel)
     def hook(**k):return dict(bend=0,nod=4,**k)
-    BN=dict(root='fix',af='c',leg='fk',lf='w',camera=(1,.22,.55),gear=lambda g:g.flat_bench(1.22,.16,('chest',),.30))
+    BN=dict(root='fix',af='c',leg='fk',lf='w',camera=(1,.22,.55),gear=lambda g:g.flat_bench(1.22,.16,('chest','pelvis'),.30))
     HO=dict(h=(.165,.43,-.52),th=(0,0,1),el=(1,.3,.2))
     lb=lying(0);[lb.pop(k,None) for k in('hf','kb')]
     ex('Bench Hollow Hold','co hf.7',[dict(bend=17,hf=103),dict(bend=19,hf=105)],4.0,HOLD,{**lb,'lean':-88,'kb':4,'ha':1,'ap':28,'nod':8,'u':(.10,1,.24),'el':(1,0,.2),'eb':8,'tw':90},rig='palm',**BN);C('bench-hollow-hold-tl1','Bench Hollow Hold','hollow-body-hold')
@@ -59,7 +59,7 @@ def add(O):
         g.fix(0,.64,.64,DARK,[0,y*.84,z],[0,y-.004,z])
     pushup('Bosu Push-Up','ch tr.8 fd.7 co.7',wide=.235,hy=.20/1.0,low=.19,gear=bosu);last('bosu-push-up-tl1','BOSU Ball Push-Up','g_push','push-up')
     from sets.n_power import BU,PL,LOWP
-    SP_=dict(hip=(0,.46,-.20),lean=76,pturn=78,twist=10,hwL=(.0,0,.28),flR=0,hR=(.0,.64,.0),thR=(0,0,1),elR=(1,0,-.2),fwL=-.03,fwR=.02,foL=70,foR=-70,fpL=20,fpR=20,fz=-1.06,fy=.055,look=0)
+    SP_=dict(hip=(0,.53,-.23),lean=61,pturn=78,twist=10,hwL=(.0,0,.24),flL=1,flR=0,hR=(.0,.64,.0),thR=(0,0,1),elR=(1,0,-.2),fwL=-.03,fwR=.02,foL=70,foR=-70,fpL=20,fpR=20,fz=-1.06,fy=.055,look=0)
     ex('Push Up to Side Plank','ch ob.9 tr.7 fd.7 co.6',[PL,LOWP,PL,SP_,SP_,PL,LOWP,PL,mirror(SP_),mirror(SP_)],7.6,[0,.09,.18,.28,.40,.50,.59,.68,.78,.90],{**BU,'kn':(.05,-.3,1)},flow=True,root='fix',arm='mix',palm=True,rig='palm-flat',gear=matf(-1.5,.55),camera=(1,.22,.55));last('push-up-to-side-plank-tl1','Push-Up to Side Plank','g_push','push-up')
     ex('One Half Locust','lb g.6 q.4 fd.3',[dict(bend=-6,hfR=-4,kbR=104,hR=(.11,.50,-.16)),dict(bend=-20,hfR=-22,kbR=104,hR=(.11,.62,-.17),nod=-8)],6.0,[(0,0),(.08,0),(.36,1),(.66,1),(.92,0),(1,0)],{'lean':88,'hip':(0,.15,0),'ap':60,'ha':4,'kbL':3,'uL':(.02,-.12,-1),'elL':(1,0,-.1),'ebL':10,'twL':10,'thR':(0,.3,1),'elR':(1,.4,0)},root='fix',leg='fk',armR='ik',hand='w',soft=True,rig='palm',gear=matf(-1.1,.9),camera=(-1,.25,.4));last('half-locust-tl1','Half Locust','q_mobility','supermans')
     # ------------------------------------------------ exercise ball

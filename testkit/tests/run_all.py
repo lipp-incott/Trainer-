@@ -15,6 +15,7 @@ try:sys.stdout.reconfigure(encoding='utf-8',errors='replace')
 except Exception:pass
 PKG=HERE.parent
 SUITES=[('setrow151_test','1.5.1 set rows with real touch: tap, hold, scroll, typing, quick completion in any order, same buttons, same result as a redraw; coach and client apps'),
+('names160_test','1.6.0 the owner\'s own exercise names in the library (D-057): ids, muscles, steps, pictures, 3D only when approved, own exercises and logs untouched; both apps'),
 ('review3d160_test','1.6.0 owner review page: watch, approve, reject, correct, batch, resume, offline; apply.py takes over only what was watched and approved'),
 ('bulk3d160_test','1.6.0 bulk import of 3D demonstrations: exact pairs, review queue, approvals untouched, private ranking, thumbnails from motions, both apps'),
 ('retime3d160_test','1.6.0 paused, tempo and hold versions: own review, right phase lengths, base motion unchanged; coach and client apps'),
