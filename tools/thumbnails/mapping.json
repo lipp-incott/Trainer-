@@ -91,7 +91,7 @@
 ["KB Reverse Lunge", "", "kb-reverse-lunge"],
 ["Kettlebell Squat", "", "kettlebell-squat"],
 ["Kettlebell Swings", "", "kettlebell-swings"],
-["Kneeling Clean To Press", "", ""],
+["Kneeling Clean To Press", "", "m3d-dumbbell-kneeling-clean-to-press-tl1"],
 ["Kneeling Dumbbell Shoulder Press", "", "kneeling-dumbbell-shoulder-press"],
 ["Landmine Romanian Deadlift", "", "landmine-romanian-deadlift"],
 ["Landmine Rotational Press", "", "landmine-rotational-press"],
@@ -145,7 +145,7 @@
 ["Scap Retraction", "", ""],
 ["Seated Box Jump", "", "seated-box-jump"],
 ["Seated Leg Curl", "", "seated-leg-curl"],
-["Shoulder Stretch", "", ""],
+["Shoulder Stretch", "", "m3d-cross-body-shoulder-stretch-tl1"],
 ["Shrug", "", "shrug"],
 ["Side Plank", "", "side-plank"],
 ["Single Arm Machine Row", "", "single-arm-machine-row"],
@@ -390,5 +390,8 @@
 ["Seated Dumbbell Palms-Up Wrist Curl", "", "m3d-dumbbell-wrist-curl"],
 ["Seated Dumbbell Palms-Down Wrist Curl", "", "m3d-dumbbell-wrist-extension"],
 ["Double Kettlebell Push Press", "", "m3d-kettlebell-push-press"],
-["Kettlebell Box Squat", "", "m3d-kettlebell-goblet-box-squat-tl1"]
+["Kettlebell Box Squat", "", "m3d-kettlebell-goblet-box-squat-tl1"],
+["Delt Fly wBand", "", "m3d-band-rear-delt-fly-tl1"],
+["Kneeling Clean", "", "m3d-dumbbell-kneeling-clean-tl1"],
+["Long Jump", "", "m3d-broad-jump"]
 ]}

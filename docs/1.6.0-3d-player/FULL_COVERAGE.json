@@ -457,7 +457,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "machine-seated-ab-crunch-tl1"
       },
       {
         "name": "Ab Roller",
@@ -1433,7 +1433,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-clean-tl1"
       },
       {
         "name": "Clean and Jerk",
@@ -4409,7 +4409,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cross-body-shoulder-stretch-tl1"
       },
       {
         "name": "Side Bridge",
@@ -6083,7 +6083,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "machine-seated-ab-crunch-tl1"
       },
       {
         "name": "Ab Roller",
@@ -7059,7 +7059,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-clean-tl1"
       },
       {
         "name": "Clean and Jerk",
@@ -10035,7 +10035,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cross-body-shoulder-stretch-tl1"
       },
       {
         "name": "Side Bridge",

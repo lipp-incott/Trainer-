@@ -344,29 +344,44 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Lat Pulldown Machine / **underhand** | `machine-underhand-pulldown-tl1` | Leaning far back; Bar stops too high; Chest caves in | `9d224db43127` | open |
 | Lat Pulldown / **underhand** | `narrow-pulldown` | Leaning far back; Bar stops too high; Shoulders creep up to the ears | `8d1b212a1c7b` | open |
 | Elevated Lunge | `front-foot-elevated-split-squat` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `614c7ea47fce` | open |
+| SSB Front Squat | `safety-bar-front-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `4319b0f54508` | open |
+| Low Row Machine | `machine-plate-loaded-low-row-tl1` | Body swings to help; Upper back slouches; Shoulders creep up to the ears | `903479bb8366` | open |
+| Vertical Leg Press | `machine-vertical-leg-press-tl1` | Knees cave in; Only half of the way down | `70e933db984f` | open |
+| Pit Shark Squat | `pit-shark-belt-squat-tl1` | Knees cave in; Heels come off the floor; Back rounds | `8a740869fa0e` | open |
+| Romanian Deadlift Pitshark | `pit-shark-romanian-deadlift-tl1` | Back rounds; Squatting instead of hinging; Leaning back at the top | `b8cc980000d8` | open |
+| Ab Crunch Machine | `machine-seated-ab-crunch-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `155ed03e5a9f` | open |
+| Ghd | `glute-ham-raise-tl1` | Only half of the way; Hips lift to help; Rushing the reps | `899857c5ae03` | open |
+| Sissy Squat | `machine-sissy-squat-tl1` | Knees cave in; Not deep enough; Rushing the reps | `07fe6e60a8b3` | open |
+| Cross Body Crunches | `cross-body-crunch-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `5ca55d291323` | open |
+| Clean | `barbell-clean-tl1` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `ab89467b8b0e` | open |
+| Pin Squat | `barbell-pin-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `efab516e6cac` | open |
+| Halting Deadlift | `barbell-halting-deadlift-tl1` | Knees too far forward, bar goes around them; Back rounds; Hips start too low | `23736cb7c61c` | open |
+| Seated Box Jump | `seated-box-jump-tl1` | Knees cave in; Landing on stiff legs; Chest falls forward | `5b2fce839497` | open |
+| Step Up Press | `dumbbell-step-up-press-tl1` | Knees cave in; Leaning over to push off; Upper back slouches | `f9ea826ebe2a` | open |
+| Dumbbell Pass Through | `dumbbell-plank-pass-through-tl1` | Hips sag; Hips are too high; Head drops forward | `efefd37654f5` | open |
+| Shoulder Stretch | `cross-body-shoulder-stretch-tl1` | Shoulders creep up to the ears; Upper back slouches | `abf4b5ea5979` | open |
+| Delt Fly wBand | `band-rear-delt-fly-tl1` | Elbows bend into a row; Chest swings up; Shoulders creep up to the ears | `860b93df7c52` | open |
+| Kneeling Clean | `dumbbell-kneeling-clean-tl1` | Body swings to help; Upper back slouches; Rushing the reps | `9eeb10387630` | open |
+| Kneeling Clean To Press | `dumbbell-kneeling-clean-to-press-tl1` | Lower back arches; Arms stop short; Weight drifts forward | `644b1ae58e4d` | open |
+| Static Lunge | `bodyweight-static-lunge-tl1` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `8859824f3a7f` | open |
+| Stationary Lunge | `bodyweight-static-lunge-tl1` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `542c424de345` | open |
+| Floor Slam | `medicine-ball-slam-tl1` | Upper back slouches; Rushing the reps | `c4c5b6bf56d0` | open |
+| Squat To Press | `dumbbell-thruster` | Knees cave in; Back rounds; Squat is too shallow | `dcc451b30cf6` | open |
+| Deltoid Raise | `dumbbell-lateral-raise` | Body swings to help; Arms go too high; Elbows bend too much | `b0873498f93f` | open |
+| Lateral Hop | `skater-bound` | Knees cave in; Landing on stiff legs; Chest falls forward | `c0f1217f5d39` | open |
+| Long Jump | `broad-jump` | Knees cave in; Landing on stiff legs; Chest falls forward | `dba95310fd6e` | open |
 
-## Questionable: a coach has to decide (49)
+## Questionable: a coach has to decide (36)
 
 | Exercise / variation | Nearest motion | Why |
 |---|---|---|
-| Ab Crunch Machine | `machine-crunch` | Approved picture: sitting upright. Motion: lying back on another machine. |
 | Machine Seated Crunch | `machine-crunch` | Sitting upright is part of the name. The motion lies back. |
-| Clean | `hang-clean` | Nothing fits both ends: the power clean starts on the floor but is caught standing, the hang clean is caught in a squat but starts from the hang. |
 | Banded Lateral Walk | `banded-monster-walk` | Sideways by its instructions, forward in the motion. |
 | Monster Walk | `banded-monster-walk` | Place of the band and direction to be compared by a coach. |
-| Cross Body Crunches | `bicycle-crunches` | One side only in the picture, both sides in the motion. |
 | Farmer's Walk | `dumbbell-farmer-carry` | Farmer handles in the library, dumbbells in the motion. Farmer Carry has it. |
-| Ghd | `back-extension` | The picture shows a glute ham raise, the motions a back extension. |
-| Lateral Hop | `timed-side-hop-test` | The motion hops on one leg as a test. |
-| Low Row Machine | `hammer-strength-iso-lateral-row` | No chest pad in the picture, a chest pad in the motion. |
 | Overhead Tricep Extension | `cable-rope-overhead-tricep-extension` | The equipment is not named. |
-| Pit Shark Squat | `belt-squat` | Belt squat without the lever machine of the picture. |
 | Plate-Loaded Lateral Raise | `machine-lateral-raise` | The motion uses a weight stack. |
-| Sissy Squat | `machine-goblet-sissy-squat` | With a weight in the motion, without in the picture. The free version has no bench. |
 | Weighted Sissy Squat | `machine-goblet-sissy-squat` | Plate on the chest in the library, dumbbell and bench in the motion. |
-| Squat To Press | `dumbbell-thruster` | The equipment is not named. |
-| Static Lunge | `split-squat-isometric-hold` | Coach to say if it is held or repeated. |
-| Stationary Lunge | `split-squat-isometric-hold` | Coach to say if it is held or repeated. |
 | Heel-Elevated Squat | `heel-elevated-dumbbell-front-squat` | Barbell in the library, dumbbells in the motion. |
 | Dumbbell Hip Thrust | `dumbbell-heels-elevated-hip-thrust` | Raised heels in the motion. |
 | Clamshells | `banded-clamshell` | Without a band in the library. Clam Shells has it. |
@@ -395,31 +410,15 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Suspended Push-Up | `suspension-chest-press` | Angle of the body differs. |
 | Suspended Fallout | `suspension-kneeling-rollout` | Standing in the library, kneeling in the motion. |
 | Front Squat (Clean Grip) | `front-squat` | Grip of the motion to be compared by a coach. |
-| Deltoid Raise | `dumbbell-lateral-raise` | The name does not say in which direction. The approved picture shows a raise to the side. Coach to confirm. |
 | Alternating Lunge | `dumbbell-alternating-forward-lunge` | The name says neither forward nor backward, nor the load. Coach to choose. |
-| Long Jump | `broad-jump` | From a stand in the motion. The name does not rule out a run-up. Coach to confirm. |
 
-## Unmatched: no motion in the pinned snapshot (20)
+## Unmatched: no motion in the pinned snapshot (6)
 
 | Exercise / variation | Nearest motion | Why |
 |---|---|---|
 | Alternating Lunge Kettlebell Swing |  | No motion of this combination. |
 | Bench Press / **band-resisted** |  | No motion with bands. |
-| Halting Deadlift |  | No motion with the stop below the knee. |
-| Dumbbell Pass Through |  | No motion found. |
-| Floor Slam |  | No motion found. |
-| Kneeling Clean To Press |  | No motion found. |
 | Landmine Press / **half-kneeling** |  | No motion on one knee. |
 | Pallof Press / **half-kneeling** |  | No motion on one knee. |
-| Pin Squat |  | No motion from pins. |
-| Romanian Deadlift Pitshark |  | No motion on this machine. |
 | Scap Retraction |  | Not clear which exercise is meant. |
-| Seated Box Jump |  | No motion from a seat. |
-| SSB Front Squat |  | No motion with this bar. |
-| Step Up Press |  | No motion found. |
-| Vertical Leg Press |  | Owner, 2026-12-24: not the same as Leg Press. |
 | Assisted Dip |  | No motion on this machine. |
-| Ab Roller |  | No motion with a wheel. |
-| Shoulder Stretch |  | One arm across the body in the library. No motion shows it. |
-| Kneeling Clean |  | No clean from the knees. |
-| Delt Fly wBand |  | Banded Delt Fly. No fly with a band: the band motions are a lateral raise and a face pull, the delt flies use dumbbells, cables or a machine. |

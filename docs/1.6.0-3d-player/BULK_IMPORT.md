@@ -12,8 +12,8 @@ Asked for by the owner on 2026-12-30. Coverage only: the player and the app's lo
 | Imported movements | 207 (244 exercises and variations) |
 | Incorrect-form demonstrations that came with them | 601 |
 | Matched exactly | 309 exercises and variations, 65 of them verified but not imported |
-| Questionable, a coach decides | 49 |
-| Unmatched, no motion in the pinned snapshot | 56 |
+| Questionable, a coach decides | 36 |
+| Unmatched, no motion in the pinned snapshot | 6 |
 | Imported with a thumbnail | 244 of 244: 82 new pictures from the motions (23 of them taken again from another side on 2026-12-31), the others are approved pictures |
 | Approved | all 244 exercises and variations in correct form, 25 mistakes (D-053) |
 
@@ -44,8 +44,8 @@ All 682 motions of the snapshot were gone through once more for the other 72 (28
 | Reverse Crunch, Calf Press On The Leg Press Machine | taken out by the owner on 2026-12-31 (never used) |
 | Machine motion for Assisted Pull Up | the owner means the band |
 | Long-bar motion for Lat Pulldown, Close Grip | the owner means the V-handle |
-| 49 exercises and variations | questionable match, a coach decides (`review-queue.json`) |
-| 56 exercises and variations | no motion in the pinned snapshot |
+| 36 exercises and variations | questionable match, a coach decides (`review-queue.json`) |
+| 6 exercises and variations | no motion in the pinned snapshot |
 | 65 exercises and variations | verified match, not imported (outside the scope of 200 movements) |
 
 They keep their pictures and videos as before. The six movements that were on the exclusion list of the 190 (doubtful) and the 12 squats were corrected; the owner approved them at 19:03 UTC, 11 of the squats through the Squat (D-053).

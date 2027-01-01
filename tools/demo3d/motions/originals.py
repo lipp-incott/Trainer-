@@ -37,8 +37,9 @@ def one(job):
         return line
     except Exception:
         import traceback;return 'FAIL %s\n%s'%(motion,traceback.format_exc(limit=-3))
-import moves,moves_p1,moves_p1b,moves_p1c                        # noqa: E402
-for _m in(moves,moves_p1,moves_p1b,moves_p1c):_m.add(sys.modules[__name__])
+_of=T.of;T.of=lambda e:_of({**e,'id':e['like']} if e.get('like') else e)   # like: the mistakes of another kind of movement
+import moves,moves_p1,moves_p1b,moves_p1c,moves_p1d                        # noqa: E402
+for _m in(moves,moves_p1,moves_p1b,moves_p1c,moves_p1d):_m.add(sys.modules[__name__])
 def info(motion):
     """What candidates.json needs to know."""
     e=find(motion);return {'motion':motion,'muscles':[[m,s] for m,s in e['muscles']],'mistakes':[[m[0],m[1],m[2]] for m in T.of(e)]}
