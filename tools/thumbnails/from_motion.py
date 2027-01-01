@@ -14,7 +14,7 @@ FREE=.06;S=512
 POSE={'deficit-deadlift':0,'ez-bar-curl':.25,'wall-ball':0,'kettlebell-halo':0,'toes-to-bar':.3} # motion -> place in the movement, 0 to 1, where the furthest pose says little
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
-TURN={'reverse-pec-deck':120,'wide-grip-seated-cable-row':60,'machine-seated-calf-raise':60,'cable-seated-single-arm-row':180,'machine-pulldown':60,'smith-machine-bent-over-row':120,'wall-ball':60,'scapular-pull-up':180,'weighted-pull-ups':180,'single-arm-lat-pulldown':180,'neutral-grip-pull-up':180,'single-arm-incline-lateral-raise':300,'machine-underhand-row':60,'inverted-row':60,'smith-machine-calf-raise':120,'cable-rope-pullover':60,'single-leg-standing-calf-raise':60,'barbell-shrug':180,'barbell-rear-delt-row':60,'spider-curl':180,'reverse-crunch':60,'neutral-grip-lat-pulldown':60} # motion -> degrees to walk around the figure, where the working muscles are on the other side
+TURN={'cable-high-row-tl1':70,'machine-underhand-pulldown-tl1':60,'reverse-pec-deck':120,'wide-grip-seated-cable-row':60,'machine-seated-calf-raise':60,'cable-seated-single-arm-row':180,'machine-pulldown':60,'smith-machine-bent-over-row':120,'wall-ball':60,'scapular-pull-up':180,'weighted-pull-ups':180,'single-arm-lat-pulldown':180,'neutral-grip-pull-up':180,'single-arm-incline-lateral-raise':300,'machine-underhand-row':60,'inverted-row':60,'smith-machine-calf-raise':120,'cable-rope-pullover':60,'single-leg-standing-calf-raise':60,'barbell-shrug':180,'barbell-rear-delt-row':60,'spider-curl':180,'reverse-crunch':60,'neutral-grip-lat-pulldown':60} # motion -> degrees to walk around the figure, where the working muscles are on the other side
 JS="""async([m,at,turn])=>{const c=document.createElement('canvas');c.style.cssText='position:fixed;left:0;top:0;width:900px;height:900px';document.body.appendChild(c);
  const d=new TLDemo3D(c,{data:D3P.slice(0,-1),accent:D3AC}),i=d.inner;try{if(!await d.load(m.motion,D3B,m.muscles.map(x=>x[1])))throw Error('not loaded');d.pause();
  const s=i.loaded.skin,N=d.state.frames,P=f=>{s.pose(f,{good:1});return s.points.slice()},A=P(0);let k=0,far=-1;
@@ -28,7 +28,7 @@ def style(png):
     im=Image.open(io.BytesIO(png)).convert('RGBA');a=np.asarray(im)[:,:,3]
     ys,xs=np.where(a>150);x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1;side=max(x1-x0,y1-y0)*(1+2*FREE);cx,cy=(x0+x1)/2,(y0+y1)/2
     box=(cx-side/2,cy-side/2,cx+side/2,cy+side/2);c=im.convert('RGBa').transform((S*2,S*2),Image.EXTENT,box,Image.BICUBIC).resize((S,S),Image.LANCZOS)
-    f=np.asarray(c).astype(float);al=f[:,:,3]/255;p=f[:,:,:3]/np.maximum(al,1e-3)[:,:,None];L=p@[.3,.59,.11];red=np.clip((p[:,:,0]-np.maximum(p[:,:,1],p[:,:,2])-14)/70,0,1)
+    f=np.asarray(c).astype(float);al=f[:,:,3]/255;p=f[:,:,:3]/np.maximum(al,1e-3)[:,:,None];L=p@[.3,.59,.11];red=np.clip((p[:,:,0]-np.maximum(p[:,:,1],p[:,:,2])-14)/70,0,1)*(1-np.clip((p[:,:,1]-p[:,:,2]-12)/18,0,1)) # wood is not a muscle
     # the backdrop of the player is dark, this one is mid grey: deeper shades, a little less light
     t=np.clip(L/255,0,1);grey=255*np.clip(.86*t**1.45+.02,0,1);k=np.clip(grey/150,.35,1.12)
     rgb=np.stack([grey*(1-red)+red*np.clip(232*k,0,255),grey*(1-red)+red*74*k,grey*(1-red)+red*58*k],-1)

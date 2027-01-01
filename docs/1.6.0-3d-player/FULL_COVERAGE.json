@@ -225,7 +225,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "captains-chair-leg-raise-tl1"
       },
       {
         "name": "Captain's Chair Leg Raise",
@@ -241,7 +241,7 @@
         "variation": "straight-legs",
         "label": "Straight legs",
         "approved": null,
-        "candidate": null
+        "candidate": "captains-chair-leg-raise-tl1"
       },
       {
         "name": "Shrug",
@@ -281,7 +281,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-romanian-deadlift-tl1"
       },
       {
         "name": "Single-Leg Dumbbell Romanian Deadlift",
@@ -305,7 +305,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-overhead-lunge-tl1"
       },
       {
         "name": "Barbell Split Squat (Stationary)",
@@ -393,7 +393,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "bosu-ball-squat-tl1"
       },
       {
         "name": "BOSU Ball Push-Up",
@@ -409,7 +409,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "bosu-ball-crunch-tl1"
       },
       {
         "name": "Cable Lat Pullover",
@@ -425,7 +425,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-standing-row-tl1"
       },
       {
         "name": "Rotational Medicine Ball Throw",
@@ -433,7 +433,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "rotational-medicine-ball-throw-tl1"
       },
       {
         "name": "Dumbbell Clean and Press",
@@ -441,7 +441,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-clean-and-press-tl1"
       },
       {
         "name": "90/90 Hamstring",
@@ -465,7 +465,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "ab-wheel-rollout-tl1"
       },
       {
         "name": "Adductor",
@@ -2905,7 +2905,7 @@
         "variation": "single-leg",
         "label": "Single Leg",
         "approved": null,
-        "candidate": null
+        "candidate": "machine-single-leg-extension-tl1"
       },
       {
         "name": "Leg Lift",
@@ -3841,7 +3841,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "push-press-tl1"
       },
       {
         "name": "Push Up to Side Plank",
@@ -5577,7 +5577,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "narrow-pulldown"
       },
       {
         "name": "Upper Back Stretch",
@@ -5865,7 +5865,7 @@
         "variation": "underhand",
         "label": "Underhand",
         "approved": null,
-        "candidate": null
+        "candidate": "narrow-pulldown"
       },
       {
         "name": "Lat Pulldown Machine",
@@ -5905,7 +5905,7 @@
         "variation": "underhand",
         "label": "Underhand",
         "approved": null,
-        "candidate": null
+        "candidate": "machine-underhand-pulldown-tl1"
       },
       {
         "name": "Deadlift",
@@ -5985,7 +5985,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "safety-bar-squat-tl1"
       },
       {
         "name": "Ab Wheel",
@@ -5993,7 +5993,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "ab-wheel-rollout-tl1"
       },
       {
         "name": "Flat Machine Chest Press",
@@ -6025,7 +6025,7 @@
         "variation": "suitcase",
         "label": "Suitcase Load",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-suitcase-lunge-tl1"
       },
       {
         "name": "Adductor Machine",
@@ -6091,7 +6091,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "ab-wheel-rollout-tl1"
       },
       {
         "name": "Adductor",
@@ -8531,7 +8531,7 @@
         "variation": "single-leg",
         "label": "Single Leg",
         "approved": null,
-        "candidate": null
+        "candidate": "machine-single-leg-extension-tl1"
       },
       {
         "name": "Leg Lift",
@@ -9467,7 +9467,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "push-press-tl1"
       },
       {
         "name": "Push Up to Side Plank",
@@ -11203,7 +11203,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "narrow-pulldown"
       },
       {
         "name": "Upper Back Stretch",
@@ -11635,7 +11635,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "captains-chair-leg-raise-tl1"
       },
       {
         "name": "Captain's Chair Leg Raise",
@@ -11651,7 +11651,7 @@
         "variation": "straight-legs",
         "label": "Straight legs",
         "approved": null,
-        "candidate": null
+        "candidate": "captains-chair-leg-raise-tl1"
       },
       {
         "name": "Shrug",
@@ -11691,7 +11691,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-romanian-deadlift-tl1"
       },
       {
         "name": "Single-Leg Dumbbell Romanian Deadlift",
@@ -11715,7 +11715,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-overhead-lunge-tl1"
       },
       {
         "name": "Barbell Split Squat (Stationary)",
@@ -11803,7 +11803,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "bosu-ball-squat-tl1"
       },
       {
         "name": "BOSU Ball Push-Up",
@@ -11819,7 +11819,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "bosu-ball-crunch-tl1"
       },
       {
         "name": "Cable Lat Pullover",
@@ -11835,7 +11835,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-standing-row-tl1"
       },
       {
         "name": "Rotational Medicine Ball Throw",
@@ -11843,7 +11843,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "rotational-medicine-ball-throw-tl1"
       },
       {
         "name": "Dumbbell Clean and Press",
@@ -11851,7 +11851,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-clean-and-press-tl1"
       },
       {
         "name": "Bench Press",
@@ -11931,7 +11931,7 @@
         "variation": "underhand",
         "label": "Underhand",
         "approved": null,
-        "candidate": null
+        "candidate": "narrow-pulldown"
       },
       {
         "name": "Lat Pulldown Machine",
@@ -11971,7 +11971,7 @@
         "variation": "underhand",
         "label": "Underhand",
         "approved": null,
-        "candidate": null
+        "candidate": "machine-underhand-pulldown-tl1"
       },
       {
         "name": "Deadlift",
@@ -12051,7 +12051,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "safety-bar-squat-tl1"
       },
       {
         "name": "Ab Wheel",
@@ -12059,7 +12059,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "ab-wheel-rollout-tl1"
       },
       {
         "name": "Flat Machine Chest Press",
@@ -12091,7 +12091,7 @@
         "variation": "suitcase",
         "label": "Suitcase Load",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-suitcase-lunge-tl1"
       },
       {
         "name": "Adductor Machine",

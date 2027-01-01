@@ -301,46 +301,72 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Abductor Machine / **c-isometric-hold** | `machine-hip-abduction` |  | `6190170eabb4` | open |
 | Adductor Machine / **c-isometric-hold** | `machine-hip-adduction` |  | `c14c28d7eda5` | open |
 | Cable Step Down | `cable-glute-step-down-tl1` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `b8508c977fce` | open |
+| Curtsy Lunge | `dumbbell-curtsy-lunge-tl1` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `2d11c4201a54` | open |
+| Captain's Chair Leg Raise | `captains-chair-leg-raise-tl1` | Shoulders creep up to the ears; Legs lift only a little; Back leaves the pad | `58c7dfe0bf28` | open |
+| Dumbbell Romanian Deadlift | `dumbbell-romanian-deadlift-tl1` | Back rounds; Squatting instead of hinging; Leaning back at the top | `b11fc3df07c0` | open |
+| Push Press | `push-press-tl1` | Lower back arches; Arms stop short; Weight drifts forward | `cc2df01ab639` | open |
+| Overhead Lunge | `barbell-overhead-lunge-tl1` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `712e87ce4d20` | open |
+| Front Loaded Lunge | `dumbbell-front-loaded-lunge-tl1` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `e2540b23d113` | open |
+| KB Reverse Lunge | `kettlebell-goblet-reverse-lunge-tl1` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `e515f1443025` | open |
+| Kneeling Dumbbell Shoulder Press | `dumbbell-kneeling-overhead-press-tl1` | Lower back arches; Arms stop short; Weight drifts forward | `07348c6d0b9e` | open |
+| Renegade Row | `dumbbell-renegade-row-tl1` | Hips sag; Hips turn with the row; Elbows stop too early | `9b9a7b488b9f` | open |
+| Toe Touch | `lying-toe-touch-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `15df2ca1983d` | open |
+| Bird Dog Hold | `bird-dog-hold-tl1` | Lower back arches; Hips roll open; Head drops forward | `d4890c5ddcbb` | open |
+| Bar Push Up | `bar-push-up-tl1` | Hips sag; Hips are too high; Only half of the way down | `28301c886456` | open |
+| Bird Dog Row | `dumbbell-bird-dog-row-tl1` | Back rounds; Body jerks up; Elbows stop too early | `48bda810b3f6` | open |
+| Ball Slams | `medicine-ball-slam-tl1` | Upper back slouches; Rushing the reps | `5b7cb2e9c04a` | open |
+| Bosu Ball Squat | `bosu-ball-squat-tl1` | Knees cave in; Heels come off the floor; Back rounds | `8263df443162` | open |
+| Bosu Ball Crunch | `bosu-ball-crunch-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `690f7ad2bb17` | open |
+| Cable Rotations | `standing-cable-rotation-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `6b0bb1c23a03` | open |
+| Pallof Rotation | `cable-pallof-rotation-tl1` | Trunk gives way to the pull; Upper back slouches; Arms do not straighten | `818477b021c0` | open |
+| Dumbbell Clean and Press | `dumbbell-clean-and-press-tl1` | Back rounds in the pull; Knees cave in; Rushing the reps | `de8d86a4354b` | open |
+| Tricep Dip | `parallel-bar-triceps-dip-tl1` | Only half of the way down; Shoulders creep up to the ears; Elbows flare out | `77c5b523d14f` | open |
+| Lateral Walks | `banded-lateral-walk-tl1` | Only half of the way; Rushing the reps | `71acdafc2847` | open |
+| Crab Walks | `ankle-band-crab-walk-tl1` | Only half of the way; Rushing the reps | `53662d69347b` | open |
+| Landmine Romanian Deadlift | `landmine-romanian-deadlift-tl1` | Back rounds; Squatting instead of hinging; Leaning back at the top | `bdb6c9ad2684` | open |
+| Rotational Medicine Ball Throw | `rotational-medicine-ball-throw-tl1` | Upper back slouches; Rushing the reps | `0f164a901d01` | open |
+| Captain's Chair Leg Raise / **straight-legs** | `captains-chair-leg-raise-tl1` | Shoulders creep up to the ears; Legs lift only a little; Back leaves the pad | `98cb7f589675` | open |
+| Squat / **low-bar** | `barbell-low-bar-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `4f44d7a2a79c` | open |
+| Squat / **high-bar** | `barbell-high-bar-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `28c817e29b69` | open |
+| Leg Extension / **single-leg** | `machine-single-leg-extension-tl1` | Knees do not straighten; Back leaves the pad; Rushing the reps | `c891df448d2b` | open |
+| SSB Squat | `safety-bar-squat-tl1` | Knees cave in; Heels come off the floor; Back rounds | `9bd429b36f95` | open |
+| Ab Wheel | `ab-wheel-rollout-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `5fad3c936f46` | open |
+| Landmine Rotational Press | `landmine-rotational-press-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `0e31dbb71539` | open |
+| Squat To Press Landmine | `landmine-squat-to-press-tl1` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `4dda2494db5a` | open |
+| Lunge / **suitcase** | `dumbbell-suitcase-lunge-tl1` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `7318db4bdde1` | open |
+| Kettlebell Box Squat | `kettlebell-goblet-box-squat-tl1` | Knees cave in; Heels come off the floor; Back rounds | `dcc9d39bd98a` | open |
+| Chest Supported Lateral Raise | `chest-supported-lateral-raise-tl1` | Body swings to help; Arms go too high; Elbows bend too much | `c1086daa1089` | open |
+| Split Squat Hop | `split-squat-hop-tl1` | Knees cave in; Landing on stiff legs; Chest falls forward | `f5e361303d2f` | open |
+| Lateral Step Down | `lateral-step-down-tl1` | Knees cave in; Back rounds; Not deep enough | `24df45b1fe98` | open |
+| Cable Row / **high** | `cable-high-row-tl1` | Body swings to help; Upper back slouches; Shoulders creep up to the ears | `733af985748e` | open |
+| Cable Row / **standing** | `cable-standing-row-tl1` | Body swings to help; Upper back slouches; Shoulders creep up to the ears | `57cdb15ef246` | open |
+| Standing Cable Row | `cable-standing-row-tl1` | Body swings to help; Upper back slouches; Shoulders creep up to the ears | `dbbb176ec799` | open |
+| Lat Pulldown Machine / **underhand** | `machine-underhand-pulldown-tl1` | Leaning far back; Bar stops too high; Chest caves in | `9d224db43127` | open |
+| Lat Pulldown / **underhand** | `narrow-pulldown` | Leaning far back; Bar stops too high; Shoulders creep up to the ears | `8d1b212a1c7b` | open |
+| Elevated Lunge | `front-foot-elevated-split-squat` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `614c7ea47fce` | open |
 
-## Questionable: a coach has to decide (66)
+## Questionable: a coach has to decide (49)
 
 | Exercise / variation | Nearest motion | Why |
 |---|---|---|
 | Ab Crunch Machine | `machine-crunch` | Approved picture: sitting upright. Motion: lying back on another machine. |
 | Machine Seated Crunch | `machine-crunch` | Sitting upright is part of the name. The motion lies back. |
-| Ball Slams | `medicine-ball-throw` | Throwing forward is not slamming down. |
-| Bird Dog Hold | `bird-dog` | The motion moves, the hold does not. |
-| Cable Rotations | `standing-high-to-low-cable-chop` | Approved picture: level rotation. The motions chop down or up. |
-| Cable Row / **standing** | `cable-row-bar-standing-row` | The motion uses a straight bar, the handle is not named. |
-| Standing Cable Row | `cable-row-bar-standing-row` | Approved picture: V-handle, staggered feet. The motion uses a straight bar. |
 | Clean | `hang-clean` | Nothing fits both ends: the power clean starts on the floor but is caught standing, the hang clean is caught in a squat but starts from the hang. |
-| Crab Walks | `banded-monster-walk` | Sideways in the picture, forward in the motion. |
-| Lateral Walks | `banded-monster-walk` | Sideways in the picture, forward in the motion. |
 | Banded Lateral Walk | `banded-monster-walk` | Sideways by its instructions, forward in the motion. |
 | Monster Walk | `banded-monster-walk` | Place of the band and direction to be compared by a coach. |
 | Cross Body Crunches | `bicycle-crunches` | One side only in the picture, both sides in the motion. |
-| Curtsy Lunge | `dumbbell-goblet-alternating-curtsy-lunge` | The load is not named. |
-| Dumbbell Clean and Press | `dumbbell-single-arm-clean-and-press` | Two dumbbells in the picture, one in the motion. |
-| Dumbbell Romanian Deadlift | `dumbbell-stiff-leg-deadlift` | Romanian and stiff-leg are not the same hinge. The only other motion stands on a step. |
-| Elevated Lunge | `front-foot-elevated-split-squat` | Coach to say which foot is raised. |
 | Farmer's Walk | `dumbbell-farmer-carry` | Farmer handles in the library, dumbbells in the motion. Farmer Carry has it. |
 | Ghd | `back-extension` | The picture shows a glute ham raise, the motions a back extension. |
-| KB Reverse Lunge | `dumbbell-goblet-reverse-lunge` | Dumbbell instead of kettlebell. |
-| Underhand Machine | `machine-underhand-row` | Picture and merge list say pulldown, the motion is a row. |
 | Lateral Hop | `timed-side-hop-test` | The motion hops on one leg as a test. |
-| Lateral Step Down | `single-leg-step-down` | Direction of the step to be compared by a coach. |
 | Low Row Machine | `hammer-strength-iso-lateral-row` | No chest pad in the picture, a chest pad in the motion. |
 | Overhead Tricep Extension | `cable-rope-overhead-tricep-extension` | The equipment is not named. |
 | Pit Shark Squat | `belt-squat` | Belt squat without the lever machine of the picture. |
 | Plate-Loaded Lateral Raise | `machine-lateral-raise` | The motion uses a weight stack. |
-| Renegade Row | `kettlebell-renegade-rows` | Kettlebells in the library, dumbbells in the approved picture. Coach to choose. |
-| Rotational Medicine Ball Throw | `medicine-ball-throw` | No turn in the motion. |
 | Sissy Squat | `machine-goblet-sissy-squat` | With a weight in the motion, without in the picture. The free version has no bench. |
 | Weighted Sissy Squat | `machine-goblet-sissy-squat` | Plate on the chest in the library, dumbbell and bench in the motion. |
 | Squat To Press | `dumbbell-thruster` | The equipment is not named. |
 | Static Lunge | `split-squat-isometric-hold` | Coach to say if it is held or repeated. |
 | Stationary Lunge | `split-squat-isometric-hold` | Coach to say if it is held or repeated. |
-| Tricep Dip | `parallel-bar-dips` | Upright body and triceps in the library, chest first in the motion. |
 | Heel-Elevated Squat | `heel-elevated-dumbbell-front-squat` | Barbell in the library, dumbbells in the motion. |
 | Dumbbell Hip Thrust | `dumbbell-heels-elevated-hip-thrust` | Raised heels in the motion. |
 | Clamshells | `banded-clamshell` | Without a band in the library. Clam Shells has it. |
@@ -373,54 +399,27 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Alternating Lunge | `dumbbell-alternating-forward-lunge` | The name says neither forward nor backward, nor the load. Coach to choose. |
 | Long Jump | `broad-jump` | From a stand in the motion. The name does not rule out a run-up. Coach to confirm. |
 
-## Unmatched: no motion in the pinned snapshot (47)
+## Unmatched: no motion in the pinned snapshot (20)
 
 | Exercise / variation | Nearest motion | Why |
 |---|---|---|
-| Ab Wheel |  | No motion with a wheel. |
 | Alternating Lunge Kettlebell Swing |  | No motion of this combination. |
-| Bar Push Up |  | Owner, 2026-12-24: not the same as Push Up. |
 | Bench Press / **band-resisted** |  | No motion with bands. |
-| Bird Dog Row |  | No motion with a row. |
-| Bosu Ball Crunch |  | No motion on a BOSU ball. |
-| Bosu Ball Squat |  | No motion on a BOSU ball. |
-| Cable Row / **high** |  | No two-arm motion from a high pulley. |
-| Captain's Chair Leg Raise |  | No motion with straight legs in the chair. Bent knees has one. |
-| Captain's Chair Leg Raise / **straight-legs** |  | No motion with straight legs in the chair. |
-| Chest Supported Lateral Raise |  | No motion on a bench. |
 | Halting Deadlift |  | No motion with the stop below the knee. |
 | Dumbbell Pass Through |  | No motion found. |
 | Floor Slam |  | No motion found. |
-| Front Loaded Lunge |  | No motion with dumbbells on the shoulders. |
 | Kneeling Clean To Press |  | No motion found. |
-| Kneeling Dumbbell Shoulder Press |  | No motion on the knees. |
 | Landmine Press / **half-kneeling** |  | No motion on one knee. |
-| Landmine Romanian Deadlift |  | No motion found. |
-| Landmine Rotational Press |  | No motion with a turn. |
-| Lat Pulldown / **underhand** |  | No motion with an underhand grip. |
-| Lat Pulldown Machine / **underhand** |  | The underhand machine motion is a row. |
-| Leg Extension / **single-leg** |  | No motion with one leg. |
-| Lunge / **suitcase** |  | No motion with one dumbbell at the side. |
-| Overhead Lunge |  | No motion with the bar overhead. |
 | Pallof Press / **half-kneeling** |  | No motion on one knee. |
-| Pallof Rotation |  | No motion with the turn. |
 | Pin Squat |  | No motion from pins. |
-| Push Press |  | No push press with a barbell. A push jerk is another lift. |
 | Romanian Deadlift Pitshark |  | No motion on this machine. |
 | Scap Retraction |  | Not clear which exercise is meant. |
 | Seated Box Jump |  | No motion from a seat. |
-| Split Squat Hop |  | No motion found. |
-| Squat / **high-bar** |  | The place of the bar on the back is not named in the motion. |
-| Squat / **low-bar** |  | The place of the bar on the back is not named in the motion. |
-| Squat To Press Landmine |  | No motion found. |
-| SSB Squat |  | No motion with this bar. Never the barbell squat. |
 | SSB Front Squat |  | No motion with this bar. |
 | Step Up Press |  | No motion found. |
-| Toe Touch |  | No motion lying down with the legs up. |
 | Vertical Leg Press |  | Owner, 2026-12-24: not the same as Leg Press. |
 | Assisted Dip |  | No motion on this machine. |
 | Ab Roller |  | No motion with a wheel. |
 | Shoulder Stretch |  | One arm across the body in the library. No motion shows it. |
 | Kneeling Clean |  | No clean from the knees. |
 | Delt Fly wBand |  | Banded Delt Fly. No fly with a band: the band motions are a lateral raise and a face pull, the delt flies use dumbbells, cables or a machine. |
-| Kettlebell Box Squat |  | No box squat with a kettlebell: the box squats are without weight or with a barbell, the kettlebell squat has no box. |

@@ -190,7 +190,9 @@
 ["Wall Sit", "", "wall-sit"],
 ["Zercher Squat", "", "zercher-squat"],
 ["Arnold Press", "standing", "standing-arnold-press"],
-["Cable Row", "high", "cable-row"],
+["Cable Row", "high", "m3d-cable-high-row-tl1"],
+["Cable Row", "standing", "standing-cable-row"],
+["Lat Pulldown Machine", "underhand", "m3d-machine-underhand-pulldown-tl1"],
 ["Cable Row", "single-arm", "single-arm-cable-row"],
 ["Captain's Chair Leg Raise", "bent-knees", "captain-s-chair-leg-raise"],
 ["Deadlift", "deficit", "m3d-deficit-deadlift"],
@@ -199,9 +201,9 @@
 ["Lat Pulldown", "underhand", "underhand-lat-pulldown"],
 ["Leg Extensions", "single-leg", "leg-extension-single"],
 ["Leg Press", "single-leg", "single-leg-press"],
-["Lunge", "suitcase", ""],
+["Lunge", "suitcase", "m3d-dumbbell-suitcase-lunge-tl1"],
 ["Reverse Fly", "machine", "m3d-reverse-pec-deck"],
-["Squat", "high-bar", ""],
+["Squat", "high-bar", "m3d-barbell-high-bar-squat-tl1"],
 ["Squat", "low-bar", "low-bar-squat"],
 ["Squat", "paused", "pause-squat"],
 ["Cossack Squat", "", "m3d-cossack-squat"],
@@ -387,5 +389,6 @@
 ["Seated Palm-Up Barbell Wrist Curl", "", "m3d-barbell-wrist-curl"],
 ["Seated Dumbbell Palms-Up Wrist Curl", "", "m3d-dumbbell-wrist-curl"],
 ["Seated Dumbbell Palms-Down Wrist Curl", "", "m3d-dumbbell-wrist-extension"],
-["Double Kettlebell Push Press", "", "m3d-kettlebell-push-press"]
+["Double Kettlebell Push Press", "", "m3d-kettlebell-push-press"],
+["Kettlebell Box Squat", "", "m3d-kettlebell-goblet-box-squat-tl1"]
 ]}
