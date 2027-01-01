@@ -385,7 +385,6 @@
 ["Seated Triceps Press", "", "m3d-dumbbell-seated-overhead-tricep-extension"],
 ["Kettlebell Turkish Get-Up (Lunge style)", "", "m3d-kettlebell-turkish-get-up"],
 ["Cable Shoulder Press", "", "m3d-cable-overhead-press"],
-["Leverage Shoulder Press", "", "m3d-machine-plate-loaded-front-military-press"],
 ["Seated Palm-Up Barbell Wrist Curl", "", "m3d-barbell-wrist-curl"],
 ["Seated Dumbbell Palms-Up Wrist Curl", "", "m3d-dumbbell-wrist-curl"],
 ["Seated Dumbbell Palms-Down Wrist Curl", "", "m3d-dumbbell-wrist-extension"],
@@ -827,5 +826,6 @@
 ["Dumbbell Cleans", "", "m3d-dumbbell-clean-tl1"],
 ["Bench Block", "", "m3d-bench-block-press-tl1"],
 ["Single Leg Elevated Squat", "", "step-downs"],
-["T Bar Shoulder Press", "", "m3d-landmine-half-kneeling-press-tl1"]
+["T Bar Shoulder Press", "", "m3d-landmine-half-kneeling-press-tl1"],
+["Leverage Shoulder Press", "", "m3d-machine-plate-loaded-front-military-press"]
 ]}

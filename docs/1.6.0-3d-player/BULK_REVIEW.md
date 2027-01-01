@@ -58,7 +58,7 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Hanging Knee Raise | `hanging-knee-raises` | Legs lift only a little; Body swings | `79ecb82d65f0` | approved |
 | Hip Thrust (also Barbell Hip Thrust) | `barbell-hip-thrust` | Hips stop too low; Lower back arches; Rushing the reps | `1b5e0879c0c8` | approved |
 | Incline Bench Press | `barbell-incline-bench-press` | Elbows flare out; Only half of the way down | `d1b526f64e8c` | approved |
-| Incline Dumbbell Press | `dumbbell-incline-bench-press` | Elbows flare out; Only half of the way down | `2bf53051c94a` | open |
+| Incline Dumbbell Press | `dumbbell-incline-bench-press` | Elbows flare out; Only half of the way down | `2bf53051c94a` | approved |
 | Incline Machine Press (also Leverage Incline Chest Press) | `incline-machine-chest-press` | Only half of the way; Back leaves the pad; Head drops forward | `c327a534aa21` | approved |
 | Incline Push Up | `incline-push-up` | Hips sag; Hips are too high; Only half of the way down | `855686ccfa10` | approved |
 | Jack Knife | `v-up` | Lower back arches; Chin is pulled to the chest; Rushing the reps | `808c2cd9df06` | approved |
@@ -230,9 +230,9 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Arnold Press (also Arnold Dumbbell Press) | `arnold-press` | Lower back arches; Arms stop short; Weight drifts forward | `253ebb05dbe1` | approved |
 | Arnold Press / **seated** | `arnold-press` | Lower back arches; Arms stop short; Weight drifts forward | `e5d2c31acb31` | approved |
 | Decline Smith Press | `smith-machine-decline-bench-press` | Elbows flare out; Only half of the way down | `2eb098a7cf19` | approved |
-| Mountain Climbers | `mountain-climber` | Hips are too high; Head drops forward; Rushing the reps | `37771cfc9285` | open |
+| Mountain Climbers | `mountain-climber` | Hips are too high; Head drops forward; Rushing the reps | `37771cfc9285` | approved |
 | Superman | `supermans` | Going up too far; Head is thrown back; Rushing the reps | `18b559b16b44` | approved |
-| Decline Dumbbell Bench Press | `dumbbell-decline-bench-press` | Elbows flare out; Only half of the way down | `ebc98b37483a` | open |
+| Decline Dumbbell Bench Press | `dumbbell-decline-bench-press` | Elbows flare out; Only half of the way down | `ebc98b37483a` | approved |
 | Dumbbell Flyes | `dumbbell-chest-fly` | Elbows bend into a press; Arms go too low; Hips come off the bench | `cf45bed3b5b2` | approved |
 | Incline Dumbbell Flyes | `dumbbell-incline-chest-fly` | Elbows bend into a press; Arms go too low | `5b278a97cc04` | approved |
 | Decline Dumbbell Flyes | `dumbbell-decline-chest-fly` | Elbows bend into a press; Arms go too low | `a44e2d96bd64` | approved |
@@ -240,11 +240,11 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Incline Hammer Curls | `dumbbell-incline-hammer-curl` | Only half of the way; Elbows drift forward; Wrists bend back | `f9e389016766` | approved |
 | Concentration Curls | `dumbbell-concentration-curl` | Only half of the way; Wrists bend back; Rushing the reps | `e57fe80da287` | approved |
 | One Arm Dumbbell Preacher Curl | `dumbbell-preacher-curl` | Only half of the way; Wrists bend back; Rushing the reps | `3d4fd27310c6` | approved |
-| Front Plate Raise | `plate-front-raise` | Body swings to help; Arms go too high; Shoulders creep up to the ears | `a1c45a80a934` | open |
+| Front Plate Raise | `plate-front-raise` | Body swings to help; Arms go too high; Shoulders creep up to the ears | `a1c45a80a934` | approved |
 | Side Laterals to Front Raise | `lateral-raise-to-front-raise` | Body swings to help; Arms go too high; Elbows bend too much | `6343f27535f1` | approved |
 | Seated Side Lateral Raise | `dumbbell-seated-lateral-raises` | Body swings to help; Arms go too high; Elbows bend too much | `965afaed0400` | approved |
 | Lying Dumbbell Tricep Extension | `dumbbell-skullcrusher` | Elbows spread apart; Only half of the way; Hips come off the bench | `d686a4fd08e7` | approved |
-| Dumbbell One-Arm Shoulder Press | `single-arm-dumbbell-overhead-press` | Lower back arches; Arms stop short; Rushing the reps | `abaeb7350089` | open |
+| Dumbbell One-Arm Shoulder Press | `single-arm-dumbbell-overhead-press` | Lower back arches; Arms stop short; Rushing the reps | `abaeb7350089` | approved |
 | Standing Palm-In One-Arm Dumbbell Press | `dumbbell-single-arm-neutral-overhead-press` | Lower back arches; Arms stop short; Rushing the reps | `bf4bee7673d8` | approved |
 | Standing Palms-In Dumbbell Press | `standing-neutral-grip-dumbbell-overhead-press` | Lower back arches; Arms stop short; Weight drifts forward | `16454f0eb094` | approved |
 | Stiff-Legged Dumbbell Deadlift | `dumbbell-stiff-leg-deadlift` | Back rounds; Squatting instead of hinging; Leaning back at the top | `663ebac483c6` | approved |
@@ -255,9 +255,9 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Reverse Cable Curl | `cable-bar-reverse-grip-curl` | Body swings to help; Elbows drift forward; Wrists bend back | `65484bbecbfe` | approved |
 | Cable Rope Overhead Triceps Extension | `cable-rope-overhead-tricep-extension` | Elbows flare out; Lower back arches; Arms do not straighten | `4bbeb8c05004` | approved |
 | Triceps Overhead Extension with Rope | `cable-rope-overhead-tricep-extension` | Elbows flare out; Lower back arches; Arms do not straighten | `20a201fa82c1` | approved |
-| Machine Triceps Extension | `machine-tricep-extension` | Arms do not straighten; Shoulders creep up to the ears; Rushing the reps | `3f40d4f753d0` | open |
-| Dip Machine | `machine-dips` | Only half of the way down; Shoulders creep up to the ears; Elbows flare out | `3c7abddb6694` | open |
-| Leverage High Row | `hammer-strength-high-row` | Elbows stop too early; Upper back slouches; Shoulders creep up to the ears | `eea22600428a` | open |
+| Machine Triceps Extension | `machine-tricep-extension` | Arms do not straighten; Shoulders creep up to the ears; Rushing the reps | `3f40d4f753d0` | approved |
+| Dip Machine | `machine-dips` | Only half of the way down; Shoulders creep up to the ears; Elbows flare out | `3c7abddb6694` | approved |
+| Leverage High Row | `hammer-strength-high-row` | Elbows stop too early; Upper back slouches; Shoulders creep up to the ears | `eea22600428a` | approved |
 | Pull Through | `cable-pull-through` | Back rounds; Squatting instead of hinging; Leaning back at the top | `12878bf544ed` | approved |
 | External Rotation with Cable | `cable-external-rotation` | Elbow leaves the side; Only half of the way; Rushing the reps | `132d8feb3053` | approved |
 | External Rotation with Band | `band-external-rotation` | Elbow leaves the side; Only half of the way; Rushing the reps | `56db727b10e2` | approved |
@@ -271,14 +271,14 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Clean and Jerk | `barbell-clean-and-jerk` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `90ddba84ce70` | open |
 | Power Snatch | `barbell-power-snatch` | Back rounds in the pull; Knees cave in; Rushing the reps | `0e1af9fb322d` | approved |
 | Step-up with Knee Raise | `step-up-with-knee-drive` | Knees cave in; Leaning over to push off; Upper back slouches | `ab6f6376176d` | approved |
-| Standing Dumbbell Upright Row | `dumbbell-upright-row` | Elbows go too high; Body swings to help; Shoulders creep up to the ears | `930f5faba6bf` | open |
+| Standing Dumbbell Upright Row | `dumbbell-upright-row` | Elbows go too high; Body swings to help; Shoulders creep up to the ears | `930f5faba6bf` | approved |
 | Smith Single-Leg Split Squat | `smith-machine-bulgarian-split-squat` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `6cb1b1f7dfd2` | approved |
 | Lying T-Bar Row | `chest-supported-t-bar-row` | Elbows stop too early; Head is thrown back; Shoulders creep up to the ears | `8b5b4dc1cd12` | approved |
 | Knee Tuck Jump | `tuck-jump` | Knees cave in; Landing on stiff legs; Chest falls forward | `bb1149123eef` | approved |
 | Standing Long Jump | `broad-jump` | Knees cave in; Landing on stiff legs; Chest falls forward | `99dbe151e9ab` | approved |
 | Air Bike | `bicycle-crunches` | Lower back lifts off the floor; Chin is pulled to the chest; Rushing the reps | `fa1b6549950d` | approved |
-| Power Jerk | `push-jerk` | Lower back arches; Knees cave in; Arms do not lock out | `e4f1b6fe4991` | open |
-| One Arm Dumbbell Bench Press | `dumbbell-single-arm-chest-press` | Elbows flare out; Only half of the way down; Hips come off the bench | `8ad79001836c` | open |
+| Power Jerk | `push-jerk` | Lower back arches; Knees cave in; Arms do not lock out | `e4f1b6fe4991` | approved |
+| One Arm Dumbbell Bench Press | `dumbbell-single-arm-chest-press` | Elbows flare out; Only half of the way down; Hips come off the bench | `8ad79001836c` | approved |
 | Two-Arm Kettlebell Row | `kettlebell-row` | Back rounds; Body jerks up; Elbows stop too early | `e1dfd9f2d7a4` | approved |
 | Inverted Row with Straps | `suspension-inverted-row` | Hips sag; Elbows stop too early; Shoulders creep up to the ears | `8439fdf475a9` | approved |
 | Suspended Reverse Crunch | `suspension-knee-tuck` | Hips sag; Only half of the way; Head drops forward | `44dd3f673440` | approved |
@@ -287,21 +287,19 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Seated Triceps Press | `dumbbell-seated-overhead-tricep-extension` | Elbows flare out; Lower back arches; Arms do not straighten | `65b6a49edb76` | approved |
 | Kettlebell Turkish Get-Up (Lunge style) | `kettlebell-turkish-get-up` | Eyes leave the weight; Rushing the reps | `f1c7733654d2` | approved |
 | Cable Shoulder Press | `cable-overhead-press` | Lower back arches; Arms stop short; Weight drifts forward | `26b6919097ea` | approved |
-| Leverage Shoulder Press | `machine-plate-loaded-front-military-press` | Lower back arches; Arms stop short; Rushing the reps | `df2227c45244` | open |
 | Seated Palm-Up Barbell Wrist Curl | `barbell-wrist-curl` | Only half of the way; Forearms lift off the legs; Rushing the reps | `f0986475ed5f` | approved |
 | Seated Dumbbell Palms-Up Wrist Curl | `dumbbell-wrist-curl` | Only half of the way; Forearms lift off the legs; Rushing the reps | `c94d1e423e22` | approved |
 | Seated Dumbbell Palms-Down Wrist Curl | `dumbbell-wrist-extension` | Only half of the way; Forearms lift off the legs; Rushing the reps | `e8c4aa9686bf` | approved |
 | Double Kettlebell Push Press | `kettlebell-push-press` | Lower back arches; Arms stop short; Weight drifts forward | `53028d9384b0` | approved |
 | Bench Press / **paused** | `barbell-bench-press` |  | `62a2eecc30d8` | approved |
 | Bench Press / **tempo** | `barbell-bench-press` |  | `ff22b35117ec` | approved |
-| Dumbbell Bench Press / **paused** | `dumbbell-bench-press` |  | `5d6b390ebeed` | open |
+| Dumbbell Bench Press / **paused** | `dumbbell-bench-press` |  | `5d6b390ebeed` | approved |
 | Deadlift / **paused** | `barbell-deadlift-tl1` |  | `734dd5d134bb` | approved |
 | Deadlift / **tempo** | `barbell-deadlift-tl1` |  | `940ff437c686` | approved |
 | Squat / **tempo** | `barbell-squat` |  | `e4f25ece6411` | approved |
 | Abductor Machine / **c-isometric-hold** | `machine-hip-abduction` |  | `6190170eabb4` | approved |
 | Adductor Machine / **c-isometric-hold** | `machine-hip-adduction` |  | `c14c28d7eda5` | approved |
-| Cable Step Down | `cable-glute-step-down-tl1` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `b8508c977fce` | open |
-| Curtsy Lunge | `dumbbell-curtsy-lunge-tl1` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `2d11c4201a54` | open |
+| Curtsy Lunge | `dumbbell-curtsy-lunge-tl1` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `2d11c4201a54` | approved |
 | Captain's Chair Leg Raise | `captains-chair-leg-raise-tl1` | Shoulders creep up to the ears; Legs lift only a little; Back leaves the pad | `58c7dfe0bf28` | approved |
 | Dumbbell Romanian Deadlift | `dumbbell-romanian-deadlift-tl1` | Back rounds; Squatting instead of hinging; Leaning back at the top | `b11fc3df07c0` | approved |
 | Push Press | `push-press-tl1` | Lower back arches; Arms stop short; Weight drifts forward | `cc2df01ab639` | approved |
@@ -322,16 +320,16 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Dumbbell Clean and Press | `dumbbell-clean-and-press-tl1` | Back rounds in the pull; Knees cave in; Rushing the reps | `de8d86a4354b` | approved |
 | Tricep Dip | `parallel-bar-triceps-dip-tl1` | Only half of the way down; Shoulders creep up to the ears; Elbows flare out | `77c5b523d14f` | approved |
 | Lateral Walks | `banded-lateral-walk-tl1` | Only half of the way; Rushing the reps | `71acdafc2847` | approved |
-| Crab Walks | `ankle-band-crab-walk-tl1` | Only half of the way; Rushing the reps | `53662d69347b` | open |
+| Crab Walks | `ankle-band-crab-walk-tl1` | Only half of the way; Rushing the reps | `53662d69347b` | approved |
 | Landmine Romanian Deadlift | `landmine-romanian-deadlift-tl1` | Back rounds; Squatting instead of hinging; Leaning back at the top | `bdb6c9ad2684` | approved |
 | Rotational Medicine Ball Throw | `rotational-medicine-ball-throw-tl1` | Upper back slouches; Rushing the reps | `0f164a901d01` | approved |
 | Captain's Chair Leg Raise / **straight-legs** | `captains-chair-leg-raise-tl1` | Shoulders creep up to the ears; Legs lift only a little; Back leaves the pad | `98cb7f589675` | approved |
 | Squat / **low-bar** | `barbell-low-bar-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `4f44d7a2a79c` | approved |
 | Squat / **high-bar** | `barbell-high-bar-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `28c817e29b69` | approved |
 | Leg Extension / **single-leg** | `machine-single-leg-extension-tl1` | Knees do not straighten; Back leaves the pad; Rushing the reps | `c891df448d2b` | approved |
-| SSB Squat | `safety-bar-squat-tl1` | Knees cave in; Heels come off the floor; Back rounds | `9bd429b36f95` | open |
+| SSB Squat | `safety-bar-squat-tl1` | Knees cave in; Heels come off the floor; Back rounds | `9bd429b36f95` | approved |
 | Ab Wheel | `ab-wheel-rollout-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `5fad3c936f46` | approved |
-| Landmine Rotational Press | `landmine-rotational-press-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `0e31dbb71539` | open |
+| Landmine Rotational Press | `landmine-rotational-press-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `0e31dbb71539` | approved |
 | Squat To Press Landmine | `landmine-squat-to-press-tl1` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `4dda2494db5a` | approved |
 | Lunge / **suitcase** | `dumbbell-suitcase-lunge-tl1` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `7318db4bdde1` | approved |
 | Kettlebell Box Squat | `kettlebell-goblet-box-squat-tl1` | Knees cave in; Heels come off the floor; Back rounds | `dcc9d39bd98a` | approved |
@@ -344,32 +342,31 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Lat Pulldown Machine / **underhand** | `machine-underhand-pulldown-tl1` | Leaning far back; Bar stops too high; Chest caves in | `9d224db43127` | approved |
 | Lat Pulldown / **underhand** | `narrow-pulldown` | Leaning far back; Bar stops too high; Shoulders creep up to the ears | `8d1b212a1c7b` | approved |
 | Elevated Lunge | `front-foot-elevated-split-squat` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `614c7ea47fce` | approved |
-| SSB Front Squat | `safety-bar-front-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `4319b0f54508` | open |
 | Low Row Machine | `machine-plate-loaded-low-row-tl1` | Body swings to help; Upper back slouches; Shoulders creep up to the ears | `903479bb8366` | open |
-| Vertical Leg Press | `machine-vertical-leg-press-tl1` | Knees cave in; Only half of the way down | `70e933db984f` | open |
-| Pit Shark Squat | `pit-shark-belt-squat-tl1` | Knees cave in; Heels come off the floor; Back rounds | `8a740869fa0e` | open |
-| Romanian Deadlift Pitshark | `pit-shark-romanian-deadlift-tl1` | Back rounds; Squatting instead of hinging; Leaning back at the top | `b8cc980000d8` | open |
-| Ab Crunch Machine | `machine-seated-ab-crunch-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `155ed03e5a9f` | open |
-| Ghd | `glute-ham-raise-tl1` | Only half of the way; Hips lift to help; Rushing the reps | `899857c5ae03` | open |
-| Sissy Squat | `machine-sissy-squat-tl1` | Knees cave in; Not deep enough; Rushing the reps | `07fe6e60a8b3` | open |
+| Vertical Leg Press | `machine-vertical-leg-press-tl1` | Knees cave in; Only half of the way down | `70e933db984f` | approved |
+| Pit Shark Squat | `pit-shark-belt-squat-tl1` | Knees cave in; Heels come off the floor; Back rounds | `8a740869fa0e` | approved |
+| Romanian Deadlift Pitshark | `pit-shark-romanian-deadlift-tl1` | Back rounds; Squatting instead of hinging; Leaning back at the top | `b8cc980000d8` | approved |
+| Ab Crunch Machine | `machine-seated-ab-crunch-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `155ed03e5a9f` | approved |
+| Ghd | `glute-ham-raise-tl1` | Only half of the way; Hips lift to help; Rushing the reps | `899857c5ae03` | approved |
+| Sissy Squat | `machine-sissy-squat-tl1` | Knees cave in; Not deep enough; Rushing the reps | `07fe6e60a8b3` | approved |
 | Cross Body Crunches | `cross-body-crunch-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `5ca55d291323` | approved |
 | Clean | `barbell-clean-tl1` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `ab89467b8b0e` | approved |
 | Pin Squat | `barbell-pin-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `efab516e6cac` | approved |
 | Halting Deadlift | `barbell-halting-deadlift-tl1` | Knees too far forward, bar goes around them; Back rounds; Hips start too low | `23736cb7c61c` | approved |
 | Seated Box Jump | `seated-box-jump-tl1` | Knees cave in; Landing on stiff legs; Chest falls forward | `5b2fce839497` | approved |
 | Step Up Press | `dumbbell-step-up-press-tl1` | Knees cave in; Leaning over to push off; Upper back slouches | `f9ea826ebe2a` | approved |
-| Dumbbell Pass Through | `dumbbell-plank-pass-through-tl1` | Hips sag; Hips are too high; Head drops forward | `efefd37654f5` | open |
+| Dumbbell Pass Through | `dumbbell-plank-pass-through-tl1` | Hips sag; Hips are too high; Head drops forward | `efefd37654f5` | approved |
 | Shoulder Stretch | `cross-body-shoulder-stretch-tl1` | Shoulders creep up to the ears; Upper back slouches | `abf4b5ea5979` | approved |
 | Delt Fly wBand | `band-rear-delt-fly-tl1` | Elbows bend into a row; Chest swings up; Shoulders creep up to the ears | `860b93df7c52` | approved |
-| Kneeling Clean | `dumbbell-kneeling-clean-tl1` | Body swings to help; Upper back slouches; Rushing the reps | `9eeb10387630` | open |
-| Kneeling Clean To Press | `dumbbell-kneeling-clean-to-press-tl1` | Lower back arches; Arms stop short; Weight drifts forward | `644b1ae58e4d` | open |
-| Static Lunge | `bodyweight-static-lunge-tl1` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `8859824f3a7f` | open |
-| Stationary Lunge | `bodyweight-static-lunge-tl1` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `542c424de345` | open |
+| Kneeling Clean | `dumbbell-kneeling-clean-tl1` | Body swings to help; Upper back slouches; Rushing the reps | `9eeb10387630` | approved |
+| Kneeling Clean To Press | `dumbbell-kneeling-clean-to-press-tl1` | Lower back arches; Arms stop short; Weight drifts forward | `644b1ae58e4d` | approved |
+| Static Lunge | `bodyweight-static-lunge-tl1` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `8859824f3a7f` | approved |
+| Stationary Lunge | `bodyweight-static-lunge-tl1` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `542c424de345` | approved |
 | Floor Slam | `medicine-ball-slam-tl1` | Upper back slouches; Rushing the reps | `c4c5b6bf56d0` | approved |
 | Squat To Press | `dumbbell-thruster` | Knees cave in; Back rounds; Squat is too shallow | `dcc451b30cf6` | approved |
-| Deltoid Raise | `dumbbell-lateral-raise` | Body swings to help; Arms go too high; Elbows bend too much | `b0873498f93f` | open |
-| Lateral Hop | `skater-bound` | Knees cave in; Landing on stiff legs; Chest falls forward | `c0f1217f5d39` | open |
-| Long Jump | `broad-jump` | Knees cave in; Landing on stiff legs; Chest falls forward | `dba95310fd6e` | open |
+| Deltoid Raise | `dumbbell-lateral-raise` | Body swings to help; Arms go too high; Elbows bend too much | `b0873498f93f` | approved |
+| Lateral Hop | `skater-bound` | Knees cave in; Landing on stiff legs; Chest falls forward | `c0f1217f5d39` | approved |
+| Long Jump | `broad-jump` | Knees cave in; Landing on stiff legs; Chest falls forward | `dba95310fd6e` | approved |
 | Machine Seated Crunch | `machine-seated-ab-crunch-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `8410cb83ee02` | open |
 | Bench Press / **band-resisted** | `barbell-banded-bench-press-tl1` | Elbows flare out; Only half of the way down; Hips come off the bench | `83f8555bb192` | approved |
 | Banded Lateral Walk | `banded-lateral-walk-tl1` | Only half of the way; Rushing the reps | `c5fa49462df9` | approved |
@@ -816,6 +813,9 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Bench Block | `bench-block-press-tl1` | Elbows flare out; Only half of the way down | `f66496d6c0cf` | approved |
 | Single Leg Elevated Squat | `single-leg-step-down` | Knee caves in; Back rounds; Not deep enough | `4b822b02703f` | approved |
 | T Bar Shoulder Press | `landmine-half-kneeling-press-tl1` | Lower back arches; Arm stops short; Rushing the reps | `77ea637a59d8` | approved |
+| Cable Step Down | `cable-glute-step-down-tl1` | Knees cave in; Torso tips over the front leg; Knee bends too much | `3be28a854c96` | open |
+| Leverage Shoulder Press | `machine-plate-loaded-front-military-press` | Lower back arches; Arms stop short; Rushing the reps | `95d4b8775cfc` | open |
+| SSB Front Squat | `safety-bar-front-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `d70cbed0f031` | open |
 
 ## Questionable: a coach has to decide (2)
 

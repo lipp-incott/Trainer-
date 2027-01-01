@@ -47,7 +47,11 @@ def add(O):
     def triceps(e):e['spec']['base'].update(lean=18,bend=16,sh=(0,0,.055))
     @fix('machine-plate-loaded-front-military-press') # "elbows should be more in front of the shoulders and not behind"
     def military(e):
-        for k,el in zip(e['spec']['keys'],((.35,-1,.9),(.6,-.7,.6))):k['el']=el
+        # 2027-01-01: "Wide grip, too much elbows moving forward": hands at the outer end of the handles, elbows out to the sides under the hands
+        s=e['spec'];m=s['modes'];hold=m['hold']
+        def wide(k,sw,p):at,*r=hold(k,sw,p);return (at+V(-.08 if k=='L' else .08,0,0),*r)
+        m['hold']=wide
+        for k,el in zip(s['keys'],((1,-1,.18),(1,-.6,.12))):k['el']=el
     @fix('hammer-strength-high-row') # "Should be underhand"
     def underhand(e):
         s=e['spec'];m=s['modes'];hold,gear=m['hold'],e['gear']
@@ -70,11 +74,11 @@ def add(O):
     c=dict(drop=.205,lean=15,hip=(.02,0,-.19),fzL=-.44,fwL=-.150,fpL=52,foL=-4,knL=(.30,-.3,1),knR=(.05,0,1),bend=2)
     new('dumbbell-curtsy-lunge-tl1','Dumbbell Curtsy Lunge','b_lunge','g q.85 ab.7 ad.5 fa.3',[dict(drop=.006,lean=2,hip=(0,0,0)),c],3.8,(.05,.46,.54,.95),{**ON,**HANG},**{**STEP,**DB},camera=(.55,.22,1))
     # ---- Cable Step Down, reference of the owner: https://www.youtube.com/watch?v=xXq-B2esF9Y
-    H=.34
+    H=.18 # 2027-01-01: "Too much knee flexion": a lower box, the hips go back and the knee bends about half as far; the old depth is an incorrect form
     def low_cable(g):
         """Box, low cable in front, and the upright of the column to hold on to."""
         g.box([.075,H*g.S/2,.02],[.34,H*g.S,.42],WOODC,.015);p=g.tower(.465*g.S,.24,x=0,turn=180);g.cable(p,g.d_handle('L',p))
-    CSD=dict(fwR=.030,foR=4,fyR=H,knR=(.08,0,1),fwL=.055,foL=2,knL=(.05,-.1,1),thL=(-1,.0,.25),elL=(.35,-.2,-1),hwR=(.02,1.43,.622),flR=1,thR=(0,1,0),elR=(.5,-1,-.2))
+    CSD=dict(fwR=.030,foR=4,fyR=H,knR=(.08,0,1),fwL=.055,foL=2,knL=(.05,-.1,1),thL=(-1,.0,.25),elL=(.35,-.2,-1),hwR=(.02,1.32,.622),flR=1,thR=(0,1,0),elR=(.5,-1,-.2))
     new('cable-glute-step-down-tl1','Cable Glute Step-Down','b_lunge','g q.7 h.5 ad.3 ab.3',
-        [dict(drop=.006-H/1.82,lean=14,hip=(.02,0,.01),fyL=H+.02,fzL=-.06,fpL=10,hL=(.10,-.52,.26)),dict(drop=.158-H/1.82,lean=34,hip=(.02,0,-.135),fyL=.008,fzL=-.62,fpL=38,hL=(.08,-.55,.26))],
+        [dict(drop=.006-H/1.82,lean=14,hip=(.02,0,.01),fyL=H+.02,fzL=-.06,fpL=10,hL=(.10,-.52,.26)),dict(drop=.058-H/1.82,lean=40,hip=(.02,0,-.135),fyL=.008,fzL=-.46,fpL=34,hL=(.08,-.55,.26))],
         4.4,LOWER,CSD,root='high',box=False,armL='ik',armR='mix',rig='grip',gear=low_cable,camera=(-1,.22,.35))

@@ -21,9 +21,9 @@ def add(O):
         e=copy.copy(O.find(src));e['spec']=copy.deepcopy(e['spec']);e.update(id=motion,name=name,**k)
         if muscle:e['muscles']=muscles(muscle)
         change(e['spec'],e);lib.ALL.append(e);O.NEW[motion]=e
-    # SSB Front Squat: the same bar turned round, pads on the front of the shoulders, hands on the handles in front of the chest
+    # SSB Front Squat: the bar rests on the back as in the SSB Squat; the handles are held higher, so the plates are in front of the body (owner, 2027-01-01)
     def front(s,e):
-        b=s['base'];[b.pop(x,None) for x in('bar','gw')];b.update(h=(-.055,-.115,.175),th=(0,1,.10),el=(.35,-1,.10),fo=26);s['modes'].pop('barf',None);s['modes'].update(arm='ik',af='c');e.update(prop=None,rig='grip',gear=ssb(True))
+        b=s['base'];[b.pop(x,None) for x in('bar','gw')];b.update(h=(-.055,.050,.315),th=(0,.8,-.6),el=(.30,-1,.15),fo=26);s['modes'].pop('barf',None);s['modes'].update(arm='ik',af='c');e.update(prop=None,rig='grip',gear=ssb(True))
     derive('front-squat','safety-bar-front-squat-tl1','Safety Bar Front Squat',front)
     # Low Row Machine: seated without a chest pad, levers from the floor in front of the feet, plates on them
     def lowrow(g):

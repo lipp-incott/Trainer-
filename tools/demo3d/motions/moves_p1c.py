@@ -9,15 +9,15 @@ from sets.b_lunge import HANG
 from sets.i_raise import PRONEI,PIK,LMS
 from sets.k_rows import KN,KNEEL,crow,srow,ptower,row_bench,vhandle,RM
 from sets.n_power import seq,jump
-def ssb(front=False):
-    """Safety squat bar, fixed to the shoulders: padded yoke, two handles towards the front, bent ends with plates."""
+def ssb(up=False):
+    """Safety squat bar on the back: padded yoke, two handles towards the front, bent ends with plates. up: the handles are held higher, which turns the bar and brings the plates in front of the body."""
     def g_(g):
         C=lambda i,v:(g.at('shoulderL',i)+g.at('shoulderR',i))/2+g.M[i][1][:,:3]@(V(*v)*g.S);R=lambda a,b,r,c:g.rod(lambda i:C(i,a),lambda i:C(i,b),r,c)
-        y,z=(.052,-.100) if not front else (.030,.105)
+        y,z=.052,-.100;dy,dz=(-.045,.05) if not up else (.030,.245)
         R((-.20,y,z),(.20,y,z),.017,STEEL);R((-.15,y,z),(.15,y,z),.036,PAD)
         for s in(-1,1):
-            k=(s*.20,y,z);e=(s*.36,y-.045,z+.05);R(k,e,.017,STEEL);R(e,(s*.66,y-.045,z+.05),.017,STEEL);R((s*.66,y-.045,z+.05),(s*.95,y-.045,z+.05),.025,STEEL)
-            for x in(.71,.755):g.move(0,.45,.45,RUBBER,lambda i,x=x:C(i,(s*x,y-.045,z+.05)),lambda i,x=x:C(i,(s*(x+.04),y-.045,z+.05)))
+            k=(s*.20,y,z);e=(s*.36,y+dy,z+dz);R(k,e,.017,STEEL);R(e,(s*.66,y+dy,z+dz),.017,STEEL);R((s*.66,y+dy,z+dz),(s*.95,y+dy,z+dz),.025,STEEL)
+            for x in(.71,.755):g.move(0,.45,.45,RUBBER,lambda i,x=x:C(i,(s*x,y+dy,z+dz)),lambda i,x=x:C(i,(s*(x+.04),y+dy,z+dz)))
             K='L' if s<0 else 'R';h=lambda i,K=K:g.grip(K,i);a=lambda i,K=K:g.across(K,i);R((s*.135,y,z),(s*.135,y+.005,z+.10),.028,PAD)
             g.rod(lambda i,s=s:C(i,(s*.135,y+.005,z+.09)),lambda i,K=K:h(i)-a(i)*.07*np.sign(a(i)@(g.M[i][1][:,:3]@Z)),.014);g.rod(lambda i,K=K:h(i)-a(i)*.075,lambda i,K=K:h(i)+a(i)*.075,.0165,RUBBER)
     return g_

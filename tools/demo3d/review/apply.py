@@ -4,7 +4,7 @@ Only what the owner watched and approved is taken over. Left out, each with its 
 Rejections, corrections and pictures to make again are printed; nothing is deleted.
 checked.json is the other way in: movements the owner approved in one go without watching them, on the strength of Claude's check, each with the state it was in. It gives the correct form only, never a mistake:
   python3 tools/demo3d/review/apply.py --checked"""
-import json,sys,datetime
+import json,sys,datetime,itertools
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import build as B
@@ -23,7 +23,11 @@ def apply(docs,approvals,aliases):
     for r in docs:
         r=B.carry(r);m=r.get('m')
         if m not in G:out.append('unknown movement: %s'%m);continue
-        if r.get('h')!=B.stamp(G[m]):out.append('%s: changed since the decision, review again'%m);continue
+        if r.get('h')!=B.stamp(G[m]):
+            # exercises matched to the movement after the page was made: the decision holds for the ones the page showed, when those give exactly the state it was about
+            late=next((q for n in range(1,len(G[m])) for q in itertools.combinations(G[m],n) if B.stamp([x for x in G[m] if x not in q])==r.get('h')),None)
+            if not late:out.append('%s: changed since the decision, review again'%m);continue
+            G[m]=[x for x in G[m] if x not in late];out+=['%s|%s: was not on the page, left out'%E.key(x) for x in late if E.key(x) not in old]
         for t,q in (r.get('th') or {}).items():
             if q=='fix':out.append('%s: make the picture %s again'%(m,t))
         day=datetime.datetime.fromtimestamp(r['at']/1000,datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC');seen=r.get('seen') or {};mi=r.get('mi') or {};note=(r.get('note') or '').strip()
