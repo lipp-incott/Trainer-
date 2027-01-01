@@ -739,6 +739,14 @@
    "movements": {
     "barbell-clean-and-jerk": "e14bb8b7585afd042802"
    }
+  },
+  {
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 22:18 UTC: \"Yes, turn it on\", answer to \"Approve the Low Row Machine, now leaned in from start to finish?\" (still pictures of start, middle and end from two sides)",
+   "without": [],
+   "movements": {
+    "machine-plate-loaded-low-row-tl1": "6e793b4581a823c10a8e"
+   }
   }
  ]
 }

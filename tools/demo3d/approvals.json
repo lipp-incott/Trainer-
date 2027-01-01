@@ -10078,6 +10078,18 @@
    "mistakes": [],
    "sha256": "ef90c3b3b25ddfe0afd1ed25055d4391c8db5e96330d2795e72dc45675d09c0e",
    "identity": "86e53aee9b2765a5ed9324f7152331ace6132f558a5c1ef1df8bdb2ebbee5d6c"
+  },
+  {
+   "name": "Low Row Machine",
+   "id": "name:low row machine",
+   "variation": "",
+   "motion": "machine-plate-loaded-low-row-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 22:18 UTC: \"Yes, turn it on\", answer to \"Approve the Low Row Machine, now leaned in from start to finish?\" (still pictures of start, middle and end from two sides)",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "e5f8d09187a5e1a903f477c5d4f557629ff3af9eb492a6fda770e7b8bdee5acb",
+   "identity": "805f0a0e266274997ca3eea73b3e6c283b03a8fa174fd922ac7b476e642851c8"
   }
  ]
 }

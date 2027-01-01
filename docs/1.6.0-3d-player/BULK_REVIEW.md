@@ -815,7 +815,7 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Leverage Shoulder Press | `machine-plate-loaded-front-military-press` | Lower back arches; Arms stop short; Rushing the reps | `95d4b8775cfc` | approved |
 | SSB Front Squat | `safety-bar-front-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `d70cbed0f031` | approved |
 | Clean and Jerk | `barbell-clean-and-jerk` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `ef90c3b3b25d` | approved |
-| Low Row Machine | `machine-plate-loaded-low-row-tl1` | Back rounds; Body jerks up; Elbows stop too early | `e5f8d09187a5` | open |
+| Low Row Machine | `machine-plate-loaded-low-row-tl1` | Back rounds; Body jerks up; Elbows stop too early | `e5f8d09187a5` | approved |
 
 ## Questionable: a coach has to decide (2)
 
