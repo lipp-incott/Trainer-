@@ -800,9 +800,7 @@
 ["Wagon Trap Bar", "", "m3d-wagon-trap-bar-deadlift-tl1"],
 ["Alternating Cable Row", "", "m3d-cable-alternating-row-tl1"],
 ["Knee Pump ( Stretch )", "", "m3d-half-kneeling-knee-pump-tl1"],
-["Single Leg Elevated Squat", "", "m3d-bulgarian-split-squat"],
 ["Elevated Kettlebell Squat", "", "m3d-kettlebell-elevated-squat-tl1"],
-["Bench Block", "", "m3d-barbell-board-press-tl1"],
 ["Jumping Lunge", "", "m3d-scissors-jump-tl1"],
 ["Single Leg Lying Curl", "", "m3d-machine-single-leg-lying-curl-tl1"],
 ["Half Kneeling Landmine Shoulder Press", "", "m3d-landmine-half-kneeling-press-tl1"],
@@ -816,7 +814,6 @@
 ["Floor Seated Dumbbell Shoulder Press", "", "m3d-dumbbell-floor-seated-press-tl1"],
 ["Inclined Lateral Raise", "", "m3d-single-arm-incline-lateral-raise"],
 ["Tricep Curl", "", "m3d-dumbbell-seated-overhead-tricep-extension"],
-["T Bar Shoulder Press", "", "m3d-landmine-press"],
 ["Seated Dumbbell Jump", "", "m3d-dumbbell-seated-jump-tl1"],
 ["Lateral Step Up", "", "m3d-lateral-step-up-tl1"],
 ["Bent Over Cable Row", "", "m3d-cable-bent-over-row-tl1"],
@@ -827,5 +824,8 @@
 ["Split Squat Box Jump", "", "m3d-split-stance-box-jump-tl1"],
 ["Seated Ohp", "", "m3d-seated-barbell-military-press"],
 ["Bosu Crunch", "", "bosu-ball-crunch"],
-["Dumbbell Cleans", "", "m3d-dumbbell-clean-tl1"]
+["Dumbbell Cleans", "", "m3d-dumbbell-clean-tl1"],
+["Bench Block", "", "m3d-bench-block-press-tl1"],
+["Single Leg Elevated Squat", "", "step-downs"],
+["T Bar Shoulder Press", "", "m3d-landmine-half-kneeling-press-tl1"]
 ]}

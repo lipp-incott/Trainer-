@@ -73,6 +73,13 @@ def add(O):
                 c=lambda i:(g.grip('L',i)+g.grip('R',i))/2-V(0,.53-.33,0);g.move(0,.66,.66,RUBBER,lambda i,s_=s_:c(i)+X*s_*.70,lambda i,s_=s_:c(i)+X*s_*.76);g.move(0,.20,.20,STEEL,lambda i,s_=s_:c(i)+X*s_*.69,lambda i,s_=s_:c(i)+X*s_*.77)
         e['gear']=g_
     derive('trap-bar-deadlift','wagon-trap-bar-deadlift-tl1','Wagon Trap Bar Deadlift',wagon)
+    # Bench Block: the block is clipped to the middle of the bar and travels with it; a little thicker than the board of the Board Press (owner, 2027-01-01)
+    def block(s,e):
+        y,z=s['keys'][1]['bar'];s['keys'][1]['bar']=(y,z+.0085)
+        def g_(g):
+            B=lambda i:g.bars[i]*V(0,1,1);g.move(1,.15,.10,BLUE,lambda i:B(i)-V(0,.016+.074,0),lambda i:B(i)+V(0,.030,0));g.bench(True)
+        e['gear']=g_
+    derive('barbell-board-press-tl1','bench-block-press-tl1','Barbell Bench Block Press',block)
     # Elevated Kettlebell Squat: each foot on a step, the kettlebell hangs between them and sinks below the feet
     E=.20
     def raised(s,e):

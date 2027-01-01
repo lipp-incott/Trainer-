@@ -448,7 +448,7 @@
         "id": "tl:half-squat-step-down",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "single-leg-step-down",
         "candidate": "single-leg-step-down"
       },
       {
@@ -456,7 +456,7 @@
         "id": "tl:wagon-trap-bar",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "wagon-trap-bar-deadlift-tl1",
         "candidate": "wagon-trap-bar-deadlift-tl1"
       },
       {
@@ -464,7 +464,7 @@
         "id": "tl:alternating-cable-row",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-alternating-row-tl1",
         "candidate": "cable-alternating-row-tl1"
       },
       {
@@ -472,7 +472,7 @@
         "id": "tl:knee-pump-stretch",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "half-kneeling-knee-pump-tl1",
         "candidate": "half-kneeling-knee-pump-tl1"
       },
       {
@@ -481,14 +481,14 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": "bulgarian-split-squat"
+        "candidate": "single-leg-step-down"
       },
       {
         "name": "Elevated Kettlebell Squat",
         "id": "tl:elevated-kettlebell-squat",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "kettlebell-elevated-squat-tl1",
         "candidate": "kettlebell-elevated-squat-tl1"
       },
       {
@@ -497,14 +497,14 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": "barbell-board-press-tl1"
+        "candidate": "bench-block-press-tl1"
       },
       {
         "name": "Jumping Lunge",
         "id": "tl:jumping-lunge",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "scissors-jump-tl1",
         "candidate": "scissors-jump-tl1"
       },
       {
@@ -512,7 +512,7 @@
         "id": "tl:single-leg-lying-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "machine-single-leg-lying-curl-tl1",
         "candidate": "machine-single-leg-lying-curl-tl1"
       },
       {
@@ -520,7 +520,7 @@
         "id": "tl:half-kneeling-landmine-shoulder-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "landmine-half-kneeling-press-tl1",
         "candidate": "landmine-half-kneeling-press-tl1"
       },
       {
@@ -528,7 +528,7 @@
         "id": "tl:rotating-plank",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "rotating-plank-tl1",
         "candidate": "rotating-plank-tl1"
       },
       {
@@ -536,7 +536,7 @@
         "id": "tl:reverse-deficit-lunge",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "bodyweight-deficit-reverse-lunge",
         "candidate": "bodyweight-deficit-reverse-lunge"
       },
       {
@@ -544,7 +544,7 @@
         "id": "tl:clapping-push-ups",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "plyometric-push-up-test",
         "candidate": "plyometric-push-up-test"
       },
       {
@@ -552,7 +552,7 @@
         "id": "tl:machine-crunch",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "machine-seated-ab-crunch-tl1",
         "candidate": "machine-seated-ab-crunch-tl1"
       },
       {
@@ -560,7 +560,7 @@
         "id": "tl:bosu-ball-lunge",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "bosu-ball-lunge-tl1",
         "candidate": "bosu-ball-lunge-tl1"
       },
       {
@@ -568,7 +568,7 @@
         "id": "tl:kettlebell-jump",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "kettlebell-jump-squat-tl1",
         "candidate": "kettlebell-jump-squat-tl1"
       },
       {
@@ -576,7 +576,7 @@
         "id": "tl:side-crunches",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "feet-elevated-oblique-crunch-tl1",
         "candidate": "feet-elevated-oblique-crunch-tl1"
       },
       {
@@ -584,7 +584,7 @@
         "id": "tl:floor-seated-dumbbell-shoulder-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-floor-seated-press-tl1",
         "candidate": "dumbbell-floor-seated-press-tl1"
       },
       {
@@ -592,7 +592,7 @@
         "id": "tl:inclined-lateral-raise",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "single-arm-incline-lateral-raise",
         "candidate": "single-arm-incline-lateral-raise"
       },
       {
@@ -600,7 +600,7 @@
         "id": "tl:tricep-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-seated-overhead-tricep-extension",
         "candidate": "dumbbell-seated-overhead-tricep-extension"
       },
       {
@@ -609,14 +609,14 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": "landmine-press"
+        "candidate": "landmine-half-kneeling-press-tl1"
       },
       {
         "name": "Seated Dumbbell Jump",
         "id": "tl:seated-dumbbell-jump",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-seated-jump-tl1",
         "candidate": "dumbbell-seated-jump-tl1"
       },
       {
@@ -624,7 +624,7 @@
         "id": "tl:lateral-step-up",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "lateral-step-up-tl1",
         "candidate": "lateral-step-up-tl1"
       },
       {
@@ -632,7 +632,7 @@
         "id": "tl:bent-over-cable-row",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-bent-over-row-tl1",
         "candidate": "cable-bent-over-row-tl1"
       },
       {
@@ -640,7 +640,7 @@
         "id": "tl:rear-foot-elevated-split-squat-jump",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "rear-foot-elevated-split-squat-jump-tl1",
         "candidate": "rear-foot-elevated-split-squat-jump-tl1"
       },
       {
@@ -648,7 +648,7 @@
         "id": "tl:single-leg-hops",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "single-leg-hop",
         "candidate": "single-leg-hop"
       },
       {
@@ -656,7 +656,7 @@
         "id": "tl:medicine-ball-toss-up",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "medicine-ball-toss-up-tl1",
         "candidate": "medicine-ball-toss-up-tl1"
       },
       {
@@ -664,7 +664,7 @@
         "id": "tl:kneeling-lunge-clean",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-half-kneeling-clean-tl1",
         "candidate": "dumbbell-half-kneeling-clean-tl1"
       },
       {
@@ -672,7 +672,7 @@
         "id": "tl:split-squat-box-jump",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "split-stance-box-jump-tl1",
         "candidate": "split-stance-box-jump-tl1"
       },
       {
@@ -680,7 +680,7 @@
         "id": "tl:seated-ohp",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "seated-barbell-military-press",
         "candidate": "seated-barbell-military-press"
       },
       {
@@ -738,14 +738,6 @@
         "label": "Base",
         "approved": "bicycle-crunches",
         "candidate": "bicycle-crunches"
-      },
-      {
-        "name": "All Fours Quad Stretch",
-        "id": "fedb:all-fours-quad-stretch",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "quadruped-quad-stretch-tl1"
       },
       {
         "name": "Alternate Hammer Curl",
@@ -852,14 +844,6 @@
         "candidate": "arnold-press"
       },
       {
-        "name": "Atlas Stones",
-        "id": "fedb:atlas-stones",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "atlas-stone-lift-tl1"
-      },
-      {
         "name": "Axle Deadlift",
         "id": "fedb:axle-deadlift",
         "variation": "",
@@ -890,14 +874,6 @@
         "label": "Base",
         "approved": "medicine-ball-backward-throw-tl1",
         "candidate": "medicine-ball-backward-throw-tl1"
-      },
-      {
-        "name": "Balance Board",
-        "id": "fedb:balance-board",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "balance-board-tl1"
       },
       {
         "name": "Ball Leg Curl",
@@ -1324,14 +1300,6 @@
         "candidate": "barbell-box-squats"
       },
       {
-        "name": "Brachialis-SMR",
-        "id": "fedb:brachialis-smr",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "upper-arm-foam-roll-tl1"
-      },
-      {
         "name": "Butt Lift (Bridge)",
         "id": "fedb:butt-lift-bridge",
         "variation": "",
@@ -1738,14 +1706,6 @@
         "label": "Base",
         "approved": "close-overhand-lat-pulldown-tl1",
         "candidate": "close-overhand-lat-pulldown-tl1"
-      },
-      {
-        "name": "Conan's Wheel",
-        "id": "fedb:conan-s-wheel",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "conans-wheel-tl1"
       },
       {
         "name": "Concentration Curls",
@@ -2828,14 +2788,6 @@
         "candidate": "suspension-inverted-row"
       },
       {
-        "name": "Isometric Neck Exercise - Front And Back",
-        "id": "fedb:isometric-neck-exercise-front-and-back",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "neck-isometric-front-tl1"
-      },
-      {
         "name": "Isometric Neck Exercise - Sides",
         "id": "fedb:isometric-neck-exercise-sides",
         "variation": "",
@@ -2906,14 +2858,6 @@
         "label": "Base",
         "approved": "kettlebell-arnold-press-tl1",
         "candidate": "kettlebell-arnold-press-tl1"
-      },
-      {
-        "name": "Kettlebell Figure 8",
-        "id": "fedb:kettlebell-figure-8",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "kettlebell-figure-8-tl1"
       },
       {
         "name": "Kettlebell Halo",
@@ -2996,14 +2940,6 @@
         "candidate": "kettlebell-windmill"
       },
       {
-        "name": "Kipping Muscle Up",
-        "id": "fedb:kipping-muscle-up",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "kipping-ring-muscle-up-tl1"
-      },
-      {
         "name": "Knee Across The Body",
         "id": "fedb:knee-across-the-body",
         "variation": "",
@@ -3068,14 +3004,6 @@
         "candidate": "half-kneeling-hip-flexor-rock"
       },
       {
-        "name": "Kneeling Jump Squat",
-        "id": "fedb:kneeling-jump-squat",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "barbell-kneeling-jump-squat-tl1"
-      },
-      {
         "name": "Landmine 180's",
         "id": "fedb:landmine-180-s",
         "variation": "",
@@ -3128,7 +3056,7 @@
         "id": "fedb:latissimus-dorsi-smr",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "lat-foam-roll-tl1",
         "candidate": "lat-foam-roll-tl1"
       },
       {
@@ -3242,14 +3170,6 @@
         "label": "Base",
         "approved": "machine-lever-shrug-tl1",
         "candidate": "machine-lever-shrug-tl1"
-      },
-      {
-        "name": "Linear 3-Part Start Technique",
-        "id": "fedb:linear-3-part-start-technique",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "three-point-start-tl1"
       },
       {
         "name": "Linear Acceleration Wall Drill",
@@ -3576,7 +3496,7 @@
         "id": "fedb:one-arm-chin-up",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "towel-assisted-single-arm-chin-up-tl1",
         "candidate": "towel-assisted-single-arm-chin-up-tl1"
       },
       {
@@ -4292,14 +4212,6 @@
         "candidate": "deficit-barbell-romanian-deadlift"
       },
       {
-        "name": "Rope Climb",
-        "id": "fedb:rope-climb",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "rope-climb-tl1"
-      },
-      {
         "name": "Rope Crunch",
         "id": "fedb:rope-crunch",
         "variation": "",
@@ -4792,7 +4704,7 @@
         "id": "fedb:single-leg-high-box-squat",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "single-leg-high-box-squat-tl1",
         "candidate": "single-leg-high-box-squat-tl1"
       },
       {
@@ -4836,19 +4748,11 @@
         "candidate": "sit-up"
       },
       {
-        "name": "Skating",
-        "id": "fedb:skating",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "inline-skating-tl1"
-      },
-      {
         "name": "Sled Drag - Harness",
         "id": "fedb:sled-drag-harness",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "sled-harness-drag-tl1",
         "candidate": "sled-harness-drag-tl1"
       },
       {
@@ -4866,14 +4770,6 @@
         "label": "Base",
         "approved": "sled-row-tl1",
         "candidate": "sled-row-tl1"
-      },
-      {
-        "name": "Sledgehammer Swings",
-        "id": "fedb:sledgehammer-swings",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "sledgehammer-swing-tl1"
       },
       {
         "name": "Smith Incline Shoulder Raise",
@@ -4928,7 +4824,7 @@
         "id": "fedb:smith-machine-leg-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "smith-machine-leg-press-tl1",
         "candidate": "smith-machine-leg-press-tl1"
       },
       {
@@ -5648,7 +5544,7 @@
         "id": "fedb:tire-flip",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "tire-flip-tl1",
         "candidate": "tire-flip-tl1"
       },
       {
@@ -5896,7 +5792,7 @@
         "id": "fedb:weighted-ball-hyperextension",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "weighted-stability-ball-back-extension-tl1",
         "candidate": "weighted-stability-ball-back-extension-tl1"
       },
       {
@@ -5904,7 +5800,7 @@
         "id": "fedb:weighted-ball-side-bend",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "weighted-ball-side-bend-tl1",
         "candidate": "weighted-ball-side-bend-tl1"
       },
       {
@@ -6366,14 +6262,6 @@
         "candidate": "bicycle-crunches"
       },
       {
-        "name": "All Fours Quad Stretch",
-        "id": "fedb:all-fours-quad-stretch",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "quadruped-quad-stretch-tl1"
-      },
-      {
         "name": "Alternate Hammer Curl",
         "id": "fedb:alternate-hammer-curl",
         "variation": "",
@@ -6478,14 +6366,6 @@
         "candidate": "arnold-press"
       },
       {
-        "name": "Atlas Stones",
-        "id": "fedb:atlas-stones",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "atlas-stone-lift-tl1"
-      },
-      {
         "name": "Axle Deadlift",
         "id": "fedb:axle-deadlift",
         "variation": "",
@@ -6516,14 +6396,6 @@
         "label": "Base",
         "approved": "medicine-ball-backward-throw-tl1",
         "candidate": "medicine-ball-backward-throw-tl1"
-      },
-      {
-        "name": "Balance Board",
-        "id": "fedb:balance-board",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "balance-board-tl1"
       },
       {
         "name": "Ball Leg Curl",
@@ -6950,14 +6822,6 @@
         "candidate": "barbell-box-squats"
       },
       {
-        "name": "Brachialis-SMR",
-        "id": "fedb:brachialis-smr",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "upper-arm-foam-roll-tl1"
-      },
-      {
         "name": "Butt Lift (Bridge)",
         "id": "fedb:butt-lift-bridge",
         "variation": "",
@@ -7364,14 +7228,6 @@
         "label": "Base",
         "approved": "close-overhand-lat-pulldown-tl1",
         "candidate": "close-overhand-lat-pulldown-tl1"
-      },
-      {
-        "name": "Conan's Wheel",
-        "id": "fedb:conan-s-wheel",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "conans-wheel-tl1"
       },
       {
         "name": "Concentration Curls",
@@ -8454,14 +8310,6 @@
         "candidate": "suspension-inverted-row"
       },
       {
-        "name": "Isometric Neck Exercise - Front And Back",
-        "id": "fedb:isometric-neck-exercise-front-and-back",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "neck-isometric-front-tl1"
-      },
-      {
         "name": "Isometric Neck Exercise - Sides",
         "id": "fedb:isometric-neck-exercise-sides",
         "variation": "",
@@ -8532,14 +8380,6 @@
         "label": "Base",
         "approved": "kettlebell-arnold-press-tl1",
         "candidate": "kettlebell-arnold-press-tl1"
-      },
-      {
-        "name": "Kettlebell Figure 8",
-        "id": "fedb:kettlebell-figure-8",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "kettlebell-figure-8-tl1"
       },
       {
         "name": "Kettlebell Halo",
@@ -8622,14 +8462,6 @@
         "candidate": "kettlebell-windmill"
       },
       {
-        "name": "Kipping Muscle Up",
-        "id": "fedb:kipping-muscle-up",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "kipping-ring-muscle-up-tl1"
-      },
-      {
         "name": "Knee Across The Body",
         "id": "fedb:knee-across-the-body",
         "variation": "",
@@ -8694,14 +8526,6 @@
         "candidate": "half-kneeling-hip-flexor-rock"
       },
       {
-        "name": "Kneeling Jump Squat",
-        "id": "fedb:kneeling-jump-squat",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "barbell-kneeling-jump-squat-tl1"
-      },
-      {
         "name": "Landmine 180's",
         "id": "fedb:landmine-180-s",
         "variation": "",
@@ -8754,7 +8578,7 @@
         "id": "fedb:latissimus-dorsi-smr",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "lat-foam-roll-tl1",
         "candidate": "lat-foam-roll-tl1"
       },
       {
@@ -8868,14 +8692,6 @@
         "label": "Base",
         "approved": "machine-lever-shrug-tl1",
         "candidate": "machine-lever-shrug-tl1"
-      },
-      {
-        "name": "Linear 3-Part Start Technique",
-        "id": "fedb:linear-3-part-start-technique",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "three-point-start-tl1"
       },
       {
         "name": "Linear Acceleration Wall Drill",
@@ -9202,7 +9018,7 @@
         "id": "fedb:one-arm-chin-up",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "towel-assisted-single-arm-chin-up-tl1",
         "candidate": "towel-assisted-single-arm-chin-up-tl1"
       },
       {
@@ -9918,14 +9734,6 @@
         "candidate": "deficit-barbell-romanian-deadlift"
       },
       {
-        "name": "Rope Climb",
-        "id": "fedb:rope-climb",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "rope-climb-tl1"
-      },
-      {
         "name": "Rope Crunch",
         "id": "fedb:rope-crunch",
         "variation": "",
@@ -10418,7 +10226,7 @@
         "id": "fedb:single-leg-high-box-squat",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "single-leg-high-box-squat-tl1",
         "candidate": "single-leg-high-box-squat-tl1"
       },
       {
@@ -10462,19 +10270,11 @@
         "candidate": "sit-up"
       },
       {
-        "name": "Skating",
-        "id": "fedb:skating",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "inline-skating-tl1"
-      },
-      {
         "name": "Sled Drag - Harness",
         "id": "fedb:sled-drag-harness",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "sled-harness-drag-tl1",
         "candidate": "sled-harness-drag-tl1"
       },
       {
@@ -10492,14 +10292,6 @@
         "label": "Base",
         "approved": "sled-row-tl1",
         "candidate": "sled-row-tl1"
-      },
-      {
-        "name": "Sledgehammer Swings",
-        "id": "fedb:sledgehammer-swings",
-        "variation": "",
-        "label": "Base",
-        "approved": null,
-        "candidate": "sledgehammer-swing-tl1"
       },
       {
         "name": "Smith Incline Shoulder Raise",
@@ -10554,7 +10346,7 @@
         "id": "fedb:smith-machine-leg-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "smith-machine-leg-press-tl1",
         "candidate": "smith-machine-leg-press-tl1"
       },
       {
@@ -11274,7 +11066,7 @@
         "id": "fedb:tire-flip",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "tire-flip-tl1",
         "candidate": "tire-flip-tl1"
       },
       {
@@ -11522,7 +11314,7 @@
         "id": "fedb:weighted-ball-hyperextension",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "weighted-stability-ball-back-extension-tl1",
         "candidate": "weighted-stability-ball-back-extension-tl1"
       },
       {
@@ -11530,7 +11322,7 @@
         "id": "fedb:weighted-ball-side-bend",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "weighted-ball-side-bend-tl1",
         "candidate": "weighted-ball-side-bend-tl1"
       },
       {
@@ -12098,7 +11890,7 @@
         "id": "tl:half-squat-step-down",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "single-leg-step-down",
         "candidate": "single-leg-step-down"
       },
       {
@@ -12106,7 +11898,7 @@
         "id": "tl:wagon-trap-bar",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "wagon-trap-bar-deadlift-tl1",
         "candidate": "wagon-trap-bar-deadlift-tl1"
       },
       {
@@ -12114,7 +11906,7 @@
         "id": "tl:alternating-cable-row",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-alternating-row-tl1",
         "candidate": "cable-alternating-row-tl1"
       },
       {
@@ -12122,7 +11914,7 @@
         "id": "tl:knee-pump-stretch",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "half-kneeling-knee-pump-tl1",
         "candidate": "half-kneeling-knee-pump-tl1"
       },
       {
@@ -12131,14 +11923,14 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": "bulgarian-split-squat"
+        "candidate": "single-leg-step-down"
       },
       {
         "name": "Elevated Kettlebell Squat",
         "id": "tl:elevated-kettlebell-squat",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "kettlebell-elevated-squat-tl1",
         "candidate": "kettlebell-elevated-squat-tl1"
       },
       {
@@ -12147,14 +11939,14 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": "barbell-board-press-tl1"
+        "candidate": "bench-block-press-tl1"
       },
       {
         "name": "Jumping Lunge",
         "id": "tl:jumping-lunge",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "scissors-jump-tl1",
         "candidate": "scissors-jump-tl1"
       },
       {
@@ -12162,7 +11954,7 @@
         "id": "tl:single-leg-lying-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "machine-single-leg-lying-curl-tl1",
         "candidate": "machine-single-leg-lying-curl-tl1"
       },
       {
@@ -12170,7 +11962,7 @@
         "id": "tl:half-kneeling-landmine-shoulder-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "landmine-half-kneeling-press-tl1",
         "candidate": "landmine-half-kneeling-press-tl1"
       },
       {
@@ -12178,7 +11970,7 @@
         "id": "tl:rotating-plank",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "rotating-plank-tl1",
         "candidate": "rotating-plank-tl1"
       },
       {
@@ -12186,7 +11978,7 @@
         "id": "tl:reverse-deficit-lunge",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "bodyweight-deficit-reverse-lunge",
         "candidate": "bodyweight-deficit-reverse-lunge"
       },
       {
@@ -12194,7 +11986,7 @@
         "id": "tl:clapping-push-ups",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "plyometric-push-up-test",
         "candidate": "plyometric-push-up-test"
       },
       {
@@ -12202,7 +11994,7 @@
         "id": "tl:machine-crunch",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "machine-seated-ab-crunch-tl1",
         "candidate": "machine-seated-ab-crunch-tl1"
       },
       {
@@ -12210,7 +12002,7 @@
         "id": "tl:bosu-ball-lunge",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "bosu-ball-lunge-tl1",
         "candidate": "bosu-ball-lunge-tl1"
       },
       {
@@ -12218,7 +12010,7 @@
         "id": "tl:kettlebell-jump",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "kettlebell-jump-squat-tl1",
         "candidate": "kettlebell-jump-squat-tl1"
       },
       {
@@ -12226,7 +12018,7 @@
         "id": "tl:side-crunches",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "feet-elevated-oblique-crunch-tl1",
         "candidate": "feet-elevated-oblique-crunch-tl1"
       },
       {
@@ -12234,7 +12026,7 @@
         "id": "tl:floor-seated-dumbbell-shoulder-press",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-floor-seated-press-tl1",
         "candidate": "dumbbell-floor-seated-press-tl1"
       },
       {
@@ -12242,7 +12034,7 @@
         "id": "tl:inclined-lateral-raise",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "single-arm-incline-lateral-raise",
         "candidate": "single-arm-incline-lateral-raise"
       },
       {
@@ -12250,7 +12042,7 @@
         "id": "tl:tricep-curl",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-seated-overhead-tricep-extension",
         "candidate": "dumbbell-seated-overhead-tricep-extension"
       },
       {
@@ -12259,14 +12051,14 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": "landmine-press"
+        "candidate": "landmine-half-kneeling-press-tl1"
       },
       {
         "name": "Seated Dumbbell Jump",
         "id": "tl:seated-dumbbell-jump",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-seated-jump-tl1",
         "candidate": "dumbbell-seated-jump-tl1"
       },
       {
@@ -12274,7 +12066,7 @@
         "id": "tl:lateral-step-up",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "lateral-step-up-tl1",
         "candidate": "lateral-step-up-tl1"
       },
       {
@@ -12282,7 +12074,7 @@
         "id": "tl:bent-over-cable-row",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "cable-bent-over-row-tl1",
         "candidate": "cable-bent-over-row-tl1"
       },
       {
@@ -12290,7 +12082,7 @@
         "id": "tl:rear-foot-elevated-split-squat-jump",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "rear-foot-elevated-split-squat-jump-tl1",
         "candidate": "rear-foot-elevated-split-squat-jump-tl1"
       },
       {
@@ -12298,7 +12090,7 @@
         "id": "tl:single-leg-hops",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "single-leg-hop",
         "candidate": "single-leg-hop"
       },
       {
@@ -12306,7 +12098,7 @@
         "id": "tl:medicine-ball-toss-up",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "medicine-ball-toss-up-tl1",
         "candidate": "medicine-ball-toss-up-tl1"
       },
       {
@@ -12314,7 +12106,7 @@
         "id": "tl:kneeling-lunge-clean",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "dumbbell-half-kneeling-clean-tl1",
         "candidate": "dumbbell-half-kneeling-clean-tl1"
       },
       {
@@ -12322,7 +12114,7 @@
         "id": "tl:split-squat-box-jump",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "split-stance-box-jump-tl1",
         "candidate": "split-stance-box-jump-tl1"
       },
       {
@@ -12330,7 +12122,7 @@
         "id": "tl:seated-ohp",
         "variation": "",
         "label": "Base",
-        "approved": null,
+        "approved": "seated-barbell-military-press",
         "candidate": "seated-barbell-military-press"
       },
       {

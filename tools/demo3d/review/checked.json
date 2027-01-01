@@ -216,13 +216,13 @@
    "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
    "owner": "2027-01-01 07:45 UTC: \"Yes, except ones I flag as doubtful\", answer to \"Approve the 474 other new exercises on my check, without watching them?\"",
    "without": [
-    "Bench Block|",
     "Bosu Crunch|",
     "Clapping Push ups|",
     "Dumbbell Cleans|",
     "Half Kneeling Landmine Shoulder Press|",
     "Jumping Lunge|",
-    "Side Crunches|"
+    "Side Crunches|",
+    "T Bar Shoulder Press|"
    ],
    "movements": {
     "machine-hip-abduction": "676b0a70a146555fe4d0",
@@ -276,7 +276,7 @@
     "barbell-banded-bench-press-tl1": "c0295974222607808f64",
     "double-band-monster-walk-tl1": "c71eeb2f769d1d8fba80",
     "farmers-walk-handles-tl1": "83eaad2ff82af135497f",
-    "landmine-half-kneeling-press-tl1": "f5d6eae28260328a1277",
+    "landmine-half-kneeling-press-tl1": "9f9407b2b12d94ede9d5",
     "cable-half-kneeling-pallof-press-tl1": "fe39fbf1a05b118530ec",
     "machine-plate-loaded-lateral-raise-tl1": "f65df2d6071f1fe1ce5b",
     "plate-sissy-squat-tl1": "9677e36c9114efc5c8ef",
@@ -453,7 +453,7 @@
     "smith-machine-reverse-calf-raise-tl1": "656e82a92124cb2a470c",
     "smith-machine-hip-raise-tl1": "f949943e52b347a4fa03",
     "smith-machine-incline-shoulder-raise-tl1": "c6f843c219950a079d70",
-    "barbell-board-press-tl1": "903370dc87fad023243a",
+    "barbell-board-press-tl1": "7bc9e48bc56f6ffc84b1",
     "barbell-pin-press-tl1": "f01e0b051acc42d47087",
     "barbell-banded-rack-pull-tl1": "c52faed38af1cf5ba5e2",
     "barbell-stiff-leg-good-morning-tl1": "5a21a4ea54a93dbea3ee",
@@ -654,6 +654,43 @@
     "tl-hip-abduction-hold": "b2e77efbf548da5f2d23",
     "tl-hip-adduction-hold": "e389af6e570b1201dffa",
     "tl-tempo-barbell-squat": "d02bd0ddf5ab742c7ee5"
+   },
+   "note": "Recorded again on 2027-01-01, the approved exercises unchanged: barbell-board-press-tl1 (Bench Block left it) and landmine-half-kneeling-press-tl1 (T Bar Shoulder Press joined it)."
+  },
+  {
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "without": [
+    "Ab Crunch Machine|",
+    "Machine Seated Crunch|",
+    "Split Squats|",
+    "T Bar Shoulder Press|"
+   ],
+   "movements": {
+    "wagon-trap-bar-deadlift-tl1": "a3edd4434149d9f1e0a3",
+    "cable-alternating-row-tl1": "f9725e605636f7fd5902",
+    "scissors-jump-tl1": "1b62521336708640ae92",
+    "machine-single-leg-lying-curl-tl1": "445ceaa3f2aee5aa3b59",
+    "landmine-half-kneeling-press-tl1": "9f9407b2b12d94ede9d5",
+    "rotating-plank-tl1": "b43db8c7306781d493f8",
+    "bodyweight-deficit-reverse-lunge": "bc12814a57e932c98375",
+    "plyometric-push-up-test": "726c23c4fcb8bffa3895",
+    "machine-seated-ab-crunch-tl1": "81252d89f17b328ca2d7",
+    "bosu-ball-lunge-tl1": "37d8ed582d48d6b6c71b",
+    "kettlebell-jump-squat-tl1": "afb62e69bb7f1be75160",
+    "feet-elevated-oblique-crunch-tl1": "070e2ec038eaceac5695",
+    "dumbbell-floor-seated-press-tl1": "df101dbe9e786dceaea1",
+    "dumbbell-seated-jump-tl1": "f5243a422b789ae80789",
+    "lateral-step-up-tl1": "7e8c50a3e9751247d93b",
+    "cable-bent-over-row-tl1": "e9c3b662fa6a46f5aa6a",
+    "rear-foot-elevated-split-squat-jump-tl1": "e49371ad051566cbfd44",
+    "single-leg-hop": "1ddab1e6ccdf06173751",
+    "medicine-ball-toss-up-tl1": "407f75eb017ddd029a3f",
+    "dumbbell-half-kneeling-clean-tl1": "accada8c27ecdc19b960",
+    "split-stance-box-jump-tl1": "c060456f5c116839e079",
+    "seated-barbell-military-press": "4c3ca1e4642fdb891e7a",
+    "bosu-ball-crunch-tl1": "7a66698e29007260f889",
+    "dumbbell-clean-tl1": "f2b0310ddde9daca7072"
    }
   }
  ]

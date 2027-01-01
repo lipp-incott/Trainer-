@@ -7337,6 +7337,17 @@
    "identity": "1ef2374824cf63c03144958edab57a1dd94954c77edb4cd492c69a9ecf1b7fca"
   },
   {
+   "name": "Sled Drag - Harness",
+   "id": "fedb:sled-drag-harness",
+   "variation": "",
+   "motion": "sled-harness-drag-tl1",
+   "coach": "The product owner, a personal trainer, watched it in the review page",
+   "owner": "2027-01-01 18:52 UTC: approved in the review page",
+   "mistakes": [],
+   "sha256": "0062f103d3497afca1910136dc5d925c49665c4d337f95cd07c3045ee8e9127e",
+   "identity": "aee03c73cc206afad2a53bff792a36758348fddecaa5794102b594ff27c59345"
+  },
+  {
    "name": "Sled Row",
    "id": "fedb:sled-row",
    "variation": "",
@@ -7383,6 +7394,17 @@
    "mistakes": [],
    "sha256": "90f36f2facfc3b239582e9a002ec63848c32b904cc69825098d902854e0da350",
    "identity": "490cb05a53701d41525d4bfee93221c398517ddb098bd55090af45cfba1d9cc3"
+  },
+  {
+   "name": "One Arm Chin-Up",
+   "id": "fedb:one-arm-chin-up",
+   "variation": "",
+   "motion": "towel-assisted-single-arm-chin-up-tl1",
+   "coach": "The product owner, a personal trainer, watched it in the review page",
+   "owner": "2027-01-01 18:52 UTC: approved in the review page",
+   "mistakes": [],
+   "sha256": "87997f0946dba4967bb81384b11bc162d5ab38979f3e6434ad42a2a36e5a331a",
+   "identity": "ba71970a71915adc1400b77c7b401b314c9f88f89196589cb51b10352fc54c03"
   },
   {
    "name": "Ring Dips",
@@ -7515,6 +7537,17 @@
    "mistakes": [],
    "sha256": "94a928d0e61945bc32f407a78384c98ad38656eedb91925d384839137badc00d",
    "identity": "390701060a070b0f91fcf566910a1c2cba6e090dac6530c7e882fed9ee8d07c4"
+  },
+  {
+   "name": "Tire Flip",
+   "id": "fedb:tire-flip",
+   "variation": "",
+   "motion": "tire-flip-tl1",
+   "coach": "The product owner, a personal trainer, watched it in the review page",
+   "owner": "2027-01-01 18:52 UTC: approved in the review page",
+   "mistakes": [],
+   "sha256": "3526f39e0326d4f6fa0c1e76ba1da6d07681a62410756cd737b50099060a53c7",
+   "identity": "e7ea32bed5914f13ea2ab20f782b47cb33e648de35b7c911b2e16d13b914870d"
   },
   {
    "name": "Sandbag Carry",
@@ -7901,6 +7934,17 @@
    "identity": "d5ffb86f2b28144e7ac2771df2f5604ddf4e3a1e8ea97a398c106c6f074fdc08"
   },
   {
+   "name": "Weighted Ball Hyperextension",
+   "id": "fedb:weighted-ball-hyperextension",
+   "variation": "",
+   "motion": "weighted-stability-ball-back-extension-tl1",
+   "coach": "The product owner, a personal trainer, watched it in the review page",
+   "owner": "2027-01-01 18:53 UTC: approved in the review page",
+   "mistakes": [],
+   "sha256": "1da839fd69c247b6ae4e6a18cf0b0e6a10fede305b5a704c7485c2cb97acfc30",
+   "identity": "ba8132af183efec7c3f39c9afeb18cb47a694c14aca3d8aace691030f8f62e09"
+  },
+  {
    "name": "Downward Facing Balance",
    "id": "fedb:downward-facing-balance",
    "variation": "",
@@ -7911,6 +7955,17 @@
    "mistakes": [],
    "sha256": "4468b92b9939f86aa1859e0eba0dacc13fe7ce2218c420c44c5638e4c3c47e06",
    "identity": "f5f726983914a50f2caf23b5e45714f8644dee2f9983a13dac13177e616f8ad3"
+  },
+  {
+   "name": "Weighted Ball Side Bend",
+   "id": "fedb:weighted-ball-side-bend",
+   "variation": "",
+   "motion": "weighted-ball-side-bend-tl1",
+   "coach": "The product owner, a personal trainer, watched it in the review page",
+   "owner": "2027-01-01 18:53 UTC: approved in the review page",
+   "mistakes": [],
+   "sha256": "f24053e1bed12b611f8fa39a6dbe464dea1b0e93c88ccddf11e252ac4d995d81",
+   "identity": "d4d7a6876c103e91891411eefcddb0b6f7f93b5b2ae41373b8c7d7ad6688f976"
   },
   {
    "name": "Hanging Pike",
@@ -8175,6 +8230,17 @@
    "mistakes": [],
    "sha256": "581addc8594957cafd9732021761458343b6e72931db7acf649ae3e4fc43588e",
    "identity": "a64dd61d0be5dcab4bcee9aede326871c726fde957a87538e9e7a5a295be3d1a"
+  },
+  {
+   "name": "Single-Leg High Box Squat",
+   "id": "fedb:single-leg-high-box-squat",
+   "variation": "",
+   "motion": "single-leg-high-box-squat-tl1",
+   "coach": "The product owner, a personal trainer, watched it in the review page",
+   "owner": "2027-01-01 18:53 UTC: approved in the review page",
+   "mistakes": [],
+   "sha256": "6c755e077a22aa88b7b0e942f86b39178be0b644bba781d9145b62a837d47ad1",
+   "identity": "d60f6e4683f1d52f50963ead205d0750fe490f7ae611038f2dea4bbf73b14329"
   },
   {
    "name": "Hip Circles (prone)",
@@ -8957,6 +9023,17 @@
    "identity": "f3a76cbf4552c7caf45bb467d9554d399ae4ee2cea7b3fca10193e35bc45072a"
   },
   {
+   "name": "Latissimus Dorsi-SMR",
+   "id": "fedb:latissimus-dorsi-smr",
+   "variation": "",
+   "motion": "lat-foam-roll-tl1",
+   "coach": "The product owner, a personal trainer, watched it in the review page",
+   "owner": "2027-01-01 18:51 UTC: approved in the review page",
+   "mistakes": [],
+   "sha256": "73de47a6919e2016fc41fa1fcca4a5b5f97caac47b55a64c92e3a44d1aa3c287",
+   "identity": "8d6f757d2f11b057b039215d7deb2e7f83cfc8f10bab7b4b4630fb655fba2b92"
+  },
+  {
    "name": "Runner's Stretch",
    "id": "fedb:runner-s-stretch",
    "variation": "",
@@ -9137,6 +9214,17 @@
    "identity": "a3f439ee321da7abe4cc7bfc3f2c25cfca6149a618642226bb514a67152290aa"
   },
   {
+   "name": "Smith Machine Leg Press",
+   "id": "fedb:smith-machine-leg-press",
+   "variation": "",
+   "motion": "smith-machine-leg-press-tl1",
+   "coach": "The product owner, a personal trainer, watched it in the review page",
+   "owner": "2027-01-01 18:53 UTC: approved in the review page",
+   "mistakes": [],
+   "sha256": "36e55fd61496355bf49b20716f261b3d4c417f5752e762b983cc2c1c409024c6",
+   "identity": "444fdf92837718aab3d53dec895c7503f99beb36ecaae7389e25fb8ea84d535b"
+  },
+  {
    "name": "One Handed Hang",
    "id": "fedb:one-handed-hang",
    "variation": "",
@@ -9147,6 +9235,353 @@
    "mistakes": [],
    "sha256": "bb40c6b2bca2d648be5adf310ce6e2ea99ff0531e23d8f0bd8c0ce43245c6d03",
    "identity": "625e384adae734fe86997c76e4b9219d849de504645b8fed5527a05674064f04"
+  },
+  {
+   "name": "Half Squat Step Down",
+   "id": "tl:half-squat-step-down",
+   "variation": "",
+   "motion": "single-leg-step-down",
+   "coach": "The product owner, a personal trainer, watched it in the review page",
+   "owner": "2027-01-01 18:49 UTC: approved in the review page",
+   "mistakes": [],
+   "answer": "Yes",
+   "sha256": "b1ee3dab8c03317de46c8202beeb0a3e11c4663e13c8c79d922b55c3eb919ae5",
+   "identity": "fe10e58e95aad3ef1d79778e571fae49dc2f4550ba71f135a6efe63465acda53"
+  },
+  {
+   "name": "Wagon Trap Bar",
+   "id": "tl:wagon-trap-bar",
+   "variation": "",
+   "motion": "wagon-trap-bar-deadlift-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "69b7718120bc22857b5f9763273720c36f73d153236b296ebda212760aeafc0b",
+   "identity": "307660580946d3985ef636149a8e328a28d164939b8351586413d7ccc7dba15c"
+  },
+  {
+   "name": "Alternating Cable Row",
+   "id": "tl:alternating-cable-row",
+   "variation": "",
+   "motion": "cable-alternating-row-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "675b22445413efafec34b3c12121b7cbda8f519084cb717658b0dac5983ade38",
+   "identity": "428f8b95c67199224a76cc39c50458d57062672821e262417b71486ad4b8f648"
+  },
+  {
+   "name": "Knee Pump ( Stretch )",
+   "id": "tl:knee-pump-stretch",
+   "variation": "",
+   "motion": "half-kneeling-knee-pump-tl1",
+   "coach": "The product owner, a personal trainer, watched it in the review page",
+   "owner": "2027-01-01 18:54 UTC: approved in the review page",
+   "mistakes": [],
+   "answer": "Yes",
+   "sha256": "c04c7f27d8281445fdc4e324bef95bfc3991c0861899e685d97b49afff6357d0",
+   "identity": "383715a8509cd0515658a9d3c2e4a865b3922090d1345886d312a061bf7d353d"
+  },
+  {
+   "name": "Elevated Kettlebell Squat",
+   "id": "tl:elevated-kettlebell-squat",
+   "variation": "",
+   "motion": "kettlebell-elevated-squat-tl1",
+   "coach": "The product owner, a personal trainer, watched it in the review page",
+   "owner": "2027-01-01 18:54 UTC: approved in the review page",
+   "mistakes": [],
+   "answer": "Yes, feet on steps",
+   "sha256": "c79b9a078ddf4b7d250866c53b77a60620692f5bd8b4a4fd0d252e185a018703",
+   "identity": "068247d37dd34410f9df9e11c415ef96387eefb3dc980a0eb79c7cf3ee3024b6"
+  },
+  {
+   "name": "Jumping Lunge",
+   "id": "tl:jumping-lunge",
+   "variation": "",
+   "motion": "scissors-jump-tl1",
+   "coach": "The product owner, a personal trainer, watched it in the review page",
+   "owner": "2027-01-01 18:54 UTC: approved in the review page",
+   "mistakes": [],
+   "sha256": "f129439cfc56b3142eb0b6da60d7d0cb7afbae3bf7a767cad1ae05a31c172f87",
+   "identity": "9219e67216449da464cecc4d46509349c2e4a803d2e44247d397dae90cf2da67"
+  },
+  {
+   "name": "Single Leg Lying Curl",
+   "id": "tl:single-leg-lying-curl",
+   "variation": "",
+   "motion": "machine-single-leg-lying-curl-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "a314d1b20c92f94e7f79d129ae963e8277d3d888bf518bd19e2aa104ac78695f",
+   "identity": "e27903579a6129bd8d6bd1b9a2fa1e7a0fa9c9b78302d47ed3e3eadff9c905f7"
+  },
+  {
+   "name": "Half Kneeling Landmine Shoulder Press",
+   "id": "tl:half-kneeling-landmine-shoulder-press",
+   "variation": "",
+   "motion": "landmine-half-kneeling-press-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "c014d01bd48a86d424034d035e909654765c57b0ae8087eaf78161dbd71cde40",
+   "identity": "d09fed6e2d2dc1639ea5c4c943b9fae18455bff7e08905c7f4ad396a62c6b349"
+  },
+  {
+   "name": "Rotating Plank",
+   "id": "tl:rotating-plank",
+   "variation": "",
+   "motion": "rotating-plank-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "a487e786bbf55fa8dcb3f7f88bd154452e3eaf28a2a26e758dd2ba455b87dbb4",
+   "identity": "a3a78b448c0f8e6abfbb55e0289c2b4c54b44a165dd6b96fada119a80fd71846"
+  },
+  {
+   "name": "Reverse Deficit Lunge",
+   "id": "tl:reverse-deficit-lunge",
+   "variation": "",
+   "motion": "bodyweight-deficit-reverse-lunge",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "520c5a3aad7120624c1be92623d131c1ce8d5cb62def7f47f17df973a2e29760",
+   "identity": "f8fa633514dfbb2c3c2d3ae37195135e5d86aa6f60414f36cf30d4738215db87"
+  },
+  {
+   "name": "Clapping Push ups",
+   "id": "tl:clapping-push-ups",
+   "variation": "",
+   "motion": "plyometric-push-up-test",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "c09f8468895bc6cd941fdcdb2eb9f949086753ca766df18f7352d8b917fd466e",
+   "identity": "b037349c424a5287ab31ca919d4c6ace97c6e00e6128619ae519336f2a599e86"
+  },
+  {
+   "name": "Machine Crunch",
+   "id": "tl:machine-crunch",
+   "variation": "",
+   "motion": "machine-seated-ab-crunch-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "00a5e42476f82ab11d73eafe07c1c958e4b1ec97508d19f301ad0827a609184c",
+   "identity": "ca3a51270778f088ea45db95eb0ae4777c466f4afe1f93c8ec3f4ad2c012edc3"
+  },
+  {
+   "name": "Bosu Ball Lunge",
+   "id": "tl:bosu-ball-lunge",
+   "variation": "",
+   "motion": "bosu-ball-lunge-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "32ca4d6f3c2fe150026bbd31bac7e3f89cb8ea085c04abe200bc884aaebbe578",
+   "identity": "b3ba8d2a24c947249d5c01637596680085d8a61943626f1c002a9757ae53ee04"
+  },
+  {
+   "name": "Kettlebell Jump",
+   "id": "tl:kettlebell-jump",
+   "variation": "",
+   "motion": "kettlebell-jump-squat-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "55b285bb45445714e268e507945b0e3bb58d232dd9f6a6db3be52e40872f275d",
+   "identity": "4886f274177b825d2c66789d46f61d1412f079a81671bb2c421ea0f11f7ef528"
+  },
+  {
+   "name": "Side Crunches",
+   "id": "tl:side-crunches",
+   "variation": "",
+   "motion": "feet-elevated-oblique-crunch-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "e248901e563c89fe3d845ba2d3f21421c636718a81ba466c179d71f9e3487c89",
+   "identity": "009e1357258bb78f4b6bd0b4469a5a3cf95c5baf0ce58306ca8e14657ab37637"
+  },
+  {
+   "name": "Floor Seated Dumbbell Shoulder Press",
+   "id": "tl:floor-seated-dumbbell-shoulder-press",
+   "variation": "",
+   "motion": "dumbbell-floor-seated-press-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "5f6fe1d859b3742650c3b62671b97bf143bd17b68284adf4c0e285499c1d827e",
+   "identity": "4cdfd5b9d11ae48d370faee38eb5213bf4ab55eb12c8c77d1c577e1e5ddfd0a1"
+  },
+  {
+   "name": "Inclined Lateral Raise",
+   "id": "tl:inclined-lateral-raise",
+   "variation": "",
+   "motion": "single-arm-incline-lateral-raise",
+   "coach": "The product owner, a personal trainer, watched it in the review page",
+   "owner": "2027-01-01 18:54 UTC: approved in the review page",
+   "mistakes": [],
+   "answer": "Yes, on the side",
+   "sha256": "ad7bdaebaa987ff19dfd2bd4bb245733e6ae00f3ea8899255d086f05240afe12",
+   "identity": "c6b3fddd5f6dc83f00f3ccec150849ca185239fbbf8bb42a825a7426bc97e2bf"
+  },
+  {
+   "name": "Tricep Curl",
+   "id": "tl:tricep-curl",
+   "variation": "",
+   "motion": "dumbbell-seated-overhead-tricep-extension",
+   "coach": "The product owner, a personal trainer, watched it in the review page",
+   "owner": "2027-01-01 18:50 UTC: approved in the review page",
+   "mistakes": [],
+   "answer": "Yes",
+   "sha256": "f39c5a388a453a2f34c811e995345b479affc7e5074af7433bf04736bf6ac938",
+   "identity": "59cc2aec89d8eab6ab1da96731a6a6edafd5cd552c8fc270cb497bd714d55035"
+  },
+  {
+   "name": "Seated Dumbbell Jump",
+   "id": "tl:seated-dumbbell-jump",
+   "variation": "",
+   "motion": "dumbbell-seated-jump-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "4148b6a1e9416ca29d9beb02f6abecc74604f05dbafd7a5587dfcf591198775c",
+   "identity": "0e336237d4a8501cd197e847a512e3eec4f1016faa03f3806544c3d2d6f52737"
+  },
+  {
+   "name": "Lateral Step Up",
+   "id": "tl:lateral-step-up",
+   "variation": "",
+   "motion": "lateral-step-up-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "092eb13d0ee15d073afcb11a1c3e8ee4c15c3b28f9c1f07c3d18f1b4bccb104f",
+   "identity": "ba8f631ddc6fac6d3c86608385a052946e9c3f0883dc783cc6a8d5c7a8ecd7dc"
+  },
+  {
+   "name": "Bent Over Cable Row",
+   "id": "tl:bent-over-cable-row",
+   "variation": "",
+   "motion": "cable-bent-over-row-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "d38859b637b11904cedbac9112a64d64d4a8b7b47a1e0e87f325dfa3f2a0f50a",
+   "identity": "a6302c398e1b82612bf2e1592f051c4383559eee6860948db1ccce9850a8e913"
+  },
+  {
+   "name": "Rear-Foot-Elevated Split Squat Jump",
+   "id": "tl:rear-foot-elevated-split-squat-jump",
+   "variation": "",
+   "motion": "rear-foot-elevated-split-squat-jump-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "265033ea5a99a98d753ce82ed3a12d642b5daee059804c5df0fb42c6b092e150",
+   "identity": "8334409bf6d33afbee1151bbd6275c9cce24932911ed9c8ac224c4dd0b844e1e"
+  },
+  {
+   "name": "Single Leg Hops",
+   "id": "tl:single-leg-hops",
+   "variation": "",
+   "motion": "single-leg-hop",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "fc63520db3b5fd64190ea27ed6093dcfccdefa379eaacf655848a90166d7abca",
+   "identity": "a7e0a4f0d4d26aec0ca71b9d136e11496e3de8de2148669db0cfe37ca3c4e1f5"
+  },
+  {
+   "name": "Medicine Ball Toss-Up",
+   "id": "tl:medicine-ball-toss-up",
+   "variation": "",
+   "motion": "medicine-ball-toss-up-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "cf4622ea16ac25fb6afff09de70d0f023776840a958cb8c95bd71c5544a85402",
+   "identity": "c0f66f3776271562c60c497e4a23f1d57a0e9bc3b97eb6fce8fcb6f840927795"
+  },
+  {
+   "name": "Kneeling Lunge Clean",
+   "id": "tl:kneeling-lunge-clean",
+   "variation": "",
+   "motion": "dumbbell-half-kneeling-clean-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "60b6581636fc286670d5c1e68b040dd61e9b178ee60c7695f6afb23f483c61a9",
+   "identity": "9af758d48358e2ed652d0a381e1f0ac904f90e08d244c33d20b7c9f5b6b187ce"
+  },
+  {
+   "name": "Split Squat Box Jump",
+   "id": "tl:split-squat-box-jump",
+   "variation": "",
+   "motion": "split-stance-box-jump-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "01ebd60c1689794b4039645bc506691af166f9d98ae5eab06cf7f376fb193a9b",
+   "identity": "ddb64ab45ddcd9ea0f906fbdd25260dcdede369220aae83d85a0f69cb234acb0"
+  },
+  {
+   "name": "Seated Ohp",
+   "id": "tl:seated-ohp",
+   "variation": "",
+   "motion": "seated-barbell-military-press",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "77396db9168b667390ac29111a8c7cefde83f1c835eea6ce9b5e7b5ecc02256a",
+   "identity": "836ca263b95878121566d51a88ce0032d8280f99873ec8946697ecb5964a0409"
+  },
+  {
+   "name": "Bosu Crunch",
+   "id": "name:bosu crunch",
+   "variation": "",
+   "motion": "bosu-ball-crunch-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "7fc70ca70af6cb3f2527d9811df1b585251b1d15819743064738b9f4fac0795d",
+   "identity": "387d63c990cb98d8df6827dc8cab29f1041ca52e36490486e718b6cd6fe5ec8b"
+  },
+  {
+   "name": "Dumbbell Cleans",
+   "id": "fedb:dumbbell-clean",
+   "variation": "",
+   "motion": "dumbbell-clean-tl1",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 18:55 UTC: \"Yes, approve on your check\", answer to \"Approve the 3D for 24 of your own exercise names without watching?\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "d1f87059ccba747659c8e57b53d3ac7c6d9a2461daf19af6575627bb58ba8992",
+   "identity": "917584e263067afb4582fc4c04b1b3cf34ad94190509129af81dc4a2dcaccbad"
   }
  ]
 }

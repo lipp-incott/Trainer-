@@ -1537,9 +1537,9 @@
    "id": "tl:single-leg-elevated-squat",
    "name": "Single Leg Elevated Squat",
    "aliases": [],
-   "equipment": "bench",
+   "equipment": "box",
    "eq": "body only",
-   "pattern": "Split squat",
+   "pattern": "Single-leg squat",
    "primary": [
     "quadriceps"
    ],
@@ -1552,11 +1552,11 @@
    "category": "strength",
    "track": "w",
    "steps": [
-    "Stand a long step in front of a bench and rest the top of your back foot on it.",
-    "Put your hands on your hips and keep most of your weight on the front foot.",
-    "Lower straight down until the front thigh is about level with the floor.",
-    "Keep the front heel down and the knee over the middle of the foot.",
-    "Push through the front foot to stand up. Finish the set, then change legs."
+    "Stand on one foot near the edge of a box, the other foot hanging free beside or in front of it.",
+    "Keep your hands on your hips or in front of you for balance.",
+    "Sit back and bend the standing knee slowly until the free heel touches the floor lightly.",
+    "Keep the knee over the middle of the foot and the hips level.",
+    "Push through the whole foot to stand tall again. Finish the set, then change legs."
    ],
    "since": "1.6.0"
   },
@@ -1591,7 +1591,7 @@
    "id": "tl:bench-block",
    "name": "Bench Block",
    "aliases": [],
-   "equipment": "barbell, board or bench block",
+   "equipment": "barbell, bench block",
    "eq": "barbell",
    "pattern": "Horizontal push",
    "primary": [
@@ -1607,9 +1607,9 @@
    "category": "powerlifting",
    "track": "w",
    "steps": [
-    "Lie on the bench with a board or bench block on your chest. A partner or a band holds it.",
+    "Clip the bench block to the middle of the bar and lie on the bench.",
     "Grip the bar a little wider than your shoulders and unrack it.",
-    "Lower the bar under control until it rests on the block for a moment.",
+    "Lower the bar under control until the block rests on your chest for a moment.",
     "Keep your shoulder blades back and your feet on the floor.",
     "Press the bar up until your arms are straight."
    ],
@@ -1975,11 +1975,11 @@
    "category": "strength",
    "track": "w",
    "steps": [
-    "Stand in front of the T-bar or landmine and hold the end of the bar at the front of your shoulder.",
-    "Lean in a little and keep your body tight.",
+    "Kneel on one knee in front of the T-bar or landmine and hold the end of the bar at the shoulder of the kneeling side.",
+    "Squeeze the glute of the kneeling leg and keep your ribs down.",
     "Press the bar up and forward until your arm is straight.",
-    "Lower it slowly back to the shoulder.",
-    "Keep your ribs down. Do both sides when you press with one arm."
+    "Lower it slowly back to the front of the shoulder.",
+    "Finish the set, then change the knee and the arm."
    ],
    "since": "1.6.0"
   },

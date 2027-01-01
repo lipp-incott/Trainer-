@@ -39,10 +39,11 @@ def apply(docs,approvals,aliases):
         for c in G[m]:
             k=E.key(c);id_='%s|%s'%k;a=old.get(k)
             if not a:
-                if r.get('g')!='ok':continue
+                q=E.FLAGS['ask'].get(id_);ans=(r.get('ans') or {}).get(id_)
+                # a movement approved earlier for other exercises has no Approve button on the page: the answer about the name decides
+                if r.get('g')!='ok' and not (not r.get('g') and q and ans==q['needs'] and any(E.key(x) in old for x in G[m])):continue
                 if not seen.get('g'):out.append('%s: approved without being watched, left out'%m);continue
                 if id_ in (r.get('off') or []):out.append('%s: does not fit %s, left out'%(m,id_));continue
-                q=E.FLAGS['ask'].get(id_);ans=(r.get('ans') or {}).get(id_)
                 if q and ans!=q['needs']:out.append('%s: question answered with %s, left out'%(id_,ans));continue
                 a={**{f:c[f] for f in('name','id','variation','motion')},'coach':COACH,'owner':day+': approved in the review page','mistakes':[],**({'answer':ans} if q else {})}
                 for n in r.get('names') or []:
