@@ -23,6 +23,7 @@ SPECS=[
  ('Deadlift','paused','barbell-deadlift-tl1','tl-paused-deadlift',pause(14/63)),
  ('Deadlift','tempo','barbell-deadlift-tl1','tl-tempo-deadlift',tempo(False,4/63,27/63,34/63,58/63)),
  ('Squat','tempo','barbell-squat','tl-tempo-squat',tempo(True,6/60,29/60,34/60,53/60)),
+ ('Barbell Squat','tempo','barbell-squat','tl-tempo-barbell-squat',tempo(True,6/60,29/60,34/60,53/60)),
  ('Abductor Machine','c-isometric-hold','machine-hip-abduction','tl-hip-abduction-hold',hold(.5)),
  ('Adductor Machine','c-isometric-hold','machine-hip-adduction','tl-hip-adduction-hold',hold(.5)),
 ]

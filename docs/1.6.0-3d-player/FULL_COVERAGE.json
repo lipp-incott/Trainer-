@@ -65,7 +65,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-tibialis-raise-tl1"
       },
       {
         "name": "Copenhagen Plank",
@@ -177,7 +177,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-overhead-carry-tl1"
       },
       {
         "name": "Kettlebell Rack Hold",
@@ -185,7 +185,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-rack-hold-tl1"
       },
       {
         "name": "Sandbag Carry",
@@ -417,7 +417,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "straight-arm-lat-pulldown"
       },
       {
         "name": "Standing Cable Row",
@@ -537,7 +537,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-alternating-hang-clean-tl1"
       },
       {
         "name": "Alternating Kettlebell Press",
@@ -545,7 +545,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-alternating-press-tl1"
       },
       {
         "name": "Alternating Kettlebell Row",
@@ -553,7 +553,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-gorilla-row"
       },
       {
         "name": "Ankle Circles",
@@ -601,7 +601,7 @@
         "variation": "seated",
         "label": "Seated",
         "approved": null,
-        "candidate": null
+        "candidate": "arnold-press"
       },
       {
         "name": "Arnold Dumbbell Press",
@@ -609,7 +609,7 @@
         "variation": "standing",
         "label": "Standing",
         "approved": null,
-        "candidate": null
+        "candidate": "arnold-press"
       },
       {
         "name": "Atlas Stones",
@@ -705,7 +705,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "band-skullcrusher-tl1"
       },
       {
         "name": "Barbell Ab Rollout",
@@ -785,7 +785,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "spider-curl"
       },
       {
         "name": "Barbell Deadlift",
@@ -849,7 +849,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-incline-bench-press"
       },
       {
         "name": "Barbell Lunge",
@@ -897,7 +897,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-side-bend-tl1"
       },
       {
         "name": "Barbell Squat",
@@ -905,7 +905,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-squat"
       },
       {
         "name": "Barbell Squat",
@@ -913,7 +913,7 @@
         "variation": "high-bar",
         "label": "High bar",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-high-bar-squat-tl1"
       },
       {
         "name": "Barbell Squat",
@@ -921,7 +921,7 @@
         "variation": "low-bar",
         "label": "Low bar",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-low-bar-squat-tl1"
       },
       {
         "name": "Barbell Squat",
@@ -929,7 +929,7 @@
         "variation": "band",
         "label": "Band-resisted",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-banded-back-squat"
       },
       {
         "name": "Barbell Squat",
@@ -937,7 +937,7 @@
         "variation": "paused",
         "label": "Paused",
         "approved": null,
-        "candidate": null
+        "candidate": "pause-squat"
       },
       {
         "name": "Barbell Squat",
@@ -945,7 +945,7 @@
         "variation": "tempo",
         "label": "Tempo",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-squat"
       },
       {
         "name": "Barbell Squat To A Bench",
@@ -953,7 +953,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-box-squats"
       },
       {
         "name": "Barbell Step Ups",
@@ -985,7 +985,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-bent-over-row-overhand"
       },
       {
         "name": "Bent Over Low-Pulley Side Lateral",
@@ -993,7 +993,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-bent-over-single-arm-lateral-raise-tl1"
       },
       {
         "name": "Bent Over Two-Dumbbell Row",
@@ -1033,7 +1033,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "tucked-bar-row-tl1"
       },
       {
         "name": "Bodyweight Squat",
@@ -1065,7 +1065,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "box-jump"
       },
       {
         "name": "Box Skip",
@@ -1145,7 +1145,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-deadlift-tl1"
       },
       {
         "name": "Cable Hammer Curls - Rope Attachment",
@@ -1169,7 +1169,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-incline-straight-arm-pushdown-tl1"
       },
       {
         "name": "Cable Incline Triceps Extension",
@@ -1177,7 +1177,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-incline-triceps-extension-tl1"
       },
       {
         "name": "Cable Internal Rotation",
@@ -1185,7 +1185,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-internal-rotation-tl1"
       },
       {
         "name": "Cable Lying Triceps Extension",
@@ -1193,7 +1193,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-lying-triceps-extension-tl1"
       },
       {
         "name": "Cable One Arm Tricep Extension",
@@ -1201,7 +1201,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-single-arm-underhand-pushdown-tl1"
       },
       {
         "name": "Cable Preacher Curl",
@@ -1209,7 +1209,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-preacher-curl-tl1"
       },
       {
         "name": "Cable Rear Delt Fly",
@@ -1225,7 +1225,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-reverse-crunch-tl1"
       },
       {
         "name": "Cable Rope Overhead Triceps Extension",
@@ -1241,7 +1241,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-rope-rear-delt-row-tl1"
       },
       {
         "name": "Cable Russian Twists",
@@ -1257,7 +1257,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-seated-crunch-tl1"
       },
       {
         "name": "Cable Seated Lateral Raise",
@@ -1265,7 +1265,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-seated-lateral-raise-tl1"
       },
       {
         "name": "Cable Shoulder Press",
@@ -1385,7 +1385,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "broomstick-pass-throughs"
       },
       {
         "name": "Chest Stretch on Stability Ball",
@@ -1425,7 +1425,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "circus-bell-clean-and-press-tl1"
       },
       {
         "name": "Clean",
@@ -1457,7 +1457,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-clean-deadlift-tl1"
       },
       {
         "name": "Clean from Blocks",
@@ -1465,7 +1465,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-clean-from-blocks-tl1"
       },
       {
         "name": "Clean Pull",
@@ -1473,7 +1473,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-clean-pull-tl1"
       },
       {
         "name": "Clean Shrug",
@@ -1481,7 +1481,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-clean-shrug-tl1"
       },
       {
         "name": "Close-Grip Dumbbell Press",
@@ -1489,7 +1489,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-cross-bench-close-press-tl1"
       },
       {
         "name": "Close-Grip Front Lat Pulldown",
@@ -1497,7 +1497,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "close-overhand-lat-pulldown-tl1"
       },
       {
         "name": "Conan's Wheel",
@@ -1609,7 +1609,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "ez-bar-decline-skullcrusher-tl1"
       },
       {
         "name": "Decline Push-Up",
@@ -1673,7 +1673,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "parallel-bar-triceps-dip-tl1"
       },
       {
         "name": "Donkey Calf Raises",
@@ -1689,7 +1689,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "double-kettlebell-jerk-tl1"
       },
       {
         "name": "Double Kettlebell Push Press",
@@ -1705,7 +1705,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "double-kettlebell-snatch-tl1"
       },
       {
         "name": "Double Kettlebell Windmill",
@@ -1713,7 +1713,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "double-kettlebell-windmill-tl1"
       },
       {
         "name": "Downward Facing Balance",
@@ -1785,7 +1785,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-clean-tl1"
       },
       {
         "name": "Dumbbell Floor Press",
@@ -1817,7 +1817,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-incline-shoulder-raise-tl1"
       },
       {
         "name": "Dumbbell Lunges",
@@ -1833,7 +1833,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-prone-external-rotation-tl1"
       },
       {
         "name": "Dumbbell Lying Supination",
@@ -1841,7 +1841,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-side-lying-external-rotation-tl1"
       },
       {
         "name": "Dumbbell One-Arm Shoulder Press",
@@ -1857,7 +1857,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "single-arm-tricep-extension"
       },
       {
         "name": "Dumbbell Prone Incline Curl",
@@ -1865,7 +1865,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-prone-incline-curl-tl1"
       },
       {
         "name": "Dumbbell Rear Lunge",
@@ -1881,7 +1881,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-scaption-tl1"
       },
       {
         "name": "Dumbbell Seated One-Leg Calf Raise",
@@ -1945,7 +1945,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-box-squat-tl1"
       },
       {
         "name": "Dumbbell Step Ups",
@@ -1993,7 +1993,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-elevated-row-tl1"
       },
       {
         "name": "Elliptical Trainer",
@@ -2025,7 +2025,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-side-lying-external-rotation-tl1"
       },
       {
         "name": "External Rotation with Band",
@@ -2145,7 +2145,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-frankenstein-squat-tl1"
       },
       {
         "name": "Front Barbell Squat",
@@ -2161,7 +2161,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-front-box-squat-tl1"
       },
       {
         "name": "Front Box Jump",
@@ -2217,7 +2217,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "double-kettlebell-front-squat-tl1"
       },
       {
         "name": "Full Range-Of-Motion Lat Pulldown",
@@ -2225,7 +2225,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-crossed-lat-pulldown-tl1"
       },
       {
         "name": "Glute Ham Raise",
@@ -2233,7 +2233,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "glute-ham-raise-tl1"
       },
       {
         "name": "Glute Kickback",
@@ -2305,7 +2305,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-neutral-high-incline-bench-press"
       },
       {
         "name": "Hamstring Stretch",
@@ -2345,7 +2345,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-hang-clean-below-knees-tl1"
       },
       {
         "name": "Hang Snatch",
@@ -2361,7 +2361,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-hang-snatch-below-knees-tl1"
       },
       {
         "name": "Hanging Leg Raise",
@@ -2385,7 +2385,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-heaving-snatch-balance-tl1"
       },
       {
         "name": "High Cable Curls",
@@ -2393,7 +2393,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-overhead-curl-tl1"
       },
       {
         "name": "Hip Circles (prone)",
@@ -2473,7 +2473,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-incline-triceps-extension-tl1"
       },
       {
         "name": "Incline Bench Pull",
@@ -2481,7 +2481,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-incline-bench-pull-tl1"
       },
       {
         "name": "Incline Cable Chest Press",
@@ -2497,7 +2497,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-incline-fly-tl1"
       },
       {
         "name": "Incline Dumbbell Bench With Palms Facing In",
@@ -2505,7 +2505,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-neutral-high-incline-bench-press"
       },
       {
         "name": "Incline Dumbbell Curl",
@@ -2569,7 +2569,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "band-internal-rotation-tl1"
       },
       {
         "name": "Inverted Row",
@@ -2625,7 +2625,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-jefferson-squat-tl1"
       },
       {
         "name": "Jerk Balance",
@@ -2633,7 +2633,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-jerk-balance-tl1"
       },
       {
         "name": "Jerk Dip Squat",
@@ -2641,7 +2641,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-jerk-dip-squat-tl1"
       },
       {
         "name": "JM Press",
@@ -2657,7 +2657,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "treadmill-run"
       },
       {
         "name": "Kettlebell Arnold Press",
@@ -2665,7 +2665,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-arnold-press-tl1"
       },
       {
         "name": "Kettlebell Figure 8",
@@ -2673,7 +2673,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-figure-8-tl1"
       },
       {
         "name": "Kettlebell Halo",
@@ -2689,7 +2689,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-hang-clean-tl1"
       },
       {
         "name": "Kettlebell One-Legged Deadlift",
@@ -2697,7 +2697,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-single-leg-deadlift-tl1"
       },
       {
         "name": "Kettlebell Overhead Triceps Extension",
@@ -2705,7 +2705,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-overhead-triceps-extension-tl1"
       },
       {
         "name": "Kettlebell Pistol Squat",
@@ -2713,7 +2713,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-pistol-squat-tl1"
       },
       {
         "name": "Kettlebell Seated Press",
@@ -2729,7 +2729,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-sumo-high-pull-tl1"
       },
       {
         "name": "Kettlebell Thruster",
@@ -2801,7 +2801,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-kneeling-oblique-crunch-tl1"
       },
       {
         "name": "Kneeling Forearm Stretch",
@@ -2817,7 +2817,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-kneeling-high-row-tl1"
       },
       {
         "name": "Kneeling Hip Flexor",
@@ -2857,7 +2857,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "skater-bound"
       },
       {
         "name": "Lateral Box Jump",
@@ -3049,7 +3049,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-rope-lying-triceps-extension-tl1"
       },
       {
         "name": "Low Pulley Row To Neck",
@@ -3057,7 +3057,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-rope-row-to-neck-tl1"
       },
       {
         "name": "Lower Back Curl",
@@ -3097,7 +3097,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-lying-curl-tl1"
       },
       {
         "name": "Lying Crossover",
@@ -3249,7 +3249,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-middle-back-shrug-tl1"
       },
       {
         "name": "Middle Back Stretch",
@@ -3361,7 +3361,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-single-arm-floor-press-tl1"
       },
       {
         "name": "One Arm Lat Pulldown",
@@ -3409,7 +3409,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-single-arm-chest-fly-tl1"
       },
       {
         "name": "One-Arm Incline Lateral Raise",
@@ -3425,7 +3425,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-single-arm-clean-tl1"
       },
       {
         "name": "One-Arm Kettlebell Clean and Jerk",
@@ -3433,7 +3433,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-single-arm-clean-and-jerk-tl1"
       },
       {
         "name": "One-Arm Kettlebell Floor Press",
@@ -3441,7 +3441,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-single-arm-floor-press-tl1"
       },
       {
         "name": "One-Arm Kettlebell Jerk",
@@ -3449,7 +3449,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-single-arm-jerk-tl1"
       },
       {
         "name": "One-Arm Kettlebell Push Press",
@@ -3457,7 +3457,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-single-arm-push-press-tl1"
       },
       {
         "name": "One-Arm Kettlebell Row",
@@ -3473,7 +3473,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-single-arm-snatch-tl1"
       },
       {
         "name": "One-Arm Kettlebell Swings",
@@ -3481,7 +3481,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-single-arm-swing-tl1"
       },
       {
         "name": "One-Arm Long Bar Row",
@@ -3489,7 +3489,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "single-arm-landmine-row"
       },
       {
         "name": "One-Arm Medicine Ball Slam",
@@ -3505,7 +3505,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-single-arm-overhead-squat-tl1"
       },
       {
         "name": "One-Arm Side Laterals",
@@ -3513,7 +3513,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "leaning-single-arm-dumbbell-lateral-raise"
       },
       {
         "name": "One-Legged Cable Kickback",
@@ -3529,7 +3529,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-overhead-curl-tl1"
       },
       {
         "name": "Overhead Lat",
@@ -3553,7 +3553,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-overhead-squat-tl1"
       },
       {
         "name": "Overhead Stretch",
@@ -3601,7 +3601,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-pallof-press-rotation-tl1"
       },
       {
         "name": "Palms-Down Dumbbell Wrist Curl Over A Bench",
@@ -3609,7 +3609,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-bench-reverse-wrist-curl-tl1"
       },
       {
         "name": "Palms-Down Wrist Curl Over A Bench",
@@ -3617,7 +3617,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-bench-reverse-wrist-curl-tl1"
       },
       {
         "name": "Palms-Up Barbell Wrist Curl Over A Bench",
@@ -3625,7 +3625,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-bench-wrist-curl-tl1"
       },
       {
         "name": "Palms-Up Dumbbell Wrist Curl Over A Bench",
@@ -3633,7 +3633,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-bench-wrist-curl-tl1"
       },
       {
         "name": "Parallel Bar Dip",
@@ -3753,7 +3753,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-power-clean-from-blocks-tl1"
       },
       {
         "name": "Power Jerk",
@@ -3769,7 +3769,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-lateral-raise"
       },
       {
         "name": "Power Snatch",
@@ -3785,7 +3785,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-power-snatch-from-blocks-tl1"
       },
       {
         "name": "Preacher Curl",
@@ -3937,7 +3937,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "ez-bar-reverse-preacher-curl"
       },
       {
         "name": "Reverse Cable Curl",
@@ -4001,7 +4001,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "reverse-grip-barbell-bench-press"
       },
       {
         "name": "Rhomboids-SMR",
@@ -4193,7 +4193,7 @@
         "variation": "low",
         "label": "Low row",
         "approved": null,
-        "candidate": null
+        "candidate": "machine-seated-cable-row"
       },
       {
         "name": "Seated Cable Rows",
@@ -4201,7 +4201,7 @@
         "variation": "high",
         "label": "High row",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-high-row-tl1"
       },
       {
         "name": "Seated Cable Rows",
@@ -4209,7 +4209,7 @@
         "variation": "standing",
         "label": "Standing",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-standing-row-tl1"
       },
       {
         "name": "Seated Cable Rows",
@@ -4217,7 +4217,7 @@
         "variation": "single-arm",
         "label": "Single Arm",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-seated-single-arm-row"
       },
       {
         "name": "Seated Cable Shoulder Press",
@@ -4225,7 +4225,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-seated-shoulder-press-tl1"
       },
       {
         "name": "Seated Calf Raise",
@@ -4369,7 +4369,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-seated-reverse-wrist-curl-tl1"
       },
       {
         "name": "Seated Side Lateral Raise",
@@ -4577,7 +4577,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "machine-single-leg-extension-tl1"
       },
       {
         "name": "Sit Squats",
@@ -4769,7 +4769,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-snatch-balance-tl1"
       },
       {
         "name": "Snatch Deadlift",
@@ -4777,7 +4777,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "snatch-grip-deadlift"
       },
       {
         "name": "Snatch from Blocks",
@@ -4785,7 +4785,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-snatch-from-blocks-tl1"
       },
       {
         "name": "Snatch Pull",
@@ -4801,7 +4801,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-snatch-shrug-tl1"
       },
       {
         "name": "Speed Box Squat",
@@ -4809,7 +4809,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-speed-box-squat-tl1"
       },
       {
         "name": "Speed Squats",
@@ -4817,7 +4817,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-speed-squat-tl1"
       },
       {
         "name": "Spell Caster",
@@ -4857,7 +4857,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-split-clean-tl1"
       },
       {
         "name": "Split Jerk",
@@ -4881,7 +4881,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-split-snatch-tl1"
       },
       {
         "name": "Split Squat with Dumbbells",
@@ -4889,7 +4889,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-bulgarian-split-squat"
       },
       {
         "name": "Split Squats",
@@ -4905,7 +4905,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-squat-jerk-tl1"
       },
       {
         "name": "Stairmaster",
@@ -4929,7 +4929,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-single-arm-kickback-tl1"
       },
       {
         "name": "Standing Bent-Over Two-Arm Dumbbell Triceps Extension",
@@ -4937,7 +4937,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-tricep-kickback"
       },
       {
         "name": "Standing Biceps Cable Curl",
@@ -4961,7 +4961,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-chest-press"
       },
       {
         "name": "Standing Cable Lift",
@@ -4993,7 +4993,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-standing-concentration-curl-tl1"
       },
       {
         "name": "Standing Dumbbell Calf Raise",
@@ -5017,7 +5017,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-reverse-curl-tl1"
       },
       {
         "name": "Standing Dumbbell Triceps Extension",
@@ -5025,7 +5025,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-standing-overhead-triceps-extension-tl1"
       },
       {
         "name": "Standing Dumbbell Upright Row",
@@ -5049,7 +5049,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-front-raise-overhead-tl1"
       },
       {
         "name": "Standing Gastrocnemius Calf Stretch",
@@ -5089,7 +5089,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-inner-biceps-curl-tl1"
       },
       {
         "name": "Standing Lateral Stretch",
@@ -5105,7 +5105,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "hamstring-curl"
       },
       {
         "name": "Standing Long Jump",
@@ -5121,7 +5121,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-low-single-arm-lateral-raise"
       },
       {
         "name": "Standing Low-Pulley One-Arm Triceps Extension",
@@ -5129,7 +5129,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "single-arm-overhead-cable-extension"
       },
       {
         "name": "Standing Military Press",
@@ -5145,7 +5145,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-single-arm-curl-tl1"
       },
       {
         "name": "Standing One-Arm Dumbbell Triceps Extension",
@@ -5153,7 +5153,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "single-arm-tricep-extension"
       },
       {
         "name": "Standing Overhead Barbell Triceps Extension",
@@ -5161,7 +5161,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-standing-overhead-triceps-extension-tl1"
       },
       {
         "name": "Standing Palm-In One-Arm Dumbbell Press",
@@ -5193,7 +5193,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-standing-crunch-tl1"
       },
       {
         "name": "Standing Soleus And Achilles Stretch",
@@ -5337,7 +5337,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "suspension-lunge"
       },
       {
         "name": "Svend Press",
@@ -5345,7 +5345,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "plate-svend-press-tl1"
       },
       {
         "name": "T-Bar Row with Handle",
@@ -5417,7 +5417,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "lying-toe-touch-tl1"
       },
       {
         "name": "Torso Rotation",
@@ -5433,7 +5433,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "trail-run"
       },
       {
         "name": "Trap Bar Deadlift",
@@ -5537,7 +5537,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-preacher-curl"
       },
       {
         "name": "Two-Arm Kettlebell Clean",
@@ -5545,7 +5545,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "double-kettlebell-clean-tl1"
       },
       {
         "name": "Two-Arm Kettlebell Jerk",
@@ -5553,7 +5553,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "double-kettlebell-jerk-tl1"
       },
       {
         "name": "Two-Arm Kettlebell Military Press",
@@ -5641,7 +5641,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-vertical-swing-tl1"
       },
       {
         "name": "Walking, Treadmill",
@@ -5681,7 +5681,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-jump-squat-tl1"
       },
       {
         "name": "Weighted Pull Ups",
@@ -5729,7 +5729,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "worlds-greatest-stretch"
       },
       {
         "name": "Wrist Circles",
@@ -5753,7 +5753,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-wrist-rotation-tl1"
       },
       {
         "name": "Yoke Walk",
@@ -5785,7 +5785,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-zottman-preacher-curl-tl1"
       },
       {
         "name": "Bench Press",
@@ -6163,7 +6163,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-alternating-hang-clean-tl1"
       },
       {
         "name": "Alternating Kettlebell Press",
@@ -6171,7 +6171,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-alternating-press-tl1"
       },
       {
         "name": "Alternating Kettlebell Row",
@@ -6179,7 +6179,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-gorilla-row"
       },
       {
         "name": "Ankle Circles",
@@ -6227,7 +6227,7 @@
         "variation": "seated",
         "label": "Seated",
         "approved": null,
-        "candidate": null
+        "candidate": "arnold-press"
       },
       {
         "name": "Arnold Dumbbell Press",
@@ -6235,7 +6235,7 @@
         "variation": "standing",
         "label": "Standing",
         "approved": null,
-        "candidate": null
+        "candidate": "arnold-press"
       },
       {
         "name": "Atlas Stones",
@@ -6331,7 +6331,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "band-skullcrusher-tl1"
       },
       {
         "name": "Barbell Ab Rollout",
@@ -6411,7 +6411,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "spider-curl"
       },
       {
         "name": "Barbell Deadlift",
@@ -6475,7 +6475,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-incline-bench-press"
       },
       {
         "name": "Barbell Lunge",
@@ -6523,7 +6523,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-side-bend-tl1"
       },
       {
         "name": "Barbell Squat",
@@ -6531,7 +6531,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-squat"
       },
       {
         "name": "Barbell Squat",
@@ -6539,7 +6539,7 @@
         "variation": "high-bar",
         "label": "High bar",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-high-bar-squat-tl1"
       },
       {
         "name": "Barbell Squat",
@@ -6547,7 +6547,7 @@
         "variation": "low-bar",
         "label": "Low bar",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-low-bar-squat-tl1"
       },
       {
         "name": "Barbell Squat",
@@ -6555,7 +6555,7 @@
         "variation": "band",
         "label": "Band-resisted",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-banded-back-squat"
       },
       {
         "name": "Barbell Squat",
@@ -6563,7 +6563,7 @@
         "variation": "paused",
         "label": "Paused",
         "approved": null,
-        "candidate": null
+        "candidate": "pause-squat"
       },
       {
         "name": "Barbell Squat",
@@ -6571,7 +6571,7 @@
         "variation": "tempo",
         "label": "Tempo",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-squat"
       },
       {
         "name": "Barbell Squat To A Bench",
@@ -6579,7 +6579,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-box-squats"
       },
       {
         "name": "Barbell Step Ups",
@@ -6611,7 +6611,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-bent-over-row-overhand"
       },
       {
         "name": "Bent Over Low-Pulley Side Lateral",
@@ -6619,7 +6619,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-bent-over-single-arm-lateral-raise-tl1"
       },
       {
         "name": "Bent Over Two-Dumbbell Row",
@@ -6659,7 +6659,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "tucked-bar-row-tl1"
       },
       {
         "name": "Bodyweight Squat",
@@ -6691,7 +6691,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "box-jump"
       },
       {
         "name": "Box Skip",
@@ -6771,7 +6771,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-deadlift-tl1"
       },
       {
         "name": "Cable Hammer Curls - Rope Attachment",
@@ -6795,7 +6795,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-incline-straight-arm-pushdown-tl1"
       },
       {
         "name": "Cable Incline Triceps Extension",
@@ -6803,7 +6803,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-incline-triceps-extension-tl1"
       },
       {
         "name": "Cable Internal Rotation",
@@ -6811,7 +6811,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-internal-rotation-tl1"
       },
       {
         "name": "Cable Lying Triceps Extension",
@@ -6819,7 +6819,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-lying-triceps-extension-tl1"
       },
       {
         "name": "Cable One Arm Tricep Extension",
@@ -6827,7 +6827,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-single-arm-underhand-pushdown-tl1"
       },
       {
         "name": "Cable Preacher Curl",
@@ -6835,7 +6835,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-preacher-curl-tl1"
       },
       {
         "name": "Cable Rear Delt Fly",
@@ -6851,7 +6851,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-reverse-crunch-tl1"
       },
       {
         "name": "Cable Rope Overhead Triceps Extension",
@@ -6867,7 +6867,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-rope-rear-delt-row-tl1"
       },
       {
         "name": "Cable Russian Twists",
@@ -6883,7 +6883,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-seated-crunch-tl1"
       },
       {
         "name": "Cable Seated Lateral Raise",
@@ -6891,7 +6891,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-seated-lateral-raise-tl1"
       },
       {
         "name": "Cable Shoulder Press",
@@ -7011,7 +7011,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "broomstick-pass-throughs"
       },
       {
         "name": "Chest Stretch on Stability Ball",
@@ -7051,7 +7051,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "circus-bell-clean-and-press-tl1"
       },
       {
         "name": "Clean",
@@ -7083,7 +7083,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-clean-deadlift-tl1"
       },
       {
         "name": "Clean from Blocks",
@@ -7091,7 +7091,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-clean-from-blocks-tl1"
       },
       {
         "name": "Clean Pull",
@@ -7099,7 +7099,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-clean-pull-tl1"
       },
       {
         "name": "Clean Shrug",
@@ -7107,7 +7107,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-clean-shrug-tl1"
       },
       {
         "name": "Close-Grip Dumbbell Press",
@@ -7115,7 +7115,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-cross-bench-close-press-tl1"
       },
       {
         "name": "Close-Grip Front Lat Pulldown",
@@ -7123,7 +7123,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "close-overhand-lat-pulldown-tl1"
       },
       {
         "name": "Conan's Wheel",
@@ -7235,7 +7235,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "ez-bar-decline-skullcrusher-tl1"
       },
       {
         "name": "Decline Push-Up",
@@ -7299,7 +7299,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "parallel-bar-triceps-dip-tl1"
       },
       {
         "name": "Donkey Calf Raises",
@@ -7315,7 +7315,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "double-kettlebell-jerk-tl1"
       },
       {
         "name": "Double Kettlebell Push Press",
@@ -7331,7 +7331,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "double-kettlebell-snatch-tl1"
       },
       {
         "name": "Double Kettlebell Windmill",
@@ -7339,7 +7339,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "double-kettlebell-windmill-tl1"
       },
       {
         "name": "Downward Facing Balance",
@@ -7411,7 +7411,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-clean-tl1"
       },
       {
         "name": "Dumbbell Floor Press",
@@ -7443,7 +7443,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-incline-shoulder-raise-tl1"
       },
       {
         "name": "Dumbbell Lunges",
@@ -7459,7 +7459,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-prone-external-rotation-tl1"
       },
       {
         "name": "Dumbbell Lying Supination",
@@ -7467,7 +7467,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-side-lying-external-rotation-tl1"
       },
       {
         "name": "Dumbbell One-Arm Shoulder Press",
@@ -7483,7 +7483,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "single-arm-tricep-extension"
       },
       {
         "name": "Dumbbell Prone Incline Curl",
@@ -7491,7 +7491,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-prone-incline-curl-tl1"
       },
       {
         "name": "Dumbbell Rear Lunge",
@@ -7507,7 +7507,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-scaption-tl1"
       },
       {
         "name": "Dumbbell Seated One-Leg Calf Raise",
@@ -7571,7 +7571,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-box-squat-tl1"
       },
       {
         "name": "Dumbbell Step Ups",
@@ -7619,7 +7619,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-elevated-row-tl1"
       },
       {
         "name": "Elliptical Trainer",
@@ -7651,7 +7651,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-side-lying-external-rotation-tl1"
       },
       {
         "name": "External Rotation with Band",
@@ -7771,7 +7771,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-frankenstein-squat-tl1"
       },
       {
         "name": "Front Barbell Squat",
@@ -7787,7 +7787,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-front-box-squat-tl1"
       },
       {
         "name": "Front Box Jump",
@@ -7843,7 +7843,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "double-kettlebell-front-squat-tl1"
       },
       {
         "name": "Full Range-Of-Motion Lat Pulldown",
@@ -7851,7 +7851,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-crossed-lat-pulldown-tl1"
       },
       {
         "name": "Glute Ham Raise",
@@ -7859,7 +7859,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "glute-ham-raise-tl1"
       },
       {
         "name": "Glute Kickback",
@@ -7931,7 +7931,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-neutral-high-incline-bench-press"
       },
       {
         "name": "Hamstring Stretch",
@@ -7971,7 +7971,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-hang-clean-below-knees-tl1"
       },
       {
         "name": "Hang Snatch",
@@ -7987,7 +7987,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-hang-snatch-below-knees-tl1"
       },
       {
         "name": "Hanging Leg Raise",
@@ -8011,7 +8011,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-heaving-snatch-balance-tl1"
       },
       {
         "name": "High Cable Curls",
@@ -8019,7 +8019,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-overhead-curl-tl1"
       },
       {
         "name": "Hip Circles (prone)",
@@ -8099,7 +8099,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-incline-triceps-extension-tl1"
       },
       {
         "name": "Incline Bench Pull",
@@ -8107,7 +8107,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-incline-bench-pull-tl1"
       },
       {
         "name": "Incline Cable Chest Press",
@@ -8123,7 +8123,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-incline-fly-tl1"
       },
       {
         "name": "Incline Dumbbell Bench With Palms Facing In",
@@ -8131,7 +8131,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-neutral-high-incline-bench-press"
       },
       {
         "name": "Incline Dumbbell Curl",
@@ -8195,7 +8195,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "band-internal-rotation-tl1"
       },
       {
         "name": "Inverted Row",
@@ -8251,7 +8251,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-jefferson-squat-tl1"
       },
       {
         "name": "Jerk Balance",
@@ -8259,7 +8259,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-jerk-balance-tl1"
       },
       {
         "name": "Jerk Dip Squat",
@@ -8267,7 +8267,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-jerk-dip-squat-tl1"
       },
       {
         "name": "JM Press",
@@ -8283,7 +8283,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "treadmill-run"
       },
       {
         "name": "Kettlebell Arnold Press",
@@ -8291,7 +8291,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-arnold-press-tl1"
       },
       {
         "name": "Kettlebell Figure 8",
@@ -8299,7 +8299,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-figure-8-tl1"
       },
       {
         "name": "Kettlebell Halo",
@@ -8315,7 +8315,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-hang-clean-tl1"
       },
       {
         "name": "Kettlebell One-Legged Deadlift",
@@ -8323,7 +8323,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-single-leg-deadlift-tl1"
       },
       {
         "name": "Kettlebell Overhead Triceps Extension",
@@ -8331,7 +8331,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-overhead-triceps-extension-tl1"
       },
       {
         "name": "Kettlebell Pistol Squat",
@@ -8339,7 +8339,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-pistol-squat-tl1"
       },
       {
         "name": "Kettlebell Seated Press",
@@ -8355,7 +8355,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-sumo-high-pull-tl1"
       },
       {
         "name": "Kettlebell Thruster",
@@ -8427,7 +8427,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-kneeling-oblique-crunch-tl1"
       },
       {
         "name": "Kneeling Forearm Stretch",
@@ -8443,7 +8443,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-kneeling-high-row-tl1"
       },
       {
         "name": "Kneeling Hip Flexor",
@@ -8483,7 +8483,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "skater-bound"
       },
       {
         "name": "Lateral Box Jump",
@@ -8675,7 +8675,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-rope-lying-triceps-extension-tl1"
       },
       {
         "name": "Low Pulley Row To Neck",
@@ -8683,7 +8683,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-rope-row-to-neck-tl1"
       },
       {
         "name": "Lower Back Curl",
@@ -8723,7 +8723,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-lying-curl-tl1"
       },
       {
         "name": "Lying Crossover",
@@ -8875,7 +8875,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-middle-back-shrug-tl1"
       },
       {
         "name": "Middle Back Stretch",
@@ -8987,7 +8987,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-single-arm-floor-press-tl1"
       },
       {
         "name": "One Arm Lat Pulldown",
@@ -9035,7 +9035,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-single-arm-chest-fly-tl1"
       },
       {
         "name": "One-Arm Incline Lateral Raise",
@@ -9051,7 +9051,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-single-arm-clean-tl1"
       },
       {
         "name": "One-Arm Kettlebell Clean and Jerk",
@@ -9059,7 +9059,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-single-arm-clean-and-jerk-tl1"
       },
       {
         "name": "One-Arm Kettlebell Floor Press",
@@ -9067,7 +9067,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-single-arm-floor-press-tl1"
       },
       {
         "name": "One-Arm Kettlebell Jerk",
@@ -9075,7 +9075,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-single-arm-jerk-tl1"
       },
       {
         "name": "One-Arm Kettlebell Push Press",
@@ -9083,7 +9083,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-single-arm-push-press-tl1"
       },
       {
         "name": "One-Arm Kettlebell Row",
@@ -9099,7 +9099,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-single-arm-snatch-tl1"
       },
       {
         "name": "One-Arm Kettlebell Swings",
@@ -9107,7 +9107,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-single-arm-swing-tl1"
       },
       {
         "name": "One-Arm Long Bar Row",
@@ -9115,7 +9115,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "single-arm-landmine-row"
       },
       {
         "name": "One-Arm Medicine Ball Slam",
@@ -9131,7 +9131,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-single-arm-overhead-squat-tl1"
       },
       {
         "name": "One-Arm Side Laterals",
@@ -9139,7 +9139,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "leaning-single-arm-dumbbell-lateral-raise"
       },
       {
         "name": "One-Legged Cable Kickback",
@@ -9155,7 +9155,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-overhead-curl-tl1"
       },
       {
         "name": "Overhead Lat",
@@ -9179,7 +9179,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-overhead-squat-tl1"
       },
       {
         "name": "Overhead Stretch",
@@ -9227,7 +9227,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-pallof-press-rotation-tl1"
       },
       {
         "name": "Palms-Down Dumbbell Wrist Curl Over A Bench",
@@ -9235,7 +9235,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-bench-reverse-wrist-curl-tl1"
       },
       {
         "name": "Palms-Down Wrist Curl Over A Bench",
@@ -9243,7 +9243,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-bench-reverse-wrist-curl-tl1"
       },
       {
         "name": "Palms-Up Barbell Wrist Curl Over A Bench",
@@ -9251,7 +9251,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-bench-wrist-curl-tl1"
       },
       {
         "name": "Palms-Up Dumbbell Wrist Curl Over A Bench",
@@ -9259,7 +9259,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-bench-wrist-curl-tl1"
       },
       {
         "name": "Parallel Bar Dip",
@@ -9379,7 +9379,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-power-clean-from-blocks-tl1"
       },
       {
         "name": "Power Jerk",
@@ -9395,7 +9395,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-lateral-raise"
       },
       {
         "name": "Power Snatch",
@@ -9411,7 +9411,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-power-snatch-from-blocks-tl1"
       },
       {
         "name": "Preacher Curl",
@@ -9563,7 +9563,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "ez-bar-reverse-preacher-curl"
       },
       {
         "name": "Reverse Cable Curl",
@@ -9627,7 +9627,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "reverse-grip-barbell-bench-press"
       },
       {
         "name": "Rhomboids-SMR",
@@ -9819,7 +9819,7 @@
         "variation": "low",
         "label": "Low row",
         "approved": null,
-        "candidate": null
+        "candidate": "machine-seated-cable-row"
       },
       {
         "name": "Seated Cable Rows",
@@ -9827,7 +9827,7 @@
         "variation": "high",
         "label": "High row",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-high-row-tl1"
       },
       {
         "name": "Seated Cable Rows",
@@ -9835,7 +9835,7 @@
         "variation": "standing",
         "label": "Standing",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-standing-row-tl1"
       },
       {
         "name": "Seated Cable Rows",
@@ -9843,7 +9843,7 @@
         "variation": "single-arm",
         "label": "Single Arm",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-seated-single-arm-row"
       },
       {
         "name": "Seated Cable Shoulder Press",
@@ -9851,7 +9851,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-seated-shoulder-press-tl1"
       },
       {
         "name": "Seated Calf Raise",
@@ -9995,7 +9995,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-seated-reverse-wrist-curl-tl1"
       },
       {
         "name": "Seated Side Lateral Raise",
@@ -10203,7 +10203,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "machine-single-leg-extension-tl1"
       },
       {
         "name": "Sit Squats",
@@ -10395,7 +10395,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-snatch-balance-tl1"
       },
       {
         "name": "Snatch Deadlift",
@@ -10403,7 +10403,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "snatch-grip-deadlift"
       },
       {
         "name": "Snatch from Blocks",
@@ -10411,7 +10411,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-snatch-from-blocks-tl1"
       },
       {
         "name": "Snatch Pull",
@@ -10427,7 +10427,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-snatch-shrug-tl1"
       },
       {
         "name": "Speed Box Squat",
@@ -10435,7 +10435,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-speed-box-squat-tl1"
       },
       {
         "name": "Speed Squats",
@@ -10443,7 +10443,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-speed-squat-tl1"
       },
       {
         "name": "Spell Caster",
@@ -10483,7 +10483,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-split-clean-tl1"
       },
       {
         "name": "Split Jerk",
@@ -10507,7 +10507,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-split-snatch-tl1"
       },
       {
         "name": "Split Squat with Dumbbells",
@@ -10515,7 +10515,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-bulgarian-split-squat"
       },
       {
         "name": "Split Squats",
@@ -10531,7 +10531,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-squat-jerk-tl1"
       },
       {
         "name": "Stairmaster",
@@ -10555,7 +10555,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-single-arm-kickback-tl1"
       },
       {
         "name": "Standing Bent-Over Two-Arm Dumbbell Triceps Extension",
@@ -10563,7 +10563,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-tricep-kickback"
       },
       {
         "name": "Standing Biceps Cable Curl",
@@ -10587,7 +10587,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-chest-press"
       },
       {
         "name": "Standing Cable Lift",
@@ -10619,7 +10619,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-standing-concentration-curl-tl1"
       },
       {
         "name": "Standing Dumbbell Calf Raise",
@@ -10643,7 +10643,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-reverse-curl-tl1"
       },
       {
         "name": "Standing Dumbbell Triceps Extension",
@@ -10651,7 +10651,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-standing-overhead-triceps-extension-tl1"
       },
       {
         "name": "Standing Dumbbell Upright Row",
@@ -10675,7 +10675,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-front-raise-overhead-tl1"
       },
       {
         "name": "Standing Gastrocnemius Calf Stretch",
@@ -10715,7 +10715,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-inner-biceps-curl-tl1"
       },
       {
         "name": "Standing Lateral Stretch",
@@ -10731,7 +10731,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "hamstring-curl"
       },
       {
         "name": "Standing Long Jump",
@@ -10747,7 +10747,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-low-single-arm-lateral-raise"
       },
       {
         "name": "Standing Low-Pulley One-Arm Triceps Extension",
@@ -10755,7 +10755,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "single-arm-overhead-cable-extension"
       },
       {
         "name": "Standing Military Press",
@@ -10771,7 +10771,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-single-arm-curl-tl1"
       },
       {
         "name": "Standing One-Arm Dumbbell Triceps Extension",
@@ -10779,7 +10779,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "single-arm-tricep-extension"
       },
       {
         "name": "Standing Overhead Barbell Triceps Extension",
@@ -10787,7 +10787,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-standing-overhead-triceps-extension-tl1"
       },
       {
         "name": "Standing Palm-In One-Arm Dumbbell Press",
@@ -10819,7 +10819,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "cable-standing-crunch-tl1"
       },
       {
         "name": "Standing Soleus And Achilles Stretch",
@@ -10963,7 +10963,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "suspension-lunge"
       },
       {
         "name": "Svend Press",
@@ -10971,7 +10971,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "plate-svend-press-tl1"
       },
       {
         "name": "T-Bar Row with Handle",
@@ -11043,7 +11043,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "lying-toe-touch-tl1"
       },
       {
         "name": "Torso Rotation",
@@ -11059,7 +11059,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "trail-run"
       },
       {
         "name": "Trap Bar Deadlift",
@@ -11163,7 +11163,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-preacher-curl"
       },
       {
         "name": "Two-Arm Kettlebell Clean",
@@ -11171,7 +11171,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "double-kettlebell-clean-tl1"
       },
       {
         "name": "Two-Arm Kettlebell Jerk",
@@ -11179,7 +11179,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "double-kettlebell-jerk-tl1"
       },
       {
         "name": "Two-Arm Kettlebell Military Press",
@@ -11267,7 +11267,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-vertical-swing-tl1"
       },
       {
         "name": "Walking, Treadmill",
@@ -11307,7 +11307,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-jump-squat-tl1"
       },
       {
         "name": "Weighted Pull Ups",
@@ -11355,7 +11355,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "worlds-greatest-stretch"
       },
       {
         "name": "Wrist Circles",
@@ -11379,7 +11379,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "barbell-wrist-rotation-tl1"
       },
       {
         "name": "Yoke Walk",
@@ -11411,7 +11411,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-zottman-preacher-curl-tl1"
       },
       {
         "name": "Cossack Squat",
@@ -11475,7 +11475,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-tibialis-raise-tl1"
       },
       {
         "name": "Copenhagen Plank",
@@ -11587,7 +11587,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "dumbbell-overhead-carry-tl1"
       },
       {
         "name": "Kettlebell Rack Hold",
@@ -11595,7 +11595,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "kettlebell-rack-hold-tl1"
       },
       {
         "name": "Sandbag Carry",
@@ -11827,7 +11827,7 @@
         "variation": "",
         "label": "Base",
         "approved": null,
-        "candidate": null
+        "candidate": "straight-arm-lat-pulldown"
       },
       {
         "name": "Standing Cable Row",

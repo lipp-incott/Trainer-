@@ -18,6 +18,7 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 - Second batch (D-055): 300 exercises and variations were approved by the owner; 16 movements were then corrected after the owner's notes and two were made new (Cable Step Down, Curtsy Lunge). These 18 and the two five-second hip holds wait for the owner's approval and do not show in 3D until then (297 of 317 are on). Leverage Decline Chest Press and Calf-Machine Shoulder Shrug are no longer offered for new workouts; logged workouts keep them.
 - Third batch (D-056): 68 more exercises and variations got a 3D movement with their own mistakes, 62 of them with movements newly made by Trainer Log. They wait for the owner's approval and do not show in 3D until then (297 of 385 are on). Ten new pictures.
 - Fourth batch (D-056): 38 more exercises and variations, 33 of them with newly made movements, with pictures. Also off until approved.
+- Fifth batch (D-056): 160 more exercises and variations, with 110 newly made movements (Olympic lifts, squats, kettlebells, cables, arms), with pictures. Off until approved.
 - Includes the set-logging hotfix 1.5.1.
 - Safeguard (D-054, found by ChatGPT): an earlier approval can no longer cover a later, different change of the same movement.
 - 82 new thumbnails in Light Charcoal, made from the 3D models, for exercises that had none; 34 more library names show the approved picture of the same movement. Existing pictures stay.

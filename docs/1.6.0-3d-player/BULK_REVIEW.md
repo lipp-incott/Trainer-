@@ -408,6 +408,166 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Suspended Push-Up | `suspension-push-up-tl1` | Hips sag; Only half of the way; Head drops forward | `840f99150692` | open |
 | Suspended Fallout | `suspension-standing-fallout-tl1` | Hips sag; Only half of the way; Head drops forward | `f4a382994966` | open |
 | Front Squat (Clean Grip) | `front-squat-clean-grip-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `0db9061bc56b` | open |
+| Alternating Kettlebell Row | `kettlebell-gorilla-row` | Back rounds; Body jerks up; Elbows stop too early | `ed6cdf6d065e` | open |
+| Arnold Dumbbell Press / **seated** | `arnold-press` | Lower back arches; Arms stop short; Weight drifts forward | `ba006908bf28` | open |
+| Arnold Dumbbell Press / **standing** | `arnold-press` | Lower back arches; Arms stop short; Weight drifts forward | `33fa5d995469` | open |
+| Barbell Bench Press - Medium Grip / **band-resisted** | `barbell-banded-bench-press-tl1` | Elbows flare out; Only half of the way down; Hips come off the bench | `08f3968b1ef5` | open |
+| Barbell Incline Bench Press - Medium Grip | `barbell-incline-bench-press` | Elbows flare out; Only half of the way down | `5f17137b45b6` | open |
+| Barbell Squat | `barbell-squat` | Knees cave in; Chest falls forward; Squat is too shallow | `a8a689cd9728` | open |
+| Barbell Squat / **band** | `barbell-banded-back-squat` | Knees cave in; Chest falls forward; Squat is too shallow | `8ff647818a21` | open |
+| Barbell Squat / **high-bar** | `barbell-high-bar-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `2c5395c5bca0` | open |
+| Barbell Squat / **low-bar** | `barbell-low-bar-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `2321275abe4a` | open |
+| Barbell Squat / **paused** | `pause-squat` | Knees cave in; Chest falls forward; Squat is too shallow | `ff99d5d27067` | open |
+| Barbell Squat / **tempo** | `barbell-squat` |  | `7b785a331082` | open |
+| Barbell Squat To A Bench | `barbell-box-squats` | Knees cave in; Chest falls forward; Squat is too shallow | `a3053a180eb4` | open |
+| Bent Over Barbell Row | `barbell-bent-over-row-overhand` | Back rounds; Body jerks up; Elbows stop too early | `dceb99917f56` | open |
+| Box Jump (Multiple Response) | `box-jump` | Knees cave in; Landing on stiff legs; Chest falls forward | `772fd121cfec` | open |
+| Chest And Front Of Shoulder Stretch | `broomstick-pass-throughs` | Lower back arches; Head drops forward; Rushing the reps | `1f85017b88fe` | open |
+| Dips - Triceps Version | `parallel-bar-triceps-dip-tl1` | Only half of the way down; Shoulders creep up to the ears; Elbows flare out | `48d84fe31151` | open |
+| Glute Ham Raise | `glute-ham-raise-tl1` | Only half of the way; Hips lift to help; Rushing the reps | `e4375cc4e6c1` | open |
+| Hammer Grip Incline DB Bench Press | `dumbbell-neutral-high-incline-bench-press` | Elbows flare out; Only half of the way down | `9a554d70d90b` | open |
+| Incline Dumbbell Bench With Palms Facing In | `dumbbell-neutral-high-incline-bench-press` | Elbows flare out; Only half of the way down | `55149f6b1c34` | open |
+| Jogging, Treadmill | `treadmill-run` | Foot lands too far in front; Upper back slouches; Too much up and down | `bcc78f931312` | open |
+| Lateral Bound | `skater-bound` | Knees cave in; Landing on stiff legs; Chest falls forward | `3e92f2206782` | open |
+| Reverse Barbell Preacher Curls | `ez-bar-reverse-preacher-curl` | Only half of the way; Wrists bend back; Rushing the reps | `9a2cfd1c286a` | open |
+| Two-Arm Dumbbell Preacher Curl | `dumbbell-preacher-curl` | Only half of the way; Wrists bend back; Rushing the reps | `d004ecc1f9a5` | open |
+| Reverse Triceps Bench Press | `reverse-grip-barbell-bench-press` | Elbows flare out; Only half of the way down; Hips come off the bench | `c3b4caf659bc` | open |
+| Seated Cable Rows / **high** | `cable-high-row-tl1` | Body swings to help; Upper back slouches; Shoulders creep up to the ears | `5840b2eda9ea` | open |
+| Seated Cable Rows / **low** | `machine-seated-cable-row` | Leaning far back; Upper back slouches; Shoulders creep up to the ears | `8c0acc39b65f` | open |
+| Seated Cable Rows / **single-arm** | `cable-seated-single-arm-row` | Leaning far back; Upper back slouches; Shoulders creep up to the ears | `08a2063086a2` | open |
+| Seated Cable Rows / **standing** | `cable-standing-row-tl1` | Body swings to help; Upper back slouches; Shoulders creep up to the ears | `d34c44a1076a` | open |
+| Single-Leg Leg Extension | `machine-single-leg-extension-tl1` | Knees do not straighten; Back leaves the pad; Rushing the reps | `5b55f2e294e9` | open |
+| Split Squat with Dumbbells | `dumbbell-bulgarian-split-squat` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `7cb0c34e4680` | open |
+| Standing Cable Chest Press | `cable-chest-press` | Only half of the way; Shoulders creep up to the ears; Elbows flare out | `980e14c1598e` | open |
+| Standing Low-Pulley Deltoid Raise | `cable-low-single-arm-lateral-raise` | Body swings to help; Arms go too high; Elbows bend too much | `236e1c29062f` | open |
+| Standing One-Arm Dumbbell Triceps Extension | `single-arm-tricep-extension` | Elbows flare out; Lower back arches; Arms do not straighten | `b9a911a458a9` | open |
+| Standing Bent-Over Two-Arm Dumbbell Triceps Extension | `dumbbell-tricep-kickback` | Elbow drops; Body jerks up; Arm does not straighten | `b3b9c1b8d590` | open |
+| Snatch Deadlift | `snatch-grip-deadlift` | Back rounds; Hips start too low; Leaning back at the top | `00cb40d20bf9` | open |
+| Standing Leg Curl | `hamstring-curl` | Only half of the way; Body tips forward to help; Rushing the reps | `b718e5d1608d` | open |
+| Suspended Split Squat | `suspension-lunge` | Knees cave in; Torso tips over the front leg; Back rounds | `7c9a5f3532a1` | open |
+| Toe Touchers | `lying-toe-touch-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `5de4f7f66148` | open |
+| Trail Running/Walking | `trail-run` | Foot lands too far in front; Upper back slouches; Too much up and down | `33642a075385` | open |
+| World's Greatest Stretch | `worlds-greatest-stretch` | Upper back slouches; Not far enough; Rushing the reps | `8518ff8d7971` | open |
+| Clean Deadlift | `barbell-clean-deadlift-tl1` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `edf84b05c401` | open |
+| Clean Pull | `barbell-clean-pull-tl1` | Back rounds in the pull; Knees cave in; Rushing the reps | `3a0e9327c89d` | open |
+| Clean Shrug | `barbell-clean-shrug-tl1` | Shoulders roll forward; Shoulders rise only a little; Head pushes forward | `6c899551aaff` | open |
+| Snatch Shrug | `barbell-snatch-shrug-tl1` | Shoulders roll forward; Shoulders rise only a little; Head pushes forward | `928f5610dc3b` | open |
+| Hang Clean - Below the Knees | `barbell-hang-clean-below-knees-tl1` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `583dae4396c9` | open |
+| Hang Snatch - Below Knees | `barbell-hang-snatch-below-knees-tl1` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `a05209014820` | open |
+| Clean from Blocks | `barbell-clean-from-blocks-tl1` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `846ad4fec105` | open |
+| Power Clean from Blocks | `barbell-power-clean-from-blocks-tl1` | Back rounds in the pull; Knees cave in; Rushing the reps | `2904bf14adf0` | open |
+| Snatch from Blocks | `barbell-snatch-from-blocks-tl1` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `c18530236504` | open |
+| Power Snatch from Blocks | `barbell-power-snatch-from-blocks-tl1` | Back rounds in the pull; Knees cave in; Rushing the reps | `189d9b7ca026` | open |
+| Split Clean | `barbell-split-clean-tl1` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `430908f239d3` | open |
+| Split Snatch | `barbell-split-snatch-tl1` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `ff1362ff2309` | open |
+| Squat Jerk | `barbell-squat-jerk-tl1` | Lower back arches; Knees cave in; Arms do not lock out | `42b799350fd8` | open |
+| Jerk Balance | `barbell-jerk-balance-tl1` | Lower back arches; Knees cave in; Catching with stiff legs | `5641c3792236` | open |
+| Jerk Dip Squat | `barbell-jerk-dip-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `750efc21776c` | open |
+| Snatch Balance | `barbell-snatch-balance-tl1` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `f5e8c9db7244` | open |
+| Heaving Snatch Balance | `barbell-heaving-snatch-balance-tl1` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `cdec97a181c1` | open |
+| Overhead Squat | `barbell-overhead-squat-tl1` | Knees cave in; Heels come off the floor; Back rounds | `d90cdedd0e16` | open |
+| Front Barbell Squat To A Bench | `barbell-front-box-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `28a83d052f08` | open |
+| Speed Box Squat | `barbell-speed-box-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `3a6fcb67cc5a` | open |
+| Speed Squats | `barbell-speed-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `eeb851b0652f` | open |
+| Frankenstein Squat | `barbell-frankenstein-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `4e2eef0d81a4` | open |
+| Jefferson Squats | `barbell-jefferson-squat-tl1` | Back rounds; Hips start too low; Leaning back at the top | `34752b7994a0` | open |
+| Weighted Jump Squat | `barbell-jump-squat-tl1` | Knees cave in; Landing on stiff legs; Chest falls forward | `70de3c9a5118` | open |
+| Circus Bell | `circus-bell-clean-and-press-tl1` | Back rounds in the pull; Knees cave in; Rushing the reps | `9ab05de482f5` | open |
+| Two-Arm Kettlebell Clean | `double-kettlebell-clean-tl1` | Back rounds in the pull; Knees cave in; Rushing the reps | `b424de4f815d` | open |
+| Front Squats With Two Kettlebells | `double-kettlebell-front-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `9b110ae39bc9` | open |
+| Double Kettlebell Jerk | `double-kettlebell-jerk-tl1` | Lower back arches; Knees cave in; Arms do not lock out | `ee1f6f6afb41` | open |
+| Two-Arm Kettlebell Jerk | `double-kettlebell-jerk-tl1` | Lower back arches; Knees cave in; Arms do not lock out | `2e80cb723526` | open |
+| Double Kettlebell Snatch | `double-kettlebell-snatch-tl1` | Back rounds in the pull; Knees cave in; Rushing the reps | `c994cd2938ca` | open |
+| Double Kettlebell Windmill | `double-kettlebell-windmill-tl1` | Knees bend too much; Back rounds; Rushing the reps | `28eee0d8b544` | open |
+| Dumbbell Squat To A Bench | `dumbbell-box-squat-tl1` | Knees cave in; Heels come off the floor; Back rounds | `8f62a9ac7cd9` | open |
+| Dumbbell Clean | `dumbbell-clean-tl1` | Back rounds in the pull; Knees cave in; Rushing the reps | `6e169d3a17e2` | open |
+| Dumbbell Overhead Carry | `dumbbell-overhead-carry-tl1` | Body tips to one side; Upper back slouches; Shoulders creep up to the ears | `fb3a807e739f` | open |
+| Vertical Swing | `dumbbell-vertical-swing-tl1` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `7a1ca3399623` | open |
+| Alternating Hang Clean | `kettlebell-alternating-hang-clean-tl1` | Back rounds in the pull; Knees cave in; Rushing the reps | `e93dc944b8dc` | open |
+| Alternating Kettlebell Press | `kettlebell-alternating-press-tl1` | Lower back arches; Arms stop short; Weight drifts forward | `66a6936854f6` | open |
+| Kettlebell Arnold Press | `kettlebell-arnold-press-tl1` | Lower back arches; Arms stop short; Weight drifts forward | `8e9e4f50f0db` | open |
+| Kettlebell Figure 8 | `kettlebell-figure-8-tl1` | Back rounds; Hips start too low; Leaning back at the top | `371e414dfc7e` | open |
+| Kettlebell Hang Clean | `kettlebell-hang-clean-tl1` | Back rounds in the pull; Knees cave in; Rushing the reps | `2bfbe552625c` | open |
+| Kettlebell Overhead Triceps Extension | `kettlebell-overhead-triceps-extension-tl1` | Elbows flare out; Lower back arches; Arms do not straighten | `2e6122249c24` | open |
+| Kettlebell Pistol Squat | `kettlebell-pistol-squat-tl1` | Knee caves in; Back rounds; Not deep enough | `16137ff8276a` | open |
+| Kettlebell Rack Hold | `kettlebell-rack-hold-tl1` | Lower back arches; Upper back slouches; Rushing the reps | `25b31af76f6c` | open |
+| One-Arm Kettlebell Clean and Jerk | `kettlebell-single-arm-clean-and-jerk-tl1` | Back rounds in the pull; Knees cave in; Rushing the reps | `40cfbf130dae` | open |
+| One-Arm Kettlebell Clean | `kettlebell-single-arm-clean-tl1` | Back rounds in the pull; Knees cave in; Rushing the reps | `7a991edd45a9` | open |
+| One-Arm Kettlebell Floor Press | `kettlebell-single-arm-floor-press-tl1` | Elbows flare out; Only half of the way down | `fa038958ed21` | open |
+| One-Arm Kettlebell Jerk | `kettlebell-single-arm-jerk-tl1` | Back rounds in the pull; Knees cave in; Rushing the reps | `c15ca5099898` | open |
+| One-Arm Overhead Kettlebell Squats | `kettlebell-single-arm-overhead-squat-tl1` | Knees cave in; Heels come off the floor; Back rounds | `e22eba7210ed` | open |
+| One-Arm Kettlebell Push Press | `kettlebell-single-arm-push-press-tl1` | Lower back arches; Arms stop short; Weight drifts forward | `a5beadd3dabc` | open |
+| One-Arm Kettlebell Snatch | `kettlebell-single-arm-snatch-tl1` | Back rounds in the pull; Knees cave in; Rushing the reps | `832c1f67e93f` | open |
+| One-Arm Kettlebell Swings | `kettlebell-single-arm-swing-tl1` | Back rounds; Squatting instead of hinging; Head is thrown back | `beac1ca9df0f` | open |
+| Kettlebell One-Legged Deadlift | `kettlebell-single-leg-deadlift-tl1` | Back rounds; Squatting instead of hinging; Leaning back at the top | `f0a0e908d11b` | open |
+| Kettlebell Sumo High Pull | `kettlebell-sumo-high-pull-tl1` | Back rounds in the pull; Knees cave in; Rushing the reps | `78ec88bd0c22` | open |
+| Kettlebell Tibialis Raise | `kettlebell-tibialis-raise-tl1` | Toes lift only half of the way; Rushing the reps | `e36e9293df76` | open |
+| Dumbbell Prone Incline Curl | `dumbbell-prone-incline-curl-tl1` | Only half of the way; Elbows drift forward; Wrists bend back | `fb2299cd6c16` | open |
+| Cable Preacher Curl | `cable-preacher-curl-tl1` | Only half of the way; Wrists bend back; Rushing the reps | `7397f8d07e54` | open |
+| High Cable Curls | `cable-overhead-curl-tl1` | Body swings to help; Elbows drift forward; Wrists bend back | `5991307ae5f1` | open |
+| Overhead Cable Curl | `cable-overhead-curl-tl1` | Body swings to help; Elbows drift forward; Wrists bend back | `49d7c2849ff3` | open |
+| Lying Cable Curl | `cable-lying-curl-tl1` | Body swings to help; Elbows drift forward; Wrists bend back | `886b4317ed29` | open |
+| Standing Concentration Curl | `dumbbell-standing-concentration-curl-tl1` | Only half of the way; Wrists bend back; Rushing the reps | `6a83d2e35d18` | open |
+| Standing Dumbbell Reverse Curl | `dumbbell-reverse-curl-tl1` | Body swings to help; Elbows drift forward; Wrists bend back | `4e1cef10a1d4` | open |
+| Standing Inner-Biceps Curl | `dumbbell-inner-biceps-curl-tl1` | Body swings to help; Elbows drift forward; Wrists bend back | `2c62cb90c4ec` | open |
+| Standing One-Arm Cable Curl | `cable-single-arm-curl-tl1` | Body swings to help; Elbows drift forward; Wrists bend back | `51abfab4c66a` | open |
+| Zottman Preacher Curl | `dumbbell-zottman-preacher-curl-tl1` | Only half of the way; Elbows drift forward; Wrists bend back | `6d43311f3a24` | open |
+| Decline EZ Bar Triceps Extension | `ez-bar-decline-skullcrusher-tl1` | Elbows spread apart; Only half of the way | `b628e8ed2094` | open |
+| Incline Barbell Triceps Extension | `barbell-incline-triceps-extension-tl1` | Elbows spread apart; Only half of the way | `4d62efd1700b` | open |
+| Cable Lying Triceps Extension | `cable-lying-triceps-extension-tl1` | Elbows spread apart; Only half of the way | `32278e62a729` | open |
+| Low Cable Triceps Extension | `cable-rope-lying-triceps-extension-tl1` | Elbows spread apart; Only half of the way | `804b50e7ad9e` | open |
+| Cable Incline Triceps Extension | `cable-incline-triceps-extension-tl1` | Elbows spread apart; Only half of the way | `1b607a7bdd6f` | open |
+| Cable One Arm Tricep Extension | `cable-single-arm-underhand-pushdown-tl1` | Elbows drift forward; Leaning on the weight; Arms do not straighten | `be92e97860bf` | open |
+| Cable Incline Pushdown | `cable-incline-straight-arm-pushdown-tl1` | Elbows bend, it becomes a pushdown; Upper back slouches; Body swings to help | `13f846a5ea57` | open |
+| Standing Dumbbell Triceps Extension | `dumbbell-standing-overhead-triceps-extension-tl1` | Elbows flare out; Lower back arches; Arms do not straighten | `1677f0d18d81` | open |
+| Standing Overhead Barbell Triceps Extension | `barbell-standing-overhead-triceps-extension-tl1` | Elbows flare out; Lower back arches; Arms do not straighten | `437ea3a8d738` | open |
+| Standing Bent-Over One-Arm Dumbbell Triceps Extension | `dumbbell-single-arm-kickback-tl1` | Elbow drops; Body jerks up; Arm does not straighten | `f35132bbb60a` | open |
+| Band Skull Crusher | `band-skullcrusher-tl1` | Elbows spread apart; Only half of the way | `08df85c3f047` | open |
+| Palms-Up Barbell Wrist Curl Over A Bench | `barbell-bench-wrist-curl-tl1` | Only half of the way; Forearms lift off the legs; Rushing the reps | `ab2fd423d32a` | open |
+| Palms-Down Wrist Curl Over A Bench | `barbell-bench-reverse-wrist-curl-tl1` | Only half of the way; Forearms lift off the legs; Rushing the reps | `229a1bf6e09e` | open |
+| Palms-Up Dumbbell Wrist Curl Over A Bench | `dumbbell-bench-wrist-curl-tl1` | Only half of the way; Forearms lift off the legs; Rushing the reps | `360d4e9e8249` | open |
+| Palms-Down Dumbbell Wrist Curl Over A Bench | `dumbbell-bench-reverse-wrist-curl-tl1` | Only half of the way; Forearms lift off the legs; Rushing the reps | `cd43e2a4dc14` | open |
+| Seated Palms-Down Barbell Wrist Curl | `barbell-seated-reverse-wrist-curl-tl1` | Only half of the way; Forearms lift off the legs; Rushing the reps | `4410a6d8010e` | open |
+| Wrist Rotations with Straight Bar | `barbell-wrist-rotation-tl1` | Only half of the way; Upper back slouches; Rushing the reps | `53cd40e1ddb9` | open |
+| Dumbbell Scaption | `dumbbell-scaption-tl1` | Body swings to help; Arms go too high; Elbows bend too much | `e788513c4b68` | open |
+| Bent Over Low-Pulley Side Lateral | `cable-bent-over-single-arm-lateral-raise-tl1` | Body swings to help; Arms go too high; Elbows bend too much | `edc9fd80da83` | open |
+| Cable Seated Lateral Raise | `cable-seated-lateral-raise-tl1` | Body swings to help; Arms go too high; Elbows bend too much | `76e4a9629f43` | open |
+| Seated Cable Shoulder Press | `cable-seated-shoulder-press-tl1` | Lower back arches; Arms stop short; Weight drifts forward | `55db71be30b4` | open |
+| Standing Front Barbell Raise Over Head | `barbell-front-raise-overhead-tl1` | Body swings to help; Arms go too high; Elbows bend too much | `271ed4709954` | open |
+| Dumbbell Incline Shoulder Raise | `dumbbell-incline-shoulder-raise-tl1` | Shoulders roll forward; Shoulders rise only a little; Head pushes forward | `66df6729c836` | open |
+| Dumbbell Lying Pronation | `dumbbell-prone-external-rotation-tl1` | Elbow leaves the side; Only half of the way; Rushing the reps | `21b3a21c9502` | open |
+| Dumbbell Lying Supination | `dumbbell-side-lying-external-rotation-tl1` | Elbow leaves the side; Only half of the way; Rushing the reps | `1b75e95d7bb5` | open |
+| External Rotation | `dumbbell-side-lying-external-rotation-tl1` | Elbow leaves the side; Only half of the way; Rushing the reps | `50885f5bf940` | open |
+| Cable Internal Rotation | `cable-internal-rotation-tl1` | Elbow leaves the side; Only half of the way; Rushing the reps | `84557e5c9017` | open |
+| Internal Rotation with Band | `band-internal-rotation-tl1` | Elbow leaves the side; Only half of the way; Rushing the reps | `8fcabe0fe9df` | open |
+| Incline Bench Pull | `dumbbell-incline-bench-pull-tl1` | Back rounds; Body jerks up; Elbows stop too early | `460fe349b256` | open |
+| Middle Back Shrug | `dumbbell-middle-back-shrug-tl1` | Shoulders roll forward; Shoulders rise only a little; Head pushes forward | `78140bf47d03` | open |
+| Cable Rope Rear-Delt Rows | `cable-rope-rear-delt-row-tl1` | Elbows drop; Leaning back to pull; Shoulders creep up to the ears | `91a6d19cf944` | open |
+| Low Pulley Row To Neck | `cable-rope-row-to-neck-tl1` | Elbows drop; Leaning back to pull; Shoulders creep up to the ears | `c31c22a8c3f7` | open |
+| Elevated Cable Rows | `cable-elevated-row-tl1` | Leaning far back; Upper back slouches; Shoulders creep up to the ears | `2a4826c4d18b` | open |
+| Close-Grip Front Lat Pulldown | `close-overhand-lat-pulldown-tl1` | Leaning far back; Hands stop too high; Shoulders creep up to the ears | `61b53f1ee928` | open |
+| Full Range-Of-Motion Lat Pulldown | `cable-crossed-lat-pulldown-tl1` | Leaning far back; Hands stop too high; Shoulders creep up to the ears | `3b2d714e2917` | open |
+| Kneeling High Pulley Row | `cable-kneeling-high-row-tl1` | Elbows drop; Leaning back to pull; Shoulders creep up to the ears | `2508544d6973` | open |
+| Bodyweight Mid Row | `tucked-bar-row-tl1` | Hips sag; Chest stays far from the bar; Head drops forward | `8fad1605caf7` | open |
+| Cable Deadlifts | `cable-deadlift-tl1` | Back rounds; Hips start too low; Leaning back at the top | `e2b0fc46b52f` | open |
+| Incline Cable Flye | `cable-incline-fly-tl1` | Elbows bend into a press; Arms go too low | `67dc63cfe763` | open |
+| One-Arm Flat Bench Dumbbell Flye | `dumbbell-single-arm-chest-fly-tl1` | Elbows bend into a press; Arms go too low; Hips come off the bench | `5b0722fa1403` | open |
+| Close-Grip Dumbbell Press | `dumbbell-cross-bench-close-press-tl1` | Elbows flare out; Only half of the way down | `bb8b9397b98e` | open |
+| One Arm Floor Press | `barbell-single-arm-floor-press-tl1` | Elbows flare out; Only half of the way down | `16645c394698` | open |
+| Svend Press | `plate-svend-press-tl1` | Elbows flare out; Only half of the way down | `4423f20a46cf` | open |
+| Barbell Side Bend | `barbell-side-bend-tl1` | Bending forward as well; Trunk twists | `1fbc98819551` | open |
+| Pallof Press With Rotation | `cable-pallof-press-rotation-tl1` | Trunk gives way to the pull; Upper back slouches; Arms do not straighten | `82de2bb1b12e` | open |
+| Kneeling Cable Crunch With Alternating Oblique Twists | `cable-kneeling-oblique-crunch-tl1` | Pulling on the neck; Only half of the way; Rushing the reps | `dd58c103c2fc` | open |
+| Cable Seated Crunch | `cable-seated-crunch-tl1` | Hips sit back to pull; Back stays flat | `cdcd76359e58` | open |
+| Standing Rope Crunch | `cable-standing-crunch-tl1` | Hips sit back to pull; Back stays flat | `89756b33d38a` | open |
+| Cable Reverse Crunch | `cable-reverse-crunch-tl1` | Lower back lifts off the floor; Chin is pulled to the chest; Rushing the reps | `4b7a067281db` | open |
+| Barbell Curls Lying Against An Incline | `spider-curl` | Only half of the way; Wrists bend back; Rushing the reps | `34224b31b099` | open |
+| Dumbbell One-Arm Triceps Extension | `single-arm-tricep-extension` | Elbows flare out; Lower back arches; Arms do not straighten | `dcdec775561c` | open |
+| One-Arm Long Bar Row | `single-arm-landmine-row` | Back rounds; Body jerks up; Elbows stop too early | `321ce40c12d1` | open |
+| One-Arm Side Laterals | `leaning-single-arm-dumbbell-lateral-raise` | Shoulders creep up to the ears; Arms go too high; Elbows bend too much | `26b32877191b` | open |
+| Power Partials | `dumbbell-lateral-raise` | Body swings to help; Arms go too high; Elbows bend too much | `f91b8fd265ba` | open |
+| Standing Low-Pulley One-Arm Triceps Extension | `single-arm-overhead-cable-extension` | Elbows flare out; Lower back arches; Arms do not straighten | `76a8dae5bbd6` | open |
+| Cable Lat Pullover | `straight-arm-lat-pulldown` | Elbows bend, it becomes a pushdown; Upper back slouches; Body swings to help | `9a4d890d62e6` | open |
 
 ## Questionable: a coach has to decide (2)
 
