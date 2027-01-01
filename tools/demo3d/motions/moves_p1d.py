@@ -25,16 +25,21 @@ def add(O):
     def front(s,e):
         b=s['base'];[b.pop(x,None) for x in('bar','gw')];b.update(h=(-.055,.050,.315),th=(0,.8,-.6),el=(.30,-1,.15),fo=26);s['modes'].pop('barf',None);s['modes'].update(arm='ik',af='c');e.update(prop=None,rig='grip',gear=ssb(True))
     derive('front-squat','safety-bar-front-squat-tl1','Safety Bar Front Squat',front)
-    # Low Row Machine: seated without a chest pad, levers from the floor in front of the feet, plates on them
+    # Low Row Machine (owner's reference, 2027-01-01, "Machine Low Row for Lats"): on a seat with the feet in front on the floor, thigh pads over the legs;
+    # the levers hang from a frame overhead, plates at the height of the head; the hands start low in front of the knees and are pulled back to the hips
     def lowrow(g):
-        c=g.pad(('pelvis','thigh'),UP_,(.34,.40,.08),centre=g.at('hips')*V(0,1,1)+V(0,0,.05));g.beam([0,.03,c[2]],[0,c[1]-.07,c[2]],.08);g.box([0,.03,c[2]],[.55,.06,.10])
-        za=max(g.sole(k,0)[2] for k in 'LR')+.52;ax=V(0,.34,za);g.beam([0,.05,c[2]],[0,.05,za],.07);g.box([0,.03,za],[.86,.06,.10])
+        c=g.pad(('pelvis','thigh'),UP_,(.34,.36,.08),centre=g.at('hips')*V(0,1,1)+V(0,0,.03));za=max(g.sole(k,0)[2] for k in 'LR')+.34
+        g.beam([0,.03,c[2]],[0,c[1]-.07,c[2]],.08);g.box([0,.03,c[2]-.08],[.55,.06,.10]);g.beam([0,.05,c[2]],[0,.05,za],.07);g.box([0,.03,za],[.90,.06,.10])
+        H=[(g.grip('L',i)+g.grip('R',i))/2 for i in(0,g.n//2)];y=1.62;z=((H[0]@H[0]-H[1]@H[1])-2*y*(H[0][1]-H[1][1]))/(2*(H[0][2]-H[1][2]))
+        K=(g.at('kneeL')+g.at('kneeR'))/2;t=K*.62+g.at('hips')*.38+V(0,.156,.0)
+        g.beam([0,.05,t[2]+.16],[0,t[1],t[2]],.05);g.tube(t-X*.19,t+X*.19,.045,DARK)
+        g.beam([0,.05,za],[0,y,za-.06],.09);g.beam([0,y,za-.06],[0,y,z],.08);g.tube([-.40,y,z],[.40,y,z],.03)
         for s,k in SIDES_:
-            p=g.sole(k,0,.012,.05);F=g.M[0][g.J.index('foot'+k)][:,:3];g.slab(p-F@Y*.012,F@Y,(.15,.30,.02),DARK,x=X);g.beam([0,.06,p[2]+.06],p-F@Y*.03,.045)
-            x=s*.30;A=V(x,ax[1],za);g.beam([x,.05,za],A,.06);h=lambda i,k=k:g.grip(k,i);u=lambda i,A=A,h=h,x=x:unit(V(x,*h(i)[1:])-A);n=lambda i,h=h,x=x:V(x,*h(i)[1:])
-            g.move(1,.05,.05,FRAME,lambda i,A=A:A,n);g.rod(n,lambda i,h=h:h(i),.014);g.handle(k,.07);m=lambda i,A=A,u=u:A+u(i)*.30+V(0,.10,0);g.move(0,.38,.38,RUBBER,lambda i,m=m,s=s:m(i)+X*s*.05,lambda i,m=m,s=s:m(i)+X*s*.12);g.rod(lambda i,m=m,s=s:m(i),lambda i,m=m,s=s:m(i)+X*s*.17,.02)
-        g.tube([-.30,ax[1],za],[.30,ax[1],za],.02)
-    crow('Machine Low Row','ub la.9 rd.7 bi.6 lb.3',(.02,-.24,.57),(.05,-.33,.12),(0,1,.25),(.20,-.5,-1),None,gear=lowrow);last('machine-plate-loaded-low-row-tl1','Machine Plate-Loaded Low Row','k_rows')
+            x=s*.345;A=V(x,y,z);h=lambda i,k=k:g.grip(k,i);n=lambda i,h=h,x=x:V(x,*h(i)[1:]);u=lambda i,A=A,n=n:unit(n(i)-A)
+            g.move(1,.05,.05,FRAME,lambda i,A=A:A,n);g.rod(n,lambda i,h=h:h(i),.014);g.handle(k,.07);m=lambda i,A=A,u=u:A+u(i)*.34
+            g.move(0,.38,.38,RUBBER,lambda i,m=m,s=s:m(i)+X*s*.10,lambda i,m=m,s=s:m(i)+X*s*.16);g.rod(lambda i,m=m:m(i),lambda i,m=m,s=s:m(i)+X*s*.22,.02)
+    LR=dict(hip=(0,.52,0),fw=.11,fo=8,fy=.0,fz=.57,fp=0,kn=(.15,1,.4))
+    crow('Machine Low Row','ub la.9 rd.7 bi.6 lb.3',(.07,-.315,.51),(.065,-.33,.03),(-.2,.5,.85),(.20,-.35,-1),None,gear=lowrow,base=LR);last('machine-plate-loaded-low-row-tl1','Machine Plate-Loaded Low Row','k_rows')
     # Vertical Leg Press: flat on the back, the legs push the sled straight up
     def vertical(g):
         b=g.pad(('chest','pelvis'),UP_,(.40,1.02,.08));g.feet(b,b[2]-.36,b[2]+.34,.62)

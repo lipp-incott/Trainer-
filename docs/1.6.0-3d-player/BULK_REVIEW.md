@@ -268,7 +268,6 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Standing Cable Lift | `cable-standing-low-to-high-wood-chopper` | Only the arms move; Upper back slouches; Rushing the reps | `91689d5b4568` | approved |
 | Bicycling, Stationary | `upright-stationary-bike` | Upper back slouches; Knees point outwards; Shoulders creep up to the ears | `8340e42aaf97` | approved |
 | Stairmaster | `stair-climber` | Hanging on the handles; Knees cave in; Shoulders creep up to the ears | `96d91c616f3a` | approved |
-| Clean and Jerk | `barbell-clean-and-jerk` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `90ddba84ce70` | open |
 | Power Snatch | `barbell-power-snatch` | Back rounds in the pull; Knees cave in; Rushing the reps | `0e1af9fb322d` | approved |
 | Step-up with Knee Raise | `step-up-with-knee-drive` | Knees cave in; Leaning over to push off; Upper back slouches | `ab6f6376176d` | approved |
 | Standing Dumbbell Upright Row | `dumbbell-upright-row` | Elbows go too high; Body swings to help; Shoulders creep up to the ears | `930f5faba6bf` | approved |
@@ -342,7 +341,6 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Lat Pulldown Machine / **underhand** | `machine-underhand-pulldown-tl1` | Leaning far back; Bar stops too high; Chest caves in | `9d224db43127` | approved |
 | Lat Pulldown / **underhand** | `narrow-pulldown` | Leaning far back; Bar stops too high; Shoulders creep up to the ears | `8d1b212a1c7b` | approved |
 | Elevated Lunge | `front-foot-elevated-split-squat` | Knees cave in; Torso tips over the front leg; Back knee stays too high | `614c7ea47fce` | approved |
-| Low Row Machine | `machine-plate-loaded-low-row-tl1` | Body swings to help; Upper back slouches; Shoulders creep up to the ears | `903479bb8366` | open |
 | Vertical Leg Press | `machine-vertical-leg-press-tl1` | Knees cave in; Only half of the way down | `70e933db984f` | approved |
 | Pit Shark Squat | `pit-shark-belt-squat-tl1` | Knees cave in; Heels come off the floor; Back rounds | `8a740869fa0e` | approved |
 | Romanian Deadlift Pitshark | `pit-shark-romanian-deadlift-tl1` | Back rounds; Squatting instead of hinging; Leaning back at the top | `b8cc980000d8` | approved |
@@ -816,6 +814,8 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Cable Step Down | `cable-glute-step-down-tl1` | Knees cave in; Torso tips over the front leg; Knee bends too much | `3be28a854c96` | approved |
 | Leverage Shoulder Press | `machine-plate-loaded-front-military-press` | Lower back arches; Arms stop short; Rushing the reps | `95d4b8775cfc` | approved |
 | SSB Front Squat | `safety-bar-front-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `d70cbed0f031` | approved |
+| Clean and Jerk | `barbell-clean-and-jerk` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `ef90c3b3b25d` | open |
+| Low Row Machine | `machine-plate-loaded-low-row-tl1` | Body swings to help; Upper back slouches; Shoulders creep up to the ears | `68b25b292958` | open |
 
 ## Questionable: a coach has to decide (2)
 

@@ -43,6 +43,15 @@ def add(O):
         s=e['spec'];s['modes']['rack']=True;s['base']['gw']=.166
         for k in s['keys']:
             if k.get('el')==(.35,-1,.75):k.update(bar=(.050,.100))
+    @fix('barbell-clean-and-jerk') # "Elbows are doing something strange"; reference of the owner: https://www.youtube.com/watch?v=9HyWjAk7fhY
+    def cjerk(e):
+        # clean: the elbows go up beside the bar, come round fast under it and point forwards in the rack (also in the dip); they stay there until the jerk.
+        # way down: the elbows drop to the sides and the arms straighten; they no longer flare up in front of the shoulders
+        rack(e);s=e['spec'];s['modes']['stiff']=True;K=s['keys'];F=(.20,-.55,1)
+        for k in K:
+            if k.get('bar')==(.050,.100):k['el']=F
+        K[4].update(el=(1,.40,-.35),bar=(-.27,.17));K[5].update(el=(.60,-.55,-.8));K[10].update(el=(.6,-.7,.7))
+        K[17].update(bar=(-.14,.215),el=(.40,-1,-.05));K[18].update(bar=(-.36,.22),el=(.45,-1,-.35));K[19]['el']=(.8,-.5,-.6)
     @fix('machine-tricep-extension') # "His body is going through the pad"
     def triceps(e):e['spec']['base'].update(lean=18,bend=16,sh=(0,0,.055))
     @fix('machine-plate-loaded-front-military-press') # "elbows should be more in front of the shoulders and not behind"

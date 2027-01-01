@@ -366,7 +366,6 @@
 ["Standing Cable Lift", "", "m3d-cable-standing-low-to-high-wood-chopper"],
 ["Bicycling, Stationary", "", "m3d-upright-stationary-bike"],
 ["Stairmaster", "", "m3d-stair-climber"],
-["Clean and Jerk", "", "m3d-barbell-clean-and-jerk"],
 ["Power Snatch", "", "m3d-barbell-power-snatch"],
 ["Step-up with Knee Raise", "", "m3d-step-up-with-knee-drive"],
 ["Standing Dumbbell Upright Row", "", "m3d-dumbbell-upright-row"],
@@ -827,5 +826,6 @@
 ["Bench Block", "", "m3d-bench-block-press-tl1"],
 ["Single Leg Elevated Squat", "", "step-downs"],
 ["T Bar Shoulder Press", "", "m3d-landmine-half-kneeling-press-tl1"],
-["Leverage Shoulder Press", "", "m3d-machine-plate-loaded-front-military-press"]
+["Leverage Shoulder Press", "", "m3d-machine-plate-loaded-front-military-press"],
+["Clean and Jerk", "", "m3d-barbell-clean-and-jerk"]
 ]}
