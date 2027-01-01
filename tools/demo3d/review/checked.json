@@ -731,6 +731,14 @@
     "skater-bound": "156194b528b3b3a8d2a2",
     "dumbbell-lateral-raise": "fae602e4c9f29d2f6938"
    }
+  },
+  {
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 22:09 UTC: \"Yes, both\", answer to \"Approve the corrected Clean and Jerk and Low Row Machine?\" (five still pictures of it); the Low Row Machine was changed again after the note of 22:09 UTC \"Low row should be more leaned in at angled\" and is not part of this",
+   "without": [],
+   "movements": {
+    "barbell-clean-and-jerk": "e14bb8b7585afd042802"
+   }
   }
  ]
 }

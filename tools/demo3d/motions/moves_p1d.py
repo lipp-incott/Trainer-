@@ -31,15 +31,16 @@ def add(O):
         c=g.pad(('pelvis','thigh'),UP_,(.34,.36,.08),centre=g.at('hips')*V(0,1,1)+V(0,0,.03));za=max(g.sole(k,0)[2] for k in 'LR')+.34
         g.beam([0,.03,c[2]],[0,c[1]-.07,c[2]],.08);g.box([0,.03,c[2]-.08],[.55,.06,.10]);g.beam([0,.05,c[2]],[0,.05,za],.07);g.box([0,.03,za],[.90,.06,.10])
         H=[(g.grip('L',i)+g.grip('R',i))/2 for i in(0,g.n//2)];y=1.62;z=((H[0]@H[0]-H[1]@H[1])-2*y*(H[0][1]-H[1][1]))/(2*(H[0][2]-H[1][2]))
-        K=(g.at('kneeL')+g.at('kneeR'))/2;t=K*.62+g.at('hips')*.38+V(0,.156,.0)
-        g.beam([0,.05,t[2]+.16],[0,t[1],t[2]],.05);g.tube(t-X*.19,t+X*.19,.045,DARK)
+        K=(g.at('kneeL')+g.at('kneeR'))/2;t=K*.90+g.at('hips')*.10+V(0,.128,.0)
+        g.beam([0,.05,t[2]+.16],[0,t[1],t[2]],.05);g.tube(t-X*.19,t+X*.19,.038,DARK)
         g.beam([0,.05,za],[0,y,za-.06],.09);g.beam([0,y,za-.06],[0,y,z],.08);g.tube([-.40,y,z],[.40,y,z],.03)
         for s,k in SIDES_:
             x=s*.345;A=V(x,y,z);h=lambda i,k=k:g.grip(k,i);n=lambda i,h=h,x=x:V(x,*h(i)[1:]);u=lambda i,A=A,n=n:unit(n(i)-A)
             g.move(1,.05,.05,FRAME,lambda i,A=A:A,n);g.rod(n,lambda i,h=h:h(i),.014);g.handle(k,.07);m=lambda i,A=A,u=u:A+u(i)*.34
             g.move(0,.38,.38,RUBBER,lambda i,m=m,s=s:m(i)+X*s*.10,lambda i,m=m,s=s:m(i)+X*s*.16);g.rod(lambda i,m=m:m(i),lambda i,m=m,s=s:m(i)+X*s*.22,.02)
+    # 2027-01-01: "should be more leaned in at angled": the trunk stays leaned forward from the hips, also at the end of the pull
     LR=dict(hip=(0,.52,0),fw=.11,fo=8,fy=.0,fz=.57,fp=0,kn=(.15,1,.4))
-    crow('Machine Low Row','ub la.9 rd.7 bi.6 lb.3',(.07,-.315,.51),(.065,-.33,.03),(-.2,.5,.85),(.20,-.35,-1),None,gear=lowrow,base=LR);last('machine-plate-loaded-low-row-tl1','Machine Plate-Loaded Low Row','k_rows')
+    crow('Machine Low Row','ub la.9 rd.7 bi.6 lb.3',None,None,(-.2,.5,.85),(.20,-.35,-1),None,gear=lowrow,base=LR,keys=[dict(h=(.085,-.30,.49),lean=33,bend=3),dict(h=(.07,-.33,-.10),lean=28,bend=-5)]);last('machine-plate-loaded-low-row-tl1','Machine Plate-Loaded Low Row','k_rows')
     # Vertical Leg Press: flat on the back, the legs push the sled straight up
     def vertical(g):
         b=g.pad(('chest','pelvis'),UP_,(.40,1.02,.08));g.feet(b,b[2]-.36,b[2]+.34,.62)

@@ -10066,6 +10066,18 @@
    "mistakes": [],
    "sha256": "d70cbed0f03123276b3c786d5d541e65e5918a0e35782a7e3095e472f11e0fb5",
    "identity": "def4211a714535d6667ebe2a5f1d287104dc17f0b382e1158ee1cd537ffa1b80"
+  },
+  {
+   "name": "Clean and Jerk",
+   "id": "fedb:clean-and-jerk",
+   "variation": "",
+   "motion": "barbell-clean-and-jerk",
+   "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
+   "owner": "2027-01-01 22:09 UTC: \"Yes, both\", answer to \"Approve the corrected Clean and Jerk and Low Row Machine?\" (five still pictures of it); the Low Row Machine was changed again after the note of 22:09 UTC \"Low row should be more leaned in at angled\" and is not part of this",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "ef90c3b3b25ddfe0afd1ed25055d4391c8db5e96330d2795e72dc45675d09c0e",
+   "identity": "86e53aee9b2765a5ed9324f7152331ace6132f558a5c1ef1df8bdb2ebbee5d6c"
   }
  ]
 }

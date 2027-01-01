@@ -814,8 +814,8 @@ A match says that equipment, position, grip and direction fit the exercise. It i
 | Cable Step Down | `cable-glute-step-down-tl1` | Knees cave in; Torso tips over the front leg; Knee bends too much | `3be28a854c96` | approved |
 | Leverage Shoulder Press | `machine-plate-loaded-front-military-press` | Lower back arches; Arms stop short; Rushing the reps | `95d4b8775cfc` | approved |
 | SSB Front Squat | `safety-bar-front-squat-tl1` | Knees cave in; Chest falls forward; Squat is too shallow | `d70cbed0f031` | approved |
-| Clean and Jerk | `barbell-clean-and-jerk` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `ef90c3b3b25d` | open |
-| Low Row Machine | `machine-plate-loaded-low-row-tl1` | Body swings to help; Upper back slouches; Shoulders creep up to the ears | `68b25b292958` | open |
+| Clean and Jerk | `barbell-clean-and-jerk` | Back rounds in the pull; Knees cave in; Catching with stiff legs | `ef90c3b3b25d` | approved |
+| Low Row Machine | `machine-plate-loaded-low-row-tl1` | Back rounds; Body jerks up; Elbows stop too early | `e5f8d09187a5` | open |
 
 ## Questionable: a coach has to decide (2)
 
