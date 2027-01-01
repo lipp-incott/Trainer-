@@ -136,13 +136,13 @@ def app(b,base,kind):
     ev("t=>{window.TL_D3_REVIEW=JSON.parse(t)}",REV)
     r=ev("L=>L.filter(([n,v,id])=>!d3Find(n,v)||!d3Find(n,v).rv||(exId(n)||'name:'+exKey(n))!==id||(v&&!vOpts(n).some(o=>o[0]===v)))",[[m['name'],m['variation'],m['id']] for m in C['motions']])
     chk(T('2 all %d candidates belong to a real exercise, id and variation, marked as review copy'%len(C['motions'])),r==[],r)
-    no=[['SSB Squat',''],['Lat Pulldown','underhand'],['Bench Press','paused'],['Bench Press','tempo'],['Bench Press','toString'],['Squat','tempo'],['Lat Pulldown','unknown'],['Lat Pulldown Machine','neutral'],['Lat Pulldown Machine','close'],['Cable Row','high'],['Deltoid Raise',''],['__proto__',''],['',''],['My Bench Press','']]
+    no=[['SSB Squat',''],['Lat Pulldown','underhand'],['Bench Press','toString'],['Lat Pulldown','unknown'],['Lat Pulldown Machine','neutral'],['Lat Pulldown Machine','close'],['Cable Row','high'],['Deltoid Raise',''],['__proto__',''],['',''],['My Bench Press','']]
     r=ev("L=>L.filter(([n,v])=>d3Find(n,v))",no);chk(T('3 shared ids, other variations and similar names get nothing'),r==[],r)
     r=ev("()=>{const o={};const t=(k,v)=>{const b=pref[k];pref[k]={...(b||{}),...v};o[k]=!!d3Find('Barbell Curl','');if(b===undefined)delete pref[k];else pref[k]=b};t('gmap',{'Barbell Curl':'x'});t('exmap',{'Barbell Curl':5});t('alias',{'Barbell Curl':'Curl'});o.back=!!d3Find('Barbell Curl','');return o}")
     chk(T('4 an own picture, own match or own rename turns the 3D button off'),r=={'gmap':False,'exmap':False,'alias':False,'back':True},r)
     # nothing before the tap
     before=ev(STORE);mus0=ev(MUS);ev("()=>libS('Bench Press')");wait(400);shot('1-library');h=ev("()=>exHowP('Bench Press','close-grip')")
-    chk(T('5 buttons: exercise page, its variations and How-To of the chosen variation; still nothing loaded'),pg.locator('.d3b').count()==1 and pg.locator('.d3v3').count()==2 and 'data-v="close-grip"' in h and not reqs,reqs)
+    chk(T('5 buttons: exercise page, its variations and How-To of the chosen variation; still nothing loaded'),pg.locator('.d3b').count()==1 and pg.locator('.d3v3').count()==sum(m['name']=='Bench Press' and m['variation']!='' for m in C['motions']) and 'data-v="close-grip"' in h and not reqs,reqs)
     tap('.d3b');pg.wait_for_function(ON,timeout=60000);wait(500);shot('2-player');s=st()
     chk(T('6 a tap loads only the files of this motion, from this address'),ev("()=>D3.st")=='on' and all(u.startswith(base) for u in reqs) and {u.split(C['snapshot']+'/')[1] for u in reqs}|{'player.js','skins/male.jpg'}=={f.relative_to(DIR).as_posix() for f in E.files('barbell-bench-press')[1]},reqs)
     chk(T('7 the figure is drawn and the thumbnail is gone'),s['frames']==108 and s['memory']['geometries']>1 and not pg.locator('.d3p').is_visible())

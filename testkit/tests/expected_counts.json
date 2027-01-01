@@ -1,6 +1,6 @@
 {
  "note": "passing checks expected per suite (written by run_all.py --write-expected)",
- "total": 3822,
+ "total": 3858,
  "suites": {
   "setrow151_test": 24,
   "review3d160_test": 56,
@@ -78,6 +78,7 @@
   "nav141_test": 41,
   "libvar143_test": 58,
   "demo3d160_test": 129,
-  "latgrip160_test": 30
+  "latgrip160_test": 30,
+  "retime3d160_test": 36
  }
 }

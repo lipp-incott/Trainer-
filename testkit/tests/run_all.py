@@ -17,6 +17,7 @@ PKG=HERE.parent
 SUITES=[('setrow151_test','1.5.1 set rows with real touch: tap, hold, scroll, typing, quick completion in any order, same buttons, same result as a redraw; coach and client apps'),
 ('review3d160_test','1.6.0 owner review page: watch, approve, reject, correct, batch, resume, offline; apply.py takes over only what was watched and approved'),
 ('bulk3d160_test','1.6.0 bulk import of 3D demonstrations: exact pairs, review queue, approvals untouched, private ranking, thumbnails from motions, both apps'),
+('retime3d160_test','1.6.0 paused, tempo and hold versions: own review, right phase lengths, base motion unchanged; coach and client apps'),
 ('thumb3d160_test','1.6.0 thumbnails that open the 3D demonstration: Library, workouts, picker, programs; approved only; progress, selection, scroll and values stay; every way out frees the renderer; coach and client apps'),
 ('latgrip160_test','1.6.0 Lat Pulldown: Neutral and Close grip are one variation, records unchanged, same results; coach and client apps'),
 ('demo3d160_test','1.6.0 3D exercise demonstrations: approvals bound to files and metadata, loading races, cleanup, exact exercise and variation, real touch rotation and zoom, playback, muscles, failures, memory; coach and client apps'),

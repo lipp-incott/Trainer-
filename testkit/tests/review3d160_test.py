@@ -71,6 +71,7 @@ lab=E.identity;E.identity=lambda x:'0'*64 if x is row else lab(x);case['meaning 
 clip='clips/%s-male.bin'%m
 with tempfile.TemporaryDirectory() as t:
     for q in {f for z in(m,'barbell-deadlift-tl1') for f in E.files(z)[1]}|{f.with_suffix('.json') for f in E.files(m)[1] if f.parent.name=='rigs'}:o=Path(t,q.relative_to(D0));o.parent.mkdir(parents=True,exist_ok=True);shutil.copy(q,o)
+    shutil.copy(D0/'timing.js',t)
     eq=[f.relative_to(D0).as_posix() for f in E.files(m)[1] if f.parent.name=='equipment' and f.suffix=='.bin'][0];E.DIR=Path(t);same=got()
     for w,p,k in(('correct form',clip,'good'),('another incorrect form',clip,others[0]),('the new incorrect form changed once more',clip,ent['again'][0]),('the equipment',eq,None)):
         z=Path(t,p);b=z.read_bytes();flip(z,k);case[w]=got();z.write_bytes(b)

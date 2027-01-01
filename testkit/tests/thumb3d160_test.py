@@ -34,7 +34,7 @@ def app(b,base,kind):
     ev(SEED);ev(SETUP);wait(300);store=ev(STORE)
     # what is approved today is marked everywhere, and nothing else
     al={(r['name'],r['variation']) for r in OKS};a=set(map(tuple,ev("()=>[...document.querySelectorAll('#app .d3i')].map(b=>[b.dataset.n,b.dataset.v])")));w=[x for x in[('Bench Press',''),('Squat',''),('Deadlift',''),('Deadlift','paused'),('SSB Squat',''),('Leg Press',''),('Barbell Curl','')] if x in al]
-    chk(T('A0 released: the workout marks exactly the approved movements of today, not the SSB Squat and not the paused Deadlift'),a==set(w) and len(w)==5 and not {('SSB Squat',''),('Deadlift','paused')}&a,[a,w]);ev(D3ONE);ev("()=>R()");wait(200)
+    chk(T('A0 released: the workout marks exactly the approved movements of today and not the SSB Squat'),a==set(w) and len(w)==6 and ('SSB Squat','') not in a,[a,w]);ev(D3ONE);ev("()=>R()");wait(200)
     top=lambda s:pg.locator('.bd').last.locator(s)
     def tap(l):l.scroll_into_view_if_needed();l.tap()
     def shut():ev("()=>{while(SH.length)shClose()}");wait(330)
@@ -131,7 +131,7 @@ def app(b,base,kind):
     ctx.route('**/media/thumbs/**',lambda r:r.abort());ev(SETUP);wait(900);r=ev(WHO,'#app');pg.locator('#app .d3i').first.tap();s=shown();chk(T('I1 when the picture fails the fallback picture keeps the 3D button'),r==['Deadlift|'] and s==DL,[r,s]);shut();ctx.unroute('**/media/thumbs/**')
     # J: review copy, all candidates
     ev("t=>{window.TL_D3_REVIEW=JSON.parse(t)}",REV);ev(SETUP);wait(300);a=ev(WHO,'#app');shot('7-review-workout');ev("()=>pgOpen('p',0)");wait(300);c=ev(WHO,'.bd');shot('8-review-program');top('.d3i').first.tap();shown();t=pg.locator('.d3f button').all_inner_texts();shot('9-review-player')
-    chk(T('J1 review copy: every candidate with exactly this name and variation is marked, nothing similar'),a==['Bench Press|','Squat|','Deadlift|','Leg Press|','Barbell Curl|'] and c==['Bench Press|','Squat|','Leg Press|','Barbell Curl|','Deadlift|','Lat Pulldown|'],[a,c])
+    chk(T('J1 review copy: every candidate with exactly this name and variation is marked, nothing similar'),a==['Bench Press|','Squat|','Deadlift|','Deadlift|paused','Leg Press|','Barbell Curl|'] and c==['Bench Press|','Squat|','Leg Press|','Barbell Curl|','Deadlift|paused','Deadlift|','Lat Pulldown|'],[a,c])
     chk(T('J2 the Correct Form and Incorrect Form tabs are the same from a thumbnail, and it is marked as not checked yet'),[re.sub('[^A-Za-z ]','',x).strip() for x in t]==['Correct Form','Incorrect Form'] and pg.locator('.d3r').count()==1,t);top('.d3f button').nth(1).tap();wait(400);chk(T('J3 Incorrect Form works'),ev("()=>D3.demo.state.wrong&&!!D3.mi"));shut()
     pg.set_viewport_size({'width':320,'height':568});w=[]
     for f in("()=>pgOpen('p',0)","()=>{pickS('t1');g('pq').value='squat';pkf()}","()=>{}"):ev(f);wait(400);w.append(ev("()=>{const s=SH.at(-1)?SH.at(-1).querySelector('.sb'):document.body;return[s.scrollWidth-s.clientWidth,[...s.querySelectorAll('.d3i')].filter(b=>{const r=b.getBoundingClientRect();return r.width<44||r.height<44||r.right>320}).length]}"));shut()
