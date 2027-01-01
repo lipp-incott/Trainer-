@@ -19,6 +19,10 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 - Third batch (D-056): 68 more exercises and variations got a 3D movement with their own mistakes, 62 of them with movements newly made by Trainer Log. They wait for the owner's approval and do not show in 3D until then (297 of 385 are on). Ten new pictures.
 - Fourth batch (D-056): 38 more exercises and variations, 33 of them with newly made movements, with pictures. Also off until approved.
 - Fifth batch (D-056): 160 more exercises and variations, with 110 newly made movements (Olympic lifts, squats, kettlebells, cables, arms), with pictures. Off until approved.
+- Sixth batch (D-056): 36 more exercises and variations, 35 of them with newly made movements (Smith machine, racks, landmine, levers, calves, strongman), with pictures. Off until approved.
+- Seventh batch (D-056): 61 more exercises and variations, 55 of them with newly made movements (jumps, sprints, throws, sleds, hanging, bodyweight drills), with pictures. Off until approved.
+- Eighth batch (D-056): 132 more exercises and variations, 126 of them with newly made movements (core, exercise ball, bands, neck, stretches, self massage), with pictures. Off until approved. 13 exercises stay without a 3D movement: assisted stretches that need a second person, and movements the figure cannot show (fingers, drawing in the belly).
+- Incorrect Form: a mistake that cannot be seen in a movement (the figure would move as in the correct form) is no longer offered for it; 20 such clips were taken out before anyone saw them.
 - Includes the set-logging hotfix 1.5.1.
 - Safeguard (D-054, found by ChatGPT): an earlier approval can no longer cover a later, different change of the same movement.
 - 82 new thumbnails in Light Charcoal, made from the 3D models, for exercises that had none; 34 more library names show the approved picture of the same movement. Existing pictures stay.

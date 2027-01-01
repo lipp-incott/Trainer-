@@ -37,7 +37,11 @@ def one(job):
         return line
     except Exception:
         import traceback;return 'FAIL %s\n%s'%(motion,traceback.format_exc(limit=-3))
-_of=T.of;T.of=lambda e:_of({**e,'id':e['like']} if e.get('like') else e)   # like: the mistakes of another kind of movement
+# mistakes of the kind of movement that cannot be seen in this one (the figure would move as in the correct form)
+LESS={k+'-tl1':v.split() for k,v in {'barbell-kneeling-jump-squat':'stiff','carioca':'stiff','cone-fast-feet':'back','scissors-jump':'back','rope-climb':'knees','kettlebell-figure-8':'over','kettlebell-single-arm-jerk':'back','double-kettlebell-jerk':'lock','single-arm-assisted-hang':'knees','smith-machine-upright-row':'high','smith-machine-single-arm-upright-row':'high','smith-machine-leg-press':'knees','three-point-start':'knees stiff','inline-skating':'stride','side-lying-quad-stretch':'hips','side-lying-belt-quad-stretch':'hips','side-lying-overhead-stretch':'hips','neck-isometric-front':'half','neck-isometric-side':'half'}.items()}
+# and one that can be seen, where only one would be left
+MORE={'rope-climb-tl1':[T.arch(start=0)],'single-arm-assisted-hang-tl1':[T.arch(start=0)],'three-point-start-tl1':[T.M('neck','Head is thrown back','neck','side',T.add(1,0,nod=-34))],'smith-machine-leg-press-tl1':[T.TEMPO]}
+_of=T.of;T.of=lambda e:[m for m in _of({**e,'id':e['like']} if e.get('like') else e) if m[0] not in LESS.get(e['id'],())]+MORE.get(e['id'],[])   # like: the mistakes of another kind of movement
 for _m in sorted(p.stem for p in HERE.glob('moves*.py')):__import__(_m);sys.modules[_m].add(sys.modules[__name__])
 def info(motion):
     """What candidates.json needs to know."""

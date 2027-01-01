@@ -47,6 +47,15 @@
   ["One-Arm Side Laterals", "", "leaning-single-arm-dumbbell-lateral-raise"],
   ["Power Partials", "", "dumbbell-lateral-raise"],
   ["Standing Low-Pulley One-Arm Triceps Extension", "", "single-arm-overhead-cable-extension"],
-  ["Cable Lat Pullover", "", "straight-arm-lat-pulldown"]
+  ["Cable Lat Pullover", "", "straight-arm-lat-pulldown"],
+  ["Lat Pulldown Machine", "wide", "lever-lateral-wide-pulldown"],
+  ["Medicine Ball Chest Pass", "", "medicine-ball-throw"],
+  ["Backward Drag", "", "sled-pull"],
+  ["Bicycling", "", "steady-state-ride"],
+  ["Front Leg Raises", "", "leg-swings-front-to-back"],
+  ["Arm Circles", "", "arm-circles-front-back"],
+  ["Shoulder Circles", "", "seated-shoulder-rolls-scapular-retraction"],
+  ["Round The World Shoulder Stretch", "", "broomstick-pass-throughs"],
+  ["Kneeling Hip Flexor", "", "half-kneeling-hip-flexor-rock"]
  ]
 }
