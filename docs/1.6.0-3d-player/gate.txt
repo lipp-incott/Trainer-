@@ -1,3 +1,10 @@
+SPLIT SQUATS (D-058, last point), 2027-01-01 UTC
+index.html 963a198166fa78b595b5345a067e0ffecd92d3b9f9e37196f6a7eeccb503ddf3
+client/app.html 02c28c104633bd9a65d31e0362c4a725514ccdcd8f5ce33f844e4366fe03f69b
+Changed since the run below: the movement, approval and How-To text of Split Squats. Run again on these files: demo3d160 (129 checks; F2b failed once because the approval note lacked a sentence, corrected and only that part run again), review3d160 58, bulk3d160 56, thumb3d160 106, lib12 73, lib11 183, names160 12: 0 failed in the final result. node --test: 0 failed. release_check: clean. embed.py --check: up to date. The other suites were not repeated.
+Not run: real iPhone, iOS Safari, Android, VoiceOver, live Supabase, Windows.
+
+
 THE OWNER'S REVIEW OF THE DOUBTFUL MOVEMENTS (D-058), 2027-01-01 UTC
 Linux container, Chromium with software WebGL, mocked Supabase, made-up accounts. Rollback main 2e77d7d.
 index.html b004bc32485a30572e2be6f04e4765556dba3614d3446abfe302ee1c7a01f63d

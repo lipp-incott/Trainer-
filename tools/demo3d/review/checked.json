@@ -326,7 +326,7 @@
     "reverse-grip-barbell-bench-press": "eca1759ba1c89698a541",
     "machine-seated-cable-row": "86c541dc1bdcc0a35f8b",
     "cable-seated-single-arm-row": "8c9993c325b95ab82cc4",
-    "dumbbell-bulgarian-split-squat": "44e4cad7a6f1afdca2f9",
+    "dumbbell-bulgarian-split-squat": "77aaf9cb4fdacf5302d7",
     "cable-chest-press": "12370bb7e66d01f1b046",
     "cable-low-single-arm-lateral-raise": "d79e51467d7d13df08aa",
     "single-arm-tricep-extension": "b756248c6a46697840c7",
@@ -655,7 +655,7 @@
     "tl-hip-adduction-hold": "e389af6e570b1201dffa",
     "tl-tempo-barbell-squat": "d02bd0ddf5ab742c7ee5"
    },
-   "note": "Recorded again on 2027-01-01, the approved exercises unchanged: barbell-board-press-tl1 (Bench Block left it) and landmine-half-kneeling-press-tl1 (T Bar Shoulder Press joined it). scissors-jump-tl1 recorded again: Split Squats left it."
+   "note": "Recorded again on 2027-01-01, the approved exercises unchanged: barbell-board-press-tl1 (Bench Block left it) and landmine-half-kneeling-press-tl1 (T Bar Shoulder Press joined it). scissors-jump-tl1 recorded again: Split Squats left it. dumbbell-bulgarian-split-squat recorded again: Split Squats joined it."
   },
   {
    "coach": "Claude looked at its picture, measured contact with the floor and the equipment, and checked reach, joints and pace. Claude is not a coach. The product owner, a personal trainer, approved on that check",
@@ -701,6 +701,14 @@
     "bench-block-press-tl1": "5f103204fc151d381552",
     "single-leg-step-down": "6956635b47053ae04def",
     "landmine-half-kneeling-press-tl1": "9f9407b2b12d94ede9d5"
+   }
+  },
+  {
+   "coach": "The owner had approved this movement for Split Squat; Claude matched the name to it on the owner's words. Claude is not a coach",
+   "owner": "2027-01-01 19:42 UTC: \"Yes, back foot on a bench\" (Split Squats, two still pictures without weights), and 19:43 UTC: \"Usually for split squats, it's either being held in front of him under the chin or dumbbells by the side.\"",
+   "without": [],
+   "movements": {
+    "dumbbell-bulgarian-split-squat": "77aaf9cb4fdacf5302d7"
    }
   }
  ]

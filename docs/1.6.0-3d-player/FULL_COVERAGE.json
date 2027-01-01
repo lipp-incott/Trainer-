@@ -5032,8 +5032,8 @@
         "id": "fedb:split-squats",
         "variation": "",
         "label": "Base",
-        "approved": null,
-        "candidate": "bulgarian-split-squat"
+        "approved": "dumbbell-bulgarian-split-squat",
+        "candidate": "dumbbell-bulgarian-split-squat"
       },
       {
         "name": "Squat Jerk",
@@ -10554,8 +10554,8 @@
         "id": "fedb:split-squats",
         "variation": "",
         "label": "Base",
-        "approved": null,
-        "candidate": "bulgarian-split-squat"
+        "approved": "dumbbell-bulgarian-split-squat",
+        "candidate": "dumbbell-bulgarian-split-squat"
       },
       {
         "name": "Squat Jerk",

@@ -9214,6 +9214,18 @@
    "identity": "a3f439ee321da7abe4cc7bfc3f2c25cfca6149a618642226bb514a67152290aa"
   },
   {
+   "name": "Split Squats",
+   "id": "fedb:split-squats",
+   "variation": "",
+   "motion": "dumbbell-bulgarian-split-squat",
+   "coach": "The owner had approved this movement for Split Squat; Claude matched the name to it on the owner's words. Claude is not a coach",
+   "owner": "2027-01-01 19:42 UTC: \"Yes, back foot on a bench\" (Split Squats, two still pictures without weights), and 19:43 UTC: \"Usually for split squats, it's either being held in front of him under the chin or dumbbells by the side.\"",
+   "scope": "Correct form only. The owner has not watched it.",
+   "mistakes": [],
+   "sha256": "0178c604f150f9bb97ddb2d6d4b8b5a1f0239b7b51eb7f4e76670492e0b28aae",
+   "identity": "5467b5b8c2d2d6b7777b9853bf995dd44cde3bf0b10721f9cace2b9fdba39076"
+  },
+  {
    "name": "Smith Machine Leg Press",
    "id": "fedb:smith-machine-leg-press",
    "variation": "",
