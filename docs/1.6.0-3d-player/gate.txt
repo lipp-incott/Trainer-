@@ -1,3 +1,115 @@
+CHATGPT'S THREE RELEASE BLOCKERS (D-060 to D-062), 2027-01-02 UTC, version 1.6.0
+Tested commit: 474bc76 (full: 474bc76dfe201f86b08f8172a0758b1753b598da)
+Linux container, Chromium with software WebGL, mocked Supabase, made-up accounts. Rollback main 2e77d7d (1.5.1, live), no SQL.
+SHA-256
+  1ae4d3f7cc94684dbb447af98a60ca1fd72153567b0db6588fd6a07f5a085d2c  index.html
+  ea3e2164e05a733a93cc20679310436708855a614c12f812d2bc7be390db7eb8  client/app.html
+  6f7ca487c0102d673dc81291773937c7fc957a73102c781e01c9000efdda8fc1  client/index.html
+  aa738500dc4a006cc9f5c510fa585accf0ea4df98c4e25237cd9d67b77e82421  tools/demo3d/approvals.json
+  54a89e2bce9e2693e6b67c20410f31a486a21afa7f1a2646415b57ace66f34eb  tools/demo3d/candidates.json
+  0a0c997a602a6b86bd0a89fbb82a1106801463778704fbb047b274a48673a558  tools/demo3d/shown.json
+  51374b97e03bf6f51c0585441b03a92d02c2b842f2e43bd0c331282a7a3c95ea  media/demo3d/v1-61230a8/player.js
+
+Full regression: 80 suites, 3,937 checks, 0 failed in the final result.
+  The run was made on commit d8385ec. Two suites failed there, both because of the test and not of the apps: hotfix142_test switched 3D off in a way the
+  code no longer has, lib129_fixes_test checked the record of the removed video cache. Both were corrected in 474bc76 and ran again there: 75 of 75.
+  Between the two commits no file of the apps changed (only these two tests, their list and counts, and the builder of the review pages).
+  Requests to Supabase that were not mocked: 0.
+node --test on the .test.mjs files: 19 of 19. Client app rebuilds identically. release_check: clean.
+--check of the five embedding scripts (3D, displayed names and instructions, thumbnails, catalog names, search): up to date.
+Approvals: 831 of 831 hold (files, words, names, ids, displayed name, instructions); the tables of both apps hold exactly these (demo3d160 F2, bulk3d160 C5).
+Older demonstrations: none reachable, 1,119 names read in both apps (lib128_media_test).
+Coverage: 762 of 775 selectable names and variations in each app. 13 without a demonstration, listed with reasons in COVERAGE.md.
+Data of 1.5.1: upgrade160_test, 37 checks, starts from data made by the real 1.5.1 apps of main d9c4df0 (live main 2e77d7d differs only in the Cable Step Down video).
+
+Outstanding:
+  - The owner has not yet authorized the 13 exceptions.
+  - Not run: a real iPhone, iOS Safari, Android, VoiceOver, live Supabase, Windows. The owner's iPhone check (IPHONE_CHECKLIST.md) is open.
+  - A match by hand that was already wrong in 1.5.1 stays as 1.5.1 showed it. Where the exercise cannot be told for certain, the exercise page asks again.
+  - 190 movements of the first batches and 452 of the later ones were approved on Claude's check; the owner has not watched them. Claude is not a coach.
+
+  acct_test                  PASS   38 passed   0 failed
+  approve160_test            PASS   18 passed   0 failed
+  axis140_fixes_test         PASS  110 passed   0 failed
+  axis140_test               PASS   84 passed   0 failed
+  backup_quota_test          PASS   36 passed   0 failed
+  bulk3d160_test             PASS   56 passed   0 failed
+  catalog_display_test       PASS  126 passed   0 failed
+  coachnav_test              PASS   17 passed   0 failed
+  consolidation144_test      PASS   38 passed   0 failed
+  core_test                  PASS   20 passed   0 failed
+  dash129_test               PASS  124 passed   0 failed
+  data_safety_test           PASS  142 passed   0 failed
+  demo3d160_test             PASS  129 passed   0 failed
+  edit_test                  PASS   11 passed   0 failed
+  exercise_merge_ui_test     PASS   80 passed   0 failed
+  followup2_test             PASS   17 passed   0 failed
+  followup_test              PASS   27 passed   0 failed
+  gestures129_test           PASS   67 passed   0 failed
+  guard_selftest             PASS    6 passed   0 failed
+  heatmap129_test            PASS   35 passed   0 failed
+  hero160_test               PASS   43 passed   0 failed
+  hm3d129_test               PASS   34 passed   0 failed
+  holds147_test              PASS   24 passed   0 failed
+  hotfix142_test             PASS   66 passed   0 failed
+  isolation_audit            PASS    7 passed   0 failed
+  latgrip160_test            PASS   30 passed   0 failed
+  lib11_regress_test         PASS   17 passed   0 failed
+  lib11_screens              PASS   24 passed   0 failed
+  lib11_test                 PASS  183 passed   0 failed
+  lib121_roundtrip_test      PASS   45 passed   0 failed
+  lib121_test                PASS   51 passed   0 failed
+  lib122_isolation_test      PASS   17 passed   0 failed
+  lib122_sync_test           PASS   26 passed   0 failed
+  lib122_test                PASS   76 passed   0 failed
+  lib123_test                PASS   28 passed   0 failed
+  lib124_test                PASS   63 passed   0 failed
+  lib125_test                PASS   24 passed   0 failed
+  lib126_test                PASS   37 passed   0 failed
+  lib127_test                PASS   51 passed   0 failed
+  lib128_integration_test    PASS   16 passed   0 failed
+  lib128_media_test          PASS   13 passed   0 failed
+  lib128_mus_test            PASS    7 passed   0 failed
+  lib128_test                PASS   10 passed   0 failed
+  lib129_fixes_test          PASS    9 passed   0 failed
+  lib129_recovery_test       PASS   18 passed   0 failed
+  lib12_diff_test            PASS   19 passed   0 failed
+  lib12_test                 PASS   73 passed   0 failed
+  libvar143_test             PASS   58 passed   0 failed
+  media_manifest_test        PASS   16 passed   0 failed
+  names160_test              PASS   12 passed   0 failed
+  nav141_test                PASS   41 passed   0 failed
+  navv2_test                 PASS   17 passed   0 failed
+  onboarding150_test         PASS   90 passed   0 failed
+  p20_regress_test           PASS   10 passed   0 failed
+  p20_ux_test                PASS   68 passed   0 failed
+  p21_regress_test           PASS   16 passed   0 failed
+  p21_ux_test                PASS   26 passed   0 failed
+  p2pub_test                 PASS   31 passed   0 failed
+  p5auto_test                PASS   25 passed   0 failed
+  pers2_test                 PASS   22 passed   0 failed
+  pers_test                  PASS    9 passed   0 failed
+  phase20_1_test             PASS   70 passed   0 failed
+  phase20_test               PASS   68 passed   0 failed
+  phase21_1_test             PASS   93 passed   0 failed
+  phase21_test               PASS   97 passed   0 failed
+  phase22_test               PASS  108 passed   0 failed
+  progdash_test              PASS   11 passed   0 failed
+  program_import_test        PASS  136 passed   0 failed
+  reliab_test                PASS    9 passed   0 failed
+  retime3d160_test           PASS   40 passed   0 failed
+  review3d160_test           PASS   58 passed   0 failed
+  scenario_check             PASS   50 passed   0 failed
+  search149_test             PASS   76 passed   0 failed
+  search150_test             PASS  215 passed   0 failed
+  setrow151_test             PASS   24 passed   0 failed
+  start_week_test            PASS   42 passed   0 failed
+  thumb3d160_test            PASS  106 passed   0 failed
+  thumbs146_test             PASS   41 passed   0 failed
+  upgrade160_test            PASS   37 passed   0 failed
+  workflow_test              PASS   23 passed   0 failed
+
+
 THE OWNER'S REVIEW OF THE LAST 41 EXERCISES (D-059), 2027-01-01 UTC
 Linux container, Chromium with software WebGL, mocked Supabase, made-up accounts. Rollback main 2e77d7d.
 index.html ad2f6c4b6155d5b2aef1ed82358372db62677e43f433f7a9757e4662e4cd9d7f
