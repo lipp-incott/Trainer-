@@ -21,7 +21,8 @@ chk('V1 manifest shape: version 2, assets/map objects, config valid (autoplay bo
     and isinstance(cfg.get('autoplay'),bool) and cfg.get('offline') in('http','cache') and isinstance(cfg.get('cache_mb'),(int,float)) and 0<=cfg['cache_mb']<=200,cfg)
 chk('V2 exercise-ids: %d permanent ids, one per definition, none duplicated'%len(known),len(set(known.values()))==len(known)>=924)
 NEW144={'tl:rotational-medicine-ball-throw','tl:dumbbell-clean-and-press'}  # added in 1.4.4, no clips made for them
-chk('V3 catalog snapshot (ChatGPT) has the same %d ids and names as the app; only the two 1.4.4 additions are newer'%len(cat),{c:cat[c]['name'] for c in cat}=={k:v for k,v in byid.items() if k not in NEW144} and NEW144<=set(byid),[k for k in byid if cat.get(k,{}).get('name')!=byid[k]][:8])
+NEW160={a['id'] for a in json.load(open(ROOT/'testkit/data/exercise-catalog-1.2.json',encoding='utf-8'))['additions'] if a.get('since')=='1.6.0'}  # the owner's own exercise names, 1.6.0 (D-057)
+chk('V3 catalog snapshot (ChatGPT) has the same %d ids and names as the app; only the two 1.4.4 and the 30 1.6.0 additions are newer'%len(cat),{c:cat[c]['name'] for c in cat}=={k:v for k,v in byid.items() if k not in NEW144|NEW160} and NEW144|NEW160<=set(byid) and len(NEW160)==30,[k for k in byid if cat.get(k,{}).get('name')!=byid[k]][:8])
 A=man['assets'];P=man['map'];bad=[];tot=0
 apk={x.get('asset'):x for x in appr.get('approvals',[])}
 for aid,a in A.items():

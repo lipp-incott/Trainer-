@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-18 (1.2.7 released; 1.2.8 combined release planned)
 
+## 1.6.0, interactive 3D exercise demonstrations (release candidate in final review, 2026-12-30)
+
+719 movements in 831 exercises and variations; 831 are approved in correct form, 0 corrected or new ones wait for the owner (D-055 to D-059). The three blockers of ChatGPT's final review (2027-01-02) are fixed: D-060 to D-062. Open: the owner's authorization of the 13 exercises without a demonstration, the iPhone check. Order: release review (ChatGPT, owner), release. Then the review queue (2 to decide, 2 without a motion). Details: docs/1.6.0-3d-player/README.md.
+
 ## 1.4.1, next update after 1.4.0: larger on-device storage (asked for by the owner 2026-12-22, design not approved yet)
 
 Problem: all app data and recovery copies sit in localStorage. WebKit allows 5 MB per site and counts two bytes per character once a value holds one character outside Latin-1, so an account stops saving on an iPhone near 2.5M characters. PR 35 (D-032) packs large recovery copies and removes the immediate failure; it does not raise the limit.

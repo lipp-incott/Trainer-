@@ -2100,7 +2100,7 @@
     {
       "id": "fedb:leverage-high-row",
       "name": "Leverage High Row",
-      "display": "Leverage High Row"
+      "display": "Underhand Lat Pulldown Machine"
     },
     {
       "id": "fedb:leverage-incline-chest-press",
@@ -4631,6 +4631,156 @@
       "id": "tl:dumbbell-clean-and-press",
       "name": "Dumbbell Clean and Press",
       "display": "Dumbbell Clean and Press"
+    },
+    {
+      "id": "tl:half-squat-step-down",
+      "name": "Half Squat Step Down",
+      "display": "Half Squat Step Down"
+    },
+    {
+      "id": "tl:wagon-trap-bar",
+      "name": "Wagon Trap Bar",
+      "display": "Wagon Trap Bar"
+    },
+    {
+      "id": "tl:alternating-cable-row",
+      "name": "Alternating Cable Row",
+      "display": "Alternating Cable Row"
+    },
+    {
+      "id": "tl:knee-pump-stretch",
+      "name": "Knee Pump ( Stretch )",
+      "display": "Knee Pump ( Stretch )"
+    },
+    {
+      "id": "tl:single-leg-elevated-squat",
+      "name": "Single Leg Elevated Squat",
+      "display": "Single Leg Elevated Squat"
+    },
+    {
+      "id": "tl:elevated-kettlebell-squat",
+      "name": "Elevated Kettlebell Squat",
+      "display": "Elevated Kettlebell Squat"
+    },
+    {
+      "id": "tl:bench-block",
+      "name": "Bench Block",
+      "display": "Bench Block"
+    },
+    {
+      "id": "tl:jumping-lunge",
+      "name": "Jumping Lunge",
+      "display": "Jumping Lunge"
+    },
+    {
+      "id": "tl:single-leg-lying-curl",
+      "name": "Single Leg Lying Curl",
+      "display": "Single Leg Lying Curl"
+    },
+    {
+      "id": "tl:half-kneeling-landmine-shoulder-press",
+      "name": "Half Kneeling Landmine Shoulder Press",
+      "display": "Half Kneeling Landmine Shoulder Press"
+    },
+    {
+      "id": "tl:rotating-plank",
+      "name": "Rotating Plank",
+      "display": "Rotating Plank"
+    },
+    {
+      "id": "tl:reverse-deficit-lunge",
+      "name": "Reverse Deficit Lunge",
+      "display": "Reverse Deficit Lunge"
+    },
+    {
+      "id": "tl:clapping-push-ups",
+      "name": "Clapping Push ups",
+      "display": "Clapping Push ups"
+    },
+    {
+      "id": "tl:machine-crunch",
+      "name": "Machine Crunch",
+      "display": "Machine Crunch"
+    },
+    {
+      "id": "tl:bosu-ball-lunge",
+      "name": "Bosu Ball Lunge",
+      "display": "Bosu Ball Lunge"
+    },
+    {
+      "id": "tl:kettlebell-jump",
+      "name": "Kettlebell Jump",
+      "display": "Kettlebell Jump"
+    },
+    {
+      "id": "tl:side-crunches",
+      "name": "Side Crunches",
+      "display": "Side Crunches"
+    },
+    {
+      "id": "tl:floor-seated-dumbbell-shoulder-press",
+      "name": "Floor Seated Dumbbell Shoulder Press",
+      "display": "Floor Seated Dumbbell Shoulder Press"
+    },
+    {
+      "id": "tl:inclined-lateral-raise",
+      "name": "Inclined Lateral Raise",
+      "display": "Inclined Lateral Raise"
+    },
+    {
+      "id": "tl:tricep-curl",
+      "name": "Tricep Curl",
+      "display": "Tricep Curl"
+    },
+    {
+      "id": "tl:t-bar-shoulder-press",
+      "name": "T Bar Shoulder Press",
+      "display": "T Bar Shoulder Press"
+    },
+    {
+      "id": "tl:seated-dumbbell-jump",
+      "name": "Seated Dumbbell Jump",
+      "display": "Seated Dumbbell Jump"
+    },
+    {
+      "id": "tl:lateral-step-up",
+      "name": "Lateral Step Up",
+      "display": "Lateral Step Up"
+    },
+    {
+      "id": "tl:bent-over-cable-row",
+      "name": "Bent Over Cable Row",
+      "display": "Bent Over Cable Row"
+    },
+    {
+      "id": "tl:rear-foot-elevated-split-squat-jump",
+      "name": "Rear-Foot-Elevated Split Squat Jump",
+      "display": "Rear-Foot-Elevated Split Squat Jump"
+    },
+    {
+      "id": "tl:single-leg-hops",
+      "name": "Single Leg Hops",
+      "display": "Single Leg Hops"
+    },
+    {
+      "id": "tl:medicine-ball-toss-up",
+      "name": "Medicine Ball Toss-Up",
+      "display": "Medicine Ball Toss-Up"
+    },
+    {
+      "id": "tl:kneeling-lunge-clean",
+      "name": "Kneeling Lunge Clean",
+      "display": "Kneeling Lunge Clean"
+    },
+    {
+      "id": "tl:split-squat-box-jump",
+      "name": "Split Squat Box Jump",
+      "display": "Split Squat Box Jump"
+    },
+    {
+      "id": "tl:seated-ohp",
+      "name": "Seated Ohp",
+      "display": "Seated Ohp"
     }
   ]
 }

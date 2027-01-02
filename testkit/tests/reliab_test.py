@@ -121,8 +121,8 @@ with sync_playwright() as p:
     ev(pg,"Storage.prototype.setItem=window._set;0")
     # picture that fails to load in the exercise library
     ev(pg,"go('lib')");pg.wait_for_timeout(400)
-    ev(pg,"document.body.insertAdjacentHTML('beforeend','<div class=\"fxhero none\" id=\"hh\"></div>')")
-    chk('R5 a library picture that cannot load explains itself',"couldn" in ev(pg,"getComputedStyle(document.getElementById('hh'),'::before').content").lower(),ev(pg,"getComputedStyle(document.getElementById('hh'),'::before').content"))
+    ev(pg,"libS('Dead Hang')");pg.wait_for_timeout(500);ev(pg,"(()=>{document.querySelector('.sh .d3p').innerHTML=exPic('Dead Hang','');const i=document.querySelector('.sh .d3p img');if(i)i.onerror()})()");pg.wait_for_timeout(100)
+    r5=ev(pg,"(()=>{const s=document.querySelector('.sh');return[!!s.querySelector('.d3p .th'),s.querySelectorAll('.d3p img').length,s.querySelector('.fxi').innerText.length>40]})()");chk('R5 a library picture that cannot load: a letter tile takes its place, the instructions stay',r5==[True,0,True],r5)
     # restore with a damaged backup: nothing changes
     before=ev(pg,"localStorage.getItem('trainerlog1')")
     ev(pg,"openSet()");pg.wait_for_timeout(400)

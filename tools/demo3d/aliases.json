@@ -1,0 +1,36 @@
+{
+ "note": "Which other names may show an approved 3D demonstration. The owner's own merge list (own:1 and ok:1 in the XC table of index.html) counts as confirmed, except the names under open. Every other name of XC is only a proposal and shows no 3D until it is listed under confirmed, with the owner's words. embed.py reads this file; the resulting names are part of every approval.",
+ "open": [
+  "Chest Press",
+  "Curl",
+  "Chest Fly",
+  "Bulgarian Split Squat"
+ ],
+ "openWhy": "D-040: the recommendation stood without an objection. That is not a confirmation.",
+ "confirmed": [
+  {
+   "name": "Bulgarian Split Squat",
+   "to": "Split Squat",
+   "variation": "",
+   "owner": "2026-12-31 18:54 UTC: \"Yes\" to \"When you log this name, do you mean this movement?\""
+  },
+  {
+   "name": "Curl",
+   "to": "Bicep Curl",
+   "variation": "",
+   "owner": "2026-12-31 18:54 UTC: \"Yes\" to \"When you log this name, do you mean this movement?\""
+  },
+  {
+   "name": "Chest Press",
+   "to": "Flat Machine Chest Press",
+   "variation": "",
+   "owner": "2026-12-31 18:54 UTC: \"Yes\" to \"When you log this name, do you mean this movement?\""
+  },
+  {
+   "name": "Chest Fly",
+   "to": "Machine Chest Fly",
+   "variation": "",
+   "owner": "2026-12-31 18:54 UTC: \"Yes\" to \"When you log this name, do you mean this movement?\""
+  }
+ ]
+}

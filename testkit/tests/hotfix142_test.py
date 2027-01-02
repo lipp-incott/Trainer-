@@ -49,6 +49,7 @@ with sync_playwright() as p:
         # ---- picker
         ev("axResume('%s')"%cid);W(300);ev("pickS('now')");W(500)
         chk(K+'P0 workout fields keep their size',ev("(()=>{const i=document.querySelector('.axs input'),c=getComputedStyle(i);return i.offsetHeight==44&&c.fontSize=='17px'})()"))
+        ev('()=>{window.d3Has=()=>null}') # which rows have a 3D demonstration on the picture changes with the approvals; that button has its own suite (thumb3d160_test)
         pg.set_viewport_size({'width':390,'height':500});W(200);pg.fill('#pq','s');pg.focus('#pq');W(100);h1=ev("document.querySelector('.bd:last-of-type .sb').clientHeight");drag(200,420,200,250)
         pg.set_viewport_size({'width':390,'height':844});W(450);s=ev("(()=>{const x=g('pl').closest('.sb');return[x.scrollTop,x.clientHeight,g('pq').value]})()")
         chk(K+'P1 scrolling the results puts the keyboard away; text and position stay; the list grows',not foc() and s[0]>60 and s[2]=='s' and s[1]>h1+300,[foc(),s,h1])

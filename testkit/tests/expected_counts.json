@@ -1,6 +1,15 @@
 {
  "note": "passing checks expected per suite (written by run_all.py --write-expected)",
+ "total": 3939,
  "suites": {
+  "setrow151_test": 24,
+  "review3d160_test": 58,
+  "names160_test": 12,
+  "upgrade160_test": 37,
+  "hero160_test": 43,
+  "approve160_test": 18,
+  "bulk3d160_test": 56,
+  "thumb3d160_test": 106,
   "thumbs146_test": 41,
   "consolidation144_test": 38,
   "onboarding150_test": 90,
@@ -10,7 +19,7 @@
   "hotfix142_test": 66,
   "acct_test": 38,
   "axis140_fixes_test": 110,
-  "axis140_test": 83,
+  "axis140_test": 84,
   "backup_quota_test": 36,
   "build_client_app": 1,
   "catalog_display_test": 126,
@@ -27,7 +36,7 @@
   "heatmap129_test": 35,
   "hm3d129_test": 34,
   "isolation_audit": 7,
-  "lib11_regress_test": 18,
+  "lib11_regress_test": 17,
   "lib11_screens": 24,
   "lib11_test": 183,
   "lib121_roundtrip_test": 45,
@@ -40,11 +49,11 @@
   "lib125_test": 24,
   "lib126_test": 37,
   "lib127_test": 51,
-  "lib128_integration_test": 17,
-  "lib128_media_test": 45,
+  "lib128_integration_test": 16,
+  "lib128_media_test": 13,
   "lib128_mus_test": 7,
   "lib128_test": 10,
-  "lib129_fixes_test": 10,
+  "lib129_fixes_test": 9,
   "lib129_recovery_test": 18,
   "lib12_diff_test": 19,
   "lib12_test": 73,
@@ -71,7 +80,9 @@
   "start_week_test": 42,
   "workflow_test": 23,
   "nav141_test": 41,
-  "libvar143_test": 58
- },
- "total": 3420
+  "libvar143_test": 58,
+  "demo3d160_test": 129,
+  "latgrip160_test": 30,
+  "retime3d160_test": 40
+ }
 }

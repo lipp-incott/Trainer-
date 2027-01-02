@@ -1,0 +1,11 @@
+{
+ "note": "Evidence of rebind.py: approvals carried from identity/1 to identity/2 after the checks named there. No approval was given here.",
+ "reviewed": "c12273ed28f63744e4f5d4eb2d4141b3c7217af5",
+ "approvals": 831,
+ "mistakes": 31,
+ "approvalsBefore": "41eba840e1478530495e39841153a06c538afe709634e9ae5cb5c36b1bba4639",
+ "approvalsWithoutIdentity": "ed5d17f19d88df7efc9664308e45639437e7fc1a6676f28bf6b729543cf99219",
+ "shownThen": "6a19533ea3b429dece58c6c7875a6d9ca301bf8f2cfc3eb70e54a512b8b2f7cb",
+ "shownNow": "6a19533ea3b429dece58c6c7875a6d9ca301bf8f2cfc3eb70e54a512b8b2f7cb",
+ "names": 971
+}

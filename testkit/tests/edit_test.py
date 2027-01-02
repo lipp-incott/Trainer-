@@ -49,7 +49,7 @@ with sync_playwright() as p:
     s=pg.evaluate("ensureOwn().sessions.at(-1).ex.map(e=>e.n)");chk('P3 tapping it, then Add, adds the exercise (1.4.0: it joins the selection)',s==['Zzz Cable Fly'],s)
     pg.evaluate("exS(ensureOwn().sessions.at(-1).id,0)");pg.wait_for_timeout(500)
     n0=pg.evaluate("ensureOwn().sessions.at(-1).ex[0].sl.length")
-    pg.evaluate("document.querySelectorAll('.fsb')[1].dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");pg.wait_for_timeout(700)
+    pg.evaluate("document.querySelectorAll('.fsb')[1].dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,isPrimary:true,pointerId:1,button:0}))");pg.wait_for_timeout(700)
     chk('S1 long-press on a set number opens the set menu',pg.evaluate("!!document.getElementById('cxo')"))
     pg.evaluate("document.querySelectorAll('.fsb')[1].dispatchEvent(new PointerEvent('pointerup',{bubbles:true}));document.querySelectorAll('.fsb')[1].click()");pg.wait_for_timeout(200)
     chk('S2 the release click does not instantly re-toggle/close it',pg.evaluate("!!document.getElementById('cxo')"))

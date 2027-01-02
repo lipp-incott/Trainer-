@@ -16,7 +16,7 @@ D1X={'split squat','barbell split squat','reverse lunge','single leg press','ket
 EXEMPT12=set(EXEMPT);EXEMPT|=D1X
 SEED="""(names)=>{const D=n=>ymd(new Date(Date.now()-n*864e5));const c=ownC();c.sessions=names.map((n,i)=>({id:'r'+i,date:D(200-i),name:'W',fin:true,ex:[{n,s:'3',r:'5',w:String(50+i%40),sl:[{w:String(50+i%40),r:String(3+i%8),d:true},{w:String(55+i%40),r:'5',d:true}]}]}));sv();R()}"""
 OUT_JS="""(names)=>{const c=ownC();const o={};
-o.lx=names.map(n=>lxFind(n));o.gm=names.map(n=>gmI(n)||null);o.hero=names.map(n=>exHero(n).replace(/data-ex="\\d+/g,'data-ex="#'));o.xt=names.map(n=>xtOf(n));
+o.lx=names.map(n=>lxFind(n));o.gm=names.map(n=>gmI(n)||null);o.xt=names.map(n=>xtOf(n));
 o.mus=names.map(n=>JSON.stringify(mus(n)));o.eq=names.map(n=>eqOf(n));o.ec=names.map(n=>EC(n));
 o.lib=JSON.stringify(libData().filter(x=>x.u).map(x=>[x.n,x.u,[...x.c].length,x.last]).sort());
 o.series=names.slice(0,120).map(n=>JSON.stringify(exSeries(c,n)));o.prs=JSON.stringify(prAll(c));
@@ -31,7 +31,7 @@ def run(b,url):
 with sync_playwright() as p:
     b=p.chromium.launch();old,e1=run(b,'__fixtures__/coach-before-lib11.html');new,e2=run(b,'index.html');b.close()
 chk('G0 %d names in use (and their title-case forms) were checked'%len(NAMES),len(NAMES)>=300 and len(old['lx'])==len(NAMES))
-lab={'lx':'library entry each name uses (definition and picture)','gm':'list icon','hero':'exercise picture header','xt':'tracking type','mus':'muscles','eq':'equipment','ec':'category','lib':'library usage counts, clients, last used',
+lab={'lx':'library entry each name uses (definition and picture)','gm':'list icon','xt':'tracking type','mus':'muscles','eq':'equipment','ec':'category','lib':'library usage counts, clients, last used',
  'series':'performance series','prs':'PRs','pd':'picker entries for logged names','srch':'search results','perf':'Phase 21 performance status'}
 for k,t in lab.items():
     d=[(NAMES[i] if isinstance(old[k],list) and i<len(NAMES) else i,a,c) for i,(a,c) in enumerate(zip(old[k],new[k]))] if isinstance(old[k],list) else ([] if old[k]==new[k] else [('all',old[k][:80],new[k][:80])])

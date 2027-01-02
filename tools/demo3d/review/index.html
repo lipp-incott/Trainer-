@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Exercise animation review</title>
+<meta name="claude:search" content="A review page for 3D exercise animations. Browse every movement, turn the figure, watch the correct and the incorrect form, look at the pictures, then approve, reject or ask for a correction. It keeps track of what is reviewed and opens where you stopped. Dark, made for a phone.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#121415;--s:#1c1f21;--s2:#282c2f;--t:#f1f3f4;--t2:#aab1b5;--ok:#2fd07f;--no:#ff6a5c;--fix:#f0bd55;--a:#f2503a}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{min-height:44px;border:0;border-radius:12px;background:var(--s2);padding:0 14px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 16px 8px;border-bottom:1px solid #2a2e30}
+main{max-width:760px;margin:0 auto;padding:12px 16px 150px}h1{font-size:18px;margin:0;font-weight:700}h2{font-size:22px;line-height:1.15;margin:0}
+.top{display:flex;gap:8px;align-items:center;max-width:760px;margin:auto}.top h1{flex:1}.top button{padding:0 12px;font-size:14px}.top .on{background:var(--t);color:#111}
+.bar{height:5px;border-radius:9px;background:var(--s2);margin:8px auto 4px;overflow:hidden;max-width:760px}.bar i{display:block;height:100%;background:var(--ok)}
+.hd{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;margin-top:10px}.hd img{width:56px;height:56px;border-radius:12px;background:var(--s2)}.m{color:var(--t2);font-size:14px;margin:4px 0}.st{display:flex;justify-content:space-between;gap:10px;max-width:760px;margin:auto;font-size:13px;color:var(--t2)}
+.v{position:relative;height:clamp(210px,36dvh,430px);border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#2b3032,#161819 78%)}
+.v canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.v .ld{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--t2);padding:20px;pointer-events:none}.v .ld button{pointer-events:auto}
+.v .z{position:absolute;right:8px;top:8px;background:#282c2fcc;font-size:13px}.v .pp{position:absolute;left:8px;top:8px;background:#282c2fcc;font-size:13px}.v .sp{position:absolute;left:8px;bottom:8px;background:#282c2fcc;font-size:13px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.tabs button{min-height:52px;font-weight:700;border:2px solid transparent}.tabs .on[data-f="0"]{border-color:var(--ok);background:#12382a}.tabs .on[data-f="1"]{border-color:var(--no);background:#43201d}
+.row{display:grid;grid-template-columns:1fr 48px 48px 48px;gap:6px;align-items:center;margin:6px 0}.row>button:first-child{text-align:left;padding:8px 12px;line-height:1.25}.row>button:first-child.on{outline:2px solid var(--no)}
+.row .q{padding:0;font-size:18px}.ok{background:var(--ok)!important;color:#06170d!important}.no{background:var(--no)!important;color:#210503!important}.fix{background:var(--fix)!important;color:#241900!important}
+.warn{background:#3a3018;color:#f7dfa9;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:15px}.warn button{margin:8px 8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chips button{font-size:14px}.chips .on{background:var(--t);color:#111}.chips .cut{text-decoration:line-through;opacity:.6}
+textarea,input[type=search]{width:100%;background:var(--s);border:1px solid #3a4043;border-radius:12px;padding:10px 12px;font-size:16px}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid #2a2e30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:6}footer>div{max-width:760px;margin:auto;display:grid;gap:8px}
+.f3{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px}.f3 button{min-height:50px;font-weight:700;padding:0 6px}.nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;font-size:14px;color:var(--t2)}
+.li{display:grid;grid-template-columns:28px 64px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #24282a}.li img,.gr img{width:100%;border-radius:12px;display:block;background:var(--s2);aspect-ratio:1}
+.li>button{background:none;padding:0;text-align:left;min-height:64px}.li b{display:block;font-weight:600;line-height:1.2}.li input{width:24px;height:24px;accent-color:var(--ok)}.li small{color:var(--t2);font-size:13px}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.gr button{padding:0 0 8px;display:flex;flex-direction:column;overflow:hidden;font-size:13px;line-height:1.25;text-align:left}.gr span{display:block;padding:6px 10px 0}.gr button.no{outline:3px solid var(--no)}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div class="top"><h1>Review</h1><button id="t0" data-go="one">Movement</button><button id="t1" data-go="list">List</button><button id="t2" data-go="pics">Pictures</button></div><div class="bar"><i id="pb"></i></div><div class="st"><span id="pt">Loading…</span><span id="sv" role="status"></span></div></header>
+<main id="one" hidden><div class="v" id="v"><div class="ld" id="ld" role="status"></div><button class="pp" id="pp">Pause</button><button class="sp" id="sp">1×</button><button class="z" id="rz">Reset view</button></div>
+<div class="hd"><img id="th" alt="Thumbnail"><div><h2 id="nm"></h2><p class="m" id="fo"></p></div></div><div id="wa"></div><div class="tabs" role="tablist"><button role="tab" data-f="0">✓ Correct form</button><button role="tab" data-f="1">✕ Incorrect form</button></div><div id="bd"></div></main>
+<main id="list" hidden><input type="search" id="q" placeholder="Search movements" aria-label="Search movements"><div class="chips" id="fl"></div><div id="ll"></div></main>
+<main id="pics" hidden><p>These pictures were made from the animations. Tap one that is wrong, then approve the others on this page.</p><div class="chips" id="pf"></div><div class="gr" id="pg"></div></main>
+<footer id="ft" hidden><div id="fc"></div></footer>
+<script src="player.js"></script><script src="timing.js"></script>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+/* files: slices of the packs, handed to the player as if they were single files */
+let IX={},DATA=[],BY={},BODY='male';const PK=new Map,BL={};
+const pack=n=>{let p=PK.get(n);if(p){PK.delete(n);PK.set(n,p);return p}p=F('packs/p'+String(n).padStart(2,'0')+'.txt').then(async r=>{if(!r.ok)throw Error('pack '+n);const b=Uint8Array.from(atob((await r.text()).trim()),c=>c.charCodeAt(0));return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()});p.catch(()=>PK.delete(n));PK.set(n,p);if(PK.size>14)PK.delete(PK.keys().next().value);return p};
+const F=window.fetch.bind(window),slice=async k=>{const[n,a,l]=IX[k];return(await pack(n)).slice(a,a+l)};
+window.fetch=async(u,o)=>{const k=String(u&&u.url||u).split('d3/')[1];if(!k||!IX[k])return F(u,o);const b=await slice(k);if(o&&o.signal&&o.signal.aborted)throw new DOMException('Aborted','AbortError');return new Response(b,{headers:{'content-type':k.endsWith('.json')?'application/json':'application/octet-stream'}})};
+{const d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');Object.defineProperty(HTMLImageElement.prototype,'src',{...d,set(v){const k=String(v).split('d3/')[1];if(k&&IX[k])url(k,'image/jpeg').then(x=>d.set.call(this,x),()=>this.dispatchEvent(new Event('error')));else d.set.call(this,v)}})}
+const url=(k,t)=>BL[k]||(BL[k]=slice(k).then(b=>URL.createObjectURL(new Blob([b],{type:t}))));
+const pic=(im,t)=>url('t/'+t,'image/webp').then(x=>im.src=x,()=>{});
+/* decisions: one document per movement. g correct form, mi mistakes, th picture: ok, fix or no. seen: what was really watched */
+const R={},PEND=new Set(LS('rv_pend')||[]);let db=null,ready=false,busy=new Set,cur=0,view='one',form=0,mis='',flt='look',pf='todo',demo=null,run=0,speed=1,play=true,SEL=new Set,answered=false;
+/* new mistakes in a movement that was decided already: the rest of the decisions stays */
+const old=(r,d)=>{const w=d.was;if(!r||!w||r.h!==w.from||w.to!==d.h)return r;const n=structuredClone(r);n.h=d.h;n.seen=n.seen||{g:0,mi:{}};for(const i of w.again){delete n.mi[i];delete n.seen.mi[i]}return n};
+const N=()=>({g:'',mi:{},th:{},off:[],names:[],ans:{},note:'',seen:{g:0,mi:{}}}),rec=m=>{const d=BY[m],r=old(R[m],d);return r&&r.h===d.h?{...N(),...r,seen:{g:0,mi:{},...(r.seen||{})}}:N()},stale=m=>R[m]&&old(R[m],BY[m]).h!==BY[m].h,isL=d=>d.look!==undefined;
+const pre=d=>d.rows.every(r=>r.done),good=d=>pre(d)?'ok':rec(d.m).g,mist=d=>d.mi.filter(x=>!rec(d.m).mi[x[0]]&&!d.rows[0].doneMi.includes(x[0]));
+const asks=d=>d.rows.filter(r=>r.ask&&!rec(d.m).ans[r.n+'|'+r.v]);
+const done=d=>{const g=good(d);return g==='ok'?!mist(d).length:!!g},some=d=>{const r=rec(d.m);return!!(r.g||Object.keys(r.mi).length)};
+/* on the short list and still open: the new mistakes, the question or the correct form. A correction or a rejection is an answer */
+/* the small page: only what is still open. q: a question about a name, nothing else to decide there */
+let SM=0;const hot=d=>d.q?!rec(d.m).ans[d.q.k]:isL(d)&&(d.was&&(!SM||pre(d))?d.was.again.some(i=>!rec(d.m).mi[i]):!good(d)&&!Object.keys(rec(d.m).ans).length);
+function put(m,f){const r=structuredClone(rec(m));f(r);r.m=m;r.h=BY[m].h;r.at=Date.now();R[m]=r;LS('rv_'+m,r);PEND.add(m);LS('rv_pend',[...PEND]);send(m);head()}
+async function send(m){if(!db||!answered||busy.has(m)||!PEND.has(m))return say();busy.add(m);say();const r=R[m];try{await db.doc('reviews/'+m).set(r);if(R[m]===r){PEND.delete(m);LS('rv_pend',[...PEND])}}catch(e){setTimeout(()=>send(m),4000+Math.random()*3000)}busy.delete(m);if(PEND.has(m)&&R[m]!==r)send(m);say()}
+function say(){$('sv').textContent=!answered&&!db&&!ready?'Connecting…':!db?'Only on this device':PEND.size?'Saving…':'Saved'}
+function head(){const n=DATA.filter(done).length;$('pb').style.width=100*n/DATA.length+'%';const c=DATA.reduce((a,d)=>a+Object.keys(rec(d.m).mi).length,0);const L=DATA.filter(isL),l=L.filter(x=>!hot(x)).length;$('pt').textContent=l<L.length?`Short list: ${l} of ${L.length} done. All movements: ${n} of ${DATA.length} reviewed`:`${L.length?'Short list done. ':''}${n} of ${DATA.length} reviewed, ${DATA.length-n} to go, ${c} mistakes decided`;if(SM){const o=DATA.filter(hot).length;$('pb').style.width=100*(DATA.length-o)/DATA.length+'%';$('pt').textContent=o?`${o} left to check`:'All done, thank you'}for(const[i,k]of['one','list','pics'].entries())$('t'+i).classList.toggle('on',view===k);say()}
+/* the figure */
+const drop=()=>{run++;if(demo){try{demo.dispose()}catch(e){}demo=null}};
+async function load(){drop();const id=run,d=DATA[cur],v=$('v');v.querySelectorAll('canvas').forEach(c=>c.remove());const c=document.createElement('canvas');c.setAttribute('role','img');c.setAttribute('aria-label','3D demonstration, drag to turn');v.prepend(c);$('ld').textContent='Loading…';let x=null;
+ try{x=demo=new TLDemo3D(c,{data:'d3',accent:'#f2503a',onLost:()=>{if(id===run){$('ld').innerHTML='<button data-act="again">Load again</button>';demo=null}}});const ok=await x.load(d.clip||d.m,BODY,d.mu.map(z=>z[1]));if(id!==run)return x.dispose();if(!ok)throw Error('not loaded');if(d.tp)window.TLDemoTiming.apply(x,d.tp);$('ld').textContent='';x.speed(speed);show();if(play)x.play();foot();
+  /* the next one in the background */const nx=DATA[cur+1];if(nx)for(const k of[`clips/${nx.clip||nx.m}-${BODY}.bin`])if(IX[k])pack(IX[k][0]).catch(()=>{})}
+ catch(e){console.warn(e);if(id===run)$('ld').innerHTML='<span>The animation could not be loaded.<br><button data-act="again">Try again</button></span>'}}
+let W={t:0,f:0,k:''};
+function show(){if(!demo)return;const x=form&&DATA[cur].mi.find(y=>y[0]===mis);demo.form(x?{id:x[0],region:x[2]}:null,!!x);W={t:0,f:-1,k:x?x[0]:'g'}}
+/* watched = one whole repetition has passed on the screen */
+setInterval(()=>{if(view!=='one'||!demo||document.hidden||$('ld').textContent)return;const s=demo.state;if(!s.frames)return;if(W.f>=0)W.t+=(s.frame-W.f+s.frames)%s.frames;W.f=s.frame;if(W.t>=s.frames*.92){const d=DATA[cur],k=W.k;W.t=0;const r=rec(d.m);if(k==='g'?!r.seen.g:!r.seen.mi[k]){put(d.m,r=>{k==='g'?r.seen.g=1:r.seen.mi[k]=1});body();foot()}
+ if(form&&auto){const u=d.mi.find(x=>!rec(d.m).seen.mi[x[0]]);if(u){mis=u[0];show();body()}else auto=false}}},120);
+let auto=false;
+const label=r=>r.n+(r.v?', '+r.l:'');
+function one(){const d=DATA[cur];LS('rv_at',d.m);const nw=d.was&&isL(d)&&d.was.again.find(i=>!rec(d.m).mi[i]);form=(!SM||pre(d)&&!d.q&&hot(d))&&(nw||pre(d)&&mist(d).length)?1:0;mis=form?nw||(mist(d)[0]||d.mi[0])[0]:'';auto=!!form;$('nm').textContent=label(d.rows[0]);$('th').removeAttribute('src');pic($('th'),d.rows[0].t);body();foot();head();load();scrollTo(0,0)}
+function body(){const d=DATA[cur],r=rec(d.m);$('fo').textContent='Muscles: '+d.mu.slice(0,4).map(x=>x[0]).join(', ');
+ let w=stale(d.m)?'<div class="warn">This movement changed after your last decision. Please look at it again.</div>':'';if(d.q)w+=`<div class="warn"><b>${E(d.q.question)}</b> ${E(d.q.why)}<br>${d.q.answers.map(z=>`<button class="${r.ans[d.q.k]===z?'ok':''}" data-act="ans" data-k="${E(d.q.k)}" data-v="${E(z)}">${E(z)}</button>`).join('')}</div>`;if(d.look)w+=`<div class="warn">${E(d.look)}</div>`;if(d.doubt)w+=`<div class="warn"><b>I am not sure about this one.</b> ${E(d.doubt)}</div>`;
+ for(const x of d.rows)if(x.ask){const k=x.n+'|'+x.v,a=r.ans[k];w+=`<div class="warn"><b>${E(x.ask.question)}</b> ${E(x.ask.why)}<br>${x.ask.answers.map(z=>`<button class="${a===z?'ok':''}" data-act="ans" data-k="${E(k)}" data-v="${E(z)}">${E(z)}</button>`).join('')}</div>`}
+ $('wa').innerHTML=w;document.querySelector('.tabs').hidden=!!d.q;if(d.q){$('bd').innerHTML='';return}document.querySelectorAll('.tabs button').forEach(b=>{const o=+b.dataset.f===form;b.classList.toggle('on',o);b.setAttribute('aria-selected',o)});let h='';
+ if(!form){h+=pre(d)?'<p>The correct form is approved already. Only mistakes are open.</p>':'';
+  if(d.rows.length>1||r.off.length)h+=`<p class="m">Used for these exercises. Tap one that does not fit.</p><div class="chips">${d.rows.map(x=>`<button class="${r.off.includes(x.n+'|'+x.v)?'cut':''}" data-act="off" data-k="${E(x.n+'|'+x.v)}">${E(label(x))}</button>`).join('')}</div>`;
+  const op=d.rows.flatMap(x=>x.open.map(([n,v])=>[n,x.n,v]));if(op.length)h+=`<p class="m">Do these other names mean exactly this movement? Tap the ones that do. The rest get no 3D.</p><div class="chips">${op.map(([n,t,v])=>`<button class="${r.names.some(y=>y.name===n&&y.to===t&&y.variation===v)?'ok':''}" data-act="name" data-n="${E(n)}" data-t="${E(t)}" data-v="${E(v)}">${E(n)}</button>`).join('')}</div>`}
+ else h+=d.mi.map(x=>{const k=r.mi[x[0]]||(d.rows[0].doneMi.includes(x[0])?'ok':''),b=(q,s,l)=>`<button class="q ${k===q?q:''}" data-act="mi" data-k="${x[0]}" data-q="${q}" aria-label="${l}: ${E(x[1])}" aria-pressed="${k===q}" ${r.seen.mi[x[0]]||k?'':'disabled'}>${s}</button>`;return`<div class="row"><button data-act="play" data-k="${x[0]}" class="${mis===x[0]?'on':''}">${E(x[1])}<br><small class="m">${d.dm[x[0]]?E(d.dm[x[0]]):r.seen.mi[x[0]]?'watched':'not watched yet'}</small></button>${b('ok','✓','Approve')}${b('fix','✎','Needs correction')}${b('no','✕','Reject')}</div>`}).join('')+'<p class="m">Each mistake can be judged after you have watched it once.</p>';
+ const nt=$('nt');if(nt&&document.activeElement===nt)return void(PB=1);
+ h+=`<p class="m">Note for a correction</p><textarea id="nt" rows="2" placeholder="What should change?">${E(r.note)}</textarea>`;$('bd').innerHTML=h}
+let PB=0;
+function foot(){$('ft').hidden=view==='pics'&&!PGN;const c=$('fc');if(view==='one'){const d=DATA[cur],r=rec(d.m),ld=!demo||!!$('ld').textContent;let h='';
+  if(d.q);else if(!form){const b=(q,l)=>`<button class="${good(d)===q?q:''}" data-act="g" data-q="${q}" ${pre(d)||ld||(q==='ok'&&asks(d).length)?'disabled':''}>${l}</button>`;h=`<div class="f3">${b('ok','Approve')}${b('fix','Correct it')}${b('no','Reject')}</div>`}
+  else{const u=mist(d),s=u.filter(x=>r.seen.mi[x[0]]);h=`<button data-act="allmi" style="min-height:50px;font-weight:700" class="${s.length?'ok':''}" ${s.length?'':'disabled'}>${!u.length?'All mistakes decided':s.length===u.length?`Approve ${u.length===d.mi.length?'all':'the other'} ${u.length} mistakes`:s.length?`Approve the ${s.length} watched of ${u.length}`:'Playing the mistakes…'}</button>`}
+  c.innerHTML=h+`<div class="nav"><button data-act="prev" ${cur?'':'disabled'}>Back</button><span>${cur+1} / ${DATA.length}</span><button data-act="next">${SM?'Next':'Next open'}</button></div>`}
+ else if(view==='list'){const L=[...SEL];c.innerHTML=`<button data-act="batch" class="${L.length?'ok':''}" style="min-height:50px;font-weight:700" ${L.length?'':'disabled'}>${L.length?`Approve ${L.length} watched movement${L.length>1?'s':''}`:'Tick movements you have watched'}</button><div class="nav"><button data-act="tick">Tick all watched</button><span></span><button data-act="copy">Copy decisions</button></div>`}
+ else c.innerHTML=`<button data-act="okpics" class="ok" style="min-height:50px;font-weight:700">Approve the other pictures on this page</button>`}
+/* open movements after this one, then from the start */
+function next(){const h=DATA.findIndex((d,i)=>i>cur&&hot(d)),k=h>=0?h:DATA.findIndex((d,i)=>i!==cur&&hot(d));if(k>=0){cur=k;return one()}if(SM){if(cur<DATA.length-1){cur++;return one()}head();body();foot();return}for(let i=1;i<=DATA.length;i++){const j=(cur+i)%DATA.length;if(!done(DATA[j])){cur=j;return one()}}head();body();foot()}
+/* list: only what was watched can be ticked. A movement: correct form watched. Its mistakes are included if they were watched too */
+const can=d=>rec(d.m).seen.g&&!rec(d.m).g&&!pre(d)&&!d.doubt&&!asks(d).length;
+const FL=[['look','Short list',hot],['todo','To review',d=>!done(d)],['seen','Watched, not decided',d=>!done(d)&&rec(d.m).seen.g],['done','Reviewed',done],['fix','Corrections',d=>good(d)==='fix'||Object.values(rec(d.m).mi).includes('fix')],['no','Rejected',d=>good(d)==='no'||Object.values(rec(d.m).mi).includes('no')],['doubt','Doubtful',d=>d.doubt||Object.keys(d.dm).length||d.rows.some(r=>r.ask)],['all','All',()=>true]];
+function list(){$('fl').innerHTML=FL.map(([k,l,f])=>`<button class="${flt===k?'on':''}" data-act="flt" data-k="${k}">${l} ${DATA.filter(f).length}</button>`).join('');const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),f=FL.find(x=>x[0]===flt)[2],T={ok:'Approved',fix:'Correction',no:'Rejected'};
+ const L=DATA.filter(d=>f(d)&&q.every(w=>(d.m+' '+d.rows.map(r=>label(r)+' '+r.names.join(' ')+' '+r.also.join(' ')).join(' ')).toLowerCase().includes(w)));
+ $('ll').innerHTML=L.map(d=>{const g=good(d),u=mist(d).length;return`<div class="li"><input type="checkbox" data-m="${d.m}" aria-label="Tick ${E(label(d.rows[0]))}" ${SEL.has(d.m)?'checked':''} ${can(d)?'':'disabled'}><button data-act="open" data-m="${d.m}" aria-hidden="true" tabindex="-1"><img alt="" data-t="${E(d.rows[0].t)}"></button><button data-act="open" data-m="${d.m}"><b>${E(label(d.rows[0]))}${d.rows.length>1?` and ${d.rows.length-1} more`:''}</b><small>${g?T[g]:rec(d.m).seen.g?'Watched':'Not watched'}${g==='ok'||!g?u?`, ${u} of ${d.mi.length} mistakes open`:', mistakes decided':''}${d.doubt?', doubtful':''}</small></button></div>`}).join('')||'<p class="m">Nothing here.</p>';lazy($('ll'))}
+let IO=null;function lazy(el){if(IO)IO.disconnect();IO=new IntersectionObserver(L=>L.forEach(x=>{if(x.isIntersecting){IO.unobserve(x.target);pic(x.target,x.target.dataset.t)}}),{rootMargin:'400px'});el.querySelectorAll('img[data-t]').forEach(i=>IO.observe(i))}
+/* pictures made from the animations, 12 on a page */
+let PGN=0,BAD=new Set;const GEN=()=>DATA.flatMap(d=>[...new Set(d.rows.map(r=>r.t))].filter(t=>t.startsWith('m3d-')).map(t=>({d,t,n:d.rows.filter(r=>r.t===t).map(label).join(', '),s:rec(d.m).th[t]||''})));
+function pics(){const G=GEN(),L=G.filter(x=>pf==='todo'?!x.s:x.s===pf);$('pf').innerHTML=[['todo','To review'],['ok','Approved'],['fix','Make again']].map(([k,l])=>`<button class="${pf===k?'on':''}" data-act="pf" data-k="${k}">${l} ${G.filter(x=>k==='todo'?!x.s:x.s===k).length}</button>`).join('');
+ const P=pf==='todo'?L.slice(0,12):L;PGN=pf==='todo'?P.length:0;$('pg').innerHTML=P.map(x=>`<button class="${BAD.has(x.t)||x.s==='fix'?'no':''}" data-act="bad" data-m="${x.d.m}" data-t="${E(x.t)}"><img alt="" data-t="${E(x.t)}"><span>${E(x.n)}</span></button>`).join('')||'<p class="m">Nothing here.</p>';lazy($('pg'));foot()}
+function go(v){view=v;for(const k of['one','list','pics'])$(k).hidden=k!==v;if(v!=='one')drop();SEL.clear();head();v==='one'?one():v==='list'?list():pics();foot()}
+const ACT={again:load,prev(){if(cur){cur--;one()}},next,open(b){cur=DATA.findIndex(d=>d.m===b.dataset.m);go('one')},flt(b){flt=b.dataset.k;SEL.clear();list();foot()},pf(b){pf=b.dataset.k;BAD.clear();pics()},
+ g(b){const d=DATA[cur],q=b.dataset.q;put(d.m,r=>{r.g=r.g===q?'':q;if(q==='ok')r.seen.g=1});const g=good(d);if(g==='ok'&&mist(d).length&&!SM){form=1;mis=mist(d)[0][0];auto=true;show();body();foot()}else if(g==='ok'||g==='no')next();else{body();foot();if(g==='fix')$('nt').focus()}},
+ play(b){mis=b.dataset.k;auto=false;show();if(!play)ACT.pp();body()},mi(b){const d=DATA[cur],k=b.dataset.k,q=b.dataset.q,h=hot(d);put(d.m,r=>{r.mi[k]===q?delete r.mi[k]:r.mi[k]=q});if((done(d)||h&&!hot(d))&&!Object.values(rec(d.m).mi).includes('fix'))return next();const u=mist(d)[0];if(u&&rec(d.m).mi[k]){mis=u[0];show()}body();foot()},
+ allmi(){const d=DATA[cur];put(d.m,r=>{for(const x of mist(d))if(r.seen.mi[x[0]])r.mi[x[0]]='ok'});if(done(d)||isL(d)&&!hot(d))next();else{body();foot()}},
+ off(b){put(DATA[cur].m,r=>{const k=b.dataset.k,i=r.off.indexOf(k);i<0?r.off.push(k):r.off.splice(i,1)});body()},name(b){put(DATA[cur].m,r=>{const x={name:b.dataset.n,to:b.dataset.t,variation:b.dataset.v},i=r.names.findIndex(y=>y.name===x.name&&y.to===x.to&&y.variation===x.variation);i<0?r.names.push(x):r.names.splice(i,1)});body()},
+ ans(b){put(DATA[cur].m,r=>{r.ans[b.dataset.k]=b.dataset.v});if(DATA[cur].q&&DATA.some(hot))return next();body();foot()},
+ tick(){for(const d of DATA)if(can(d))SEL.add(d.m);list();foot()},batch(){for(const m of SEL){const d=BY[m];if(can(d))put(m,r=>{r.g='ok';for(const x of d.mi)if(r.seen.mi[x[0]]&&!r.mi[x[0]]&&!d.dm[x[0]])r.mi[x[0]]='ok'})}SEL.clear();list();foot()},
+ bad(b){const t=b.dataset.t;if(pf!=='todo'){put(b.dataset.m,r=>{delete r.th[t]});return pics()}BAD.has(t)?BAD.delete(t):BAD.add(t);b.classList.toggle('no')},
+ okpics(){for(const x of GEN().filter(x=>!x.s).slice(0,12))put(x.d.m,r=>{r.th[x.t]=BAD.has(x.t)?'fix':'ok'});BAD.clear();pics();head();scrollTo(0,0)},
+ async copy(b){try{await navigator.clipboard.writeText(JSON.stringify(Object.values(R)));b.textContent='Copied'}catch(e){b.textContent='Copy failed'}},
+ pp(){play=!play;if(demo)play?demo.play():demo.pause();$('pp').textContent=play?'Pause':'Play'}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.go)return go(b.dataset.go);if(b.dataset.f){form=+b.dataset.f;const d=DATA[cur];mis=form?(mis||(mist(d)[0]||d.mi[0])[0]):'';auto=!!form;show();body();return foot()}if(b.id==='pp')return ACT.pp();if(b.id==='rz')return demo&&demo.reset();if(b.id==='sp'){speed={1:1.5,1.5:.5,.5:1}[speed];if(demo)demo.speed(speed);b.textContent=speed+'×';return}if(b.dataset.act)ACT[b.dataset.act](b)});
+document.addEventListener('change',e=>{const m=e.target.dataset.m;if(m){e.target.checked?SEL.add(m):SEL.delete(m);foot()}});
+let NT=0;document.addEventListener('input',e=>{if(e.target.id==='q')return list();if(e.target.id==='nt'){clearTimeout(NT);const m=DATA[cur].m,v=e.target.value;LS('rv_note',[m,v]);NT=setTimeout(()=>put(m,r=>{r.note=v}),600)}});
+document.addEventListener('focusout',e=>{if(e.target.id==='nt'){clearTimeout(NT);const m=DATA[cur].m,v=e.target.value;if(rec(m).note!==v)put(m,r=>{r.note=v});if(PB){PB=0;setTimeout(body,250)}}});
+document.addEventListener('visibilitychange',()=>{if(demo&&play)document.hidden?demo.pause():demo.play()});
+addEventListener('pagehide',drop);addEventListener('pageshow',e=>{if(e.persisted&&view==='one')load()});
+/* start: this device first, then what is saved online. The newer decision counts */
+(async()=>{const d=await(await F('data.json')).json();IX=d.ix;BODY=d.body;SM=d.small||0;if(SM)for(const i of['t0','t1','t2'])$(i).hidden=true;DATA=d.list;for(const x of DATA){BY[x.m]=x;const r=LS('rv_'+x.m);if(r&&r.at)R[x.m]=r}
+ const n=LS('rv_note'),at=LS('rv_at');let i=DATA.findIndex(x=>x.m===at);cur=i<0?0:i;if(!DATA.some(isL))flt='todo';head();
+ const begin=()=>{if(ready)return;ready=true;{let j=DATA.findIndex(hot);if(j<0&&!SM&&done(DATA[cur]))j=DATA.findIndex(x=>!done(x));if(j>=0)cur=j}go('one')};
+ if(!self.claude||!claude.use){answered=true;return begin()}
+ const late=setTimeout(begin,6000);db=await claude.use('db');if(!db){clearTimeout(late);answered=true;begin();return say()}
+ db.collection('reviews').limit(1000).onSnapshot(s=>{let ch=false;for(const c of s.docs){const v=c.data();if(!BY[c.id]||!v)continue;const o=R[c.id];if(!o||(!PEND.has(c.id)&&v.at!==o.at)||v.at>o.at){R[c.id]=v;LS('rv_'+c.id,v);if(v.at>=(o&&o.at||0))PEND.delete(c.id);ch=true}}
+  if(!s.metadata.fromCache&&!answered){answered=true;clearTimeout(late);for(const m of Object.keys(R))if(!s.docs.some(c=>c.id===m))PEND.add(m);for(const m of PEND)send(m);begin()}
+  head();if(ch&&ready&&!document.activeElement?.matches('textarea,input')){view==='list'?list():view==='one'?(body(),foot()):0}},e=>{db=null;answered=true;clearTimeout(late);begin();say()})})().catch(e=>{console.error(e);$('pt').textContent='The review list could not be loaded. Close the page and open it again.'});
+}</script></body></html>

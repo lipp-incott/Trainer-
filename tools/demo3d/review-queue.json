@@ -1,0 +1,10 @@
+{
+ "schema": "trainer-log-demo3d-queue/1",
+ "note": "Exercises without a 3D demonstration, kept apart from the candidates. questionable: a similar motion exists (nearest), a coach has to decide. unmatched: nothing in the pinned snapshot shows this exercise. Nothing here is imported or shown; these exercises keep their pictures.",
+ "rows": [
+  {"name": "Alternating Lunge Kettlebell Swing", "variation": "", "nearest": "", "status": "unmatched", "reason": "No motion of this combination."},
+  {"name": "Overhead Tricep Extension", "variation": "", "nearest": "cable-rope-overhead-tricep-extension", "status": "questionable", "reason": "The equipment is not named."},
+  {"name": "Scap Retraction", "variation": "", "nearest": "", "status": "unmatched", "reason": "Not clear which exercise is meant."},
+  {"name": "Alternating Lunge", "variation": "", "nearest": "dumbbell-alternating-forward-lunge", "status": "questionable", "reason": "The name says neither forward nor backward, nor the load. Coach to choose."}
+ ]
+}

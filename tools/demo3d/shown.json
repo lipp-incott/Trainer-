@@ -1,0 +1,3890 @@
+{
+"note": "Written by tools/demo3d/shown.py from the running app. name: [displayed name, sha256 of the instructions shown with it]",
+"source": "4b06a3e766fa76f7fa4e75fd1f9b7f61d19a0c2d51aa270b14bebe00385a46be",
+"names": {
+"90/90 Hamstring": [
+"90/90 Hamstring",
+"694e7457b1cc2f9db5aa08f38b9cc9f91d6bde1013c162c115de7ff9327282c6"
+],
+"Ab Crunch Machine": [
+"Ab Crunch Machine",
+"8352bbaa3b66b354408410237dc2d6e107c374271a08339f7a140e60b1d8e15a"
+],
+"Ab Roller": [
+"Ab Roller",
+"88d9565eff9a8b70173889d91c5679f47cdce02938e821f2ff7615671a9158d2"
+],
+"Ab Wheel": [
+"Ab Wheel",
+"88d9565eff9a8b70173889d91c5679f47cdce02938e821f2ff7615671a9158d2"
+],
+"Ab Wheel Rollout": [
+"Ab Wheel Rollout",
+""
+],
+"Abductor": [
+"Abductor",
+"2cf94d7a7291ae332c5a437b33fb0b3638ee438ceb08ff774de6929b36781ed3"
+],
+"Abductor Hold": [
+"Abductor Hold",
+""
+],
+"Abductor Machine": [
+"Abductor Machine",
+"2cf94d7a7291ae332c5a437b33fb0b3638ee438ceb08ff774de6929b36781ed3"
+],
+"Abductor Machine Hold": [
+"Abductor Machine Hold",
+""
+],
+"Abductor Plank": [
+"Abductor Plank",
+""
+],
+"Abductors Holds": [
+"Abductors Holds",
+""
+],
+"Adductor": [
+"Adductor",
+"aa30fef77df44bbbcfa04242733fe2e8bb4eddc9118ac666639d4a6854818b71"
+],
+"Adductor Hold": [
+"Adductor Hold",
+""
+],
+"Adductor Machine": [
+"Adductor Machine",
+"aa30fef77df44bbbcfa04242733fe2e8bb4eddc9118ac666639d4a6854818b71"
+],
+"Adductor Machine Hold": [
+"Adductor Machine Hold",
+""
+],
+"Adductor Plank": [
+"Adductor Plank",
+""
+],
+"Air Bike": [
+"Air Bike",
+"749b0ce7509ffaf30d3faf1933eb624f740a6b84f0a61f57eab1eddd323f364b"
+],
+"Alternate Hammer Curl": [
+"Alternating Hammer Curl",
+"072d0eff0dd8b2ba2c589d1eb7cc605c1278fbb868ad63db3ed38b87b781ac6a"
+],
+"Alternate Heel Touchers": [
+"Alternating Heel Touch",
+"ef1d71d5ae8fd22f0e5964ea72d61811bb3c2f58e0fa4498dc43e0f5d5ae1a78"
+],
+"Alternate Leg Diagonal Bound": [
+"Alternate Leg Diagonal Bound",
+"54ce1e4ea30cd9d544b398976ded3d0bc1744a0140c5ac3ebc214f4e1b3137f3"
+],
+"Alternating Cable Row": [
+"Alternating Cable Row",
+"bcc70322c29166c88cffd925f898161dc737c6be2b6993d9890c8c35e0b5326f"
+],
+"Alternating Hang Clean": [
+"Alternating Hang Clean",
+"5d29cd84aa33a1d30960616096c3e7a2f5944d1f394c05a9d3a7c8fc45f80442"
+],
+"Alternating Kettlebell Press": [
+"Alternating Kettlebell Press",
+"fa224afe343d48d3cee141285e1a5213f58f7f6592a283b8504b35cd9434d7a2"
+],
+"Alternating Kettlebell Row": [
+"Alternating Kettlebell Row",
+"6c6bc08e6b90f4ff5cfefa123a6f71a6ac2c0342aeeb8e1b7303d345cc26e955"
+],
+"Ankle Circles": [
+"Ankle Circles",
+"2c62906ba488d4ceefaee25829bdab496f4c29e71c7cbafd825636035a6d077f"
+],
+"Ankle On The Knee": [
+"Ankle-on-Knee Stretch",
+"751b09253c07c5c4d898528fb69347c22eb1a3b353366c84fc574e091ab01e4f"
+],
+"Anterior Tibialis-SMR": [
+"Tibialis Anterior Foam Roll",
+"62ad58c2b270f56dc2d6eb610512bce60f97c4329b1deb5e1415517394be2b15"
+],
+"Arm Circles": [
+"Arm Circles",
+"7df3deeb011602c5b85a4f2d8d69dc9e126f5acd0dcaa17e363e4b42db9eb5a7"
+],
+"Arnold Dumbbell Press": [
+"Arnold Press",
+"183b8c5be3d49d77ef3100ef4ee6664db8d96e213a71003dea8371e0ada093aa"
+],
+"Arnold Press": [
+"Arnold Press",
+"183b8c5be3d49d77ef3100ef4ee6664db8d96e213a71003dea8371e0ada093aa"
+],
+"Assisted Dip": [
+"Assisted Dip",
+"84d0130c79345aa821ec7137304b5d8271012b33a2f553c801a514ddf4895a63"
+],
+"Assisted Pull Up": [
+"Assisted Pull Up",
+"eeac8bb2b1e6b5e0abc77c6dc80e4345fafd7b30d2bbe956d2f2294b8da38bf6"
+],
+"Axle Deadlift": [
+"Axle Deadlift",
+"818b3852905210271aa383931473b6f0db47445b954c6c1899a3505642058221"
+],
+"BOSU Ball Push-Up": [
+"BOSU Ball Push-Up",
+"e2cdc68fc2a50fb4824313e7cbabc408490dede4d7aed0765122edfedfe8b40d"
+],
+"Back Extensions": [
+"Back Extensions",
+""
+],
+"Back Fly": [
+"Back Fly",
+"88fca80e0388e72743c845bd56a25270133a4855b37f2e8ebb9cdd0a2a1dae5e"
+],
+"Back Flyes - With Bands": [
+"Band Reverse Fly",
+"48274f1a56ae68390feecb3d29614fbeb341e2d1e6e00ed61e2fda6e3a56ed5d"
+],
+"Back Squat": [
+"Back Squat",
+""
+],
+"Backward Drag": [
+"Backward Drag",
+"99b36b9d323460da1ce4c3ddafb66dfbeb790a7c9847cda744131897daadd18a"
+],
+"Backward Medicine Ball Throw": [
+"Backward Medicine Ball Throw",
+"0d538bbd2b3d739cd9ff429837f4221a56241c48b43944b604d148b0868f4ad0"
+],
+"Ball Leg Curl": [
+"Stability Ball Leg Curl",
+"50366a93e54279be29fd1ac553542faab12682a1eff43dcc09dc3d33c946dea0"
+],
+"Ball Slams": [
+"Ball Slams",
+""
+],
+"Ball Throw": [
+"Ball Throw",
+""
+],
+"Band Assisted Pull-Up": [
+"Band-Assisted Pull-Up",
+"eeac8bb2b1e6b5e0abc77c6dc80e4345fafd7b30d2bbe956d2f2294b8da38bf6"
+],
+"Band Good Morning": [
+"Band Good Morning",
+"3d4cde6b4e6210203e52465882c6ed5490fbf062f206826eef47ca7377f6f7c7"
+],
+"Band Hip Adductions": [
+"Band Hip Adductions",
+"081bef59296f28b174641ac8c71daad37a1fa0f267a3c1a1f7ed24f12db4aa09"
+],
+"Band Pull Apart": [
+"Band Pull-Apart",
+"7633b7600944a27a69b82bcc1f5bc3c8c01a7fa1e736aa4f8737ad3d59ac34dd"
+],
+"Band Skull Crusher": [
+"Band Skull Crusher",
+"6c7715e88dd9082535f6b41c76b6a63273c34b8b2aeb9c566f32a38385109840"
+],
+"Band Squat": [
+"Band Squat",
+"b214b71e03966ae3e3707907d5152db12afe7a01e02539f88efc4ebc01db6878"
+],
+"Banded Lateral Walk": [
+"Banded Lateral Walk",
+"7d329e8bb216f72aca888fe8f6b67aada38137cc820ae8a34768391e7f009122"
+],
+"Banded Pallof Press": [
+"Banded Pallof Press",
+""
+],
+"Banded Terminal Knee Extension": [
+"Banded Terminal Knee Extension",
+"d8939fe2849d130024c063a7577f859399e34f772bb48283b94061588efddc6a"
+],
+"Bar Lunge": [
+"Bar Lunge",
+""
+],
+"Bar Push Up": [
+"Bar Push Up",
+"ee6d3789bdf58594cd072de089b2eeed737b8d7586395f6b6f514170236f201b"
+],
+"Barbell Ab Rollout": [
+"Barbell Ab Rollout",
+"fb0415f6838720c382d0b5774900fb1e6c2989a880982c7fd51f5216a02a5a73"
+],
+"Barbell Ab Rollout - On Knees": [
+"Kneeling Barbell Ab Rollout",
+"f1aa20c48946c455287468ac1b1ff9fe5aaf46b414c896f17e3da4b51579193e"
+],
+"Barbell Back Squat": [
+"Barbell Back Squat",
+""
+],
+"Barbell Bench": [
+"Barbell Bench",
+""
+],
+"Barbell Bench Press": [
+"Barbell Bench Press",
+""
+],
+"Barbell Bench Press - Medium Grip": [
+"Bench Press",
+"d50b8c9f19280e9fea019b1f819a2786a6f3e1c42138cc1034ca6540ca8d1cba"
+],
+"Barbell Bent Over Row": [
+"Barbell Bent Over Row",
+"ffc380b5b90083426d2ab9fbe08741bd26f0fc0c47c6cad752ab446a7391ec2a"
+],
+"Barbell Curl": [
+"Barbell Curl",
+"1ecd071257cf47af580822fce290a4c5def28dc460bd2fb08cd16efab900f28a"
+],
+"Barbell Curls Lying Against An Incline": [
+"Incline Barbell Curl",
+"90d885ca8940b2ffc74068d77596365209b6101fe885e2ffd2e5f96d58b4cebb"
+],
+"Barbell Deadlift": [
+"Deadlift",
+"4996c7d43e78954ef94351ac0b8e1de5f3412e59b25f20af59a4b92816bacc52"
+],
+"Barbell Full Squat": [
+"Full-Depth Barbell Squat",
+"892885194b2a1576c9d5f6c8ad5535ede97843a6556b922d43c964aec0389c87"
+],
+"Barbell Glute Bridge": [
+"Barbell Glute Bridge",
+"6e8aca876f515ccc7e4eb72dbeaabcc99d3ea03a5d386077809217bd5970886f"
+],
+"Barbell Hack Squat": [
+"Barbell Hack Squat",
+"b9d9a4b1e971dd6c058934de8482b230268c4d900f23fc457d79160c0b9a68c9"
+],
+"Barbell Hip Thrust": [
+"Barbell Hip Thrust",
+"9cf559947ea47410e574b9f12ee37415c1f2b705b5ae90568289b865f751ad5a"
+],
+"Barbell Incline Bench Press - Medium Grip": [
+"Incline Bench Press",
+"316238532e6be1d7b88c23714cb1d70c597e7c2a7430f47025f094998788aab2"
+],
+"Barbell Lunge": [
+"Barbell Lunge",
+"b26c51dc68cbac5488822d694d6a54111d655df7d9b10e82489dd3391b7640f2"
+],
+"Barbell Rear Delt Row": [
+"Barbell Rear Delt Row",
+"4dfada14bf16b22636ef5d31ad62fbcee86d3cd9ed4d834289729dae34b24fe6"
+],
+"Barbell Romanian Deadlift": [
+"Barbell Romanian Deadlift",
+""
+],
+"Barbell Row": [
+"Barbell Row",
+""
+],
+"Barbell Seated Calf Raise": [
+"Barbell Seated Calf Raise",
+"a0999485e9b521596b4de30b894a55047210b58d8a2981d24b662cdec3f58aed"
+],
+"Barbell Shoulder Press": [
+"Barbell Shoulder Press",
+"bbdf3dd220b7cb35d6e347ca185e1f938ba797e2f11c9bb23ce5637778381677"
+],
+"Barbell Shrug": [
+"Barbell Shrug",
+"05facc799b46295ad29da35c6364cccfabb6853bb87c5ce06bc963e1bdf402d4"
+],
+"Barbell Side Bend": [
+"Barbell Side Bend",
+"f76c1652853e3841405cbe0996d6bf3700ec9ae86193d5365d42f2ab7bb6b15b"
+],
+"Barbell Snatch": [
+"Barbell Snatch",
+""
+],
+"Barbell Split Squat": [
+"Barbell Split Squat",
+"74fc4c3273b68ca50649a54807b82baa0adfc921bf13bfce5b7bd8cccb7b63b6"
+],
+"Barbell Split Squat (Stationary)": [
+"Stationary Barbell Split Squat",
+"74fc4c3273b68ca50649a54807b82baa0adfc921bf13bfce5b7bd8cccb7b63b6"
+],
+"Barbell Squat": [
+"Squat",
+"4dce3a24ef67350dd4507e3980364fc76a4423f699dfd634d5e6e571dc0b5313"
+],
+"Barbell Squat To A Bench": [
+"Barbell Squat To A Bench",
+"661d04f131e743e56fa0adff94bb6d95ddb7fcba9d3a7f2732223fb5e5ba52e4"
+],
+"Barbell Step Ups": [
+"Barbell Step-Up",
+"4e97a5a2a09072359769a73bca5fe57c1d69ae133f9921040485ec6d7dd38a1d"
+],
+"Barbell Walking Lunge": [
+"Barbell Walking Lunge",
+"15d1f21ecdb9ec6c54a96d3a4b5e0eb9569f6547da4d11163501feb3228523d3"
+],
+"Battle Rope": [
+"Battle Rope",
+"ff1ac64253f996b19c31c66fbce74dec062269fee226ca7fdc4a9e17e7a85206"
+],
+"Battling Ropes": [
+"Battle Ropes",
+"ff1ac64253f996b19c31c66fbce74dec062269fee226ca7fdc4a9e17e7a85206"
+],
+"Bench": [
+"Bench",
+"d50b8c9f19280e9fea019b1f819a2786a6f3e1c42138cc1034ca6540ca8d1cba"
+],
+"Bench Block": [
+"Bench Block",
+"c83cd74962824be861343af5f74384272c724015c875d8743d1ef018d0142150"
+],
+"Bench Hollow Hold": [
+"Bench Hollow Hold",
+"70c4e28c8ccc38462b481572cfbb17334d38048a62a4ea9118a976c0803edfac"
+],
+"Bench Press": [
+"Bench Press",
+"d50b8c9f19280e9fea019b1f819a2786a6f3e1c42138cc1034ca6540ca8d1cba"
+],
+"Bent Over Barbell Row": [
+"Barbell Row",
+"ffc380b5b90083426d2ab9fbe08741bd26f0fc0c47c6cad752ab446a7391ec2a"
+],
+"Bent Over Cable Row": [
+"Bent Over Cable Row",
+"b39f4fa2e492ed5549ce64ae19a0d4d1fbb81ba72dfd4d9455ca53dc1a4ac827"
+],
+"Bent Over Dumbbell Row": [
+"Bent Over Dumbbell Row",
+"354177ff793aebcac8f3af63c55135e67134c44c2414575e0f348f6fb7f851cf"
+],
+"Bent Over Low-Pulley Side Lateral": [
+"Bent-Over Cable Lateral Raise",
+"a55d30a60d6926d8d0189ea48478af2d0f14bcf1f7a519cc18c5092750da0272"
+],
+"Bent Over Row": [
+"Bent Over Row",
+"ffc380b5b90083426d2ab9fbe08741bd26f0fc0c47c6cad752ab446a7391ec2a"
+],
+"Bent Over Two-Dumbbell Row": [
+"Bent-Over Dumbbell Row",
+"354177ff793aebcac8f3af63c55135e67134c44c2414575e0f348f6fb7f851cf"
+],
+"Bicep Cable Curl": [
+"Bicep Cable Curl",
+""
+],
+"Bicep Curl": [
+"Bicep Curl",
+"335fdaa87ba449c9550b39e492d6270c5d3df31b835903e1902c2b46421f87b6"
+],
+"Bicep Machine": [
+"Bicep Machine",
+""
+],
+"Bicycling": [
+"Bicycling",
+"cf6c23b54c03c548901c1c087bb5f6c3c4818d7fc1d5ee926965127f36496d89"
+],
+"Bicycling, Stationary": [
+"Stationary Bike",
+"f38f9760f48c1548452a9e067d8c7c8579631c5f2919a54b454fa6bc87244b6b"
+],
+"Bird Dog": [
+"Bird Dog",
+"765d2ec2136b006166da811af90c59324313a80afdea04c9a3cab8f1a700e7ad"
+],
+"Bird Dog Hold": [
+"Bird Dog Hold",
+""
+],
+"Bird Dog Row": [
+"Bird Dog Row",
+""
+],
+"Board Press": [
+"Board Press",
+"a556fe2efe723cb53f6d99666f58b58681baa60e69379c08ce2c2844b8e69a8a"
+],
+"Bodyweight Mid Row": [
+"Bodyweight Mid Row",
+"d139453f5c7742f626b54983f22a32a5a225b4feadfe373d19bee31a8f80825f"
+],
+"Bodyweight Squat": [
+"Bodyweight Squat",
+"cccc7bec554136c0d521bacc6cc750ef7c08693adc7e2ac05a7a314330c8ed9e"
+],
+"Bodyweight Walking Lunge": [
+"Bodyweight Walking Lunge",
+"c6c7fba5131198ca00bbc34d76846e47275c70463cf0dacf56f3e5ca013d1a74"
+],
+"Bosu Ball Crunch": [
+"Bosu Ball Crunch",
+"83ad3979cc2d2a3050f72618bbf20434f47eeb2a4e31ab69b932f37bd78b7045"
+],
+"Bosu Ball Lunge": [
+"Bosu Ball Lunge",
+"d5ba927456179c5619fd58ce2c2740ada3eea827708687f7abfd1e21fa50ebe9"
+],
+"Bosu Ball Squat": [
+"Bosu Ball Squat",
+"28258a28f7cccfe4d1780783edf00368d9245ce8c50662c0054dff64fb0e04ef"
+],
+"Bosu Crunch": [
+"Bosu Crunch",
+""
+],
+"Bottoms Up": [
+"Bottoms Up",
+"a6f08c24f0268760212d77f05de89fd4d3c16ce371288d42708a5df3841111b7"
+],
+"Box Jump": [
+"Box Jump",
+"555bc2e59d25a1d78d6daf393efc06f48fb39e5abd426966968a03497663f1a7"
+],
+"Box Jump (Multiple Response)": [
+"Repeated Box Jump",
+"4311fb8b3aa5953bb73a96efab74f0ef2658a29dc0a2657f271d7d740d44a87d"
+],
+"Box Skip": [
+"Box Skip",
+"f4be005b8f92b0eee1f99b361c7bf74a63ae8bbdd7c4e7fd9c43f6a4fa71ab3d"
+],
+"Box Squat": [
+"Box Squat",
+"b997b15f5504f5275e42ac8acb1699f1543748c871fd75201fc478f63c24a21c"
+],
+"Briefcase Carry": [
+"Briefcase Carry",
+""
+],
+"Bulgarian Split Squat": [
+"Bulgarian Split Squat",
+""
+],
+"Burpee": [
+"Burpee",
+""
+],
+"Butt Lift (Bridge)": [
+"Glute Bridge",
+"315f565300ee5f8fc7a5642d90895d11082b282b04533a6d700a8ad0de595d0f"
+],
+"Butt-Ups": [
+"Butt-Ups",
+"7eecd92f8714cce618775f2310e3e7bb23301deb17209254cf7993381d4c6398"
+],
+"Butterfly": [
+"Pec Deck",
+"5c0e3d38e5b82cfc36a64f6381063bd1c56e721e568f40494c857d597d317b39"
+],
+"CG Bench": [
+"CG Bench",
+""
+],
+"Cable Bench Press": [
+"Cable Bench Press",
+"e62d651490d31672179d06d7792eaa9ec11499f85e5fbb4fdab94b2bc7bcf1de"
+],
+"Cable Chest Fly": [
+"Cable Chest Fly",
+""
+],
+"Cable Chest Press": [
+"Cable Chest Press",
+"e62d651490d31672179d06d7792eaa9ec11499f85e5fbb4fdab94b2bc7bcf1de"
+],
+"Cable Crossover": [
+"Cable Crossover",
+"43f42374092667d31ee6687d756b39451530d4444a6bb2f2f2a79b0309ab42ef"
+],
+"Cable Crunch": [
+"Cable Crunch",
+"159480e3a4746da91333c9114ec10fcc7f85295da1989c6a6904b254a4f639cb"
+],
+"Cable Curl": [
+"Cable Curl",
+"c21a537e57c03e5cc442d9d2617aa4a39f04eb1b26cea42c5182a723dc8fcb3e"
+],
+"Cable Deadlifts": [
+"Cable Deadlifts",
+"1b82d11ed38309cc00847019701d151643312c375a4b6793f26d475c49db4f81"
+],
+"Cable Hammer Curl": [
+"Cable Hammer Curl",
+"3dfea8f1a974a76a0a10363ada330684cd62c7381394543322cf6e8a468c4008"
+],
+"Cable Hammer Curls - Rope Attachment": [
+"Rope Cable Hammer Curl",
+"3dfea8f1a974a76a0a10363ada330684cd62c7381394543322cf6e8a468c4008"
+],
+"Cable Hip Adduction": [
+"Cable Hip Adduction",
+"bbc7db9e8543e1ce6da841aea6a31d5fd18ff64b4a90b2b340f10cc4a317e755"
+],
+"Cable Incline Pushdown": [
+"Cable Incline Pushdown",
+"9047147bf0a40ef6b7bfef70a58fd17bc8291410fe650f423c20cfdad25aa666"
+],
+"Cable Incline Triceps Extension": [
+"Cable Incline Triceps Extension",
+"f7141150b060e2a9a04c88f5c339cd387365bebf354fe404a60e3e99832d2cbe"
+],
+"Cable Internal Rotation": [
+"Cable Internal Rotation",
+"b0eb3dbf8cbdb66289e8bbd314008a24a39a66693f5f8b2556bb83bc416f95b9"
+],
+"Cable Lat Pullover": [
+"Cable Lat Pullover",
+"65422fde6c23f309c20ee8ca4a8815943b32cffe32c055f482cc0ea3b188677b"
+],
+"Cable Lateral Raise": [
+"Cable Lateral Raise",
+""
+],
+"Cable Lying Triceps Extension": [
+"Lying Cable Triceps Extension",
+"96db3a9dadea2eaef48ba749c3fec98fbc17e50761aee3edb7b440332894af40"
+],
+"Cable One Arm Tricep Extension": [
+"Single-Arm Cable Triceps Extension",
+"b0bcbd96594b1d02ec2f5a4d7f23b5e297286682ab09855eb9fddaf7e9a4f4de"
+],
+"Cable Preacher Curl": [
+"Cable Preacher Curl",
+"3c48fddc4375aa047afeb6b09255091f429227f79a49b0105890602296084627"
+],
+"Cable Press": [
+"Cable Press",
+"e62d651490d31672179d06d7792eaa9ec11499f85e5fbb4fdab94b2bc7bcf1de"
+],
+"Cable Pulldown": [
+"Cable Pulldown",
+""
+],
+"Cable Rear Delt Fly": [
+"Cable Rear Delt Fly",
+"7485b2ed45a9dd7bbbf0e3ce8220e5f6fd882a4108b7dc3b0deb71aa0211bedc"
+],
+"Cable Reverse Crunch": [
+"Cable Reverse Crunch",
+"a030ca45e7cdd3dcba3c0960034fdfd394cd37b449103e5cc00b604e583745fd"
+],
+"Cable Reverse Fly": [
+"Cable Reverse Fly",
+""
+],
+"Cable Rope Overhead Triceps Extension": [
+"Overhead Rope Triceps Extension",
+"f80afe0b97d7fbffda3386360a7b0dbe2a53815af7860d8c8aa094644645863d"
+],
+"Cable Rope Rear-Delt Rows": [
+"Rope Rear Delt Row",
+"b9744581ff3ea786feca2147897b4864d5264de2c7cc924363951ae321d16ba8"
+],
+"Cable Rotations": [
+"Cable Rotations",
+""
+],
+"Cable Row": [
+"Cable Row",
+"0bbbc1281c2e7a2813c1d65aef56c2b72442a1758be427aa4b221f1965d17b2e"
+],
+"Cable Row - Wide Grip": [
+"Cable Row - Wide Grip",
+""
+],
+"Cable Russian Twists": [
+"Cable Russian Twist",
+"07bc37201f872d43cce39598ef408dc99f82f8b11440a27f377e85c27589eee7"
+],
+"Cable Seated Crunch": [
+"Cable Seated Crunch",
+"27c120e41792b8fd9a37b0ca5e6d529685dcf1ea47b46466265256860e12d4c1"
+],
+"Cable Seated Lateral Raise": [
+"Seated Cable Lateral Raise",
+"f9b80004983c3b0ad5928c58083884f9a0ce47de6571e2ebd3ba1e6b70ec2719"
+],
+"Cable Shoulder Press": [
+"Cable Shoulder Press",
+"f568d441872ffd0b801ba6edbb12478020e8e9ff8dea01ba369701f311e6629b"
+],
+"Cable Shrugs": [
+"Cable Shrugs",
+"b651fdf4d28982a56fc38dae18d37ee470ad2eb922c3951f8843051a036c6b81"
+],
+"Cable Step Down": [
+"Cable Step Down",
+"a6a3e7b0dd6c2293faad65cd8b3c60826d77991cbe0145cccc60978233699b67"
+],
+"Cable Tricep Pushdown": [
+"Cable Tricep Pushdown",
+""
+],
+"Cable Twist": [
+"Cable Twist",
+""
+],
+"Cable Wrist Curl": [
+"Cable Wrist Curl",
+"5f9d292d1bded9592a2ec12dde85c9e08ce0523849d0e906fc5ca053a4de3ff8"
+],
+"Calf Extension": [
+"Calf Extension",
+"ef5d8fb75fb86eb621ae84da6cdcf58ef6ef667782621b5ef9952567043bb527"
+],
+"Calf Press": [
+"Calf Press",
+"e87ad59e6ea8c241ab20b420042b37007f96c3cde1e411b46ef277401346aff0"
+],
+"Calf Raise": [
+"Calf Raise",
+"ef5d8fb75fb86eb621ae84da6cdcf58ef6ef667782621b5ef9952567043bb527"
+],
+"Calf Raises - With Bands": [
+"Band Calf Raise",
+"1620073d8053479d55eebea4add13e341a6feb65ba0cb631defbe700ddcd2c2f"
+],
+"Calf Stretch Elbows Against Wall": [
+"Calf Stretch Elbows Against Wall",
+"7e07aefe179b49afe0bf8514144c7a6145815a54f4b64d1581654c9c877be81f"
+],
+"Calf Stretch Hands Against Wall": [
+"Calf Stretch Hands Against Wall",
+"be7ea37cdc078f6d356b2bd32013824cf6921e21aad9dc7365ad639438311e3b"
+],
+"Calves-SMR": [
+"Calf Foam Roll",
+"257dc491d1e54f900fe590713d643e0f850daf0c38639bf59be72e2c717975aa"
+],
+"Captain's Chair": [
+"Captain's Chair",
+""
+],
+"Captain's Chair Knee Raise": [
+"Captain's Chair Knee Raise",
+""
+],
+"Captain's Chair Leg Raise": [
+"Captain's Chair",
+"f4928b7978721a9ba6f0ec8230cc62fd3de16418fb58a2acadbd496f04835b50"
+],
+"Captains Chair": [
+"Captains Chair",
+""
+],
+"Captains Chair Knee Raise": [
+"Captains Chair Knee Raise",
+""
+],
+"Captains Chair Leg Raise": [
+"Captains Chair Leg Raise",
+""
+],
+"Carioca Quick Step": [
+"Carioca Drill",
+"4ea601776d8deb33d9c47b3159236571b251438131b9348973c56e6ed50d33d9"
+],
+"Cat Stretch": [
+"Cat Stretch",
+"b89bec6a14ece3dd477ecd38a9f288338aff504fafd3f69832f12448fe94a867"
+],
+"Catch and Overhead Throw": [
+"Catch and Overhead Throw",
+"e9979cce19ba9c213795201cbce6709ef1416ae2a46c3dea43a800aba9bfd4ce"
+],
+"Chair Leg Extended Stretch": [
+"Chair Leg Extended Stretch",
+"9c9d9e5a159f574f5635383e672083ae3a125de6efae77bf846c1c550f4bf67b"
+],
+"Chair Lower Back Stretch": [
+"Chair Lower Back Stretch",
+"fa1a936e96c74c19b76c5b286789c63c459258144cea7181d5a0a04586c82bd7"
+],
+"Chair Upper Body Stretch": [
+"Chair Upper Body Stretch",
+"834ba69d1a98c7b92cdfd6f563d60c09266be6c1317c606410b240df7dbbfcd4"
+],
+"Chest And Front Of Shoulder Stretch": [
+"Chest And Front Of Shoulder Stretch",
+"4d9a16ce5570580d3582bd57e3fe3c111e1b7fcdffc31afb040ef374aaba9abb"
+],
+"Chest Fly": [
+"Chest Fly",
+"852350cea24db66cdd45c8004e9207c2e53096466863c96b669c68006b33e833"
+],
+"Chest Press": [
+"Chest Press",
+"eaa5eae60d303f510531f858f415334ec75b4085de51fdd0e588d8fef53687ac"
+],
+"Chest Press Machine": [
+"Chest Press Machine",
+""
+],
+"Chest Stretch on Stability Ball": [
+"Chest Stretch on Stability Ball",
+"1ec999a01a72a8f16f462debc79b1c7d117d14672f01ae5813643bea9ae8d717"
+],
+"Chest Supported Lateral Raise": [
+"Chest Supported Lateral Raise",
+""
+],
+"Chest Supported Row": [
+"Chest Supported Row",
+"de772a1cf9090f6fe9ec80440a1a6d7c3dfcddc5486e691de3ca75421e905c54"
+],
+"Child's Pose": [
+"Child's Pose",
+"df738f2eb401374b2c46f5ddaeba1c85c4b0d7ba3e168be846e694b7131a99a0"
+],
+"Chin To Chest Stretch": [
+"Chin To Chest Stretch",
+"715e8db517be7173ae79dd8ef7ef6cfc7b6d69cdd969ce175d23e1b9dbad0e77"
+],
+"Chin Up": [
+"Chin Up",
+"349745dce8efe5907a3c843b46fc04e808aad23414a5dd188288506a9073250b"
+],
+"Circus Bell": [
+"Circus Bell",
+"952382c5a050385ff82537900665b241ff4dae4d7f93e42c810b58a4e854013f"
+],
+"Clam Shells": [
+"Clam Shells",
+""
+],
+"Clamshells": [
+"Clamshells",
+"ffed651e30225d87e8859259ed70b5e7b59f6dfd4bd74290dd22ba2e112f27ab"
+],
+"Clapping Push ups": [
+"Clapping Push ups",
+"bf84cfaad0541a282545d556cc17ad17dc70273dc0c2f72df0c25637800eb6e4"
+],
+"Clean": [
+"Clean",
+"20b6aad25e9fd725f0248e04ba8ff356145fa79432193df22e6409ba967b7de5"
+],
+"Clean Deadlift": [
+"Clean Deadlift",
+"5644270ab9d9c314d9e81f356f8e908bbbc851e46873e38081a81028cfd7d736"
+],
+"Clean Pull": [
+"Clean Pull",
+"05af6eb4195997111ef2e7be67aa5ebf4bab4a60b2c6ca7d552893eeac0b8ad9"
+],
+"Clean Shrug": [
+"Clean Shrug",
+"279995e1e93d0376d01256301beab48a8edba0692a62fa9ca42e2d9b13ad66ce"
+],
+"Clean and Jerk": [
+"Clean and Jerk",
+"d206b590825849ef49438de724121da0f7529cba2c215cf382bec75dfc1475c2"
+],
+"Clean and Press": [
+"Clean and Press",
+"d4b5b221f94c1544540a74738bfeb35c806943f7f42457d89ad455c679302413"
+],
+"Clean from Blocks": [
+"Clean from Blocks",
+"1cc2302590763f30b94732bdde8841f823765261ce4b6830b42f36206ff151d3"
+],
+"Close Grip Bench": [
+"Close Grip Bench",
+""
+],
+"Close Grip Bench Press": [
+"Close Grip Bench Press",
+""
+],
+"Close Grip Lat Pulldown": [
+"Close Grip Lat Pulldown",
+""
+],
+"Close-Grip Barbell Bench Press": [
+"Close-Grip Bench Press",
+"b8763328124a0708f0de633386fcaafe7367c1da2eb767a75f93b92fb8e26672"
+],
+"Close-Grip Dumbbell Press": [
+"Close-Grip Dumbbell Press",
+"4146044d474019b322541f542cf7907e612037b41a73afca904ff1051fa33e84"
+],
+"Close-Grip Front Lat Pulldown": [
+"Close-Grip Front Lat Pulldown",
+"af3a2c0b9f77a5dc0646509ca5db7657dac628241729a0b4cb553bdc528d620b"
+],
+"Concentration Curls": [
+"Concentration Curl",
+"f8181ff89f931477cf2308855fc0e7238e9c1e170736124e816489b9d95fde4f"
+],
+"Conv Deadlift": [
+"Conv Deadlift",
+"4996c7d43e78954ef94351ac0b8e1de5f3412e59b25f20af59a4b92816bacc52"
+],
+"Conventional Deadlift": [
+"Conventional Deadlift",
+""
+],
+"Copenhagen Plank": [
+"Copenhagen Plank",
+"25dae1375fc2cc8c447a6550195c189f276202f087ae53bf456d9c24e7ea9082"
+],
+"Cossack Squat": [
+"Cossack Squat",
+"ecb12c4b80a7180d9590a40a489e89a2befb6edbfc62c825cbeedf1b743c5ff4"
+],
+"Crab Walks": [
+"Crab Walks",
+""
+],
+"Cross Body Crunches": [
+"Cross Body Crunches",
+""
+],
+"Cross Body Hammer Curl": [
+"Cross-Body Hammer Curl",
+"fc5e1b8124a708d508193306fd059750ded7066324dc2fbb763eff0dcc8bdef3"
+],
+"Cross-Body Crunch": [
+"Cross-Body Crunch",
+"20039a29ea0fdb34520c7180cafad90c86596c0eae25c059f27c66ff7996b53a"
+],
+"Crossover Reverse Lunge": [
+"Crossover Reverse Lunge",
+"5ea65c89d5d301d266ed7758401fb53efcb8ff4c4bd1f8c9bd8fd05f9f2a259b"
+],
+"Crunch": [
+"Crunch",
+"a96baf9c65b2f6610b7ba7f8ba472f59b4a2d35cdc9d5fe1e1310e240abc3454"
+],
+"Cuban Press": [
+"Cuban Press",
+"607fc626c410d13baa4f9d866cc343d971a55a05241cb766e7d85ec8255db67a"
+],
+"Curl": [
+"Curl",
+"1ecd071257cf47af580822fce290a4c5def28dc460bd2fb08cd16efab900f28a"
+],
+"Curl Up": [
+"Curl Up",
+""
+],
+"Curtsy Lunge": [
+"Curtsy Lunge",
+""
+],
+"Dancer's Stretch": [
+"Dancer's Stretch",
+"aa49025056d1787e8465e1774a7fce22d963eb3d15f3064eeb64c79463e8216a"
+],
+"Dead Bug": [
+"Dead Bug",
+"b5b2bc0bedf318e07b5bdbcdbcd886cef5e3ee37fbf6ece0d10a32b19fdd461e"
+],
+"Dead Hang": [
+"Dead Hang",
+"e2b24d0a369e0085d6b1e773d27be4cba6bf8f0069f20c9531a731100cd2a3f4"
+],
+"Deadlift": [
+"Deadlift",
+"4996c7d43e78954ef94351ac0b8e1de5f3412e59b25f20af59a4b92816bacc52"
+],
+"Decline Barbell Bench Press": [
+"Decline Bench Press",
+"f51e6724acc20acb8cb4a85322d9087c7265ec3c1f24dfc96af2ec1da817ec85"
+],
+"Decline Crunch": [
+"Decline Crunch",
+"9d214a582370faefa4fa96c66b90b60d2f92ef59a7f7b54e3d4b09fa4313bcba"
+],
+"Decline Dumbbell Bench Press": [
+"Decline Dumbbell Bench Press",
+"c9a9585cf914078db1f89c7e780359b5b80902fbb9b69954fc56fce612a27abf"
+],
+"Decline Dumbbell Flyes": [
+"Decline Dumbbell Fly",
+"1950b1145ed53fdd10976cbf5ef9ae4378901c2a87074a89654f5d539b90d6a9"
+],
+"Decline EZ Bar Triceps Extension": [
+"Decline EZ-Bar Triceps Extension",
+"efc2f5a5495a47f719272840f433a752522757ef5e1bb352704cd59e3f45d7cc"
+],
+"Decline Push-Up": [
+"Decline Push-Up",
+"e54c30ed18e1ddd858baa1b57ceeb6e0c49305050792d7c48a5f209f05a6f2cf"
+],
+"Decline Reverse Crunch": [
+"Decline Reverse Crunch",
+"8ebc33c8ba869e60666708f8949426233e51f69c868869f67b05f3772590fde5"
+],
+"Decline Smith Press": [
+"Decline Smith Press",
+"a6412e6dd2141fd6fbe436843fe5333e885565520dd84e60910fd82253b99422"
+],
+"Deficit": [
+"Deficit",
+""
+],
+"Deficit Deadlift": [
+"Deficit Deadlift",
+"9618a19dd28c1d40c390b4f602189ece92aa43efa4c54e39a2c4b9bdfa6e4ff5"
+],
+"Delt Fly": [
+"Delt Fly",
+"7485b2ed45a9dd7bbbf0e3ce8220e5f6fd882a4108b7dc3b0deb71aa0211bedc"
+],
+"Delt Fly wBand": [
+"Delt Fly wBand",
+""
+],
+"Deltoid Cable Fly": [
+"Deltoid Cable Fly",
+"7485b2ed45a9dd7bbbf0e3ce8220e5f6fd882a4108b7dc3b0deb71aa0211bedc"
+],
+"Deltoid Fly": [
+"Deltoid Fly",
+"7485b2ed45a9dd7bbbf0e3ce8220e5f6fd882a4108b7dc3b0deb71aa0211bedc"
+],
+"Deltoid Raise": [
+"Deltoid Raise",
+""
+],
+"Depth Drop": [
+"Depth Drop",
+"f4c4f5e3a38a26079bc5f90a7ccb8174d065ca43f93888a54491da6bebbe1d71"
+],
+"Depth Jump Leap": [
+"Depth Jump Leap",
+"ed02c8d63705c7d47e33dc499e1a97760559f5f14400b3c088e6eeb52a3449cf"
+],
+"Dip Machine": [
+"Dip Machine",
+"13dee3aad627fd8ce23dbb1a0d8ca0cc9b5eedefd779d7918b22f5a6d78e3c82"
+],
+"Dips - Chest Version": [
+"Chest Dip",
+"3cd744eeb0bea86efb7d929e0d5611501a259bf44d5b97e1fe531774ca166447"
+],
+"Dips - Triceps Version": [
+"Triceps Dip",
+"b20ab66ab256d89832d327a16f149ce34afc7bc8576323afff0767c9e0b86802"
+],
+"Donkey Calf Raises": [
+"Donkey Calf Raise",
+"462d63315c47d679b1c723b0bcc91bb1e65b65b1e3bd2c9ddb29ba2246d26e84"
+],
+"Donkey Kicks": [
+"Donkey Kicks",
+""
+],
+"Double Kettlebell Jerk": [
+"Double Kettlebell Jerk",
+"fbace3ea2e35e378221d3d44782d93aad9586e980224419be29f7173e4a42a30"
+],
+"Double Kettlebell Push Press": [
+"Double Kettlebell Push Press",
+"9a3d51f602c3e43784aaa2284a00ec208356f8dd6bc1ced37129e6eefdc270fb"
+],
+"Double Kettlebell Snatch": [
+"Double Kettlebell Snatch",
+"aaba490bb965d0b7b96d3eaecb25cd521248596f51c6ddf897b43412b0ecfa1d"
+],
+"Double Kettlebell Windmill": [
+"Double Kettlebell Windmill",
+"ff90cba95024ff2579f0b88ec80193d515eb49dc2da75efe751b863d7c009e92"
+],
+"Downward Facing Balance": [
+"Downward Facing Balance",
+"6d4fce2a466da6b9ae3a4373cac4d56d8e0b3af87b62a2612d5b5162fc3c3f01"
+],
+"Drag Curl": [
+"Drag Curl",
+"fe6bcd326e9f8c912108de017c8f279cad55e92020d0bf00aad487842d3c6867"
+],
+"Dumbbell Alternate Bicep Curl": [
+"Alternating Dumbbell Curl",
+"07e658add72411ed33d3bf580e702b8942f29a6c751af83c5913ac14463ff556"
+],
+"Dumbbell Bench": [
+"Dumbbell Bench",
+""
+],
+"Dumbbell Bench Press": [
+"Dumbbell Bench Press",
+"2cd542ee115be04fdf6ec4fe400bbb40f869ec5aa84c7de43348207f515425e3"
+],
+"Dumbbell Bench Press with Neutral Grip": [
+"Neutral-Grip Dumbbell Bench Press",
+"e4b1e0a56c00a3b61461c6e8492fd0ea7bf3bad863ec32c32eb8e13561e93ae2"
+],
+"Dumbbell Bicep Curl": [
+"Dumbbell Biceps Curl",
+"335fdaa87ba449c9550b39e492d6270c5d3df31b835903e1902c2b46421f87b6"
+],
+"Dumbbell Clean": [
+"Dumbbell Clean",
+"194dd7808b264555e972e53afc0f7ae83f74cfe595aec91604f184958972be09"
+],
+"Dumbbell Clean and Press": [
+"Dumbbell Clean and Press",
+"af9dd5e7ab7515da062e3ec7fb8cf6e772a18248be352649cfefcb20c4b36e74"
+],
+"Dumbbell Cleans": [
+"Dumbbell Cleans",
+"194dd7808b264555e972e53afc0f7ae83f74cfe595aec91604f184958972be09"
+],
+"Dumbbell Complex": [
+"Dumbbell Complex",
+""
+],
+"Dumbbell Floor Press": [
+"Dumbbell Floor Press",
+"611aaeda39b3da77a1f1a527a67286f5d899f82cb091dc8112bf612bc34f4ebf"
+],
+"Dumbbell Flyes": [
+"Dumbbell Fly",
+"852350cea24db66cdd45c8004e9207c2e53096466863c96b669c68006b33e833"
+],
+"Dumbbell Hip Thrust": [
+"Dumbbell Hip Thrust",
+"6ee250ef3e9d9500d3e9fc9e4e5724bc184605bd36c9609c8a4b057946725bbb"
+],
+"Dumbbell Incline Row": [
+"Incline Dumbbell Row",
+"eac13420264b049e9d38fa13dbcc5051cb95c15e7e213c2ecdba0b09a50ac426"
+],
+"Dumbbell Incline Shoulder Raise": [
+"Dumbbell Incline Shoulder Raise",
+"972ffd70b67fbcfda40e22259924984503aca85da3ef48775ea995c86037354f"
+],
+"Dumbbell Lunges": [
+"Dumbbell Lunge",
+"74555e1733de1bada4b50d4a263e2d60ef45248764c52108f7df845e35e0dc21"
+],
+"Dumbbell Lying Pronation": [
+"Dumbbell Lying Pronation",
+"c9b8cdcd3c9746871b60eb085524be13f6c38b11f3f141ecb01c2783687b96cc"
+],
+"Dumbbell Lying Supination": [
+"Dumbbell Lying Supination",
+"288c6afb78d5336bdad5eb350338e2358672281ad18deb420574ab0093ab1d11"
+],
+"Dumbbell One-Arm Shoulder Press": [
+"Single-Arm Dumbbell Shoulder Press",
+"66353f4503ab74f7601a2e31471dde9c2dcdc7f15e6d173ca28b1fd43c778e88"
+],
+"Dumbbell One-Arm Triceps Extension": [
+"Single-Arm Dumbbell Triceps Extension",
+"4eecf58323d59170e492087c0fe413769aa713bd1f157be20a4f3f30c2efd99e"
+],
+"Dumbbell Overhead Carry": [
+"Dumbbell Overhead Carry",
+"400fb3e58909a4dc7954672795351be55155b2af4cb7ae04eda82decd46666d2"
+],
+"Dumbbell Pass Through": [
+"Dumbbell Pass Through",
+""
+],
+"Dumbbell Press": [
+"Dumbbell Press",
+"2cd542ee115be04fdf6ec4fe400bbb40f869ec5aa84c7de43348207f515425e3"
+],
+"Dumbbell Prone Incline Curl": [
+"Dumbbell Prone Incline Curl",
+"97f3c5fcf3b54369ae5bac3efc6479c937fcb496642664a3bff92e638a057abc"
+],
+"Dumbbell Push Press": [
+"Dumbbell Push Press",
+""
+],
+"Dumbbell Rear Delt Fly": [
+"Dumbbell Rear Delt Fly",
+""
+],
+"Dumbbell Rear Lunge": [
+"Dumbbell Rear Lunge",
+"9272e4720ca7eb5b1c7f376d820a49d150cf9d669d46665b39ac67cafdec4c77"
+],
+"Dumbbell Reverse Fly": [
+"Dumbbell Reverse Fly",
+""
+],
+"Dumbbell Romanian Deadlift": [
+"Dumbbell Romanian Deadlift",
+"8a0e76756a666e3db584560f1bad9012667e419990bd16ff42868bde606d5855"
+],
+"Dumbbell Row": [
+"Dumbbell Row",
+"ef8d4ba6a6c32916ae6daeae9028c8f9aa0fcb975ad5ce2b0466af295f3002f9"
+],
+"Dumbbell Scaption": [
+"Dumbbell Scaption",
+"70691431207201d2eaa6e9ad975f292c92f947f7715f67a4cdcaf6418d415637"
+],
+"Dumbbell Seated One-Leg Calf Raise": [
+"Seated Single-Leg Dumbbell Calf Raise",
+"885482bea8ba28cf158d447ce7b21df7d7ccf492d0118e44787bbdbe8b215672"
+],
+"Dumbbell Shoulder Press": [
+"Dumbbell Shoulder Press",
+"7ea6e04b0f6d3833590ef69399a2e263cce5f08618e4eff559eea640c9e79f5c"
+],
+"Dumbbell Shrug": [
+"Dumbbell Shrug",
+"53bc0c6a4871094f65b1cda60abc35205a4b6523e4dd4df578acb17254e9ee13"
+],
+"Dumbbell Side Bend": [
+"Dumbbell Side Bend",
+"af46dba577faee29f7635d87689bef2f7ba7690e534a9c631343a8ce1f24d880"
+],
+"Dumbbell Snatch": [
+"Dumbbell Snatch",
+"9fcb2170abcd577e672d39a3c470d0c2c4c0be53149fbd9e815799640c733a1a"
+],
+"Dumbbell Snatches": [
+"Dumbbell Snatches",
+""
+],
+"Dumbbell Squat": [
+"Dumbbell Squat",
+"f57483a610a807be060a08d71f56b91084fd6999fe94aad0a80aa7a32687e596"
+],
+"Dumbbell Squat To A Bench": [
+"Dumbbell Squat To A Bench",
+"4900e2231a239b93362f16429fbf3e28a45f3b1a48a32ef9738746275b9110d4"
+],
+"Dumbbell Step Ups": [
+"Dumbbell Step-Up",
+"29c9ff24fa8b05ac2c862db390bf2f3090040428f7ca791cd874d34328821a58"
+],
+"Dynamic Back Stretch": [
+"Dynamic Back Stretch",
+"286a73fc45f78572a4f23ef99e54e4c5ba98edac81cf978abf744441cd806f25"
+],
+"Dynamic Chest Stretch": [
+"Dynamic Chest Stretch",
+"ac3fee43a9a0f4c35b6188f4807262af91ccd3157bd903ec65212d12a2df4a58"
+],
+"EZ-Bar Curl": [
+"EZ-Bar Biceps Curl",
+"776de53861e11c1a3bfe30c8fa8a9a786b8277b3b848b1bc224498b6c9df1f40"
+],
+"EZ-Bar Skullcrusher": [
+"EZ-Bar Skullcrusher",
+"f843ff97c5c465f02b59f02361f5671d9004730bdd1e0d3f05db7020eed687a0"
+],
+"Elbow Circles": [
+"Elbow Circles",
+"05aca1e26a509b2d59a52dc6051c6dee0fa7ce58df1b6b718f911e896ac5692d"
+],
+"Elevated Back Lunge": [
+"Elevated Back Lunge",
+"fa5c66a3413fd9241ed7b39ceea83a666ec903359aaa2fa5477b40a3f0ef15a8"
+],
+"Elevated Cable Rows": [
+"Elevated Cable Row",
+"9f899dfd861684e8be9394df6fcd8acff6dabcb37b03d546697398043a179f1f"
+],
+"Elevated Kettlebell Squat": [
+"Elevated Kettlebell Squat",
+"4e4ded0311a9fd0454bec2fc4afe4584ee9db98d06b8051f37ef39a1420ff98b"
+],
+"Elevated Lunge": [
+"Elevated Lunge",
+""
+],
+"Elliptical Trainer": [
+"Elliptical",
+"6b7af760c78473629569353fa858760555fdeb151274c17dd39007118a5aed3d"
+],
+"Exercise Ball Crunch": [
+"Exercise Ball Crunch",
+"b55c32ec192f784f38455062a13ce28b80b72be28bc71652d7fc0037568fdb1d"
+],
+"Exercise Ball Pull-In": [
+"Exercise Ball Pull-In",
+"9a6cbac2e260a98add76a1e25adbffd7cc4a74c5a8c8f7397360caad97b74d42"
+],
+"External Rotation": [
+"External Rotation",
+"10ed9c9105098d10c9478d7a97bbfc70fbf1f7430ed3781a40d7cad73d8fbf32"
+],
+"External Rotation with Band": [
+"External Rotation with Band",
+"b8f5798dc9315daec372bfd680e0109ce2467d3c1427c81799fdcbb89f214772"
+],
+"External Rotation with Cable": [
+"External Rotation with Cable",
+"c297ee400127ae5ff7fa6a984a4aa4d89c06a6eb65e7891c66bd871b3fe8f12f"
+],
+"Face Pull": [
+"Face Pull",
+"eba794a07a5c057ad32832e8756aac81c73108b3d4bf59176c6ea3f80fa93a6a"
+],
+"Farmer Carry": [
+"Farmer Carry",
+"a0fa6a63f89c037acc8eb4c92bdc42f1513aca62084fd019c63e77346ab31b75"
+],
+"Farmer's Walk": [
+"Farmer's Walk",
+"a0fa6a63f89c037acc8eb4c92bdc42f1513aca62084fd019c63e77346ab31b75"
+],
+"Fast Skipping": [
+"Fast Skipping",
+"7d3e98dd1c8e3c8fcd8aee73a15334d2d2db4db35f513a6621001be99e9f8832"
+],
+"Fire Hydrant": [
+"Fire Hydrant",
+""
+],
+"Flat Bench": [
+"Flat Bench",
+""
+],
+"Flat Bench Cable Flyes": [
+"Flat Cable Fly",
+"2393590078df836770eaceaa4251de1ed3c32e1a75e981fccc949753ac21b405"
+],
+"Flat Bench Lying Leg Raise": [
+"Flat Bench Leg Raise",
+"f717d83e6b67a816c706805807d9333a00ec4e3e26c2d3b4da37a6f6f2bd38d6"
+],
+"Flat Bench Press": [
+"Flat Bench Press",
+""
+],
+"Flat Dumbbell Bench Press": [
+"Flat Dumbbell Bench Press",
+""
+],
+"Flat Dumbbell Press": [
+"Flat Dumbbell Press",
+"2cd542ee115be04fdf6ec4fe400bbb40f869ec5aa84c7de43348207f515425e3"
+],
+"Flat Machine Chest Press": [
+"Flat Machine Chest Press",
+"dd43c5be3a72dda4074e8c1321563e15d715858a2ea42fc614e33acf39722704"
+],
+"Flat Machine Press": [
+"Flat Machine Press",
+"dd43c5be3a72dda4074e8c1321563e15d715858a2ea42fc614e33acf39722704"
+],
+"Flat Press": [
+"Flat Press",
+""
+],
+"Floor Glute-Ham Raise": [
+"Floor Glute-Ham Raise",
+"d5ed6487dd4eb0b57660af4badf49b315bf85fb210afc10b43c0e5faa57791c9"
+],
+"Floor Press": [
+"Floor Press",
+"80f1acf18a3eafe2609bdbc373a61b95cdcd40c6719bc0c03000c5150ade6fb6"
+],
+"Floor Seated Dumbbell Shoulder Press": [
+"Floor Seated Dumbbell Shoulder Press",
+"17ce6008914f50f15eac7ec85dcb51fc21714267ce69bcc405a7ca348105cdae"
+],
+"Floor Slam": [
+"Floor Slam",
+""
+],
+"Flutter Kicks": [
+"Flutter Kicks",
+"b6e8e1cca8b0e8bf324f8aac4180019f7313cf75fbc358bd77c3b047556dff4e"
+],
+"Foot-SMR": [
+"Foot Foam Roll",
+"ce4b7a41c6d311385287358eedccc0a38d288bd1ed7476e1863641880eec631c"
+],
+"Frankenstein Squat": [
+"Frankenstein Squat",
+"f6c703ea761e2b05deb0802aed08d5d966d7b787c393f21e50f888f29fb4bfdb"
+],
+"Front Barbell Squat": [
+"Barbell Front Squat",
+"feadffd04173437395a4ec1b8fda6828e401c8fe46f4f266d8808bf6c7f324d8"
+],
+"Front Barbell Squat To A Bench": [
+"Front Barbell Squat To A Bench",
+"daa5740962f45fdd7d5fef7800d62be3d5209ea8db4642d656673a3a24a0cced"
+],
+"Front Box Jump": [
+"Front Box Jump",
+"555bc2e59d25a1d78d6daf393efc06f48fb39e5abd426966968a03497663f1a7"
+],
+"Front Cable Raise": [
+"Front Cable Raise",
+"e027d6e6dcafabe1704f50cf59fbdea1d52db51f6a41584c3251908d55b659fa"
+],
+"Front Dumbbell Raise": [
+"Front Dumbbell Raise",
+"8649d9c80476e7d73c704f356d301e3904145c9397caf5db7e86f067e01d00db"
+],
+"Front Leg Raises": [
+"Front Leg Raise",
+"d321791868a52930b80fdb27e5b4f8068022f145c3f4a8b8c4f181030de31500"
+],
+"Front Loaded Lunge": [
+"Front Loaded Lunge",
+""
+],
+"Front Plate Raise": [
+"Front Plate Raise",
+"764e318482736cc3a310e19ee4d0e5d004dd6623f51dc0378ed69469c1afcd3e"
+],
+"Front Squat": [
+"Front Squat",
+"feadffd04173437395a4ec1b8fda6828e401c8fe46f4f266d8808bf6c7f324d8"
+],
+"Front Squat (Clean Grip)": [
+"Clean-Grip Front Squat",
+"38e30b51c4cd302b5acc96008ec1cd56c37a50d27bfdc01061709e3e0d06a6cc"
+],
+"Front Squats With Two Kettlebells": [
+"Double Kettlebell Front Squat",
+"a6ade39b85cab41e6c952803b20d5d5770a333f16ce7f38fdf7b736aa901503a"
+],
+"Full Range-Of-Motion Lat Pulldown": [
+"Full-ROM Lat Pulldown",
+"dba2089e6fa99f513c974391d958d4ea8b8d8551ad03f560a2963b8907aa30d3"
+],
+"Ghd": [
+"Ghd",
+""
+],
+"Glute Bridge": [
+"Glute Bridge",
+"315f565300ee5f8fc7a5642d90895d11082b282b04533a6d700a8ad0de595d0f"
+],
+"Glute Ham Raise": [
+"Glute Ham Raise",
+"f166791d37ade7bc97d34beaf16d3684d0c5fad2ab2ff66e4503e11c3234e01b"
+],
+"Glute Kickback": [
+"Glute Kickback",
+"4593708b32c8881e937a38a7b6ce780c769dedbe3781b78adbc74827b5d0a68b"
+],
+"Glute Raise": [
+"Glute Raise",
+"f166791d37ade7bc97d34beaf16d3684d0c5fad2ab2ff66e4503e11c3234e01b"
+],
+"Goblet Squat": [
+"Goblet Squat",
+"546e0d43461fc871b7250eb411d99928daabcf10b0b80651d86e1c0cb4c815aa"
+],
+"Good Morning": [
+"Good Morning",
+"5dc28fa0dc3ff6f316b84a563750d1c91c0318d0d9fd3a82e4b305b1b1ebe79f"
+],
+"Good Morning off Pins": [
+"Good Morning off Pins",
+"2cec5f916b4ddf87af381aa0be4bbe4224f512e4e732a724e84e7da631ab6f45"
+],
+"Groin and Back Stretch": [
+"Groin and Back Stretch",
+"e02be7479c4cf32f60add6e412d467344b9e73432b47bd050eadf5677e4e51f5"
+],
+"Groiners": [
+"Groiners",
+"cefc156a764cf54d7adfeae1b016ed7b677373d423815ffdf8fa878e9efc157b"
+],
+"Hack Squat": [
+"Hack Squat",
+"34d433bcd9ed050ee11a9763bd4d53b4f8ee7f5a594151df29575d00bf2e2b66"
+],
+"Half Kneeling Landmine Shoulder Press": [
+"Half Kneeling Landmine Shoulder Press",
+"b7226ffb92d7567e1fb595bd4babb39136195aacbea4f4a91c7a09a808393ee9"
+],
+"Half Squat Step Down": [
+"Half Squat Step Down",
+"3afdd8389ee3180bc92b3c6b93b9ab92bb3edc58f60f8f29308273ba13e6a382"
+],
+"Halting Deadlift": [
+"Halting Deadlift",
+""
+],
+"Hammer Curl": [
+"Hammer Curl",
+"8f9a7b5a3c2e81d5ba50d6e793835260ac542df712f60a4e696b2638e8eb336e"
+],
+"Hammer Grip Incline DB Bench Press": [
+"Neutral-Grip Incline Dumbbell Bench Press",
+"4296fb4777db6191d38f07876ef97cd738dd5ac097a2569fb7ec20fc8ec6567e"
+],
+"Hamstring Stretch": [
+"Hamstring Stretch",
+"b6b065ba6cd222f4e290c3eaa561110eac54839178fa2707b6e02f18826d9fcd"
+],
+"Hamstring-SMR": [
+"Hamstring Foam Roll",
+"4f3301579d4e3c4472f4711f1d71e5c34e8affce6c2bda338f95e20ea7d50270"
+],
+"Handstand Push-Ups": [
+"Handstand Push-Up",
+"6ffb1e65a1168cecb01c4f5340aeb1fe1145f63ba788798298cb1f2fe169edd5"
+],
+"Hang Clean": [
+"Hang Clean",
+"b1fd0e2e5ba92493927317be49b1d39d6abd551c29c9490480981bc75410352a"
+],
+"Hang Clean - Below the Knees": [
+"Below-Knee Hang Clean",
+"6d2f024b5b85b695baf4eb0a1e3ddfb588cadfdd5497bda074c75c10138377eb"
+],
+"Hang Snatch": [
+"Hang Snatch",
+"d905d6165b0b9fb00d94c88b55892dc81cc05263ced2f668d11e58f7bbdf53fd"
+],
+"Hang Snatch - Below Knees": [
+"Below-Knee Hang Snatch",
+"71ecc1c831e252ce1bb9bf5693d3b2f580801194f56d686b5681b7b6b315b2d3"
+],
+"Hanging Knee Raise": [
+"Hanging Knee Raise",
+""
+],
+"Hanging Leg Raise": [
+"Hanging Leg Raise",
+"610fdcb4e573fbaf9699cbb2edcb93fd2fc884438fe71588d889574ddabbe1a1"
+],
+"Hanging Pike": [
+"Hanging Pike",
+"021672ac763f1cdccdce252921cf9c70495d117b8d7439f3b651afd676d1b87c"
+],
+"Hb Squat": [
+"Hb Squat",
+"4dce3a24ef67350dd4507e3980364fc76a4423f699dfd634d5e6e571dc0b5313"
+],
+"Heaving Snatch Balance": [
+"Heaving Snatch Balance",
+"c7a133209ae2a97d0d99dc45a8439e60df22a79b2a274d93d88d94cf3f01ecf1"
+],
+"Heel-Elevated Squat": [
+"Heel-Elevated Squat",
+"2240a7d64a0ede4e6ed50059fe143384b5e358d5cf41a1f379aa8bb29ae64374"
+],
+"High Bar Squat": [
+"High Bar Squat",
+""
+],
+"High Cable Curls": [
+"High Cable Curls",
+"67dac3b399157e2fc66269a96c783f41109be339bf154e8e8f6f7aec62353330"
+],
+"High Cable Row": [
+"High Cable Row",
+"0bbbc1281c2e7a2813c1d65aef56c2b72442a1758be427aa4b221f1965d17b2e"
+],
+"Hip Abductor": [
+"Hip Abductor",
+"2cf94d7a7291ae332c5a437b33fb0b3638ee438ceb08ff774de6929b36781ed3"
+],
+"Hip Circles (prone)": [
+"Hip Circles (prone)",
+"6968cb68e18ce1eac04f67cb8c502be8dcc5a294e2bad6a2d4db064cb055944d"
+],
+"Hip Extension with Bands": [
+"Hip Extension with Bands",
+"09a7f02309ee85ef6698576d0968b36c2882ce354c7ad62a36396342e8972709"
+],
+"Hip Flexion with Band": [
+"Hip Flexion with Band",
+"504f45b1ce0290c6fd861a396734946ecc55d61c3d4e447cef3996d49ccff7e1"
+],
+"Hip Thrust": [
+"Hip Thrust",
+"9cf559947ea47410e574b9f12ee37415c1f2b705b5ae90568289b865f751ad5a"
+],
+"Hollow Body Hold": [
+"Hollow Body Hold",
+""
+],
+"Hug A Ball": [
+"Hug A Ball",
+"221d281a497c667066c419718e15333713067496ca75c372b11b01160af304f7"
+],
+"Hug Knees To Chest": [
+"Hug Knees To Chest",
+"ee6f21fa21343effef1636bc87ee25f6e345af25bccc2982fe24821c53dbce1f"
+],
+"Hurdle Hops": [
+"Hurdle Hops",
+"071d69ed4d52731c9f42b5a2d11623d311fc7b4d0b9ee96f0db70e8d54fa652d"
+],
+"Hyperextensions (Back Extensions)": [
+"Back Extension",
+"b7efa533044e0422e2cf07f00971cb8db12dd8430fe826eb8413b3b6d598ef7d"
+],
+"IT Band and Glute Stretch": [
+"IT Band and Glute Stretch",
+"e776b0f6a1584d07e920d3875c0dcbd24d4526bcf9135c22cc6c4c84e656f684"
+],
+"Iliotibial Tract-SMR": [
+"IT Band Foam Roll",
+"d0f3daa8fb1dd3d70dee196a29221b8c2289e1f83902478e7647d25be520ece8"
+],
+"Inchworm": [
+"Inchworm",
+"6aa7b0c87b9536ea09c54ac278a462232c3838af2641f6a2337f9f936beee8f4"
+],
+"Incline": [
+"Incline",
+"baa3901710e4bb67be32231945da7a2e484928b99ec139ea602581e39bc2b9d5"
+],
+"Incline Barbell Bench Press": [
+"Incline Barbell Bench Press",
+""
+],
+"Incline Barbell Triceps Extension": [
+"Incline Barbell Triceps Extension",
+"ff5e53178243e50aa8ca2469cb417aff2dd9d6b53416c25730a1e7cb18f82a75"
+],
+"Incline Bench": [
+"Incline Bench",
+"316238532e6be1d7b88c23714cb1d70c597e7c2a7430f47025f094998788aab2"
+],
+"Incline Bench Press": [
+"Incline Bench Press",
+"316238532e6be1d7b88c23714cb1d70c597e7c2a7430f47025f094998788aab2"
+],
+"Incline Bench Pull": [
+"Incline Bench Pull",
+"1d4aeec56cf39303f0266c645638dd93c3c1ba01bfc2e7ff79eb934b4dc76b51"
+],
+"Incline Cable Chest Press": [
+"Incline Cable Chest Press",
+"64a7fa43305fe5641df91ffa2db3129a7ec37207f9538295fde97871f29048de"
+],
+"Incline Cable Flye": [
+"Incline Cable Fly",
+"eb8e9d5895a5703150fdc16e83ac12ac374ea52d364f612d5b84c4a4ed8837eb"
+],
+"Incline Dumbbell Bench Press": [
+"Incline Dumbbell Bench Press",
+""
+],
+"Incline Dumbbell Bench With Palms Facing In": [
+"Incline Dumbbell Bench With Palms Facing In",
+"4296fb4777db6191d38f07876ef97cd738dd5ac097a2569fb7ec20fc8ec6567e"
+],
+"Incline Dumbbell Curl": [
+"Incline Dumbbell Curl",
+"d9706748ea69d8c033aa8845c6dc2408b75d102f115b6e6870bf0723d65891d5"
+],
+"Incline Dumbbell Flyes": [
+"Incline Dumbbell Fly",
+"d75da445db90874e663bbf945f3b6931663fee4f926249da65f326fa42235fbb"
+],
+"Incline Dumbbell Press": [
+"Incline Dumbbell Press",
+"baa3901710e4bb67be32231945da7a2e484928b99ec139ea602581e39bc2b9d5"
+],
+"Incline Hammer Curls": [
+"Incline Hammer Curl",
+"c3e56d3f272caccb97b00e83e1291e454ab13024e0dcb117f574538984584422"
+],
+"Incline Machine Press": [
+"Incline Machine Press",
+"1d2c67e9c0255ec2c4f4f7793b749ea21ee5ed8446a5cc0a10ee83cd063f56d9"
+],
+"Incline Press": [
+"Incline Press",
+"baa3901710e4bb67be32231945da7a2e484928b99ec139ea602581e39bc2b9d5"
+],
+"Incline Push Up": [
+"Incline Push Up",
+"842e494c209640ec498098ab24374cbb72ddcc1f57a874f6935b34123b30dfee"
+],
+"Inclined Lateral Raise": [
+"Inclined Lateral Raise",
+"cad35f371c85bdeee6a953b2641cafafaba8ac74e017ef4592708b6340ce8a77"
+],
+"Intermediate Groin Stretch": [
+"Intermediate Groin Stretch",
+"7c99828bb808c176b347334325a83bd0238eb2f51f9d84a14e070effe3aea48f"
+],
+"Intermediate Hip Flexor and Quad Stretch": [
+"Intermediate Hip Flexor and Quad Stretch",
+"d4e32a326076cb3283fcb1a1c0f89a55e29194dbf3eb47f21e97b93f7e188915"
+],
+"Internal Rotation with Band": [
+"Internal Rotation with Band",
+"720111949197e0272f54913118b1396074a258b6f0453520db7d243ef9194779"
+],
+"Inverted Body Row": [
+"Inverted Body Row",
+"66b890c9677f7c7301bce4db5f0f814e46678660cddb365933afab88b2d7c823"
+],
+"Inverted Row": [
+"Inverted Row",
+"66b890c9677f7c7301bce4db5f0f814e46678660cddb365933afab88b2d7c823"
+],
+"Inverted Row with Straps": [
+"Inverted Row with Straps",
+"8d5583b6342c33419595b279e4968722e9a6efce1c3fb599e7bd9df05d10eb3c"
+],
+"Isometric Neck Exercise - Sides": [
+"Side Neck Isometric",
+"c928e7684ee6952b6dc8264d03c7393acd0edc133630225baee75f3b36cfa12e"
+],
+"JM Press": [
+"JM Press",
+"eba1a7b6279f89bf9a6752e653da02d2761f7e5f7109b2200963d0bcf4f7a270"
+],
+"Jack Knife": [
+"Jack Knife",
+""
+],
+"Jackknife Sit-Up": [
+"Jackknife Sit-Up",
+"c3ac27688d8127b9007a1c61aba94cd40b2b6fdfad33d83640034a5e447b8186"
+],
+"Jefferson Squats": [
+"Jefferson Squat",
+"e04ff8b43fb1b319b6eee4ab634e08fa02cdd7ba2dfd4f750a40e965b0333d18"
+],
+"Jerk Balance": [
+"Jerk Balance",
+"4d2b59f307af092b56363f3a24ff5ebce9381623b425a500e063e9870f427091"
+],
+"Jerk Dip Squat": [
+"Jerk Dip Squat",
+"44fbc18d3203534278cbfd50dc3aaf13a71a0d20f44534bbd346dab8bf3328e7"
+],
+"Jogging, Treadmill": [
+"Treadmill Jog",
+"58f27b117334139cb3f950bbd2e6db2b117cb858e9ddcbeefec34a6da38cdb5b"
+],
+"Jumping Lunge": [
+"Jumping Lunge",
+"c871ec1e26903e34f23bb6748a3330e0d7315b1c779f3fae05897981f4e9a8a1"
+],
+"KB Reverse Lunge": [
+"KB Reverse Lunge",
+""
+],
+"Kettlebell Arnold Press": [
+"Kettlebell Arnold Press",
+"c5a66734afc041b19855ae0fc925a2bf41d501c4eca69eaac1aabf3e024e7fdf"
+],
+"Kettlebell Box Squat": [
+"Kettlebell Box Squat",
+""
+],
+"Kettlebell Halo": [
+"Kettlebell Halo",
+"7598d3185e8d8cf32e44fce14c9da6a2b033abaa99db3d3c6909b0c6c69923cb"
+],
+"Kettlebell Hang Clean": [
+"Kettlebell Hang Clean",
+"86dab5ca78090b7f07eed05729c9b8b07c98dc77b991f7d346f4b5fde45d46b9"
+],
+"Kettlebell Jump": [
+"Kettlebell Jump",
+"79a8825e75ecd6e0873edfc899c4fb8f0167c15e9432ed1d2c2f315c559ecbc5"
+],
+"Kettlebell One-Legged Deadlift": [
+"Single-Leg Kettlebell Deadlift",
+"69956b842368c59c3910a1d72a639b80fb05fdf815485b386847f8e7900ec697"
+],
+"Kettlebell Overhead Triceps Extension": [
+"Kettlebell Overhead Triceps Extension",
+"18ff985622f0bfc1ab58bfbcb60bd30d7d8eef4bb975c3e88057107322283d47"
+],
+"Kettlebell Pistol Squat": [
+"Kettlebell Pistol Squat",
+"e2e9d1fc766ee6c9835bf37e31ff59f16a4ba419104d6bbe2608c4fe6e0c6bd6"
+],
+"Kettlebell Rack Hold": [
+"Kettlebell Rack Hold",
+"83349dfdfe61d5a2dfd667dedb4b2639c4e70b9017d1a5d4294ce9927f753197"
+],
+"Kettlebell Seated Press": [
+"Kettlebell Seated Press",
+"db1167d8b7f1b69328b1cd051ab45f538780df4936a54dc05d559c93c1ecdc7e"
+],
+"Kettlebell Squat": [
+"Kettlebell Squat",
+"546e0d43461fc871b7250eb411d99928daabcf10b0b80651d86e1c0cb4c815aa"
+],
+"Kettlebell Sumo High Pull": [
+"Kettlebell Sumo High Pull",
+"344f25893baa989e72345c134ba0a69d5d6d21bb46e97734dcc0cdb4053e4a37"
+],
+"Kettlebell Swings": [
+"Kettlebell Swings",
+""
+],
+"Kettlebell Thruster": [
+"Kettlebell Thruster",
+"ccef172adc1f41debc4684c2a1c414c86cbf70336972f50b981e2604f8d195f3"
+],
+"Kettlebell Tibialis Raise": [
+"Kettlebell Tibialis Raise",
+"cb6fd09002e689d07c2bee44eb1f18f155c151fd137631c3356ccf178db48677"
+],
+"Kettlebell Turkish Get-Up (Lunge style)": [
+"Kettlebell Turkish Get-Up (Lunge)",
+"1af0de8a1d2ade4a3b45ec5d041a22582ed6e2a8c6994616864d66906cafaf66"
+],
+"Kettlebell Windmill": [
+"Kettlebell Windmill",
+"35d8f859d65d3993c30fd9f0538ff32b8f8670d37ceed16052be5afd73f35df4"
+],
+"Knee Across The Body": [
+"Knee Across The Body",
+"eab77de0260c873942ab685c1127397daa80051cc96a1fe29d3b127449cdeed2"
+],
+"Knee Circles": [
+"Knee Circles",
+"bb4d197c3b3b18a4bc4a8572454540777369e0585c73d28369b50a200f3677aa"
+],
+"Knee Pump ( Stretch )": [
+"Knee Pump ( Stretch )",
+"c5c87b8b00718cb0429bfea82a13d0a2ff90db630272a45ffd99305ca0921f0f"
+],
+"Knee Raise": [
+"Knee Raise",
+"707c20e23ac6d0c24951d1af77a6a3f9a224d7784df436b18c14ddab1aed2dea"
+],
+"Knee Tuck Jump": [
+"Knee Tuck Jump",
+"72028bf6216a55706a662ff3ac33b0cd6f4f638a047a71641c60f3a929a02e1a"
+],
+"Knee/Hip Raise On Parallel Bars": [
+"Knee/Hip Raise On Parallel Bars",
+"707c20e23ac6d0c24951d1af77a6a3f9a224d7784df436b18c14ddab1aed2dea"
+],
+"Kneeling Cable Crunch With Alternating Oblique Twists": [
+"Kneeling Cable Crunch with Oblique Twist",
+"81a460cf9450fc50425a68d79917a30512736a1b758ebd71315b7699ef14336d"
+],
+"Kneeling Clean": [
+"Kneeling Clean",
+""
+],
+"Kneeling Clean To Press": [
+"Kneeling Clean To Press",
+""
+],
+"Kneeling Dumbbell Shoulder Press": [
+"Kneeling Dumbbell Shoulder Press",
+"7ea6e04b0f6d3833590ef69399a2e263cce5f08618e4eff559eea640c9e79f5c"
+],
+"Kneeling Forearm Stretch": [
+"Kneeling Forearm Stretch",
+"72dde88adf77fc88978bedd5ea50d87cf34292f9853384b1a6d61ae8bbe2b926"
+],
+"Kneeling High Pulley Row": [
+"Kneeling High Cable Row",
+"0f6c2348177e97f76913927baf2199e6afd174ff53752234106110fc1cf84038"
+],
+"Kneeling Hip Flexor": [
+"Kneeling Hip Flexor",
+"4e9536fb9c51338ffe0e05ce41cde861c66c2ab80d80d33395f8afb9a574e434"
+],
+"Kneeling Lunge Clean": [
+"Kneeling Lunge Clean",
+"d6f56498b6a5c570bf59de1daa6b891862d4eb0333b8b45a193b132a32f66a46"
+],
+"Landmine 180's": [
+"Landmine 180",
+"fd1e176ab3deb47e0e8213ad10fbb6afdf836ef00262324b68e2b6ca10046132"
+],
+"Landmine Linear Jammer": [
+"Landmine Linear Jammer",
+"ec91623d36fef8281277df0b32a3f0d1043e22435e1753c39b72f739481dc0ae"
+],
+"Landmine Press": [
+"Landmine Press",
+"76aafeef57ff6bcf0064349842c9a27514e5c7c814d0012c0067631785921d96"
+],
+"Landmine Romanian Deadlift": [
+"Landmine Romanian Deadlift",
+""
+],
+"Landmine Rotational Press": [
+"Landmine Rotational Press",
+""
+],
+"Lat Pull Down": [
+"Lat Pull Down",
+""
+],
+"Lat Pull Down Machine": [
+"Lat Pull Down Machine",
+""
+],
+"Lat Pulldown": [
+"Lat Pulldown",
+"589a8c05e9fca662371ea35d1e1593cc15b5a2ee6f42daa4cea703c9b5b3991a"
+],
+"Lat Pulldown Close": [
+"Lat Pulldown Close",
+""
+],
+"Lat Pulldown Machine": [
+"Lat Pulldown Machine",
+"589a8c05e9fca662371ea35d1e1593cc15b5a2ee6f42daa4cea703c9b5b3991a"
+],
+"Lat Pulldown Wide": [
+"Lat Pulldown Wide",
+"589a8c05e9fca662371ea35d1e1593cc15b5a2ee6f42daa4cea703c9b5b3991a"
+],
+"Lat Pulldowns": [
+"Lat Pulldowns",
+""
+],
+"Lat Pullover": [
+"Lat Pullover",
+"65422fde6c23f309c20ee8ca4a8815943b32cffe32c055f482cc0ea3b188677b"
+],
+"Lateral Bound": [
+"Lateral Bound",
+"2a8b9012dd34882a5825b7f1751b59ec239389ffce092c97bf85bf73e3f19921"
+],
+"Lateral Box Jump": [
+"Lateral Box Jump",
+"3157baf010cf30c5f99f5f0108011a05dc579e6705275ae7303624e1a12654c0"
+],
+"Lateral Cone Hops": [
+"Lateral Cone Hops",
+"cf9ad8effbb5da7ed800fd04141789a7e9adae9f7adb4d0d2c0ac9b5690d71be"
+],
+"Lateral Hop": [
+"Lateral Hop",
+""
+],
+"Lateral Kick": [
+"Lateral Kick",
+""
+],
+"Lateral Raise": [
+"Lateral Raise",
+"87052af071d34d85e8b0ec66acae3bab9fec2543738073b183d2a28e2385a2c4"
+],
+"Lateral Raise - With Bands": [
+"Band Lateral Raise",
+"91c8a4af866a006571115876f490d4032276a271df28e11a28fa63907f7c5b12"
+],
+"Lateral Raise Machine": [
+"Lateral Raise Machine",
+"16cef345f2075b139cb9335acfcf19e334c14ba2cae2a34fd1ab4bb180bbbbc9"
+],
+"Lateral Step Down": [
+"Lateral Step Down",
+""
+],
+"Lateral Step Up": [
+"Lateral Step Up",
+"d439105d806c6876b962f82613827e809d29f4c42c71602ef262e030992eb506"
+],
+"Lateral Walks": [
+"Lateral Walks",
+""
+],
+"Latissimus Dorsi-SMR": [
+"Lat Foam Roll",
+"b6cc8adb03873db96b443774cafea55395c0883b53db75f62780af5b05ee92a0"
+],
+"Lawn Mower": [
+"Lawn Mower",
+""
+],
+"Lawnmower": [
+"Lawnmower",
+""
+],
+"Leg Curl": [
+"Leg Curl",
+"b78e69db10e73ca15fda23e2b3a040380fd78c4cc016866d6f867ebe09c77cf3"
+],
+"Leg Curl Machine": [
+"Leg Curl Machine",
+"b78e69db10e73ca15fda23e2b3a040380fd78c4cc016866d6f867ebe09c77cf3"
+],
+"Leg Extension": [
+"Leg Extension",
+"b7357772fe778b284604dac719f79b32abc5f2f03b8762ad0fa0bc8fa6529538"
+],
+"Leg Extension Single": [
+"Leg Extension Single",
+"b83d2901b5af873b7fb4f38471aabec2d0d81151617e7db8ccfeabd9b96d8e61"
+],
+"Leg Lift": [
+"Leg Lift",
+"7f2438a54a4aab129949c013683116ea925014a97cafee3df0f675c7df161591"
+],
+"Leg Press": [
+"Leg Press",
+"e84e82702243d36987f3dddb6d28e0fb30045933fb0e133c7d3b1a76541ec188"
+],
+"Leg Press Single Leg": [
+"Leg Press Single Leg",
+"f9f3f5b63390bcb1b1ddedce97b5d291f4a21b6718b02f9d574ebf3394383fd9"
+],
+"Leg Pull-In": [
+"Leg Pull-In",
+"eaaa063f84dab811b6aed06155821b338e1688494e3c421175155df5bbc2ea39"
+],
+"Leg Raise": [
+"Leg Raise",
+"f717d83e6b67a816c706805807d9333a00ec4e3e26c2d3b4da37a6f6f2bd38d6"
+],
+"Leg-Up Hamstring Stretch": [
+"Leg-Up Hamstring Stretch",
+"857a86ec8684fc81329243b771afaf72e74d1be9e311033bd6df37ee7d94302b"
+],
+"Leverage Chest Press": [
+"Leverage Chest Press",
+"eaa5eae60d303f510531f858f415334ec75b4085de51fdd0e588d8fef53687ac"
+],
+"Leverage Deadlift": [
+"Leverage Deadlift",
+"d4f7d36c2f08af1eb2eebc61ff91d1fde223ed0ac98131c2da983af064184b30"
+],
+"Leverage High Row": [
+"Underhand Lat Pulldown Machine",
+"94483323af265df668205be5c35856ef415167223b45655e7afe705501e3bc0e"
+],
+"Leverage Incline Chest Press": [
+"Leverage Incline Chest Press",
+"1d2c67e9c0255ec2c4f4f7793b749ea21ee5ed8446a5cc0a10ee83cd063f56d9"
+],
+"Leverage Iso Row": [
+"Leverage Iso Row",
+"de772a1cf9090f6fe9ec80440a1a6d7c3dfcddc5486e691de3ca75421e905c54"
+],
+"Leverage Shoulder Press": [
+"Leverage Shoulder Press",
+"02f5b00d4778d56712f47ac1c391e29b8e931e617ba80f858a384d5545e73be1"
+],
+"Leverage Shrug": [
+"Leverage Shrug",
+"20c641d6cd87e98073a199e907994e6ebebf9d8aef2cadf158088f3c6ec3d8ae"
+],
+"Linear Acceleration Wall Drill": [
+"Linear Acceleration Wall Drill",
+"335eee49f0e92e4f15b3ac6139de31fb93f46df090fdf6605f364b563c7fad0b"
+],
+"Linear Depth Jump": [
+"Linear Depth Jump",
+"a447f89b70581b465a6c14c675e2a16d1c1339ffd8e3890ac2c6cdc59675eb2d"
+],
+"Log Lift": [
+"Log Lift",
+"f22f7bf168a92d8b026c52bb3db7cf8bd79433bf714b3fbf93e7eb97b4e567cd"
+],
+"Long Jump": [
+"Long Jump",
+""
+],
+"Low Bar Squat": [
+"Low Bar Squat",
+"4dce3a24ef67350dd4507e3980364fc76a4423f699dfd634d5e6e571dc0b5313"
+],
+"Low Cable Crossover": [
+"Low Cable Crossover",
+"8544c8377125ad8fb1e0bdb521eaa7d8fba2e24ca8f15441af2c1a7cf62929e0"
+],
+"Low Cable Row": [
+"Low Cable Row",
+""
+],
+"Low Cable Triceps Extension": [
+"Low Cable Triceps Extension",
+"42e3afc8ade6a1e496ba3f3e342aa5153ad8b7e90f3a61f17dfc9e66436f4fda"
+],
+"Low Pulley Row To Neck": [
+"Cable Row to Neck",
+"478b6d06a3fe51298ec958b3dd276d0f6768a3f1545dd59a235abd78f4471ddf"
+],
+"Low Row": [
+"Low Row",
+""
+],
+"Low Row Machine": [
+"Low Row Machine",
+""
+],
+"Lower Back Curl": [
+"Lower Back Curl",
+"1bca0eca641104addeef4ceb413fc3f00b5ed08eb03a1d2aad24866eea3afca6"
+],
+"Lower Back-SMR": [
+"Lower Back Foam Roll",
+"c0c37622df630718ce64db7bd9a8be5d11cbf2dd7718e98656b0beaa0579ff44"
+],
+"Lunge": [
+"Lunge",
+"74555e1733de1bada4b50d4a263e2d60ef45248764c52108f7df845e35e0dc21"
+],
+"Lunge Pass Through": [
+"Lunge Pass Through",
+"c804c7e5a47abffdfe8cedebc08430c3a74941c9aae20dd9fce942871f592221"
+],
+"Lying Cable Curl": [
+"Lying Cable Curl",
+"c2eb63ef0cf14e59fd2b8a1dd66062ef8a4275f0d2888f7a5117188b6236f49c"
+],
+"Lying Dumbbell Tricep Extension": [
+"Lying Dumbbell Triceps Extension",
+"c12b76680e5867ddd0f4bb3028adf24cc274b144d593bac06cb058f1fb72023b"
+],
+"Lying Leg Curl": [
+"Lying Leg Curl",
+"b0ae3b8060294dd37e9b2aca689482c3c91ed88643063a9e941630e7e16630b6"
+],
+"Lying Leg Raise": [
+"Lying Leg Raise",
+""
+],
+"Lying Machine Squat": [
+"Lying Machine Squat",
+"5f70c610b5e7eb6708dd4c1ea41eab6c4f5fc429ba5f1cfc6ea755747cdfa315"
+],
+"Lying One-Arm Lateral Raise": [
+"Lying One-Arm Lateral Raise",
+"06de168777cb92c7e9b8056c8f7d8ee19f6283c069cb6ac781d98a537538b6e2"
+],
+"Lying Rear Delt Raise": [
+"Lying Rear Delt Raise",
+"2d55f3690c2cfbacaad0dab0132eb3d08a4ddecd0fd3afea2f82f686379dc741"
+],
+"Lying T-Bar Row": [
+"Lying T-Bar Row",
+"d2912a9d33d5dbb24931a38eb1a503e6f34fce7e84dba537536518eb07f9d345"
+],
+"Machine Back Fly": [
+"Machine Back Fly",
+"c42f11d1f479f9048c9f6313a8eaab06c57fdec6b883224056258d3571299872"
+],
+"Machine Bench Press": [
+"Machine Bench Press",
+"dd43c5be3a72dda4074e8c1321563e15d715858a2ea42fc614e33acf39722704"
+],
+"Machine Bicep Curl": [
+"Machine Biceps Curl",
+"61199b7481cd77c34bfe8d63c04644bc3b36b2b5d9f2498f7428fb8e301929d5"
+],
+"Machine Chest Fly": [
+"Machine Chest Fly",
+"5c0e3d38e5b82cfc36a64f6381063bd1c56e721e568f40494c857d597d317b39"
+],
+"Machine Chest Press": [
+"Machine Chest Press",
+""
+],
+"Machine Crunch": [
+"Machine Crunch",
+"22cf1905d38b8a9c23f22f383859b3547760089bf180213335af9e36ce136d04"
+],
+"Machine Curl": [
+"Machine Curl",
+""
+],
+"Machine Preacher Curls": [
+"Machine Preacher Curl",
+"10efbc18489db31380a565f80c36fa3fd5cb57418c620b58ff3ac1aea9fa843b"
+],
+"Machine Rear Delt Fly": [
+"Machine Rear Delt Fly",
+""
+],
+"Machine Reverse Fly": [
+"Machine Reverse Fly",
+""
+],
+"Machine Row": [
+"Machine Row",
+"de772a1cf9090f6fe9ec80440a1a6d7c3dfcddc5486e691de3ca75421e905c54"
+],
+"Machine Seated Crunch": [
+"Machine Seated Crunch",
+"0c53ccbdb8713991c49a1487e2d2b0df7cb9de927e764f556645da21e6501a48"
+],
+"Machine Shoulder (Military) Press": [
+"Machine Shoulder Press",
+"c20e2da69d3ea7e50498c127e79aeb322b0d50a3396af70e783b3c2bd16a7fdd"
+],
+"Machine Shoulder Press": [
+"Machine Shoulder Press",
+"c20e2da69d3ea7e50498c127e79aeb322b0d50a3396af70e783b3c2bd16a7fdd"
+],
+"Machine Triceps Extension": [
+"Machine Triceps Extension",
+"0e6a905e338b27c0c0ae119b2e1ed6a2dbd6926050e2af6c410253a46d703f00"
+],
+"Med Ball Throw": [
+"Med Ball Throw",
+""
+],
+"Medicine Ball Chest Pass": [
+"Medicine Ball Chest Pass",
+"72ede7439ced3e18b519fc74b33b4cedcf5d388f88e887dc7d02a889de3c9769"
+],
+"Medicine Ball Full Twist": [
+"Medicine Ball Twist",
+"3bafa60c1d3ba3e584f9744bf71148e056cbed4a3ccdc91af5bd7c141e8629fc"
+],
+"Medicine Ball Rotational Throw": [
+"Medicine Ball Rotational Throw",
+"871813c2beaac7d865d868d4e6986b58970fac24d8d69c122a972983434aadf2"
+],
+"Medicine Ball Scoop Throw": [
+"Medicine Ball Scoop Throw",
+"4208cdde2c76eb8459e3c4383e4627b3d68b169caa25f2040168f380147a42aa"
+],
+"Medicine Ball Toss-Up": [
+"Medicine Ball Toss-Up",
+"76503a9e5327ccfbc4bf7f093fd267901f0e26716b788b14d5df6c6b64a2d327"
+],
+"Middle Back Shrug": [
+"Middle Back Shrug",
+"c1f195ab3d79eaa08d8a271f5b03323444e3edf0ec49b75998408003b229adb2"
+],
+"Middle Back Stretch": [
+"Middle Back Stretch",
+"9b866dfc37afb1f25d5d23fd1a8992020d22290b56f1de4a4e91dd7846b6093d"
+],
+"Monster Walk": [
+"Monster Walk",
+"08d3779277562c02eb8695cea12bcb7236716ad1f3e1a0d3882bb2dc453630a6"
+],
+"Mountain Climbers": [
+"Mountain Climbers",
+"d5fddae60d22d0db65bab6c2e2811765b51975cad19e9b050b9630089f94f4df"
+],
+"Muscle Snatch": [
+"Muscle Snatch",
+"247d6afa258605ed9b98a5ada0d75e78e245fb74b25475092ea0cb545c6cad90"
+],
+"Muscle Up": [
+"Muscle-Up",
+"ecf621eb8493b6eb7d2a1325c370e6e09de753da8c2e95ecdb914d0bf0e4a5bb"
+],
+"Natural Glute Ham Raise": [
+"Natural Glute Ham Raise",
+"56d6b5fd56db404f2a1ace8a817227bfc254fd77db3f74489e79d6cdc3036d7f"
+],
+"Neck-SMR": [
+"Neck Foam Roll",
+"d4f0d85a3b9fc21a61aa6f2e22f38e7b4add084e5347dd825be2a990e88f62fc"
+],
+"Negative Pull Up": [
+"Negative Pull-Up",
+"45cc2f582b36cbc93cef7cce0dd6bf2cef088350a0d59c4c13d82dcd0b64c052"
+],
+"Neutral Grip Dumbbell Bench Press": [
+"Neutral Grip Dumbbell Bench Press",
+"e4b1e0a56c00a3b61461c6e8492fd0ea7bf3bad863ec32c32eb8e13561e93ae2"
+],
+"Neutral Grip Lat Pulldown": [
+"Neutral Grip Lat Pulldown",
+""
+],
+"Neutral Grip Pull Up": [
+"Neutral-Grip Pull-Up",
+"cfa7becc02cd3e2af3d267c98eceac9159ae9c35d2735551a82d1131a57194e4"
+],
+"Oblique Crunches": [
+"Oblique Crunch",
+"021e0231400488e56bee4a2f63f925db430c82721e4e6357b278d11a20f3fefb"
+],
+"On Your Side Quad Stretch": [
+"On Your Side Quad Stretch",
+"655d16de57d7099d937c6e18b14488ad0af89e155c736cf65060a1918ce53d5b"
+],
+"On-Your-Back Quad Stretch": [
+"On-Your-Back Quad Stretch",
+"d36d7bdfd6ebe01f7949c920e28f569de6dede419751cf1b3dcbed95536326de"
+],
+"One Arm Chin-Up": [
+"Single-Arm Chin-Up",
+"4678158c8bd0f6eaff72b3d90cc8fe0ae7576656deca66f4844b72cd31670a63"
+],
+"One Arm Dumbbell Bench Press": [
+"Single-Arm Dumbbell Bench Press",
+"1da6235fb7be61f28bd5224e732816ef41b27b229b3a3385d22a5febed9c2913"
+],
+"One Arm Dumbbell Preacher Curl": [
+"Single-Arm Dumbbell Preacher Curl",
+"678f9ccd17969d427b65979b4aecbc709687bc6f166708224c8cc07dcb156364"
+],
+"One Arm Dumbbell Row": [
+"Dumbbell Row (Single-Arm)",
+"ef8d4ba6a6c32916ae6daeae9028c8f9aa0fcb975ad5ce2b0466af295f3002f9"
+],
+"One Arm Floor Press": [
+"Single-Arm Floor Press",
+"58115bd914884bc30c0eb142b45bb032731f004cdecfefe12112dce1459cd3d9"
+],
+"One Arm Lat Pulldown": [
+"Single-Arm Lat Pulldown",
+"d1d9c092a138087ea9a11376e8673655e37a9cfea14e7cc6b319e7fc906e21b0"
+],
+"One Arm Tricep Pushdown": [
+"One Arm Tricep Pushdown",
+""
+],
+"One Half Locust": [
+"One Half Locust",
+"51ab3e7cb485f32464024287c118769b69755e92cb8fda3d9cffd3f424279a7f"
+],
+"One Handed Hang": [
+"Single-Arm Hang",
+"028e47b36921cbc1932d7c0b194f724942169d4d546ddcb3e20b23ff0db0ac8f"
+],
+"One Knee To Chest": [
+"One Knee To Chest",
+"d1eaa7320fe732537f83a56ff30217cbd16a024e62bc0fadbe10e1361c38a995"
+],
+"One Leg Press": [
+"One Leg Press",
+""
+],
+"One-Arm Dumbbell Row": [
+"Dumbbell Row (Single-Arm)",
+"ef8d4ba6a6c32916ae6daeae9028c8f9aa0fcb975ad5ce2b0466af295f3002f9"
+],
+"One-Arm Flat Bench Dumbbell Flye": [
+"Single-Arm Flat Dumbbell Fly",
+"d100506d1fb75875434ba207f1a97aa4ab2bd6de6466f3e6026e364c1692dd81"
+],
+"One-Arm Incline Lateral Raise": [
+"Single-Arm Incline Lateral Raise",
+"489f91c3fbc48277ddc99c0e29dd3e810e27b2c01c8ad7551ca633545330901e"
+],
+"One-Arm Kettlebell Clean": [
+"Single-Arm Kettlebell Clean",
+"0ebe057196d2e8f4ff57af8893306be214bfff40740eea9a8b8b90e2b7160b3e"
+],
+"One-Arm Kettlebell Clean and Jerk": [
+"Single-Arm Kettlebell Clean and Jerk",
+"bbb340d9ce9486a3257192ea01234d99b91bfef34a386357619ad25547ed502f"
+],
+"One-Arm Kettlebell Floor Press": [
+"Single-Arm Kettlebell Floor Press",
+"76dbe0eb908e5cbdc22403e7fc73a0e16b56fdf66914d896dcbee6e99d4889ba"
+],
+"One-Arm Kettlebell Jerk": [
+"Single-Arm Kettlebell Jerk",
+"e39a1876d500c48e648a1d3de7ae48c65214859a847db153b41a9f198755378d"
+],
+"One-Arm Kettlebell Push Press": [
+"Single-Arm Kettlebell Push Press",
+"94e9c29c9c1e2aa2c43a43546796adc3405ff1e2ff84f5c37dd130ca79db8fff"
+],
+"One-Arm Kettlebell Row": [
+"Single-Arm Kettlebell Row",
+"e89b62cb7e16dd25fdea8c4985c652dc8d19ce2ee216bf835a6702f55f281deb"
+],
+"One-Arm Kettlebell Snatch": [
+"Single-Arm Kettlebell Snatch",
+"8ffdd393a067dc8abdbea059f482fae074d1e6d46ed9771ed85f30d18cf96e17"
+],
+"One-Arm Kettlebell Swings": [
+"Single-Arm Kettlebell Swing",
+""
+],
+"One-Arm Long Bar Row": [
+"One-Arm Long Bar Row",
+"b96e23524c7c65a450c4b012cf5720db2976a4f31cb7476f9a972c3c6290e381"
+],
+"One-Arm Medicine Ball Slam": [
+"Single-Arm Medicine Ball Slam",
+"f01f693f86e6198445aa7d089b5a11e7995fe242ee91d6cb90891f170694b027"
+],
+"One-Arm Overhead Kettlebell Squats": [
+"Single-Arm Overhead Kettlebell Squat",
+"2186e6fdbde5a3c7847b43feeb9e22fa45dd2a6d1481922f091caa5ab5cf84f8"
+],
+"One-Arm Side Laterals": [
+"Single-Arm Lateral Raise",
+"2d0c263a3200ad32c89b767783eb20e64ca077bae81354176db3d550329f0cd8"
+],
+"One-Legged Cable Kickback": [
+"Single-Leg Cable Kickback",
+"601abc3b76f134152f57d15ca2480cd4ea9e39c8edfa967d87dcf31c2897b3ba"
+],
+"Overhead Cable Curl": [
+"Overhead Cable Curl",
+"6acf34c1cafd85fdc9284f72e21032c4bda5d683367c8748fa6f911643ea60f5"
+],
+"Overhead Lunge": [
+"Overhead Lunge",
+"7d766463571c915eec004666447d07bd6c06e81ed86dac1b11cdd93ae170196a"
+],
+"Overhead Press": [
+"Overhead Press",
+"6a26c7d10b7c0d0653488144a460465b5ced087aa59555efbf7af520686d9e4d"
+],
+"Overhead Slam": [
+"Overhead Slam",
+"4c6f23cd86abc537352978e6386b237b5ae4836c736b631b2cbdc0d98fe1800f"
+],
+"Overhead Squat": [
+"Overhead Squat",
+"f1aa54259b256640ddcf0c82653fca4232482f353c57463eb93782fbfa3af7d0"
+],
+"Overhead Stretch": [
+"Overhead Stretch",
+"0818ce7b5b00f927bde15fe4f6b2ac8d12a5d59b3750f7e1fd3d472129d53ba9"
+],
+"Pallof Press": [
+"Pallof Press",
+"2c33647547eb2f7f2bbfebfd60af13a7e1432e0c153d3ce4484bace10a94299b"
+],
+"Pallof Press With Rotation": [
+"Pallof Press With Rotation",
+"4e1a851aad74d95de6990d6b4f35c2b555e0a1b55b020afced2a2535d637c714"
+],
+"Pallof Rotation": [
+"Pallof Rotation",
+"4e1a851aad74d95de6990d6b4f35c2b555e0a1b55b020afced2a2535d637c714"
+],
+"Palms-Down Dumbbell Wrist Curl Over A Bench": [
+"Palms-Down Dumbbell Wrist Curl Over A Bench",
+"27e0f54a6da6cfa6ccee9f25d4cf0cdea2d35eced723fc8d9e2955fccdcae5c9"
+],
+"Palms-Down Wrist Curl Over A Bench": [
+"Pronated Wrist Curl on Bench",
+"19b3a47e4214a62c82703fb10e8bed33690bae177a6325818861b6bca582aeb7"
+],
+"Palms-Up Barbell Wrist Curl Over A Bench": [
+"Supinated Barbell Wrist Curl on Bench",
+"d8da5ad9571296446a2b31e5f52fa22483a38c813fc5bd83895806b0b3c305d5"
+],
+"Palms-Up Dumbbell Wrist Curl Over A Bench": [
+"Supinated Dumbbell Wrist Curl on Bench",
+"d059ae1abaca2e8f5fbe6b47d89116e880a471764596ad6e1e89e90e07529d40"
+],
+"Parallel Bar Dip": [
+"Parallel Bar Dip",
+"be89fc890308181f90e1baf629f5ad064a67bf68434cf6a1d21aee3f880d4de2"
+],
+"Pause Bench": [
+"Pause Bench",
+""
+],
+"Pause Bench Press": [
+"Pause Bench Press",
+""
+],
+"Pause Deadlift": [
+"Pause Deadlift",
+""
+],
+"Pause Squat": [
+"Pause Squat",
+"4dce3a24ef67350dd4507e3980364fc76a4423f699dfd634d5e6e571dc0b5313"
+],
+"Paused Bench": [
+"Paused Bench",
+""
+],
+"Paused Bench Press": [
+"Paused Bench Press",
+""
+],
+"Paused Deadlift": [
+"Paused Deadlift",
+""
+],
+"Paused Squat": [
+"Paused Squat",
+"4dce3a24ef67350dd4507e3980364fc76a4423f699dfd634d5e6e571dc0b5313"
+],
+"Pendlay Row": [
+"Pendlay Row",
+"279c011e8b30162f68781001634639f6e5580c864f95b2ee841d8c5f6b8bd49d"
+],
+"Peroneals Stretch": [
+"Peroneals Stretch",
+"6e97c4162b5abcbf14aecfa08724260bf73517b6d70552a6c2943e875fe3c11e"
+],
+"Peroneals-SMR": [
+"Peroneal Foam Roll",
+"42e9f2a3bfe6d48d81f86a5ae15cf0f453f48667b847e22bc5f4aafe38c988af"
+],
+"Physioball Hip Bridge": [
+"Stability Ball Hip Bridge",
+"e2f6d8dcb7ac306cb402bc2288fe7d9081896830d86d1043ac0d9d7bbd6b17b7"
+],
+"Pin Presses": [
+"Pin Presses",
+"6bf07b9d48bf953d871e12fc42297daa9885965f20fffa2fe38cd669de0a3c2a"
+],
+"Pin Squat": [
+"Pin Squat",
+""
+],
+"Piriformis-SMR": [
+"Piriformis Foam Roll",
+"b2eb7d4357b43ee495e6967bb672f96c2b85c40c43de8e95e6ac37ad5344657a"
+],
+"Pistol Squat": [
+"Pistol Squat",
+""
+],
+"Pit Shark Squat": [
+"Pit Shark Squat",
+""
+],
+"Plank": [
+"Plank",
+"7e7d3078c11a6d36fb5ca2158fb12790e9cd8e71efa4ed43b3d5e1dd71f1fa8c"
+],
+"Plate Pinch": [
+"Plate Pinch",
+"472a1d2c3bd67fdd0ecea23fdfaceb6563b1e913b73eb995e3d62f3a6d111f28"
+],
+"Plate Twist": [
+"Plate Twist",
+"75241ee0187558c1011d70a075037aebc420f41d511d20b41f3c898005117f77"
+],
+"Plate-Loaded Glute Drive": [
+"Plate-Loaded Glute Drive",
+"676ceca8d33d0cc4bd8d021bedef15f5ca0f627c0b4d5a2c840af3c0dac06ba5"
+],
+"Plate-Loaded Lateral Raise": [
+"Plate-Loaded Lateral Raise",
+"16cef345f2075b139cb9335acfcf19e334c14ba2cae2a34fd1ab4bb180bbbbc9"
+],
+"Platform Hamstring Slides": [
+"Platform Hamstring Slides",
+"68da00fca3920ecf260b93434773ce3105436017adba51e1363f0acaf33a4e87"
+],
+"Plie Dumbbell Squat": [
+"Plie Dumbbell Squat",
+"bfd05887afcfa688712c4cda22efd04ff3283cd48ec1c358395e9191f9e96b6c"
+],
+"Plyo Push-up": [
+"Plyometric Push-Up",
+"fc66ae09a81fa9dbcc80a8d4bd2b8aa2d06c65a4a72d2125d0e198b72058a5d3"
+],
+"Posterior Tibialis Stretch": [
+"Posterior Tibialis Stretch",
+"1d1c40ca17dd3e6b6d632ed080fcd542284df91c3aa49ff418ba02018cb241a2"
+],
+"Power Clean": [
+"Power Clean",
+"47ec7cda79c144c5f237231da131651fc0f451f3b27882a4c018458926c6c098"
+],
+"Power Clean from Blocks": [
+"Power Clean from Blocks",
+"5d78ff30b94525187a4197b8ca1b38b6f242fbf5f112e871e0766a14ef6b091a"
+],
+"Power Jerk": [
+"Power Jerk",
+"8813c3ae2f4b5492cd4100cd9e1797befb7119b88cfa736f3571bf75dfd35329"
+],
+"Power Partials": [
+"Power Partials",
+"2d34523d031bc4ce638952342214af8410559ec457fa31cc9d6e2ff51f627e36"
+],
+"Power Snatch": [
+"Power Snatch",
+"704be67355522737c60382429d66b19777012510cac1d06bff48efefb27d2006"
+],
+"Power Snatch from Blocks": [
+"Power Snatch from Blocks",
+"494804b6a1b15b8ec4a8268bee0516641676fa2f066e1e065a0d7ca796fc67db"
+],
+"Preacher Curl": [
+"Preacher Curl",
+"a1f2a15df5c6a47c95a1a6a6abbf3df0bf72ce411a5140da642dc06eba91094e"
+],
+"Preacher Hammer Dumbbell Curl": [
+"Preacher Hammer Dumbbell Curl",
+"64ff06c044bee75e56c4f685a328e28cfe1436a759a137001cc5afc0c1c73c4f"
+],
+"Prowler Sprint": [
+"Prowler Sprint",
+"16cc38869cdf586536212f8c92febbc4d4bc13c09f3debc58a7711c0d93148be"
+],
+"Pull Through": [
+"Pull Through",
+"6bbecb32eb3f60da44ef534d9a28f2db238369fa606151a7ce69afbd8b05eb2e"
+],
+"Pull Up": [
+"Pull-Up",
+"7904fe5e52b3b5c302b76c355c424b2412a5fcb8c118935d6d087f57ec452e33"
+],
+"Push Press": [
+"Push Press",
+""
+],
+"Push Up": [
+"Push-Up",
+"ee6d3789bdf58594cd072de089b2eeed737b8d7586395f6b6f514170236f201b"
+],
+"Push Up to Side Plank": [
+"Push-Up to Side Plank",
+"475f5e85aa5c6c6e85b7fd6f37881fdb98b01216c08d28806602fe1ae7f2f4b7"
+],
+"Push-Ups - Close Triceps Position": [
+"Close-Grip Push-Up",
+"6400853264f5dd6a78e4780aec280b158ebac3305e4fbe1478f64bf84e766fb5"
+],
+"Push-Ups With Feet Elevated": [
+"Feet-Elevated Push-Up",
+"53bf00778eb69689b5575a78b82208bd03ae8802f9956be342d9cf28be3de1d2"
+],
+"Quad Stretch": [
+"Quad Stretch",
+"b8335eef91e0613093fefb8c4b53c4ba522caa58dec7085b9dc24900dd166f3a"
+],
+"Quadriceps-SMR": [
+"Quadriceps Foam Roll",
+"909d886f63dc2211e200deda283e163385d0b8358dcecae7d33e8a991753cb8e"
+],
+"Quick Leap": [
+"Quick Leap",
+"8be819083d8caa32746a64b79f39628bce5d8b3d7420378b1f6acbd860b0beee"
+],
+"RTX": [
+"RTX",
+""
+],
+"RTX Row": [
+"RTX Row",
+""
+],
+"Rack Pull": [
+"Rack Pull",
+"e5fb1785db878c18c84a19feb01ad29d1de56d8277fcbd84a8273d915ded85b3"
+],
+"Rack Pull with Bands": [
+"Rack Pull with Bands",
+"7b10741a93ab4559ebaf79888c080eee915a3f61250d08c8c1ad49702f0040af"
+],
+"Rear Delt Fly": [
+"Rear Delt Fly",
+"88fca80e0388e72743c845bd56a25270133a4855b37f2e8ebb9cdd0a2a1dae5e"
+],
+"Rear Deltoid Fly": [
+"Rear Deltoid Fly",
+""
+],
+"Rear-Foot-Elevated Split Squat Jump": [
+"Rear-Foot-Elevated Split Squat Jump",
+"7a1d2fe8fd9ea0dd54562c23e3346f15a032e41058d5f88ccbd3dabaa1d3bc54"
+],
+"Recumbent Bike": [
+"Recumbent Bike",
+"57072826b2bb5908312432d7f5f49d68cae273e19b7759bbfe9a3f7e61f88d55"
+],
+"Renegade Row": [
+"Renegade Row",
+"30e0cbe6acdb232a8048b02eb814bf8c71f61affb04a7e1aa994c23fc3baf402"
+],
+"Reverse Barbell Curl": [
+"Reverse Barbell Curl",
+"f7c997f503a01f0b350d4d871922b1fc3a52b35b916a94da3dc4c4f30465cb78"
+],
+"Reverse Barbell Lunge": [
+"Reverse Barbell Lunge",
+"b26c51dc68cbac5488822d694d6a54111d655df7d9b10e82489dd3391b7640f2"
+],
+"Reverse Barbell Preacher Curls": [
+"Reverse Barbell Preacher Curl",
+"ad4edccea448bffd2ad101bfbc7493e28bd26a0f4b06774161e54a65c5e7392f"
+],
+"Reverse Cable Curl": [
+"Reverse Cable Curl",
+"c2cc9df49c5c742cacf103f97f5bb59805a3b3217f7ff2aa9fe25db0400d36c5"
+],
+"Reverse Deficit Lunge": [
+"Reverse Deficit Lunge",
+"2bfc6f12a665b2bf987237f7d5bb8cd5e8322aaa2671259ef2e6ddb72e1c2484"
+],
+"Reverse Fly": [
+"Reverse Fly",
+"88fca80e0388e72743c845bd56a25270133a4855b37f2e8ebb9cdd0a2a1dae5e"
+],
+"Reverse Flyes": [
+"Reverse Fly",
+"88fca80e0388e72743c845bd56a25270133a4855b37f2e8ebb9cdd0a2a1dae5e"
+],
+"Reverse Grip Lat Pulldown": [
+"Reverse Grip Lat Pulldown",
+""
+],
+"Reverse Hyper": [
+"Reverse Hyper",
+"2fa9499d1b661f970e1e2acd53b5fe366fa77f2a7dce03c0cd23bd8938b2efc3"
+],
+"Reverse Hyperextension": [
+"Reverse Hyperextension",
+"2fa9499d1b661f970e1e2acd53b5fe366fa77f2a7dce03c0cd23bd8938b2efc3"
+],
+"Reverse Lunge": [
+"Reverse Lunge",
+"9272e4720ca7eb5b1c7f376d820a49d150cf9d669d46665b39ac67cafdec4c77"
+],
+"Reverse Machine Flyes": [
+"Reverse Pec Deck",
+"c42f11d1f479f9048c9f6313a8eaab06c57fdec6b883224056258d3571299872"
+],
+"Reverse Nordic Curl": [
+"Reverse Nordic Curl",
+"2072719043d5eea924558e81a49eb7736ea2e442a0bd7d863cd1c55c693c0101"
+],
+"Reverse Triceps Bench Press": [
+"Reverse Triceps Bench Press",
+"5a975a76b5a168d24dd6a3e946ac5932b54ec8424747c6f5190acb513f0352d2"
+],
+"Rhomboids-SMR": [
+"Rhomboid Foam Roll",
+"f68c1dcecebfe99c485224275a562178ceb98d0372242a85f0ac8ead569f0cf8"
+],
+"Rickshaw Carry": [
+"Rickshaw Carry",
+"4af5307495d345d90bd635850800972ac72e279b52ce451fbc7d42e44f0567fa"
+],
+"Rickshaw Deadlift": [
+"Rickshaw Deadlift",
+"0fcd46602ab15248b133c0597784c64e0e83bd73affa73c9c75abc490fa40deb"
+],
+"Ring Dips": [
+"Ring Dips",
+"b39e3cd48f81728d384773627b7fd271895dd28141274b2326eddbbc7f01782d"
+],
+"Ring Row": [
+"Ring Row",
+"6433049285706379da1a06b05758f8bfae89eba24bb764f17d561ff68d9fd9f1"
+],
+"Romanian Deadlift": [
+"Romanian Deadlift",
+"7ef135d38262f52223492d2d5f3d9469e28b76d67d85fa68f56a0eba813a9769"
+],
+"Romanian Deadlift Pitshark": [
+"Romanian Deadlift Pitshark",
+""
+],
+"Romanian Deadlift from Deficit": [
+"Deficit Romanian Deadlift",
+"49eb5b58d30e24b3614e7d200aabd40e79f2f5ac681ae8bb847a28049a1629a3"
+],
+"Rope Crunch": [
+"Rope Crunch",
+"45b8e8f3c3e6b75763c2996ba3dc2f8dc712b1cf342326505611c5e8d49b716b"
+],
+"Rope Jumping": [
+"Jump Rope",
+"d3fe77721cea6e2ad50b49e3edc1e0e13f2e968189cbd764f30f64abe6a94826"
+],
+"Rope Straight-Arm Pulldown": [
+"Rope Straight-Arm Pulldown",
+"f701cc37d0f7d88fb4ca07b5d678cb11bccb02ea4462f96dfd4e4ec963038c3a"
+],
+"Rope Tricep Pushdown": [
+"Rope Tricep Pushdown",
+""
+],
+"Rope Triceps Pushdown": [
+"Rope Triceps Pushdown",
+""
+],
+"Rotating Plank": [
+"Rotating Plank",
+"dd70120ac9e07684ca17eadb87a13eddd06d15db682fef34621815cf5b5b1667"
+],
+"Rotational Med Ball Throw": [
+"Rotational Med Ball Throw",
+""
+],
+"Rotational Medicine Ball Throw": [
+"Rotational Medicine Ball Throw",
+"871813c2beaac7d865d868d4e6986b58970fac24d8d69c122a972983434aadf2"
+],
+"Round The World Shoulder Stretch": [
+"Around-the-World Shoulder Stretch",
+"f44b250bd0f33920c2a03d16fc3f985205d138ec5eafdf73ceaded6f1b5a296f"
+],
+"Rowing": [
+"Rowing",
+""
+],
+"Rowing, Stationary": [
+"Rowing, Stationary",
+"05d4104820ec0a12226ba3dd5f260ea40b6dce85b872f5e770975b95aaff1640"
+],
+"Runner's Stretch": [
+"Runner's Stretch",
+"492759535186216ff6d5775399c283c70638397f767ef3cb312a4bc382fd33ec"
+],
+"Running, Treadmill": [
+"Treadmill Run",
+"df181fbe479d2657dd8687f24956178370ed1a43cb86e1de5609168a778d51a4"
+],
+"Russian Twist": [
+"Russian Twist",
+"474a0472c9cb660fa37d8b9b59574270100437cdc61f71c330fc31835f2bedef"
+],
+"SSB Front Squat": [
+"SSB Front Squat",
+"feadffd04173437395a4ec1b8fda6828e401c8fe46f4f266d8808bf6c7f324d8"
+],
+"SSB Squat": [
+"SSB Squat",
+"4dce3a24ef67350dd4507e3980364fc76a4423f699dfd634d5e6e571dc0b5313"
+],
+"Safety Bar Squat": [
+"Safety Bar Squat",
+""
+],
+"Safety Squat Bar Squat": [
+"Safety Squat Bar Squat",
+""
+],
+"Sandbag Carry": [
+"Sandbag Carry",
+"906ee86f6e71cfc2f137307b5520ebed062b75506d851e45b94c1f15cb1fab97"
+],
+"Sandbag Load": [
+"Sandbag Load",
+"3cdf6baa8106803515533f00e4708fe3ff717048a0aab7470c357cbcbfe250c7"
+],
+"Scapular Pull-Up": [
+"Scapular Pull-Up",
+"3344e223133786fb2c8d5b489f0e60b8f1bc7a0b62c662d915c5b6ff257ce6e8"
+],
+"Scissor Kick": [
+"Scissor Kick",
+"7eb4e3314112686c7357bb32d00890c011b6d8ff3e389557c717e963d2825840"
+],
+"Scissors Jump": [
+"Scissors Jump",
+"620621ac6e80283398b4d2f88c9527c8802ab12a7043405b14d9121212fdb26d"
+],
+"Seated Arnold Press": [
+"Seated Arnold Press",
+""
+],
+"Seated Band Hamstring Curl": [
+"Seated Band Hamstring Curl",
+"f48aeb90c616f7002ed003b462e5646811b62a0f430549992ae03310281f4ae5"
+],
+"Seated Barbell Military Press": [
+"Seated Barbell Shoulder Press",
+"6947154fe16956e0d8463bf351114ece2531dcb0987ae7945e91327a334af4ac"
+],
+"Seated Barbell Twist": [
+"Seated Barbell Twist",
+"5361824e26ee1cec3ec7530414e8342811a0f71963a267ef5cb4db98ff3e7e38"
+],
+"Seated Box Jump": [
+"Seated Box Jump",
+""
+],
+"Seated Cable Row": [
+"Seated Cable Row",
+"0bbbc1281c2e7a2813c1d65aef56c2b72442a1758be427aa4b221f1965d17b2e"
+],
+"Seated Cable Rows": [
+"Seated Cable Row",
+"0bbbc1281c2e7a2813c1d65aef56c2b72442a1758be427aa4b221f1965d17b2e"
+],
+"Seated Cable Shoulder Press": [
+"Seated Cable Shoulder Press",
+"a2ed22b11a1dc71c62a269a435c55b0b2ea67dee5478015eb1360cb5fd8bf474"
+],
+"Seated Calf Raise": [
+"Seated Calf Raise",
+"91397dd7c9f64471de35dbb3af32fc5034283769a21d91e33ffa092c8879f9a8"
+],
+"Seated Calf Stretch": [
+"Seated Calf Stretch",
+"98d0771aaf6fbb028eacc065fb2e0dc645ddb88ca7920dcdc6eeca344414ab0c"
+],
+"Seated Dumbbell Curl": [
+"Seated Dumbbell Curl",
+"4b3e2b56baf49845ae5aa11dd03768117b95494e1eed536ba88fad6ece682717"
+],
+"Seated Dumbbell Jump": [
+"Seated Dumbbell Jump",
+"e46d440998c4746d35dd19467e52ea6e77c306fc5d358bf6ff2a45d7786ed6b9"
+],
+"Seated Dumbbell Palms-Down Wrist Curl": [
+"Seated Pronated Dumbbell Wrist Curl",
+"0297f9933c680e9aa84503559455db825dcde898ac2c1c95f40618fc4e7410ef"
+],
+"Seated Dumbbell Palms-Up Wrist Curl": [
+"Seated Supinated Dumbbell Wrist Curl",
+"d73ef3c81325836363db12c47881c73560e3db83fa37f7bc222ef8cc753fc687"
+],
+"Seated Dumbbell Press": [
+"Seated Dumbbell Shoulder Press",
+"176af757b8175134e8fa4d07ba273df745421bc7ca872c3b4222edc1e3f0cef8"
+],
+"Seated Dumbbell Shoulder Press": [
+"Seated Dumbbell Shoulder Press",
+""
+],
+"Seated Floor Hamstring Stretch": [
+"Seated Floor Hamstring Stretch",
+"30b67693ea25b668834cbcf3136e19fe526e6f24f29de8e00fda31c77a88a972"
+],
+"Seated Good Mornings": [
+"Seated Good Morning",
+"58b00a271caf36a9dcca98c46ff6b1ac0db7d07cf4b94007b20be0b5873c557c"
+],
+"Seated Hamstring and Calf Stretch": [
+"Seated Hamstring and Calf Stretch",
+"b27bf4fd606e9f3030b68eda3e7281a373dccef223ea0ae1ddf3b8e8f35d61ed"
+],
+"Seated Head Harness Neck Resistance": [
+"Seated Head Harness Neck Resistance",
+"b3ae44aec9a3aac7ea7e3ec2ad20c6b26f577b5ce807deadf45d6a921b6448b8"
+],
+"Seated Leg Curl": [
+"Seated Leg Curl",
+"b78e69db10e73ca15fda23e2b3a040380fd78c4cc016866d6f867ebe09c77cf3"
+],
+"Seated Leg Tucks": [
+"Seated Leg Tucks",
+"ebca13501c9d2a43d9cee91894d23fbded459e6eac143c37cd7f51664d29253c"
+],
+"Seated Ohp": [
+"Seated Ohp",
+"f7a2da9292298a4ad63185876e19baf7c2dc9f964f1c32e1ee19cfe1adac592a"
+],
+"Seated One-arm Cable Pulley Rows": [
+"Seated Single-Arm Cable Row",
+"a6ade6d7e3f2e5bcf8e6032daf8e44bf9522ac1a12fa052e173cce290fc925c1"
+],
+"Seated Overhead Stretch": [
+"Seated Overhead Stretch",
+"cd6faf180ee65fffede5f0e5562678fa6e003c716ccc46c57b88f22d65a9a812"
+],
+"Seated Palm-Up Barbell Wrist Curl": [
+"Seated Supinated Barbell Wrist Curl",
+"4528f082eb6d473e6a7f1fdd3fc1e122fea1eb3f97ac73a16626a4cce7e22d45"
+],
+"Seated Palms-Down Barbell Wrist Curl": [
+"Seated Pronated Barbell Wrist Curl",
+"a403828b10c2d4ae1a50e7ffb43b3088af41ef3d94bd71f29bf5974be20d20c6"
+],
+"Seated Side Lateral Raise": [
+"Seated Lateral Raise",
+"54f284203745e9c48235dfde4c8fa0fb5a5e18b6fe0019c3de3879ed6fc8a981"
+],
+"Seated Triceps Press": [
+"Seated Triceps Press",
+"7d2ff0cd793936bf2bf0a19dda74c99e07e9965b79b88e137d57d9c37a681b53"
+],
+"Shoulder Circles": [
+"Shoulder Circles",
+"d2a2e2e6da173f503687304c89f2653d61625c165565552f19619de79158f7cd"
+],
+"Shoulder Press": [
+"Shoulder Press",
+"7ea6e04b0f6d3833590ef69399a2e263cce5f08618e4eff559eea640c9e79f5c"
+],
+"Shoulder Press - With Bands": [
+"Band Shoulder Press",
+"fbb0915ade2682416e623ab02a7b42ae637e374f9e77e3eadee5df367b8f7f6e"
+],
+"Shoulder Stretch": [
+"Shoulder Stretch",
+"32a06792af6934e8aa77ca6e3c900b3ddf31c1cad13531b3cab2747a044c6075"
+],
+"Shrug": [
+"Shrug",
+"55373e7cc27165138b9523d2908b6c8b076c28278c7b385f8cef73417ab2865e"
+],
+"Side Bridge": [
+"Side Bridge",
+""
+],
+"Side Crunches": [
+"Side Crunches",
+"aabd9086662d8c3f1b91527b1e208a79c40cb12ec002016155721ac1794a3fbd"
+],
+"Side Hop-Sprint": [
+"Side Hop-Sprint",
+"f50d12405b68c191673a3405f99aa6693a203fa46d5647e22ecadffd14f52533"
+],
+"Side Jackknife": [
+"Side Jackknife",
+""
+],
+"Side Lateral Raise": [
+"Lateral Raise",
+"87052af071d34d85e8b0ec66acae3bab9fec2543738073b183d2a28e2385a2c4"
+],
+"Side Laterals to Front Raise": [
+"Lateral-to-Front Raise",
+"d7d9d92b56ba01bdf65f1b98c9b34485e9c88e6c6d6ba3e4dd996f48ab31e6d3"
+],
+"Side Leg Raises": [
+"Side Leg Raise",
+"92107069cb6da78490eee9a59845f5d25a9ce1062183421d53f411c64e908be9"
+],
+"Side Lying Groin Stretch": [
+"Side Lying Groin Stretch",
+"3d48a48452cb511d1bb912b5b326247f9ebcbfb1e21918125e66eb888e604df3"
+],
+"Side Neck Stretch": [
+"Side Neck Stretch",
+"7ea2be29d6120153b9dc564c87fa0901c3e01809ea245ecd24d9d9e4009cbd2f"
+],
+"Side Plank": [
+"Side Plank",
+""
+],
+"Side Standing Long Jump": [
+"Side Standing Long Jump",
+"65dd9848371f3ea9f315ba9e3b51612106d9cd1c85259cab86ca04cd9550adfc"
+],
+"Side Wrist Pull": [
+"Side Wrist Pull",
+"53a643906085f2398c1149c5aab139ab9f59652dab6fe5ab8728dede4d832d65"
+],
+"Side to Side Box Shuffle": [
+"Side to Side Box Shuffle",
+"73463f76bb40dacf3402d96de2f64c687290027b1ecbe91dec37db01356b58c6"
+],
+"Side-Lying Floor Stretch": [
+"Side-Lying Floor Stretch",
+"13f2fb1c1323d22f60d1bc3fbe6ea3e4101686600cf7e9da24adc8cf11f829ba"
+],
+"Single Arm Cable Row": [
+"Single Arm Cable Row",
+"a6ade6d7e3f2e5bcf8e6032daf8e44bf9522ac1a12fa052e173cce290fc925c1"
+],
+"Single Arm Dumbbell Row": [
+"Single Arm Dumbbell Row",
+"ef8d4ba6a6c32916ae6daeae9028c8f9aa0fcb975ad5ce2b0466af295f3002f9"
+],
+"Single Arm Lunge": [
+"Single Arm Lunge",
+""
+],
+"Single Arm Machine Row": [
+"Single Arm Machine Row",
+""
+],
+"Single Arm Tricep Extension": [
+"Single Arm Tricep Extension",
+"4eecf58323d59170e492087c0fe413769aa713bd1f157be20a4f3f30c2efd99e"
+],
+"Single Arm Tricep Pushdown": [
+"Single-Arm Triceps Pushdown",
+"1c259080068fcb71b19216dddbd462cd7ab68423a929a7c14833e83f5245dc25"
+],
+"Single Arm Triceps Pushdown": [
+"Single Arm Triceps Pushdown",
+"1c259080068fcb71b19216dddbd462cd7ab68423a929a7c14833e83f5245dc25"
+],
+"Single Leg Elevated Squat": [
+"Single Leg Elevated Squat",
+"bb775ebcbd8ab449a421e333d84da5475d576edbf83e5fb36249ac915715c2dc"
+],
+"Single Leg Extension": [
+"Single Leg Extension",
+"b83d2901b5af873b7fb4f38471aabec2d0d81151617e7db8ccfeabd9b96d8e61"
+],
+"Single Leg Glute Bridge": [
+"Single Leg Glute Bridge",
+"94d2cb39ca1b73a56a54f8d3590bd78ef23559d7e8ca1c4a201bb98f409a8ee7"
+],
+"Single Leg Hops": [
+"Single Leg Hops",
+"68fcfd18953c003d49fd87a9056a391868a74cc8b6e0d88d714b14335e0d321a"
+],
+"Single Leg Lying Curl": [
+"Single Leg Lying Curl",
+"8642b39ccf746f6a447d7ed967a1ed450fa41a7541e5703c0569e8caa7055c4a"
+],
+"Single Leg Press": [
+"Single Leg Press",
+"f9f3f5b63390bcb1b1ddedce97b5d291f4a21b6718b02f9d574ebf3394383fd9"
+],
+"Single Leg Push-off": [
+"Single Leg Push-off",
+"80875d890ff4a83a3b06fc2751776ce7ce407e4ea0c435e4a26e15021876e06f"
+],
+"Single Leg Romanian Deadlift": [
+"Single Leg Romanian Deadlift",
+"d3803c8f15ec4863c381245fbe34f81daba6a4d69098a8a72ee3fed65cbf6fef"
+],
+"Single-Arm Cable Crossover": [
+"Single-Arm Cable Crossover",
+"b05e001f1c590a7eaeec3cc310fa3bfed1377722d92f17e00d91c078dafe65d2"
+],
+"Single-Arm Push-Up": [
+"Single-Arm Push-Up",
+"970bb66321b95f660db5cd1da0e3c7243521239a43746eac80ef749eae159985"
+],
+"Single-Cone Sprint Drill": [
+"Single-Cone Sprint Drill",
+"fee0f689bd3c5911827ce6187d6e345cf4fc9b3413d48b662f5dcfa495a4ff3c"
+],
+"Single-Leg Calf Raise": [
+"Single-Leg Calf Raise",
+"e2af956455d652fa295507c04b2c2b5a6b6e04285163691009c8a96aa7fb63e8"
+],
+"Single-Leg Dumbbell Romanian Deadlift": [
+"Single-Leg Dumbbell Romanian Deadlift",
+"d3803c8f15ec4863c381245fbe34f81daba6a4d69098a8a72ee3fed65cbf6fef"
+],
+"Single-Leg High Box Squat": [
+"Single-Leg High Box Squat",
+"edefa1fa46d63c9000a800e3af84c911bb80473f53bec8af1890991c32c025a7"
+],
+"Single-Leg Hip Thrust": [
+"Single-Leg Hip Thrust",
+"3a458d455a01927fedd83c038302f81f6c104c7e2ccaa7ab6023bf713efff665"
+],
+"Single-Leg Hop Progression": [
+"Single-Leg Hop Progression",
+"2a019d5d17cc4152f2107dc52a44735690c965d74eefaf787d2520b41609d220"
+],
+"Single-Leg Lateral Hop": [
+"Single-Leg Lateral Hop",
+"23c5e5c2c9cc8d5fe2fbd4915d5f826d2f88f2b4ad883c5a52fa01f96204a320"
+],
+"Single-Leg Leg Extension": [
+"Single-Leg Leg Extension",
+"b83d2901b5af873b7fb4f38471aabec2d0d81151617e7db8ccfeabd9b96d8e61"
+],
+"Single-Leg Leg Press": [
+"Single-Leg Leg Press",
+"f9f3f5b63390bcb1b1ddedce97b5d291f4a21b6718b02f9d574ebf3394383fd9"
+],
+"Sissy Squat": [
+"Sissy Squat",
+"e40774c338a77065a206793941ea89156d6ad766fb79073ff466df64cf6651c0"
+],
+"Sit Squats": [
+"Sit Squats",
+"dae55f2419946391d78de99f56cbaa80558cf0040f35d682f03a5a70ebaeb9f8"
+],
+"Sit Up": [
+"Sit Up",
+"1a93248b61fa8957f7c73518a67c17b4a89f91d6be7c47441941330cf69b9e1c"
+],
+"Ski Erg": [
+"Ski Erg",
+""
+],
+"Ski Machine": [
+"Ski Machine",
+"60220a896c201e7e97a6729360a8ebfddda3f9d496e1e69461c480f268fdbba2"
+],
+"SkiErg": [
+"SkiErg",
+"60220a896c201e7e97a6729360a8ebfddda3f9d496e1e69461c480f268fdbba2"
+],
+"Skull Crushers": [
+"Skull Crushers",
+""
+],
+"Sled Drag - Harness": [
+"Harness Sled Drag",
+"f6f29e50ceeaeeb5e059364ab0f83b354d5f8253db93b5e2ae723ea56cdac3d2"
+],
+"Sled Pull": [
+"Sled Pull",
+""
+],
+"Sled Push": [
+"Sled Push",
+"af807e0aae8e5205ff5e00d52383abca16e6b6f4cd4133e00e4934e22d9af593"
+],
+"Sled Row": [
+"Sled Row",
+"3efc5ec80eddbb3644b2b8e0fbb4849cbbad342696bfc46126cd330dde4283ac"
+],
+"Smith Incline Shoulder Raise": [
+"Incline Smith Shoulder Raise",
+"4b3935dfcdf7fae60953d225c2c625b36328d76a780a2ff0f33fafdb7e0d6634"
+],
+"Smith Machine Bench Press": [
+"Smith Bench Press",
+"3457752f1dbd9ba962489b44559097d6320d58a2d348fb2c0c1bb9ba380e033e"
+],
+"Smith Machine Bent Over Row": [
+"Smith Bent-Over Row",
+"a573749e1e6a0e5205cb13224f1feb2ec7378c15dd398e6ad8167c2e8775d10f"
+],
+"Smith Machine Calf Raise": [
+"Smith Calf Raise",
+"271dd6a0d7f0bf2b4004cc3720ca949c7dab709a0ab56e3856c92ebfe2292301"
+],
+"Smith Machine Hip Raise": [
+"Smith Hip Raise",
+"4fbbdd220a8a129b5d6d9edafcefba5272ecec54770564d14688ec35c62d283a"
+],
+"Smith Machine Incline Bench Press": [
+"Smith Incline Bench Press",
+"0270df523f4c50362d94d9695727ff7aeef16e9325c66df46aac428f9bdcedb4"
+],
+"Smith Machine Leg Press": [
+"Smith Leg Press",
+"05a7c3fb7d5d005fd32733fd4bd1341b5ac5a1e0d56d3820197d63d4dfd77b50"
+],
+"Smith Machine One-Arm Upright Row": [
+"Smith Single-Arm Upright Row",
+"c1934e33cb9b3b94ffe53a9eee1ea2111e50193aa41c2ab61dac010337e47840"
+],
+"Smith Machine Overhead Shoulder Press": [
+"Smith Overhead Shoulder Press",
+"cad99e5ae28f547b0066d6be5006ac1b208605bbc472b7934ac7d2f4bfb36f4d"
+],
+"Smith Machine Pistol Squat": [
+"Smith Pistol Squat",
+"5d1fcb669effc93803e44f9a0e8d47bb78a6585d60c14b10aded04629847937e"
+],
+"Smith Machine Reverse Calf Raises": [
+"Smith Reverse Calf Raise",
+"ecb96ec8fbfb78b3c59d982d2b0a4d8a711a580091bb8f97366dd3cd82eca3bc"
+],
+"Smith Machine Squat": [
+"Smith Squat",
+"2168dd7d0f7e49c2e93557e2f7206b3fbf1e93a37262994c265a15389f89a003"
+],
+"Smith Machine Stiff-Legged Deadlift": [
+"Smith Stiff-Leg Deadlift",
+"abfa48b0bc09b2fd5b2c9911329460c01ebdd614b5fad6440440f1adbabd2a86"
+],
+"Smith Machine Upright Row": [
+"Smith Upright Row",
+"ec937eaebf82e0b90f443d1dfbe8c9f751def1ce934274c3452800a2817ef010"
+],
+"Smith Single-Leg Split Squat": [
+"Smith Single-Leg Split Squat",
+"d1140b4889f6ff5372d1ec5f14438100dd04c7d593af9d7c5bd831a3be13e7ca"
+],
+"Snatch": [
+"Snatch",
+"80ba406f10ccb57ab8410e9637905cf039dbf1dd7978ac91a85b5f0c5c2f5a9c"
+],
+"Snatch Balance": [
+"Snatch Balance",
+"02496432fb571632390abec510c5c7813086217a95c4643116d798b92ba320ba"
+],
+"Snatch Deadlift": [
+"Snatch Deadlift",
+"f48692f333d51b99228e7e4d9a72c598fc7c80dba9c562f856ed814a4bed1541"
+],
+"Snatch Pull": [
+"Snatch Pull",
+"c09f776369ff2f24fbd4a8407fa4e7216165a4024d84843f0335d7397b894182"
+],
+"Snatch Shrug": [
+"Snatch Shrug",
+"b27030fa36227e86950d2f4df569c86bc85471f25296fa2cf9d23e12d4ac1b73"
+],
+"Snatch from Blocks": [
+"Snatch from Blocks",
+"003a1fe22293d3492ad1cfd8be55bf758e233404a27f5fecdb00cd70211c5ba4"
+],
+"Speed Box Squat": [
+"Speed Box Squat",
+"7d30542be344c583488f2d8a62e8fb98168173696d85ed2ab766bddec7efae81"
+],
+"Speed Squats": [
+"Speed Squats",
+"fd4eafe0898fed8f12e35910025b0c4c0da03698e724b3efa4e89668bd89c9ff"
+],
+"Spell Caster": [
+"Spell Caster",
+"73650c3829fa57dbf340e4db90397bbc75c8f83e14296156ba6d7ef32f4fd1bf"
+],
+"Spider Crawl": [
+"Spider Crawl",
+"308059a5aa5067ad2ad92fbb35952f82252fcc61bf68bb8bf1ecac229e22d092"
+],
+"Spider Curl": [
+"Spider Curl",
+"313306c37995085df91d420ee98623b440f10fdd0d2e0ca1128ca47eaf4bed90"
+],
+"Spinal Stretch": [
+"Spinal Stretch",
+"e34b4b29e538a23bfa77598f6c94ae67cd37546bfe430d0aa0fe0ffb687d9861"
+],
+"Split Clean": [
+"Split Clean",
+"2177ee77f3c609ce50a9a2b862417295ae01d684e0dd83a822a52d2ebe3c81f7"
+],
+"Split Jerk": [
+"Split Jerk",
+"99a0be71ba0e3d3e86e3fd63bcb53d2639b5c3949c2045d1c62fd1b990a2f96a"
+],
+"Split Jump": [
+"Split Jump",
+"c1ed41e9c674a18ea7392c3d182d06c6a7f051bf316605f877ed246d5d744603"
+],
+"Split Snatch": [
+"Split Snatch",
+"09753cfa9e713f469230aefea8bb554415989f83b1ea35a587e1be81d2f1cd46"
+],
+"Split Squat": [
+"Split Squat",
+"5064a76dd89d4db14373364e5a44322832b91d57a75fb64055ceb160af56f725"
+],
+"Split Squat Box Jump": [
+"Split Squat Box Jump",
+"52860930756dd27b2035636a4843780004d11636d3d6980a9dca67a417bd82d4"
+],
+"Split Squat Hop": [
+"Split Squat Hop",
+""
+],
+"Split Squat with Dumbbells": [
+"Dumbbell Split Squat",
+"5064a76dd89d4db14373364e5a44322832b91d57a75fb64055ceb160af56f725"
+],
+"Split Squats": [
+"Split Squat",
+"bbaa5a473b3580240fba220315178f42d632da3c05f8e657e8aaa03deb9a2484"
+],
+"Squat": [
+"Squat",
+"4dce3a24ef67350dd4507e3980364fc76a4423f699dfd634d5e6e571dc0b5313"
+],
+"Squat Band": [
+"Squat Band",
+"b214b71e03966ae3e3707907d5152db12afe7a01e02539f88efc4ebc01db6878"
+],
+"Squat Jerk": [
+"Squat Jerk",
+"870a5479c5741d79183a8591093ba2adb8325589ce450a5417afb908f628f422"
+],
+"Squat To Press": [
+"Squat To Press",
+""
+],
+"Squat To Press Landmine": [
+"Squat To Press Landmine",
+""
+],
+"Stairmaster": [
+"Stairmaster",
+"ec22a8719f8fb3d7d473b2eb371d9907ff12ff10013a91e94b69a0249b34212a"
+],
+"Standing Arnold Press": [
+"Standing Arnold Press",
+"183b8c5be3d49d77ef3100ef4ee6664db8d96e213a71003dea8371e0ada093aa"
+],
+"Standing Barbell Calf Raise": [
+"Standing Barbell Calf Raise",
+"af1084d8899137263fae26253aab89b3ecfad455ca4285cfe872b39ba051cd6a"
+],
+"Standing Bent-Over One-Arm Dumbbell Triceps Extension": [
+"Standing Single-Arm Bent-Over Dumbbell Triceps Extension",
+"21f7f790e1af9c4277aa87ac857cf059a81c20486f0b86501f2e6b5a8cc77f43"
+],
+"Standing Bent-Over Two-Arm Dumbbell Triceps Extension": [
+"Standing Two-Arm Bent-Over Dumbbell Triceps Extension",
+"aa7a36ac6f4731c1794193a00675536f41bf022a4cd0b73befb580825dda896e"
+],
+"Standing Biceps Cable Curl": [
+"Standing Cable Biceps Curl",
+"c21a537e57c03e5cc442d9d2617aa4a39f04eb1b26cea42c5182a723dc8fcb3e"
+],
+"Standing Biceps Stretch": [
+"Standing Biceps Stretch",
+"9773f959f3644849b0c96c5e1e9056b30a67d543f0454d91f41ad866bbae9b55"
+],
+"Standing Cable Chest Press": [
+"Standing Cable Chest Press",
+"2b9b0de6a65a41365a234d359b2176c4689544bb96999f33f9055ae022806ac5"
+],
+"Standing Cable Lift": [
+"Standing Cable Lift",
+"dfd437cc20ef816be453e62efde5f63b0a0fd809cd1ff7c41873f91b3afb4bd8"
+],
+"Standing Cable Row": [
+"Standing Cable Row",
+"ebc195c1cb8832799c79448c4ea846612d05dd8572f816afb38fe3cd53ae91d7"
+],
+"Standing Cable Wood Chop": [
+"Standing Cable Wood Chop",
+"321156a2ce5f66ffb98920cbe5960fb683d8060770c129b8dbd1641a3a3c8973"
+],
+"Standing Calf Raises": [
+"Standing Calf Raise",
+"ef5d8fb75fb86eb621ae84da6cdcf58ef6ef667782621b5ef9952567043bb527"
+],
+"Standing Concentration Curl": [
+"Standing Concentration Curl",
+"486756228a2e50aa4f73e0bcff21d231675663d626792f45ae1a49f616d25c4b"
+],
+"Standing Dumbbell Calf Raise": [
+"Standing Dumbbell Calf Raise",
+"abd27c9b76cd4002358ab5a9ec338d009b6bfabd7e6c18fc3d563ae748efce64"
+],
+"Standing Dumbbell Press": [
+"Standing Dumbbell Shoulder Press",
+"f4dc603837e11e2ed38172e4643500f82d468f72df4f0c8d0aa22606665179cf"
+],
+"Standing Dumbbell Reverse Curl": [
+"Standing Reverse Dumbbell Curl",
+"ea8dee19d869b809a8cb7065080803ff019000cfe2dfba61fc2f84a13c2d1d20"
+],
+"Standing Dumbbell Shoulder Press": [
+"Standing Dumbbell Shoulder Press",
+"f4dc603837e11e2ed38172e4643500f82d468f72df4f0c8d0aa22606665179cf"
+],
+"Standing Dumbbell Triceps Extension": [
+"Standing Dumbbell Triceps Extension",
+"edf03e6feb57469d7e5b3c264ed9a4dedb360a96b81c131cd1f9d3d50283ca94"
+],
+"Standing Dumbbell Upright Row": [
+"Standing Dumbbell Upright Row",
+"303f9fb45a3845ae27883563202c96c7e50b27af557b094d066a97f8eb27c665"
+],
+"Standing Elevated Quad Stretch": [
+"Standing Elevated Quad Stretch",
+"d542690d4adaf879d7160e91586a821229e9da9b1f80f1f7fd92dc869f4853a9"
+],
+"Standing Front Barbell Raise Over Head": [
+"Standing Barbell Overhead Front Raise",
+"fd5b4957473e637a359db97e93a1b251a17f9924ec7d70c255211e399490bdc5"
+],
+"Standing Gastrocnemius Calf Stretch": [
+"Standing Gastrocnemius Stretch",
+"73188d817a9cda6d5a178319139a0661f3494c06c76d2c5b43a94abe7f06348f"
+],
+"Standing Hamstring and Calf Stretch": [
+"Standing Hamstring and Calf Stretch",
+"79b63cd24ca2d80b581f8c16e89818f18f92f100ac6b21ce0c0b54faf9378efe"
+],
+"Standing Hip Circles": [
+"Standing Hip Circles",
+"4778bf03edeeb1e3c0735b007a5ee9650ae4dae45b8ded85c6a96d9ad09e9733"
+],
+"Standing Hip Flexors": [
+"Standing Hip Flexors",
+"99f6a37672bdb4134877eacda6a4a84b2d932f2f937b5934b983d89aafd7a448"
+],
+"Standing Inner-Biceps Curl": [
+"Standing Inner-Biceps Curl",
+"790a3aeb8fe93ad2aca8accde224d9af9fee3d50d2efd3cb7275982e0d2592e6"
+],
+"Standing Lateral Stretch": [
+"Standing Lateral Stretch",
+"ea2c835c35f438eba13079ede11ce16ef62c4ec3b7df78a4d99054d62b908044"
+],
+"Standing Leg Curl": [
+"Standing Leg Curl",
+"a568e181cf869c39c89ac083336a962d48459b8d33d02e9bd7bd8a9cc027aa81"
+],
+"Standing Long Jump": [
+"Standing Long Jump",
+"57ea4039f64b60452a2c1acb7f0095580cf9a35cf0d7904449e5adeb7a671233"
+],
+"Standing Low-Pulley Deltoid Raise": [
+"Standing Low-Pulley Deltoid Raise",
+"be71d3e66909774ceb93b61e2ba6c5e4b6bd8679fde8a816acbd6c6cb055db10"
+],
+"Standing Low-Pulley One-Arm Triceps Extension": [
+"Standing Single-Arm Cable Triceps Extension",
+"c2f9fd9ba9ed1bbf2f7e64ca67c6f3e8b731e0eb8c0c2a51c9d5c33ea55fe26a"
+],
+"Standing Military Press": [
+"Standing Military Press",
+"6a26c7d10b7c0d0653488144a460465b5ced087aa59555efbf7af520686d9e4d"
+],
+"Standing One-Arm Cable Curl": [
+"Standing Single-Arm Cable Curl",
+"c3302c44474e8c66bd60bdfa8b59d5a4841ebb0715268bedeccc1d63f6f3562d"
+],
+"Standing One-Arm Dumbbell Triceps Extension": [
+"Standing Single-Arm Dumbbell Triceps Extension",
+"7d0a2fa89ca1b84712d4f157bd2a0706c5ebd20578dd95625575b3abcc60884c"
+],
+"Standing Overhead Barbell Triceps Extension": [
+"Standing Overhead Barbell Triceps Extension",
+"592a4d2991fba967f768712fc08d39e6687ca6abd4b9a89d6ac43e539757495f"
+],
+"Standing Palm-In One-Arm Dumbbell Press": [
+"Standing Neutral-Grip Single-Arm Dumbbell Press",
+"0c5180cac99d62040ccd908776e11bf5da650bbf2a33800d8e53d4f8306f23d3"
+],
+"Standing Palms-In Dumbbell Press": [
+"Standing Neutral-Grip Dumbbell Press",
+"d91a2c3b7ad8f46b53e214735760b55a867c16d0b3a9ff17cb3d12e2183009b5"
+],
+"Standing Pelvic Tilt": [
+"Standing Pelvic Tilt",
+"8ceaabf4b3acf86a80e2eca2733a99f7746fa254862f7b96eb3a6ee2c2ae29c0"
+],
+"Standing Rope Crunch": [
+"Standing Rope Crunch",
+"990ead91f77a30be9b28fe9e68ea9b2038ac720b4b4f70ef4b11ecc7ba1b5930"
+],
+"Standing Soleus And Achilles Stretch": [
+"Standing Soleus And Achilles Stretch",
+"b7124b99e66bcf3566041a948d215bde35723ce480d9cfd24aef79fe83b28390"
+],
+"Standing Toe Touches": [
+"Standing Toe Touches",
+"37e7f1982bf70bcdf8f10afc96098af9f7b7d2026ab16a9efc32ac9c0eacae0b"
+],
+"Standing Two-Arm Overhead Throw": [
+"Standing Two-Arm Overhead Throw",
+"231cdd7a2fb5f90b898f7dabe8c46c6fa0a8d329a01e444207068cb97de1211e"
+],
+"Star Jump": [
+"Star Jump",
+"bd9a89706da70f44150bee00dc691ac7681a48c72718bc3e86410578cbee0343"
+],
+"Static Lunge": [
+"Static Lunge",
+""
+],
+"Stationary Lunge": [
+"Stationary Lunge",
+""
+],
+"Step Downs": [
+"Step Downs",
+""
+],
+"Step Up": [
+"Step Up",
+"29c9ff24fa8b05ac2c862db390bf2f3090040428f7ca791cd874d34328821a58"
+],
+"Step Up Press": [
+"Step Up Press",
+""
+],
+"Step-up with Knee Raise": [
+"Step-up with Knee Raise",
+"6dcbcbb8b014bc9942f2e9faa4855c61a0b2e6c3b0163af5a8c8da6dba1c027a"
+],
+"Stiff Leg Barbell Good Morning": [
+"Stiff-Leg Barbell Good Morning",
+"114c9544ae24ddb211607cf0415b43cc8837f21d07c0a2ddb0875e259894f027"
+],
+"Stiff-Legged Barbell Deadlift": [
+"Stiff-Leg Barbell Deadlift",
+"0abe24a1aa5f6d7022578f8388523ac43d4ecccaef4b1f4c4cd698f9f3627996"
+],
+"Stiff-Legged Dumbbell Deadlift": [
+"Stiff-Leg Dumbbell Deadlift",
+"a5e826aed89a93267d6e9e1fd9ce98283e91449a826d999ce3c45d281601ac24"
+],
+"Straight-Arm Dumbbell Pullover": [
+"Straight-Arm Dumbbell Pullover",
+"df7034d4151767198ac4a508f26112c6df5e1cb0a661631748a42666ce54e43c"
+],
+"Straight-Arm Pulldown": [
+"Straight-Arm Pulldown",
+"b1c6e7ee357e5006bc260968518b6d1d7890209a0193b17821763de2d457fa4b"
+],
+"Suitcase Lunge": [
+"Suitcase Lunge",
+""
+],
+"Sumo Deadlift": [
+"Sumo Deadlift",
+"c8cb714a955a16dbf89435172cbfd93769db1e45682eb04f7dd4774dcbb58a26"
+],
+"Sumo Squat": [
+"Sumo Squat",
+"bfd05887afcfa688712c4cda22efd04ff3283cd48ec1c358395e9191f9e96b6c"
+],
+"Superman": [
+"Superman",
+"8d04cc6d3f0d165a66cca0c55c373423885dc7de9c7a0a660044fac199636f72"
+],
+"Suspended Fallout": [
+"Suspended Fallout",
+"87bfa9ae211d79b389800477d308ae46d847a01cecbc77d9bf741c895ae5996b"
+],
+"Suspended Push-Up": [
+"Suspended Push-Up",
+"547fe7b369fa59dea0eb5d730071d450ff37f0c747d821cf042fa0df9947d086"
+],
+"Suspended Reverse Crunch": [
+"Suspended Reverse Crunch",
+"da6d3c8f7ce846106dd2c697f7e67b5fa5630c51443336f3b8c962ade7be16cb"
+],
+"Suspended Row": [
+"Suspended Row",
+"06ec7828a1d9af96fae25353764d73486b61f8efd26c759c855d3924cfe7469f"
+],
+"Suspended Split Squat": [
+"Suspended Split Squat",
+"18496089d5573c01b6861a9091de107a562db8234323092e8f091e52397e8cf1"
+],
+"Svend Press": [
+"Svend Press",
+"5deba7003104802391496786eec617091796cec8a897a3644a595b2f2fcd5d78"
+],
+"T Bar Row": [
+"T Bar Row",
+"48a9162bc173c8dcaf78a1dbc3b3c8c345ea7fe4765ddfdaf479b87fece32d99"
+],
+"T Bar Shoulder Press": [
+"T Bar Shoulder Press",
+"b5d4c8f99ed78f857d7eaf8263b0da5085f09c1280d2548f0ded557c5e81e757"
+],
+"T-Bar Row with Handle": [
+"T-Bar Row (Handle)",
+"48a9162bc173c8dcaf78a1dbc3b3c8c345ea7fe4765ddfdaf479b87fece32d99"
+],
+"TRX": [
+"TRX",
+""
+],
+"TRX Row": [
+"TRX Row",
+"06ec7828a1d9af96fae25353764d73486b61f8efd26c759c855d3924cfe7469f"
+],
+"Tate Press": [
+"Tate Press",
+"72140898b355b55fba23a88af9ff57a7c3ed2c988f8e08cfd573fc569abc1fde"
+],
+"Tempo Squat": [
+"Tempo Squat",
+""
+],
+"The Straddle": [
+"The Straddle",
+"08bbe3a86bd71e3a93464b759c98575378aa2d5c652a99dbaf9dea32b0c0809b"
+],
+"Thigh Abductor": [
+"Thigh Abductor",
+"2cf94d7a7291ae332c5a437b33fb0b3638ee438ceb08ff774de6929b36781ed3"
+],
+"Thigh Adductor": [
+"Thigh Adductor",
+"aa30fef77df44bbbcfa04242733fe2e8bb4eddc9118ac666639d4a6854818b71"
+],
+"Tire Flip": [
+"Tire Flip",
+"84312bc9ba241576fd1806a3256a387c0c3d04562cbd6142bcab92dec771681f"
+],
+"Toe Touch": [
+"Toe Touch",
+"37e7f1982bf70bcdf8f10afc96098af9f7b7d2026ab16a9efc32ac9c0eacae0b"
+],
+"Toe Touchers": [
+"Toe Touchers",
+"18ed17a2c6a209a512be29d3ea00c3969cfb2754699cea62accebc943b304659"
+],
+"Toes to Bar": [
+"Toes to Bar",
+"2e16e1416e442ee701a34a97314380ae7b8fe8aa8ba61bd7f08c79d0e21f51ac"
+],
+"Torso Rotation": [
+"Torso Rotation",
+"3cf57616aa2a410bec0e426a16a53e9d7961011a6f3e2f51a3df50da0a097ba6"
+],
+"Trail Running/Walking": [
+"Trail Running/Walking",
+"ef6a5ae4e627a44fb1ccdabbd1d12220a063d0fa27d427921970af07919cf4e5"
+],
+"Trap Bar Carry": [
+"Trap Bar Carry",
+"59e93a7f31e6a9b56a82db0fd5d05e8fae2c5bbc21c253f4033cf6bc7fe299a4"
+],
+"Trap Bar Deadlift": [
+"Trap Bar Deadlift",
+"4bfa9618781c577077a562f5b17f70dd12ab05479132800df25bd99741510d36"
+],
+"Tricep": [
+"Tricep",
+"e974681bf4eb40c68fced8c81968301b7dd7ac27bc3f7dc991a218c428e6488e"
+],
+"Tricep Curl": [
+"Tricep Curl",
+"52522152b503ad7669f90a5908cab527902e603ffa025d3ae1bf24759f0af310"
+],
+"Tricep Dip": [
+"Tricep Dip",
+"b20ab66ab256d89832d327a16f149ce34afc7bc8576323afff0767c9e0b86802"
+],
+"Tricep Dumbbell Kickback": [
+"Dumbbell Triceps Kickback",
+"a6e1f49fcfb111aef33099a622b8b7cdace7c7851dc2b9fb01cb1f8eca6672b6"
+],
+"Tricep Extension": [
+"Tricep Extension",
+"edf03e6feb57469d7e5b3c264ed9a4dedb360a96b81c131cd1f9d3d50283ca94"
+],
+"Tricep Kick Back": [
+"Tricep Kick Back",
+""
+],
+"Tricep Pushdown": [
+"Tricep Pushdown",
+"e974681bf4eb40c68fced8c81968301b7dd7ac27bc3f7dc991a218c428e6488e"
+],
+"Tricep Side Stretch": [
+"Side Triceps Stretch",
+"042b42995882528c5764b66743aa91302b20212b9f7dbd0ab41fcab9c0673da4"
+],
+"Triceps": [
+"Triceps",
+""
+],
+"Triceps Extension": [
+"Triceps Extension",
+""
+],
+"Triceps Overhead Extension with Rope": [
+"Rope Overhead Triceps Extension",
+"eca080b6af9935eb005a13583f94ca04d46cd15ee29169552e6d45d265e7420d"
+],
+"Triceps Pushdown": [
+"Triceps Pushdown",
+"e974681bf4eb40c68fced8c81968301b7dd7ac27bc3f7dc991a218c428e6488e"
+],
+"Triceps Pushdown - Rope Attachment": [
+"Rope Triceps Pushdown",
+"e1432f159ba408dc9af86c891fc1f3ff93e47f5b976611b5f302158addb5f916"
+],
+"Triceps Pushdown - V-Bar Attachment": [
+"V-Bar Triceps Pushdown",
+"766fbaa7bf795a1403e7cc4752bbdf5abc8d601079f1f0ef5db0ae4645afeb8c"
+],
+"Triceps Stretch": [
+"Triceps Stretch",
+"8610ebfb39c754f42b470dd04be3514d2726565840e720785cc9b5f5123253af"
+],
+"Trx Pistol Squat": [
+"Trx Pistol Squat",
+""
+],
+"Tuck Crunch": [
+"Tuck Crunch",
+"56c0f871ecd9511c747b059b0e91ae51f8421c299f2c16aa02d11ce19066dd5d"
+],
+"Two-Arm Dumbbell Preacher Curl": [
+"Two-Arm Dumbbell Preacher Curl",
+"6033564265fb526fa61ce2dc42d24d762df415ee8adffda1af27f69460b22be2"
+],
+"Two-Arm Kettlebell Clean": [
+"Two-Arm Kettlebell Clean",
+"7d75e5f4e354a19b4fce4a5220053af42cebd78acfbdcaa0c0c036d575d84616"
+],
+"Two-Arm Kettlebell Jerk": [
+"Two-Arm Kettlebell Jerk",
+"a28fd7c4aa30c182b0ccea31c79924718a82ffbe45b497742c0963c0c18ffbf5"
+],
+"Two-Arm Kettlebell Military Press": [
+"Two-Arm Kettlebell Military Press",
+"44cc2ae1663528bbca7292d08c3e59cad39a2becd6cd0be132a3ee1315c314aa"
+],
+"Two-Arm Kettlebell Row": [
+"Two-Arm Kettlebell Row",
+"9dda122c136ef0ccf800fb80763cb4c7e30537ec5b5bbacef30ce358cdaadd44"
+],
+"Two-Hand Kettlebell Swing": [
+"Two-Hand Kettlebell Swing",
+"348f39fd2ecee6c12af04696ba18cf7b22d6881e089355c794b8b556fed2a71a"
+],
+"Underhand Cable Pulldowns": [
+"Underhand Lat Pulldown",
+"e55a1b6e882eefb2e2572ddff670afdb0dc958587f1ff9d3e06b0a54ac1bb7cb"
+],
+"Underhand Lat Pulldown": [
+"Underhand Lat Pulldown",
+""
+],
+"Underhand Lat Pulldown Machine": [
+"Underhand Lat Pulldown Machine",
+""
+],
+"Underhand Machine": [
+"Underhand Machine",
+""
+],
+"Underhand Machine Row": [
+"Underhand Machine Row",
+""
+],
+"Underhand Pulldown": [
+"Underhand Pulldown",
+""
+],
+"Underhand Row": [
+"Underhand Row",
+""
+],
+"Upper Back Stretch": [
+"Upper Back Stretch",
+"eefed16c133e83ea1ef2fa6ed8c88fbe4fc1b51222284bd490a693f38da4e64d"
+],
+"Upright Barbell Row": [
+"Barbell Upright Row",
+"3d42cf88f8778572f5dc1ec33dc64ccfd07859528928ad8cfa7c4450365564a2"
+],
+"Upright Cable Row": [
+"Cable Upright Row",
+"28bbc2c00b5a7332400ee1ec0d12887ba14c43fcf3f4c92a8b8bbca8cef32352"
+],
+"Upright Row": [
+"Upright Row",
+"3d42cf88f8778572f5dc1ec33dc64ccfd07859528928ad8cfa7c4450365564a2"
+],
+"Upright Row - With Bands": [
+"Band Upright Row",
+"a0b855628edd4e12819b61948e8d381cb37abf15eb268ea90060ec2cacc2cfe8"
+],
+"Upward Stretch": [
+"Upward Stretch",
+"37f3dfc5a9a96b4ef6c526bfca4abbf5f21fe30dd9c936191a64a0aca400042b"
+],
+"V Bar Tricep Pushdown": [
+"V Bar Tricep Pushdown",
+""
+],
+"V-Bar Pulldown": [
+"V-Bar Pulldown",
+"4335ac602dfffb89bf774301f7d1b217faad75bdeb06e99333682c933645710c"
+],
+"V-Bar Pullup": [
+"V-Bar Pull-Up",
+"0e1626a0ae31b9deec674d2a916684e2ef6819896eb48a90c09a31c918ec6eb4"
+],
+"Vertical Leg Press": [
+"Vertical Leg Press",
+"e84e82702243d36987f3dddb6d28e0fb30045933fb0e133c7d3b1a76541ec188"
+],
+"Vertical Swing": [
+"Vertical Swing",
+"72a3f2e85074d5b7b1cb099881470aaefad7900b6701d301e1cb87303d9c2196"
+],
+"Wagon Trap Bar": [
+"Wagon Trap Bar",
+"107093b10274bfc7d02b6b91941fb70f1567ca89ac8ead647ece4884e430ee26"
+],
+"Walking Lunge": [
+"Walking Lunge",
+"c6c7fba5131198ca00bbc34d76846e47275c70463cf0dacf56f3e5ca013d1a74"
+],
+"Walking, Treadmill": [
+"Treadmill Walk",
+"d47af6a2370189077a94fa1d8986495dc2b948908d86a33ee3f0aaaa947dd2a1"
+],
+"Wall Ball": [
+"Wall Ball",
+"936909ad55390559c1e3649c818cbc021742a5ab8005c2e4f96c5acb6e321015"
+],
+"Wall Sit": [
+"Wall Sit",
+""
+],
+"Wall Throw": [
+"Wall Throw",
+""
+],
+"Wall-Supported Tibialis Raise": [
+"Wall-Supported Tibialis Raise",
+"302b5331f800b5cfe167994512180ad5066573a61d4d236f490b3de28273feea"
+],
+"Weighted Ball Hyperextension": [
+"Weighted Stability Ball Back Extension",
+"74ffbe369de05bfb169913c3bd5fcd24cdf52cb865133054dc5d0f0420ff9376"
+],
+"Weighted Ball Side Bend": [
+"Weighted Stability Ball Side Bend",
+"56bdcfe9d9a169d7f814499c4385041f1a55928dade1b5c04580a44d5c69f182"
+],
+"Weighted Crunches": [
+"Weighted Crunch",
+"4a67189b7cbc0bb566952e142d7147738c984a2729b9366b194ae6807ee095f1"
+],
+"Weighted Jump Squat": [
+"Weighted Jump Squat",
+"c2012dea5596104b067a2c7e223350b9afab43ceab8318e1092531213c76a51f"
+],
+"Weighted Pull Ups": [
+"Weighted Pull-Up",
+"8e4bc77a09a3a433d7de221b5b03bb5fc683c4cf0efed490fa63546c5310ce62"
+],
+"Weighted Sissy Squat": [
+"Weighted Sissy Squat",
+"e40774c338a77065a206793941ea89156d6ad766fb79073ff466df64cf6651c0"
+],
+"Wide Grip Bench": [
+"Wide Grip Bench",
+""
+],
+"Wide Grip Bench Press": [
+"Wide Grip Bench Press",
+""
+],
+"Wide Grip Lat Pulldown": [
+"Wide Grip Lat Pulldown",
+"589a8c05e9fca662371ea35d1e1593cc15b5a2ee6f42daa4cea703c9b5b3991a"
+],
+"Wide Lat Pulldown": [
+"Wide Lat Pulldown",
+""
+],
+"Wide-Grip Barbell Bench Press": [
+"Wide-Grip Bench Press",
+"99a7374717664263445463e3c72e96529ec2315dcc3b517b253a0de7e0a8da00"
+],
+"Wind Sprints": [
+"Wind Sprints",
+"b0a0ec52a5fa52050fd7a9a2aba8684245438888e5e3d70553b567840985b6d6"
+],
+"Windmills": [
+"Windmills",
+"9bf4df741762aecf3f347bff41988f7a17529d073729a79855c3e57faa594a1c"
+],
+"World's Greatest Stretch": [
+"World's Greatest Stretch",
+"fd08232d00c8cc8a0d8e30c707d8a2824a484c78df2b0e99e3445ce600a3a84d"
+],
+"Wrist Circles": [
+"Wrist Circles",
+"378676033232e80bed5670d776234ec424b8eee91076286e4f5a30d173b3a95c"
+],
+"Wrist Roller": [
+"Wrist Roller",
+"6e77c1cdb0245becd4af94d72cf1dc3b336df4eaf26210c68e16e77782d3a985"
+],
+"Wrist Rotations with Straight Bar": [
+"Wrist Rotations with Straight Bar",
+"4cf65c31a8a65d917fa3c2c8be3f9186414c04a7baf2404563c70eeacd0c813d"
+],
+"Yoke Walk": [
+"Yoke Walk",
+"22637ad27cd8b1f0c608a87ac5be4e974ad762945d75a8d41a4cf7bb402db697"
+],
+"Zercher Squat": [
+"Zercher Squat",
+"cdb4ad0a33ad7e101339ea1d9ea22ba46dff63037be8f739921ee877a060f431"
+],
+"Zottman Curl": [
+"Zottman Curl",
+"7ca168ddf9530936da6a3e80def7465a2c0b35d94b767fa40c04be69fb70a4e8"
+],
+"Zottman Preacher Curl": [
+"Zottman Preacher Curl",
+"752410475b7212c7dfa53f4bce5673fe1114922b73742e1cd245a61c0b2ced45"
+]
+}
+}

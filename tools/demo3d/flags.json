@@ -1,0 +1,108 @@
+{
+ "note": "Shown to the owner in the review page. doubt: what Claude's own form check found (not a coach). ask: a question that has to be answered before the exercise can be approved; the answer goes into the approval. Neither approves or rejects anything. look: the short list, movements that need the owner's eye, in this order, each with the reason. doubtMistake: the same for single mistakes; most of them are hard to tell from the correct form.",
+ "doubt": {},
+ "doubtMistake": {
+  "hollow-body-hold": {
+   "tempo": "This is a hold, so there are no reps to rush."
+  },
+  "incline-machine-chest-press": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "machine-chest-press": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "weighted-pull-ups": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "pull-ups": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "band-assisted-pull-up": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "neutral-grip-pull-up": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "chin-ups": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "dead-hang": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "scapular-pull-up": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "burpee": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "inverted-row": {
+   "neck": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "machine-45-degree-single-leg-press": {
+   "knees": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "machine-leg-press": {
+   "knees": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "elliptical": {
+   "knees": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "wall-sit": {
+   "knees": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "wrist-roller": {
+   "half": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  },
+  "cable-wrist-curl": {
+   "half": "Hard to tell from the correct form. I would leave it off until it is stronger."
+  }
+ },
+ "ask": {
+  "Half Squat Step Down|": {
+   "question": "Is this stepping down from a box on one leg?",
+   "why": "I show one foot on the box, the other heel touches the floor.",
+   "answers": [
+    "Yes",
+    "No, something else"
+   ],
+   "needs": "Yes"
+  },
+  "Knee Pump ( Stretch )|": {
+   "question": "Is this the ankle stretch on one knee, where the front knee moves over the toes?",
+   "why": "The name does not say what moves.",
+   "answers": [
+    "Yes",
+    "No, something else"
+   ],
+   "needs": "Yes"
+  },
+  "Elevated Kettlebell Squat|": {
+   "question": "Are both feet on steps with the kettlebell hanging between them?",
+   "why": "It could also be a squat with only the heels up and the kettlebell at the chest.",
+   "answers": [
+    "Yes, feet on steps",
+    "No, only the heels up"
+   ],
+   "needs": "Yes, feet on steps"
+  },
+  "Inclined Lateral Raise|": {
+   "question": "Do you lie on your side on the incline bench, one arm at a time?",
+   "why": "It could also be sitting or lying with both arms.",
+   "answers": [
+    "Yes, on the side",
+    "No, both arms"
+   ],
+   "needs": "Yes, on the side"
+  },
+  "Tricep Curl|": {
+   "question": "Is this one dumbbell behind the head with both hands, sitting?",
+   "why": "The name does not say the equipment.",
+   "answers": [
+    "Yes",
+    "No, something else"
+   ],
+   "needs": "Yes"
+  }
+ },
+ "look": {}
+}

@@ -25,7 +25,7 @@ def run(b,kind,w,h):
     # ---------- A
     if CAT:
         r=E("d=>[d.filter(e=>exN(e.name)!==e.display).length,d.filter(e=>e.name!==e.display&&exKey(norm(e.name))===exKey(e.name)&&exN(norm(e.name))!==e.display).length,CDT.size,d.every(e=>CDT.displayName(e.id,'')===e.display&&CDT.get(e.id).name===e.name),Object.keys(CDN).length,d.filter(e=>{const i=LX.findIndex(x=>x[0]===e.name);return i<0}).length]",CAT)
-        chk(K+'A1 all 926 catalog entries keep id and name; 293 show the standard name',r==[0,0,926,True,293,0],r)
+        chk(K+'A1 all 956 catalog entries keep id and name; 294 show the standard name',r==[0,0,956,True,294,0],r)
         chk(K+'A2 the display names never enter identity: ids and media slugs of all entries are the same as the catalog',E("d=>d.every(e=>{const i=LX.findIndex(x=>x[0]===e.name);return (i<LXN0?'fedb:'+LX[i][0].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''):CATA.find(y=>y.name===e.name).id)===e.id})",CAT))
     chk(K+"A3 the owner's own names stay as written",E("['Bench Press','Squat','Deadlift','Chest Supported Row','My Special Press','Paused Thing'].every(n=>exN(n)===n)"))
     E(SEED_);pg.wait_for_timeout(500);s0=E("localStorage.getItem(document.title&&window.PMODE?'tlcapp1':'trainerlog1')")

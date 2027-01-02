@@ -2,6 +2,43 @@
 
 This file summarizes known milestones; it is not a replacement for the detailed release notes or Git history. Dates are snapshot dates unless a release date is independently verified.
 
+## 1.6.0 interactive 3D exercise demonstrations (release candidate, NOT released, 2026-12-30)
+
+- 3D player in the coach and client apps: turn, pinch to zoom, play, pause, speed, highlighted muscles.
+- **The 3D figure is now the one demonstration, in place on the exercise page** (D-061): it replaces the clips, the two-photo sequence, the YouTube player of Cable Step Down, the video search links and the "View in 3D" buttons. Thumbnails stay everywhere. If it cannot be loaded, the thumbnail stays with "Try again". 13 exercises that one figure cannot show say so.
+- **Exercises matched by hand keep their exercise after the update** (D-060): stored by permanent id instead of a place in the list, which would have pointed to other exercises with the 30 new ones. What cannot be told for certain is asked again, never guessed.
+- An approval of a movement also covers the displayed name and the instructions (D-062).
+- Tabs Correct Form and Incorrect Form directly below the figure: common mistakes to choose from, played on the figure, with the body region marked. 70 mistakes, each with its own approval. 25 are approved, on 10 exercises and variations; everywhere else only the correct form shows.
+- Conventional barbell deadlift corrected after the owner's review (D-047): vertical bar path over the middle of the foot, knees move back, hips lead the way down. The earlier movement is a separate mistake to review. Approved by the owner on 2026-12-30, correct form; no other motion changed.
+- Technical corrections: late answers of a closed or replaced load change nothing, closing gives back all graphics memory (also when going to another page), approvals are bound to name, id, variation, muscles and words as well as to the files (D-048). Both apps say 1.6.0.
+- Thumbnails open the 3D demonstration directly wherever an approved one exists, with a small cube mark: Exercise Library (list and grid), workouts, the exercise picker and the Program Builder, both apps (D-049). The pictures stay static. Exercises in the Program Builder now have a thumbnail.
+- Shoulder mistakes ("shoulders creep up", "roll forward", "arms go too far back", half shrugs) are much easier to see: 34 mistakes in 32 movements, after the owner's review (D-052). Correct forms unchanged.
+- Closing a demonstration leaves the screen below untouched: progress, selection, scroll position and typed values.
+- Assigning a program could leave a figure running without a visible sheet; every way a sheet leaves the screen now goes through one cleanup.
+- 207 movements with 601 incorrect-form demonstrations are imported (D-050), in 244 exercises and variations. **All 244 are approved and on in correct form** (D-053): some watched by the owner, most approved by the owner on Claude's check without watching them. 122 questionable or unmatched exercises are in a separate review queue. Decision D-045.
+- Corrected after the owner's review (D-053): knees and toes further out in 12 squats, a straight bar path in the Deficit and Sumo Deadlift, posture of the Machine Preacher Curl and the Wall Sit, a much clearer "Back rounds" in the Deadlift. Assisted Pull Up shows the band.
+- Reverse Crunch and Calf Press On The Leg Press Machine are no longer offered for new workouts (owner's request). Workouts that contain them keep them, with their history.
+- Second batch (D-055): 300 exercises and variations were approved by the owner; 16 movements were then corrected after the owner's notes and two were made new (Cable Step Down, Curtsy Lunge). These 18 and the two five-second hip holds wait for the owner's approval and do not show in 3D until then (297 of 317 are on). Leverage Decline Chest Press and Calf-Machine Shoulder Shrug are no longer offered for new workouts; logged workouts keep them.
+- Third batch (D-056): 68 more exercises and variations got a 3D movement with their own mistakes, 62 of them with movements newly made by Trainer Log. They wait for the owner's approval and do not show in 3D until then (297 of 385 are on). Ten new pictures.
+- Fourth batch (D-056): 38 more exercises and variations, 33 of them with newly made movements, with pictures. Also off until approved.
+- Fifth batch (D-056): 160 more exercises and variations, with 110 newly made movements (Olympic lifts, squats, kettlebells, cables, arms), with pictures. Off until approved.
+- Sixth batch (D-056): 36 more exercises and variations, 35 of them with newly made movements (Smith machine, racks, landmine, levers, calves, strongman), with pictures. Off until approved.
+- Seventh batch (D-056): 61 more exercises and variations, 55 of them with newly made movements (jumps, sprints, throws, sleds, hanging, bodyweight drills), with pictures. Off until approved.
+- Eighth batch (D-056): 132 more exercises and variations, 126 of them with newly made movements (core, exercise ball, bands, neck, stretches, self massage), with pictures. Off until approved. 13 exercises stay without a 3D movement: assisted stretches that need a second person, and movements the figure cannot show (fingers, drawing in the belly).
+- Incorrect Form: a mistake that cannot be seen in a movement (the figure would move as in the correct form) is no longer offered for it; 20 such clips were taken out before anyone saw them.
+- Approved by the owner on Claude's check (D-057): 452 more exercises and variations show their 3D movement in correct form. 21 movements with a doubt and the questions about names stay off.
+- 33 exercise names the owner made up are in the library (30 new entries, 3 lead to an existing exercise), each with how-to steps, muscles, a picture and a 3D movement that waits for approval. Logged workouts are unchanged. 13 of these names now count for the muscles they train; before, the app guessed from the name, and some counted for nothing.
+- Corrected before approval: the hands no longer go through the wall in the Linear Acceleration Wall Drill, straight supporting arm in Push Up to Side Plank, the hips rest on the bench in the Bench Hollow Hold.
+- After the owner's review (D-058): 14 watched exercises and 24 of the owner's names show their 3D movement. 13 exercises the owner does not want are no longer offered for new workouts; logged workouts keep them. Bench Block has the block on the bar, Single Leg Elevated Squat is done standing on a box, T Bar Shoulder Press half kneeling (approved from pictures). Split Squats is the split squat without a jump, with dumbbells at the sides and a new How-To.
+- After the owner's review of the last page (D-059): 41 more exercises show their 3D movement, now all 831; the last two, Clean and Jerk and Low Row Machine, were corrected after the owner's references. Cable Step Down with less knee bend, Leverage Shoulder Press with a wide grip, SSB Front Squat with the bar on the back. Leverage High Row is now called Underhand Lat Pulldown Machine; its history stays.
+- Includes the set-logging hotfix 1.5.1.
+- Safeguard (D-054, found by ChatGPT): an earlier approval can no longer cover a later, different change of the same movement.
+- 82 new thumbnails in Light Charcoal, made from the 3D models, for exercises that had none; 34 more library names show the approved picture of the same movement. Existing pictures stay.
+- Exercises, variations, history, thumbnails and the Recovery Heat Map are unchanged. No SQL.
+- Lat Pulldown: Neutral grip and Close grip are now one variation, Close Grip (D-046). Saved workouts are not rewritten; history, records and trends of both are shown together, so a few personal records can look different. Lat Pulldown Machine keeps both.
+
+- After ChatGPT's review of a53d2be (D-051): an approval now also covers every other name that leads to the exercise, the permanent ids behind them and the meaning of the variation; names nobody confirmed show no 3D. Leaving the app with another sheet above the demonstration now closes the demonstration and not the other sheet, and frees its graphics memory. 23 of the new thumbnails were taken again from the side where the working muscle can be seen. A private review page lets the owner approve, reject or correct each movement.
+
 ## 1.5.1 set-logging touch hotfix (2026-12-31)
 
 - Tap or hold the set number, previous value or unoccupied space in the set row to open the existing set-type menu. Reps, weight and Done retain their normal behavior. Prevent native selection on non-editable row elements and cancel a hold on movement.

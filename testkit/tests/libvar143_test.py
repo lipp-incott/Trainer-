@@ -10,7 +10,7 @@ SEED="""(own)=>{const D=n=>{const d=new Date();d.setDate(d.getDate()-n);return y
  prefSave();emChoose('Old Wing Curl','Arnold Press');R();return c.id}"""
 # everything that must never change: history, tested maxes, programs, aliases, merge records, built-in variations
 KEEP="JSON.stringify([db.clients.map(c=>[c.id,c.sessions,c.tm,c.prg]),db.tpl,pref.alias,pref.aliasMerge,EXVAR])"
-ROWS="[...document.querySelectorAll('#ll [data-n]')].map(e=>e.dataset.n)"
+ROWS="[...document.querySelectorAll('#ll [data-n]:not(.d3i)')].map(e=>e.dataset.n)"
 with sync_playwright() as p:
     exe=os.environ.get('TL_CHROMIUM');b=p.chromium.launch(**({'executable_path':exe} if exe else {}))
     for who in ['coach','client']:
@@ -24,9 +24,9 @@ with sync_playwright() as p:
         def add(l):
             pg.click('.lvs button');W(200);pg.fill('.dlgb input',l);pg.click('.dlgb button:has-text("Add")');W(250);ev("document.querySelectorAll('.dlgb').forEach(e=>e.remove())")
         def opn(n):ev("n=>{while(SH.length)shClose();libS(n)}",n);W(350)
-        tags=lambda:ev("[...document.querySelectorAll('.lvt .vtag')].map(e=>e.textContent)")
+        tags=lambda:ev("[...document.querySelectorAll('.lvt .vtag')].map(e=>e.textContent.replace(/ · 3D$/,''))")
         for m in ['list','grid']:
-            ev("m=>setP('lv',m)",m);W(200);srch('bench press');t=ev("[...document.querySelectorAll('#ll [data-n]')].find(e=>e.dataset.n=='Bench Press').innerText")
+            ev("m=>setP('lv',m)",m);W(200);srch('bench press');t=ev("[...document.querySelectorAll('#ll [data-n]:not(.d3i)')].find(e=>e.dataset.n=='Bench Press').innerText")
             chk(K+'L1 '+m+' view: the row shows the number of variations','5 variations' in t,t)
         ev("setP('lv','list')");W(200)
         for q,want in [('close grip','Bench Press'),('Close-Grip','Bench Press'),('close grip bench','Bench Press'),('underhand','Lat Pulldown'),('old wing','Arnold Press')]:
@@ -60,7 +60,7 @@ with sync_playwright() as p:
         e=ev("(e=>[e.n,e.v,vLab(e.n,e.v)])(S_('now').ex[0])");chk(K+'P3 added to the workout with that variation',e==['Bench Press','c-slingshot-heavy','Slingshot heavy'],e)
         t=ev("(()=>{let n=0,s=performance.now();for(const q of ['c','cl','clo','close','close grip b'])LQ=q,n+=libF().length;LQ='';return(performance.now()-s)/5})()");chk(K+'P4 a library search takes under 150 ms here',t<150,t);print('   search ms',round(t,1))
         if who=='client':
-            ev("()=>{window.__c=db.clients;db.clients=[{id:'x',name:'Sam',sessions:[],bw:[],vxd:{'leg press':[{id:'c-wide-feet',l:'Wide feet'}]}}];go('lib')}");opn('Leg Press');r=[tags(),ev("!!document.querySelector('.lvs button')")];ev("libVarNew('Leg Press')");W(150)
+            ev("()=>{window.__c=db.clients;db.clients=[{id:'x',name:'Sam',sessions:[],bw:[],vxd:{'leg press':[{id:'c-wide-feet',l:'Wide feet'}]}}];go('lib')}");opn('Leg Press');r=[tags(),ev("!!document.querySelector('.lvs button:not(.d3v3)')")];ev("libVarNew('Leg Press')");W(150)
             chk(K+'S1 without a personal profile: the coach\'s variations are readable, adding is not offered',r==[['Single Leg','Wide feet'],False] and ev("!document.querySelector('.dlgb')"),r)
         else:
             ev("()=>{while(SH.length)shClose();db.clients.push({id:'c2',name:'Bob',sessions:[],bw:[],vxd:{'leg press':[{id:'c-bob-only',l:'Bob only'}]}});go('lib')}");opn('Leg Press');chk(K+'S1 a label a client made for themselves stays with that client','Bob only' not in tags() and ev("vOpts('Leg Press').every(x=>x[1]!='Bob only')"),tags())
