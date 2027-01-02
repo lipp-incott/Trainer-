@@ -71,9 +71,9 @@ def flip(p,k=None): # one byte of a file, in the array k of a clip
     d[i]^=1;p.write_bytes(bytes(d))
 others=[x[0] for x in row['mistakes'] if x[0] not in ent['again']]
 def meta(k,v):
-    b=copy.deepcopy(row);row[k]=v
+    b=copy.deepcopy(row);row[k]=v;n0=E.SHOWN['names'];E.SHOWN['names']={'Some Other Pull':['Some Other Pull',''],**n0}  # the words of the added name are known: the approval falls by the name itself
     try:return got()
-    finally:row.clear();row.update(b)
+    finally:row.clear();row.update(b);E.SHOWN['names']=n0
 X=json.loads(json.dumps(row));low=next(i for i,x in enumerate(X['mistakes']) if x[0]==others[0]);W1=json.loads(json.dumps(X['mistakes']));W1[low][1]+=' again';W2=json.loads(json.dumps(X['mistakes']));W2[low][2]='head' if W2[low][2]!='head' else 'back'
 case={'muscle shares':meta('muscles',[[a,b*.5] for a,b in X['muscles']]),'words of a mistake':meta('mistakes',W1),'marked region of a mistake':meta('mistakes',W2),'a mistake taken out':meta('mistakes',[x for x in X['mistakes'] if x[0]!=others[0]]),'other names':meta('also',['Some Other Pull'])}
 lab=E.identity;E.identity=lambda x:'0'*64 if x is row else lab(x);case['meaning of the variation or a permanent id']=got();E.identity=lab

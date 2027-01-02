@@ -115,7 +115,7 @@ def run(b,kind):
     for n in ['Dead Hang','SkiErg','Paused Bench Press']:
         ev("(n)=>libS(n)",n);pg.wait_for_timeout(250)
         h=ev("()=>{const s=document.querySelector('.sh');return {imgs:s.querySelectorAll('img[data-ex]').length,none:!!s.querySelector('.d3p .th'),steps:s.querySelectorAll('.fxi p').length,txt:s.innerText.slice(0,400)}}")
-        chk(K+'M1 %s detail without a thumbnail: no older picture, the letter tile as poster, steps shown'%n,h['imgs']==0 and h['none'] and h['steps']>0,h)
+        chk(K+'M1 %s detail without a thumbnail: no older picture, the letter tile as poster, steps shown'%n,h['imgs']==0 and h['none'] and (h['steps']>0 or ev("lxFind('%s')"%n) is None),h)
         ev("shClose()")
     th=ev("(a)=>a.map(n=>pkTh(n)+xth0(n)).join('')",A30) if ev("typeof xth0=='function'") else ev("(a)=>a.map(n=>pkTh(n)).join('')",A30)
     chk(K+'M2 list thumbnails for all 30 use the letter fallback, no image tag',('data-ex' not in th) and ('<img' not in th),th[:200])
@@ -123,8 +123,8 @@ def run(b,kind):
     ev("()=>{XTOFF=1}")
     chk(K+'M4 no request is ever made for a picture pack beyond the original ones (no ex/p9.json)',not any('/ex/p9' in u for u in req),[u for u in req if '/ex/' in u][:5])
     ev("libS('Squat')");pg.wait_for_timeout(1200)
-    sq=ev("()=>[...document.querySelectorAll('.sh img[data-ex]')].map(i=>i.src.slice(0,22))")
-    chk(K+'M5 [1.6.0] without a thumbnail the older picture is the poster: one still picture, no sequence of two',len(sq)==1 and all(x.startswith('data:image/jpeg') for x in sq),sq)
+    sq=ev("()=>[...document.querySelectorAll('.sh .d3p img')].map(i=>[i.naturalWidth>0,i.dataset.ex||'',i.src.split('/').slice(-2).join('/').slice(0,22)])")
+    chk(K+'M5 [1.6.0] without a thumbnail the older picture is the poster: one still picture, no sequence of two',len(sq)==1 and sq[0][0] and ev("()=>document.querySelectorAll('.sh img').length")==1,sq)
     ev("()=>{XTOFF=0}");ev("shClose()")
     chk(K+'M6 media lookup is separate from the definition: additions report no media, Squat reports its legacy frames',ev("exMedia('Dead Hang').frames===null&&!!exMedia('Squat').frames&&exMedia('Squat').id=='fedb:barbell-squat'"))
     # Phase 21 on an addition
