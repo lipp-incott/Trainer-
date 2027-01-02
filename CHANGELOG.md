@@ -4,7 +4,10 @@ This file summarizes known milestones; it is not a replacement for the detailed 
 
 ## 1.6.0 interactive 3D exercise demonstrations (release candidate, NOT released, 2026-12-30)
 
-- 3D player in the coach and client apps: turn, pinch to zoom, play, pause, speed, highlighted muscles. Loaded only after a tap; the thumbnail stays as the fallback.
+- 3D player in the coach and client apps: turn, pinch to zoom, play, pause, speed, highlighted muscles.
+- **The 3D figure is now the one demonstration, in place on the exercise page** (D-061): it replaces the clips, the two-photo sequence, the YouTube player of Cable Step Down, the video search links and the "View in 3D" buttons. Thumbnails stay everywhere. If it cannot be loaded, the thumbnail stays with "Try again". 13 exercises that one figure cannot show say so.
+- **Exercises matched by hand keep their exercise after the update** (D-060): stored by permanent id instead of a place in the list, which would have pointed to other exercises with the 30 new ones. What cannot be told for certain is asked again, never guessed.
+- An approval of a movement also covers the displayed name and the instructions (D-062).
 - Tabs Correct Form and Incorrect Form directly below the figure: common mistakes to choose from, played on the figure, with the body region marked. 70 mistakes, each with its own approval. 25 are approved, on 10 exercises and variations; everywhere else only the correct form shows.
 - Conventional barbell deadlift corrected after the owner's review (D-047): vertical bar path over the middle of the foot, knees move back, hips lead the way down. The earlier movement is a separate mistake to review. Approved by the owner on 2026-12-30, correct form; no other motion changed.
 - Technical corrections: late answers of a closed or replaced load change nothing, closing gives back all graphics memory (also when going to another page), approvals are bound to name, id, variation, muscles and words as well as to the files (D-048). Both apps say 1.6.0.

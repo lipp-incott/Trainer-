@@ -10,8 +10,9 @@ In the review copy of the app (coach, then client), Safari, normal network. Writ
 6. **Leave and return:** open a figure, go to the Home Screen for 10 seconds, come back. Then lock and unlock the phone. The figure runs or offers Try again; nothing hangs.
 7. **Ten in a row:** open and close ten different movements. The phone stays quick, Safari does not reload the page.
 8. **No network:** Airplane Mode, open a movement you have not opened yet. The picture stays, with Try again; it works after switching the network back on.
-9. **Program Builder and Library:** the cube opens the figure; a tap on the rest of the row does what it did before.
-10. **Added to the Home Screen:** steps 1, 5 and 6 once more from the icon.
-11. **Large text** (Settings, Accessibility) and **VoiceOver:** buttons have names and nothing is cut off.
+9. **Exercise page:** Library, tap Lat Pulldown. The figure starts by itself under the name. Scroll down beside it to the instructions and back up; tap Wide Grip · 3D and back. Open Stomach Vacuum: picture and "There is no 3D demonstration".
+10. **Program Builder and Library:** the cube opens the figure; a tap on the rest of the row does what it did before.
+11. **Added to the Home Screen:** steps 1, 5 and 6 once more from the icon.
+12. **Large text** (Settings, Accessibility) and **VoiceOver:** buttons have names and nothing is cut off.
 
 Anything wrong: number of the step, what you saw, a screenshot.

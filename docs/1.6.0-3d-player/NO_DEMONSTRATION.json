@@ -1,0 +1,72 @@
+{
+ "note": "Selectable catalog entries without a 3D demonstration. They keep their definition, picture, instructions and history and say so on their page. Waiting for the owner to authorize them as exceptions; nothing else may be missing (testkit/tests/hero160_test.py).",
+ "selectable": 775,
+ "authorized": "",
+ "exceptions": [
+  {
+   "name": "Adductor/Groin",
+   "group": "second person",
+   "why": "A partner holds the legs and pushes them apart; the player shows one figure."
+  },
+  {
+   "name": "Finger Curls",
+   "group": "movement the figure cannot make",
+   "why": "The bar rolls down to the last finger joint and is curled up by closing the hand; the hand of the figure is one rigid piece, without finger joints."
+  },
+  {
+   "name": "Lying Bent Leg Groin",
+   "group": "second person",
+   "why": "A partner holds the knees and pushes them to the floor; the player shows one figure."
+  },
+  {
+   "name": "Lying Crossover",
+   "group": "second person",
+   "why": "A partner holds the shoulder down and presses the crossed leg; the player shows one figure."
+  },
+  {
+   "name": "Lying Glute",
+   "group": "second person",
+   "why": "A partner holds knee and ankle and pushes them to the chest; the player shows one figure."
+  },
+  {
+   "name": "Lying Hamstring",
+   "group": "second person",
+   "why": "A partner holds the raised leg and pushes it to the head; the player shows one figure."
+  },
+  {
+   "name": "Lying Prone Quadriceps",
+   "group": "second person",
+   "why": "A partner holds knee and ankle and pushes the foot to the glutes; the player shows one figure."
+  },
+  {
+   "name": "Overhead Lat",
+   "group": "second person",
+   "why": "A partner behind holds triceps and wrist and presses the arm; the player shows one figure."
+  },
+  {
+   "name": "Overhead Triceps",
+   "group": "second person",
+   "why": "A partner behind holds elbow and wrist and presses the arm; the player shows one figure."
+  },
+  {
+   "name": "Prone Manual Hamstring",
+   "group": "second person",
+   "why": "A partner gives the resistance at the heel, up and down; the player shows one figure."
+  },
+  {
+   "name": "Seated Glute",
+   "group": "second person",
+   "why": "A partner behind holds the shoulders and pushes the trunk forward; the player shows one figure."
+  },
+  {
+   "name": "Seated Hamstring",
+   "group": "second person",
+   "why": "A partner behind holds the shoulders and pushes the trunk forward; the player shows one figure."
+  },
+  {
+   "name": "Stomach Vacuum",
+   "group": "movement the figure cannot make",
+   "why": "The belly is drawn in by breathing while the body stands still; the trunk of the figure does not change its shape."
+  }
+ ]
+}

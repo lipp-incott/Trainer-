@@ -5,7 +5,8 @@
   python3 tools/demo3d/embed.py --review   print the table of ALL candidates, for a review copy (window.TL_D3_REVIEW). Never goes into index.html.
 An approval counts only with a coach, the owner's approval and two hashes. sha256 covers what was reviewed: the files (motion, body, skin, equipment, player) and what the app says about them
 (exercise name, other names of the same library entry, permanent id, variation, motion, body, muscles and their strength). identity covers who gets it: all other names that lead to the exercise,
-the permanent ids behind them, the variation's label and the old variation ids that mean it. A change of any of it takes the approval away.
+the permanent ids behind them, the variation's label and the old variation ids that mean it, and what the person reads with it: the name the app displays for each of these names and the
+written instructions (shown.json, read from the running app by shown.py). A change of any of it takes the approval away.
 Names of the consolidation table that the owner has not confirmed (aliases.json) lead nowhere.
 Common mistakes need their own approval in the same row, each with its own hash over all of the above plus its id, words and marked body region:
   "mistakes":[{"id":"flare","words":"Elbows flare out","coach":"...","owner":"...","sha256":"..."}]. Without it only the correct form is shown."""
@@ -40,6 +41,11 @@ def xc():return once(APP,'XC',lambda:literal('XC'))
 ALIAS=json.loads((HERE/'aliases.json').read_text(encoding='utf-8'))
 FLAGS=json.loads((HERE/'flags.json').read_text(encoding='utf-8'))
 IDS=json.loads((ROOT/'media/exercise-ids.json').read_text(encoding='utf-8'))
+_F=HERE/'shown.json';SHOWN=json.loads(_F.read_text(encoding='utf-8')) if _F.exists() else {'source':'','names':{}}
+BLOCK=r'/\* ===== 1\.6\.0 3D exercise demonstrations\..*?/\* ===== end of 3D exercise demonstrations ===== \*/\n'
+def source(app):
+    """The state of the app that shown.json was read from: all of index.html but the block written here."""
+    return once(app,'source',lambda:hashlib.sha256(re.sub(BLOCK,'',open(app,encoding='utf-8',newline='').read(),flags=re.S).encode()).hexdigest())
 def reach():
     """Names that lead to an exercise. [exercise key, variation id or '', name, confirmed by the owner]. '' = the same exercise, any variation of it."""
     off={exkey(n) for n in ALIAS['open']};yes={(exkey(c['name']),exkey(c['to']),c.get('variation','')) for c in ALIAS['confirmed'] if c['owner'].strip()};L=[]
@@ -66,9 +72,11 @@ def names(m,ok=True):
     """(same exercise, this variation): names that lead to a candidate, confirmed or (ok=False) still open."""
     k=exkey(m['name']);R=[x for x in reach() if x[0]==k and x[3]==ok];return sorted({n for _,v,n,_ in R if not v}),sorted({n for _,v,n,_ in R if v and v==m['variation']})
 def identity(m):
-    """The second half of an approval: who gets the motion. Every other name, the permanent ids behind all of them, and what the variation means."""
+    """The second half of an approval: who gets the motion. Every other name, the permanent ids behind all of them, and what the variation means, and the words shown with them."""
     s,v=names(m);N=[m['name'],*m.get('also',[]),*s,*v];g=next((g for g in xc() if exkey(g['to'])==exkey(m['name'])),{})
-    d={'schema':'trainer-log-demo3d-identity/1','name':m['name'],'id':m['id'],'variation':m['variation'],'label':label(m['name'],m['variation']),'also':m.get('also',[]),'same':s,'means':v,
+    lost=[n for n in N if n not in SHOWN['names']]
+    if lost:sys.exit('Not in shown.json, run tools/demo3d/shown.py: %s'%lost)
+    d={'schema':'trainer-log-demo3d-identity/2','shown':{n:SHOWN['names'][n] for n in N},'name':m['name'],'id':m['id'],'variation':m['variation'],'label':label(m['name'],m['variation']),'also':m.get('also',[]),'same':s,'means':v,
        'ids':{n:[IDS['definitions'].get(n),IDS['names'].get(n.lower())] for n in N},'variations':{a:b[0] for a,b in g.get('jv',{}).items()}}
     return hashlib.sha256(json.dumps(d,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 def files(motion):
@@ -112,6 +120,7 @@ def main(a):
             for x in m.get('mistakes',[]):print('  ',seal(m,x),x[0],'|',x[1],'|',x[2])
         return
     if '--review' in a:return print(json.dumps(table(C['motions']),ensure_ascii=False,separators=(',',':')))
+    if SHOWN['source']!=source(APP):sys.exit('index.html changed since shown.json was written: run tools/demo3d/shown.py, then this again')
     signed=lambda r:all(str(r.get(k) or '').strip() for k in('coach','owner'))
     by={(*key(m),m['id'],m['motion']):m for m in C['motions']};ok=[]
     for r in json.loads((HERE/'approvals.json').read_text(encoding='utf-8'))['approved']:
@@ -121,7 +130,7 @@ def main(a):
         if r.get('sha256')!=seal(m):sys.exit('The files, name, id, variation or muscles changed after the review: '+m['motion'])
         q=FLAGS['ask'].get('%s|%s'%key(m))
         if q and r.get('answer')!=q['needs']:sys.exit('An open question has to be answered first: %s %s'%key(m))
-        if r.get('identity')!=identity(m):sys.exit('Another name, a permanent id or the meaning of a variation changed after the review: %s %s'%key(m))
+        if r.get('identity')!=identity(m):sys.exit('Another name, the displayed name, the instructions, a permanent id or the meaning of a variation changed after the review: %s %s'%key(m))
         # Every mistake is approved on its own. None listed: the correct form only.
         have={x[0]:x for x in m.get('mistakes',[])};yes=set()
         for x in r.get('mistakes') or []:
@@ -134,7 +143,7 @@ def main(a):
     line='const D3ON=%d,D3V=%s,D3B=%s,D3AC=\'#f2503a\',D3N=%d,D3T=%s;'%(ON,json.dumps(C['snapshot']),json.dumps(SEX),len(ok),json.dumps(table(ok),ensure_ascii=False,separators=(',',':')))
     block=(HERE/'app.js').read_text(encoding='utf-8').replace('/*D3T*/',line,1)
     s=open(APP,encoding='utf-8',newline='').read()
-    new,n=re.subn(r'/\* ===== 1\.6\.0 3D exercise demonstrations\..*?/\* ===== end of 3D exercise demonstrations ===== \*/\n',lambda m:block,s,flags=re.S)
+    new,n=re.subn(BLOCK,lambda m:block,s,flags=re.S)
     if n!=1:sys.exit('Block for the 3D demonstrations not found in index.html')
     if '--check' in a:sys.exit(0 if new==s else 'index.html is not up to date: run tools/demo3d/embed.py')
     open(APP,'w',encoding='utf-8',newline='').write(new);print(len(ok),'approved motions,',len(C['motions']),'candidates')

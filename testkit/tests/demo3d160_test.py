@@ -60,6 +60,7 @@ def parts(f):
     d=f.read_bytes();n=int.from_bytes(d[4:8],'little');return{k:hashlib.sha256(d[n+a:n+a+z]).hexdigest() for k,(a,z) in json.loads(d[8:n])['layout'].items()}
 Q=[[k,v] for k,v in sorted(parts(DIR/'clips/barbell-deadlift-tl1-male.bin').items()) if k not in('back','backBar')]
 chk('F13 the approval of the Deadlift has the content it was given for: correct form, bar and every mistake but "Back rounds" byte for byte those of the approved file b48e977b',hashlib.sha256(json.dumps(Q).encode()).hexdigest()=='5f624d7e7067e266ab231a703fa4047f0fbcffec347004e9f39292827d901506' and DLA['sha256']==E.seal(DLM)=='63d5d4610090660a3f7c88b8b8609fe784a184fcb28549385494c01bffe48a26' and 'b48e977b6a4e15b6df60d15796fb817b8bb7f70202d2940e7b0bc6305ef215a1' in DLA['shaNote'] and DLA['owner'].startswith('2026-12-30 04:45 UTC') and DLA['identity']==E.identity(DLM) and [x['id'] for x in DLA['mistakes']]==['knees','squat','over','back'])
+SRC=E.source;E.source=lambda f:E.SHOWN['source'] # these cases change the tables only; that a changed app needs a new shown.json, and what it then does, is checked in approve160_test
 AL0,ID0,HTML=copy.deepcopy(E.ALIAS),copy.deepcopy(E.IDS),(ROOT/'index.html').read_text(encoding='utf-8')
 def world(rows,html=(),alias=None,ids=None):
     s=HTML
@@ -80,6 +81,7 @@ SQ=next(m for m in C['motions'] if (m['name'],m['variation'])==('Squat',''));wor
 bk=lambda a:a['confirmed'].append({'name':'Back Squat','to':'Squat','variation':'','owner':'Test'});r=[a['Squat'].get('al'),world([row(SQ)],alias=bk),world([o],alias=bk),T3((tmp/'index.html').read_text(encoding='utf-8'))['Squat'].get('al')]
 chk('F18 names nobody confirmed get nothing; confirming one needs a new approval and then gives exactly that name',r==[None,True,False,['Back Squat']],r)
 E.HERE,E.APP=TD,ROOT/'index.html'
+E.source=SRC
 shutil.rmtree(tmp)
 chk('F11 source candidates have two to four mistakes; new timing-only motions have none',all((2<=len(m['mistakes'])<=4 or (m.get('timing') and not m['mistakes'])) and len({x[0] for x in m['mistakes']})==len(m['mistakes']) for m in C['motions']))
 # ---- the corrected conventional deadlift, measured in the file from the side ----
@@ -126,11 +128,11 @@ def app(b,base,kind):
     # normal app
     n=ev("L=>L.filter(([n,v])=>d3Find(n,v)).length",[[m['name'],m['variation']] for m in C['motions']]);chk(T('0 the normal app offers 3D for the approved motions only and loads no 3D file before a tap'),n==len(LIVE) and not reqs,[n,reqs]);ev(D3ONE)
     n=ev("L=>L.filter(([n,v])=>d3Find(n,v)).length",[[m['name'],m['variation']] for m in C['motions']])
-    ev("()=>libS('Bench Press')");wait(400);lib=pg.locator('.d3b,.d3v3').count();shut();how=ev("()=>exHowP('Bench Press','')")
-    chk(T('1 with only the Deadlift approved nothing else offers 3D'),n==1 and lib==0 and 'd3b' not in how and not reqs,[n,lib,reqs])
-    ev("()=>libS('Deadlift')");wait(400);r=[pg.locator('.d3b').count(),pg.locator('.d3v3').count(),len(reqs)];tap('.d3b');pg.wait_for_function(ON,timeout=60000);wait(300);shot('0-released')
+    ev("()=>libS('Bench Press')");wait(400);lib=pg.locator('.d3pg,.d3v3').count();shut();how=ev("()=>exHowP('Bench Press','')")
+    chk(T('1 with only the Deadlift approved nothing else offers 3D'),n==1 and lib==0 and 'd3i' not in how and 'There is no 3D demonstration' in how and not reqs,[n,lib,reqs])
+    ev("()=>libS('Deadlift')");r=[pg.locator('.d3pg .d3').count(),pg.locator('.d3v3').count(),len(reqs)];pg.wait_for_function(ON,timeout=60000);wait(300);shot('0-released')
     r+=[ev("()=>D3.st") if {u.split(C['snapshot']+'/')[1] for u in reqs}=={f.relative_to(DIR).as_posix() for f in E.files('barbell-deadlift-tl1')[1]} else reqs[:],pg.locator('.d3r').count(),pg.locator('.d3f').count(),ev("()=>D3.a.m"),st()['frames'],pg.locator('.d3g .chip').all_inner_texts()]
-    chk(T('1b released: Deadlift opens the corrected movement, correct form only, no review note, no 3D on its variations'),r==[1,0,0,'on',0,0,'barbell-deadlift-tl1',126,['All','Glutes','Hamstrings','Lower Back','Quads','Upper Back','Traps','Forearms']],r)
+    chk(T('1b released: the page of the Deadlift shows the corrected movement in place, without another tap, correct form only, no review note, no 3D on its variations'),r==[1,0,0,'on',0,0,'barbell-deadlift-tl1',126,['All','Glutes','Hamstrings','Lower Back','Quads','Upper Back','Traps','Forearms']],r)
     ev("()=>{window._gl=D3.demo.inner.renderer.getContext();go('home')}");wait(200);chk(T('1c going to another page frees the figure too'),ev("()=>D3===null&&_gl.isContextLost()&&!SH.length&&!document.querySelector('.d3')"));reqs.clear()
     # candidates
     ev("t=>{window.TL_D3_REVIEW=JSON.parse(t)}",REV)
@@ -141,10 +143,10 @@ def app(b,base,kind):
     r=ev("()=>{const o={};const t=(k,v)=>{const b=pref[k];pref[k]={...(b||{}),...v};o[k]=!!d3Find('Barbell Curl','');if(b===undefined)delete pref[k];else pref[k]=b};t('gmap',{'Barbell Curl':'x'});t('exmap',{'Barbell Curl':5});t('alias',{'Barbell Curl':'Curl'});o.back=!!d3Find('Barbell Curl','');return o}")
     chk(T('4 an own picture, own match or own rename turns the 3D button off'),r=={'gmap':False,'exmap':False,'alias':False,'back':True},r)
     # nothing before the tap
-    before=ev(STORE);mus0=ev(MUS);ev("()=>libS('Bench Press')");wait(400);shot('1-library');h=ev("()=>exHowP('Bench Press','close-grip')")
-    chk(T('5 buttons: exercise page, its variations and How-To of the chosen variation; still nothing loaded'),pg.locator('.d3b').count()==1 and pg.locator('.d3v3').count()==sum(m['name']=='Bench Press' and m['variation']!='' for m in C['motions']) and 'data-v="close-grip"' in h and not reqs,reqs)
-    tap('.d3b');pg.wait_for_function(ON,timeout=60000);wait(500);shot('2-player');s=st()
-    chk(T('6 a tap loads only the files of this motion, from this address'),ev("()=>D3.st")=='on' and all(u.startswith(base) for u in reqs) and {u.split(C['snapshot']+'/')[1] for u in reqs}|{'player.js','skins/male.jpg'}=={f.relative_to(DIR).as_posix() for f in E.files('barbell-bench-press')[1]},reqs)
+    before=ev(STORE);mus0=ev(MUS);h=ev("()=>exHowP('Bench Press','close-grip')");wait(400);r0=reqs[:];ev("()=>libS('Bench Press')");shot('1-library')
+    chk(T('5 places: in the exercise page, its variations and How-To of the chosen variation; nothing loads before the page is opened'),pg.locator('.d3pg .d3').count()==1 and pg.locator('.d3v3').count()==sum(m['name']=='Bench Press' and m['variation']!='' for m in C['motions']) and 'data-v="close-grip"' in h and 'd3i' in h and not r0,r0)
+    pg.wait_for_function(ON,timeout=60000);wait(500);shot('2-player');s=st()
+    chk(T('6 the page loads only the files of this motion, from this address'),ev("()=>D3.st")=='on' and all(u.startswith(base) for u in reqs) and {u.split(C['snapshot']+'/')[1] for u in reqs}|{'player.js','skins/male.jpg'}=={f.relative_to(DIR).as_posix() for f in E.files('barbell-bench-press')[1]},reqs)
     chk(T('7 the figure is drawn and the thumbnail is gone'),s['frames']==108 and s['memory']['geometries']>1 and not pg.locator('.d3p').is_visible())
     a=st()['frame'];wait(500);c=st()['frame'];tap('.d3pl');wait(120);d=st();wait(400);e=st()
     chk(T('8 it plays, and Pause holds the picture'),a!=c and not d['playing'] and d['frame']==e['frame'],[a,c,d['frame'],e['frame']]);tap('.d3pl');wait(150);chk(T('9 Play continues'),st()['playing'])
@@ -165,7 +167,7 @@ def app(b,base,kind):
     touch('touchEnd',[]);d2=st()['distance']
     chk(T('12 pinching zooms in and out within limits'),d1<d0*.6 and d2>d1*1.8 and d0*.29<d1 and d2<d0*1.61,[d0,d1,d2])
     touch('touchStart',[(cx,cy-60)]);[touch('touchMove',[(cx,cy-60+20*i)]) for i in range(1,9)];touch('touchEnd',[]);wait(450)
-    chk(T('13 touches on the figure do not scroll, zoom or close the page'),ev("()=>!!D3&&SH.length==2&&visualViewport.scale==1&&scrollY==0&&SH.at(-1).querySelector('.sb').scrollTop")==top)
+    chk(T('13 touches on the figure do not scroll, zoom or close the page'),ev("()=>!!D3&&SH.length==1&&visualViewport.scale==1&&scrollY==0&&SH.at(-1).querySelector('.sb').scrollTop")==top)
     tap('.d3z');pg.wait_for_function("d=>Math.abs(D3.demo.state.distance-d)<.01&&!D3.demo.inner.move",arg=d0,timeout=15000);wait(150);z=st();chk(T('14 Reset view goes back to the start view'),abs(z['distance']-d0)<.3 and abs(z['angle']-ang[0])<.02,[z,d0,ang[0]])
     RED="()=>{const c=document.querySelector('.d3v canvas'),x=document.createElement('canvas');x.width=c.width;x.height=c.height;const k=x.getContext('2d');const i=D3.demo.inner;i.renderer.render(i.scene,i.camera);k.drawImage(c,0,0);const q=k.getImageData(0,0,x.width,x.height).data;let n=0;for(let j=0;j<q.length;j+=4)if(q[j+3]>200&&q[j]>q[j+2]+45)n++;return n}"
     allm=ev(RED);pg.locator('.d3g .chip').nth(3).click();wait(150);one=ev(RED);shot('4-triceps');lab=ev("()=>[D3.demo.state.muscle,D3.el.querySelector('.d3g .on').textContent]");pg.locator('.d3g .chip').nth(0).click();wait(100);back=ev(RED)
@@ -217,9 +219,9 @@ def app(b,base,kind):
     chk(T('44 closing gives back shapes, pictures, context and canvas, and stops drawing; later calls do nothing'),r['clean']==[True,True,0,0,True,0,True,0,0,1,True],r['clean'])
     chk(T('45 a skin picture that fails after closing causes no error'),r['skin']==[],r['skin'])
     chk(T('46 two openings during the first download use one player script and show one figure'),r['script']==['on',1,1],r['script'])
-    ev("()=>libS('Bench Press')");go('Bench Press')
+    ev("()=>libS('Bench Press')");go('Squat')
     # close and memory
-    ev("()=>{window._gl=D3.demo.inner.renderer.getContext();shClose()}");wait(330);chk(T('18 closing returns to the exercise page and frees the graphics memory'),ev("()=>D3===null&&_gl.isContextLost()&&SH.length==1&&!document.querySelector('.d3')"))
+    ev("()=>{window._gl=D3.demo.inner.renderer.getContext();shClose()}");wait(330);chk(T('18 closing the player frees its graphics memory; the exercise page below has its own figure back'),ev("()=>!!D3&&D3.n=='Bench Press'&&D3.box===SH[0]&&_gl.isContextLost()&&SH.length==1&&document.querySelectorAll('.d3').length==1"))
     shut();go('Squat');ev("()=>{window._gl=D3.demo.inner.renderer.getContext()}");pg.go_back();wait(400);chk(T('19 the phone Back closes it'),ev("()=>D3===null&&_gl.isContextLost()&&!SH.length"));shut()
     r=ev("""async()=>{const L=[];for(let i=0;i<12;i++){d3Open(i%2?'Squat':'Barbell Curl','');await new Promise(r=>setTimeout(r,i%4*25));shClose()}
       d3Open('Barbell Curl','');shClose();d3Open('Cossack Squat','');for(let i=0;i<600&&D3.st=='load';i++)await new Promise(r=>setTimeout(r,50));await new Promise(r=>setTimeout(r,330));return[D3.st,D3.demo.state.frames,document.querySelectorAll('.d3v canvas').length]}""")
@@ -227,7 +229,7 @@ def app(b,base,kind):
     r=ev("""async()=>{const L=[];for(let i=0;i<18;i++){d3Open('Bodyweight Squat','');for(let j=0;j<600&&D3.st=='load';j++)await new Promise(r=>setTimeout(r,20));await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);L.push([D3.st,D3.demo.state.memory.geometries]);shClose();await new Promise(r=>setTimeout(r,20))}return L}""")
     chk(T('21 18 openings in a row all work and use the same memory'),len({tuple(x) for x in r})==1 and r[0][0]=='on',r);shut()
     # hidden
-    go('Squat');ev("()=>{Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'))}");p1=st()['playing'];ev("()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))}");chk(T('22 it stops while the app is in the background and continues after'),not p1 and st()['playing']);shut()
+    go('Squat');pg.wait_for_function('()=>D3.demo.state.playing');ev("()=>{Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'))}");p1=st()['playing'];ev("()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))}");chk(T('22 it stops while the app is in the background and continues after'),not p1 and st()['playing']);shut()
     # failures
     ctx.route('**/clips/pendlay-row-male.bin',lambda r:r.abort());f=go('Pendlay Row');shot('5-failed')
     vis=pg.locator('.d3p').is_visible() and 'could not be loaded' in pg.locator('.d3s').inner_text();ctx.unroute('**/clips/pendlay-row-male.bin');tap('.d3s button');pg.wait_for_function(ON,timeout=60000)
@@ -239,7 +241,7 @@ def app(b,base,kind):
     ctx.close()
 def other(b,base):
     ctx=b.new_context(viewport={'width':390,'height':844});ctx.add_init_script("{const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t){return t=='webgl2'?null:g.apply(this,arguments)}}window.TL_D3_REVIEW="+REV)
-    pg=ctx.new_page();pg.goto(base+'index.html');pg.wait_for_timeout(900);chk('G1 without WebGL 2 the app stays as it is',pg.evaluate("()=>!d3Find('Squat','')&&!exHowP('Squat','').includes('d3b')"));ctx.close()
+    pg=ctx.new_page();pg.goto(base+'index.html');pg.wait_for_timeout(900);chk('G1 without WebGL 2 the picture stays and the page says why',pg.evaluate("()=>!d3Find('Squat','')&&!exHowP('Squat','').includes('d3i')&&d3Hero('Squat').includes('This browser cannot show the 3D demonstration.')&&d3Hero('Squat').includes('<img')"));ctx.close()
     ctx=b.new_context(viewport={'width':390,'height':844},reduced_motion='reduce');ctx.add_init_script("window.TL_D3_REVIEW="+REV)
     pg=ctx.new_page();pg.goto(base+'index.html');pg.wait_for_timeout(900);pg.evaluate("()=>d3Open('Squat','')");pg.wait_for_function(ON,timeout=60000);chk('G2 with reduced motion it starts paused',pg.evaluate("()=>!D3.demo.state.playing&&D3.el.querySelector('.d3pl').textContent=='Play'"));ctx.close()
     for name,html,want in(('G3 an approved motion shows without the review note, everything else stays off',APPROVED,True),('G4 the switch D3ON turns approved motions off',APPROVED.replace('const D3ON=1,','const D3ON=0,'),False)):
