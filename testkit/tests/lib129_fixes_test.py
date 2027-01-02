@@ -1,6 +1,6 @@
 """Library 1.2.9 section 7 fixes (mocked Supabase, local files only).
   F1 zero weight: an explicit planned weight of 0 is no longer rewritten to blank when the exercise is opened.
-  F2 cross-tab cache bookkeeping: two tabs updating the video-cache record at once no longer lose updates (Web Locks).
+  F2 [1.6.0] the clip player and its video cache, whose record two tabs could overwrite, are gone (D-061).
 Point TL_ROOT at an older app to see the failures this fixes."""
 import sys,json,datetime as _dt
 sys.argv=sys.argv[:1]
@@ -37,20 +37,12 @@ with sync_playwright() as p:
     chk('F1e workout volume unchanged by the fix (0-weight sets add no volume)',vol==0,vol)
     # client app is generated from the same code
     cs=(ROOT/'client'/'app.html').read_text(encoding='utf-8');ix=(ROOT/'index.html').read_text(encoding='utf-8')
-    k1="W.some(x=>String(x.w==null?'':x.w).trim()!==''&&+x.w===0)?'0':''";k2="navigator.locks.request('tl-media-cache'"
-    chk('F1f/F2a the generated client app carries both fixes',k1 in ix and k1 in cs and k2 in ix and k2 in cs)
-    # F2: two tabs (same origin, shared Cache API) bump one counter in the cache record 8 times each, concurrently
-    P1=page(ctx);P2=page(ctx,'index.html');P1.wait_for_timeout(1200);P2.wait_for_timeout(1200)
-    P1.evaluate("caches.open('tl-media-v1').then(c=>c.put(MXMETA,new Response('{\"n\":0}')))")
-    BUMP="""()=>Promise.all(Array.from({length:8},()=>mxSer(async()=>{const c=await caches.open('tl-media-v1');const m=await mxMeta(c);
-      await new Promise(r=>setTimeout(r,15+Math.random()*25));m.n=(m.n||0)+1;await c.put(MXMETA,new Response(JSON.stringify(m)))}))).then(()=>1)"""
-    P1.evaluate('(f=>{window.__p=f()})('+BUMP+'),0');P2.evaluate('(f=>{window.__p=f()})('+BUMP+'),0')   # both start before either finishes
-    P1.evaluate('window.__p');P2.evaluate('window.__p')
-    n=P1.evaluate("caches.open('tl-media-v1').then(c=>c.match(MXMETA)).then(r=>r.json()).then(j=>j.n)")
-    chk('F2b two tabs updating the video-cache record at the same time: no update is lost (16 of 16)',n==16,n)
-    single=P1.evaluate("(async()=>{const o=[];await Promise.all([1,2,3].map(i=>mxSer(async()=>{o.push('s'+i);await new Promise(r=>setTimeout(r,10));o.push('e'+i)})));return o.join(',')})()")
-    chk('F2c within one tab the bookkeeping is still strictly one at a time, in order',single=='s1,e1,s2,e2,s3,e3',single)
-    chk('F2d without Web Locks the old in-tab queue is used (no error)',P1.evaluate("(async()=>{const L=navigator.locks;Object.defineProperty(navigator,'locks',{value:undefined,configurable:true});try{return await mxSer(async()=>7)}finally{Object.defineProperty(navigator,'locks',{value:L,configurable:true})}})()")==7)
+    k1="W.some(x=>String(x.w==null?'':x.w).trim()!==''&&+x.w===0)?'0':''";
+    chk('F1f the generated client app carries the fix',k1 in ix and k1 in cs)
+    # F2: 1.6.0 took the clip player out (D-061), and with it the video cache whose record two tabs could overwrite
+    chk('F2b the clip player and its cache are gone from both apps, so there is no shared record left',not any(w in x for w in('tl-media','MXMETA','mxSer') for x in(ix,cs)))
+    A.evaluate("libS('Squat')");A.wait_for_timeout(1500)
+    chk('F2c opening an exercise page makes no media cache',A.evaluate("caches.keys().then(k=>k.filter(x=>x.startsWith('tl-media')).length)")==0);A.evaluate("shClose()")
     chk('F3 no JavaScript errors',not errs,errs[:5])
     b.close()
 print('%d checks: %d failed'%(len(H.res),sum(1 for x in H.res if x.startswith('FAIL'))))

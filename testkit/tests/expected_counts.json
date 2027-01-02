@@ -1,6 +1,6 @@
 {
  "note": "passing checks expected per suite (written by run_all.py --write-expected)",
- "total": 3940,
+ "total": 3939,
  "suites": {
   "setrow151_test": 24,
   "review3d160_test": 58,
@@ -53,7 +53,7 @@
   "lib128_media_test": 13,
   "lib128_mus_test": 7,
   "lib128_test": 10,
-  "lib129_fixes_test": 10,
+  "lib129_fixes_test": 9,
   "lib129_recovery_test": 18,
   "lib12_diff_test": 19,
   "lib12_test": 73,

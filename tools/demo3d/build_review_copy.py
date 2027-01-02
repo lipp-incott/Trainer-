@@ -23,7 +23,7 @@ window.fetch=async(u,o)=>{u=String(u&&u.url||u);if(!u.startsWith('https://previe
 LOGIN="""const b=x=>btoa(JSON.stringify(x)).replace(/=+$/,''),e=Date.now()+31536e7;if(!localStorage.getItem('tlc_sb')){localStorage.setItem('tlc_sb',JSON.stringify({at:'h.'+b({sub:'preview',exp:Math.round(e/1000)})+'.s',rt:'r',exp:e,uid:'preview',email:'you@example.com'}));localStorage.setItem('tlc_link',JSON.stringify({id:'S1',coach:false,name:'Preview'}))}
 """
 TAIL="""
-<button id="d3rl" style="position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 2px);z-index:30;background:#f5c542;color:#111;font:700 12px/1 system-ui;padding:0 12px;min-height:36px;border-radius:9px" onclick="d3Rev()">3D REVIEW LIST</button>
+<button id="d3rl" style="position:fixed;left:50%%;transform:translateX(-50%%);top:calc(env(safe-area-inset-top) + 2px);z-index:30;background:#f5c542;color:#111;font:700 12px/1 system-ui;padding:0 12px;min-height:36px;border-radius:9px" onclick="d3Rev()">3D REVIEW LIST</button>
 <script>
 const D3ALL=window.TL_D3_REVIEW;window.TL_D3_REVIEW=undefined;/* it starts as it would be released */
 function d3RevM(all){window.TL_D3_REVIEW=all?D3ALL:undefined;R();shR()}
